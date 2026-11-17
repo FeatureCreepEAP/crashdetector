@@ -22,6 +22,7 @@ import com.asbestosstar.crashdetector.CrashDetectorLogger;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.anon.AnonimizadorDeRuta;
 import com.asbestosstar.crashdetector.cargador.Cargador;
+import com.asbestosstar.crashdetector.cargador.CargadorAvoid;
 import com.asbestosstar.crashdetector.cargador.CargadorBukkit;
 import com.asbestosstar.crashdetector.cargador.CargadorCanary;
 import com.asbestosstar.crashdetector.cargador.CargadorDangerZone;
@@ -772,6 +773,7 @@ public class Buscador {
 		Cargador.cargadores.add(new CargadorLitLaunch());
 		Cargador.cargadores.add(new CargadorLoaderComplex());
 		Cargador.cargadores.add(new CargadorFlint());
+		Cargador.cargadores.add(new CargadorAvoid());
 
 		Cargador.cargadores.add(new CargadorDangerZone());
 		Cargador.cargadores.add(new CargadorNXOpen());

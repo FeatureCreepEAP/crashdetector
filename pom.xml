@@ -588,6 +588,14 @@
 
 		<dependency>
 			<groupId>maven.modrinth</groupId>
+			<artifactId>LitgU0gE</artifactId>
+			<version>yTWF6eVO</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- AVOID -->
+		<dependency>
+			<groupId>maven.modrinth</groupId>
 			<artifactId>loadercomplex</artifactId>
 			<version>0.1.1</version>
 			<scope>provided</scope>
