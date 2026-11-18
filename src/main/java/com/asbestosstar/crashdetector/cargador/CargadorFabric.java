@@ -2,7 +2,9 @@ package com.asbestosstar.crashdetector.cargador;
 
 import com.asbestosstar.crashdetector.buscar.ArchivoDeMod;
 import com.asbestosstar.crashdetector.config.json.Json;
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 
+@ProbadoPor(valor = "com.asbestosstar.crashdetector.pruebas.PruebaFabric")
 public class CargadorFabric implements Cargador {
 
 	@Override

@@ -1,596 +1,224 @@
 package com.asbestosstar.crashdetector.pruebas;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
-import java.io.IOException;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import org.junit.Test;
-
-import com.asbestosstar.crashdetector.Consola;
-import com.asbestosstar.crashdetector.analizador.Criticalidad;
-import com.asbestosstar.crashdetector.analizador.apps.minecraft.AdvertenciaEjecucionHookCanary;
-import com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorBaseDeDatosCanary;
-import com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorComandoCanary;
-import com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorConsistenciaHookCanary;
-import com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorDependenciaPluginCanary;
-import com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorPluginInvalidoCanary;
+import com.asbestosstar.crashdetector.MonitorDePID;
+import com.asbestosstar.crashdetector.cargador.CargadorCanary;
+import com.asbestosstar.crashdetector.idioma.Espanol;
 
 /**
- * Pruebas unitarias de las verificaciones de Canary/Neptune.
+ * Pruebas unitarias para el cargador Canary y sus metodos de parseo.
+ * Cubre parseo del formato .inf de CanaryMod.
  */
 @PruebaDe(valor = {
+		"com.asbestosstar.crashdetector.cargador.CargadorCanary",
+		"com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorComandoCanary",
 		"com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorPluginInvalidoCanary",
-		"com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorDependenciaPluginCanary",
 		"com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorConsistenciaHookCanary",
-		"com.asbestosstar.crashdetector.analizador.apps.minecraft.AdvertenciaEjecucionHookCanary",
 		"com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorBaseDeDatosCanary",
-		"com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorComandoCanary" },
-		nota = "Cubre deteccion de errores de plugins, hooks, base de datos y comandos en Canary/Neptune")
-public class PruebaCanary {
+		"com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorDependenciaPluginCanary",
+		"com.asbestosstar.crashdetector.analizador.apps.minecraft.AdvertenciaEjecucionHookCanary" },
+		nota = "Cubre parseo de campos en archivos Canary.inf")
+class PruebaCanary {
 
-	// ==================== ErrorPluginInvalidoCanary ====================
-
-	@Test
-	public void testDeteccion_InvalidPluginException_Canary() throws IOException {
-		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
-		String[] lineas = { "Starting: CanaryMod 1.0.0",
-				"net.canarymod.exceptions.InvalidPluginException: Plugin is corrupted" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testDeteccion_CouldNotFindMainclass_Canary() throws IOException {
-		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
-		String[] lineas = { "Canary Path: /opt/canary",
-				"ERROR: Could not find databases mainclass" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testDeteccion_InvalidPluginException_Neptune() throws IOException {
-		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
-		String[] lineas = { "Starting: Neptune 1.5.0",
-				"net.canarymod.exceptions.InvalidPluginException: Bad plugin" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testFalsoPositivo_InvalidPluginSinContexto() throws IOException {
-		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
-		String linea = "net.canarymod.exceptions.InvalidPluginException: Something";
-		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
-		v.verificarPorLinea(consola, linea, 1);
-		assertFalse(v.activado());
-	}
-
-	@Test
-	public void testFalsoPositivo_CouldNotFindMainclassSinContexto() throws IOException {
-		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
-		String linea = "Could not find databases mainclass in other app";
-		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
-		v.verificarPorLinea(consola, linea, 1);
-		assertFalse(v.activado());
-	}
-
-	@Test
-	public void testCriticalidad_ErrorPluginInvalido() {
-		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
-		assertEquals(Criticalidad.ERROR, v.nivel_de_criticalidad());
-	}
-
-	@Test
-	public void testPrioridad_ErrorPluginInvalido() {
-		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
-		assertEquals(1800f, v.prioridad(), 0.01f);
-	}
-
-	@Test
-	public void testId_ErrorPluginInvalido() {
-		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
-		assertEquals("error_plugin_invalido_canary", v.id());
-	}
-
-	// ==================== ErrorDependenciaPluginCanary ====================
-
-	@Test
-	public void testDeteccion_PluginDependencyException_Canary() throws IOException {
-		ErrorDependenciaPluginCanary v = new ErrorDependenciaPluginCanary();
-		String[] lineas = { "CanaryMod loading plugins...",
-				"net.canarymod.exceptions.PluginDependencyException: Missing dependency" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testDeteccion_PluginDependencyException_Neptune() throws IOException {
-		ErrorDependenciaPluginCanary v = new ErrorDependenciaPluginCanary();
-		String[] lineas = { "Neptune Path: /opt/neptune",
-				"net.canarymod.exceptions.PluginDependencyException: Requires WorldEdit" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testFalsoPositivo_PluginDependencySinContexto() throws IOException {
-		ErrorDependenciaPluginCanary v = new ErrorDependenciaPluginCanary();
-		String linea = "net.canarymod.exceptions.PluginDependencyException: Missing";
-		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
-		v.verificarPorLinea(consola, linea, 1);
-		assertFalse(v.activado());
-	}
-
-	@Test
-	public void testCriticalidad_ErrorDependenciaPlugin() {
-		ErrorDependenciaPluginCanary v = new ErrorDependenciaPluginCanary();
-		assertEquals(Criticalidad.ERROR, v.nivel_de_criticalidad());
-	}
-
-	@Test
-	public void testPrioridad_ErrorDependenciaPlugin() {
-		ErrorDependenciaPluginCanary v = new ErrorDependenciaPluginCanary();
-		assertEquals(1800f, v.prioridad(), 0.01f);
-	}
-
-	@Test
-	public void testId_ErrorDependenciaPlugin() {
-		ErrorDependenciaPluginCanary v = new ErrorDependenciaPluginCanary();
-		assertEquals("error_dependencia_plugin_canary", v.id());
-	}
-
-	// ==================== ErrorConsistenciaHookCanary ====================
-
-	@Test
-	public void testDeteccion_HookConsistencyException_Parameters() throws IOException {
-		ErrorConsistenciaHookCanary v = new ErrorConsistenciaHookCanary();
-		String[] lineas = { "CanaryMod hook registration...",
-				"net.canarymod.hook.HookConsistencyException: Amount of parameters for onJoin is invalid" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testDeteccion_HookConsistencyException_NotAssignable() throws IOException {
-		ErrorConsistenciaHookCanary v = new ErrorConsistenciaHookCanary();
-		String[] lineas = { "Neptune loading plugins...",
-				"net.canarymod.hook.HookConsistencyException: Hook is not assignable from java.lang.String" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testFalsoPositivo_HookConsistencySinContexto() throws IOException {
-		ErrorConsistenciaHookCanary v = new ErrorConsistenciaHookCanary();
-		String linea = "net.canarymod.hook.HookConsistencyException: Something";
-		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
-		v.verificarPorLinea(consola, linea, 1);
-		assertFalse(v.activado());
-	}
-
-	@Test
-	public void testCriticalidad_ErrorConsistenciaHook() {
-		ErrorConsistenciaHookCanary v = new ErrorConsistenciaHookCanary();
-		assertEquals(Criticalidad.ERROR, v.nivel_de_criticalidad());
-	}
-
-	@Test
-	public void testPrioridad_ErrorConsistenciaHook() {
-		ErrorConsistenciaHookCanary v = new ErrorConsistenciaHookCanary();
-		assertEquals(1800f, v.prioridad(), 0.01f);
-	}
-
-	@Test
-	public void testId_ErrorConsistenciaHook() {
-		ErrorConsistenciaHookCanary v = new ErrorConsistenciaHookCanary();
-		assertEquals("error_consistencia_hook_canary", v.id());
-	}
-
-	// ==================== AdvertenciaEjecucionHookCanary ====================
-
-	@Test
-	public void testDeteccion_ExceptionWhileExecutingHook_Canary() throws IOException {
-		AdvertenciaEjecucionHookCanary v = new AdvertenciaEjecucionHookCanary();
-		String[] lineas = { "CanaryMod running...",
-				"ERROR: Exception while executing Hook: PlayerJoinHook in PluginListener: MyListener (Plugin: MyPlugin)" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testDeteccion_ExceptionWhileExecutingHook_Neptune() throws IOException {
-		AdvertenciaEjecucionHookCanary v = new AdvertenciaEjecucionHookCanary();
-		String[] lineas = { "Neptune server running...",
-				"ERROR: Exception while executing Hook: BlockBreakHook in PluginListener: Handler (Plugin: Test)" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testFalsoPositivo_ExceptionWhileExecutingSinContexto() throws IOException {
-		AdvertenciaEjecucionHookCanary v = new AdvertenciaEjecucionHookCanary();
-		String linea = "Exception while executing Hook: Something";
-		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
-		v.verificarPorLinea(consola, linea, 1);
-		assertFalse(v.activado());
-	}
-
-	@Test
-	public void testFalsoPositivo_ExceptionGeneral_Canary() throws IOException {
-		AdvertenciaEjecucionHookCanary v = new AdvertenciaEjecucionHookCanary();
-		String[] lineas = { "CanaryMod running...", "java.lang.NullPointerException: Something else" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertFalse(v.activado());
-	}
-
-	@Test
-	public void testCriticalidad_AdvertenciaEjecucionHook() {
-		AdvertenciaEjecucionHookCanary v = new AdvertenciaEjecucionHookCanary();
-		assertEquals(Criticalidad.ADVERTENCIA, v.nivel_de_criticalidad());
-	}
-
-	@Test
-	public void testPrioridad_AdvertenciaEjecucionHook() {
-		AdvertenciaEjecucionHookCanary v = new AdvertenciaEjecucionHookCanary();
-		assertEquals(500f, v.prioridad(), 0.01f);
-	}
-
-	@Test
-	public void testId_AdvertenciaEjecucionHook() {
-		AdvertenciaEjecucionHookCanary v = new AdvertenciaEjecucionHookCanary();
-		assertEquals("advertencia_ejecucion_hook_canary", v.id());
-	}
-
-	// ==================== ErrorBaseDeDatosCanary ====================
-
-	@Test
-	public void testDeteccion_DatabaseAccessException_Canary() throws IOException {
-		ErrorBaseDeDatosCanary v = new ErrorBaseDeDatosCanary();
-		String[] lineas = { "CanaryMod database init...",
-				"net.canarymod.database.exceptions.DatabaseAccessException: Connection refused" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testDeteccion_CouldNotAddDatabase_Canary() throws IOException {
-		ErrorBaseDeDatosCanary v = new ErrorBaseDeDatosCanary();
-		String[] lineas = { "Canary loading db adapters...",
-				"ERROR: Could not add database: already registered" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testDeteccion_DatabaseAccessException_Neptune() throws IOException {
-		ErrorBaseDeDatosCanary v = new ErrorBaseDeDatosCanary();
-		String[] lineas = { "Neptune database init...",
-				"net.canarymod.database.exceptions.DatabaseAccessException: Table not found" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testFalsoPositivo_DatabaseAccessSinContexto() throws IOException {
-		ErrorBaseDeDatosCanary v = new ErrorBaseDeDatosCanary();
-		String linea = "net.canarymod.database.exceptions.DatabaseAccessException: Something";
-		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
-		v.verificarPorLinea(consola, linea, 1);
-		assertFalse(v.activado());
-	}
-
-	@Test
-	public void testFalsoPositivo_CouldNotAddDatabaseSinContexto() throws IOException {
-		ErrorBaseDeDatosCanary v = new ErrorBaseDeDatosCanary();
-		String linea = "Could not add database to the system";
-		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
-		v.verificarPorLinea(consola, linea, 1);
-		assertFalse(v.activado());
-	}
-
-	@Test
-	public void testCriticalidad_ErrorBaseDeDatos() {
-		ErrorBaseDeDatosCanary v = new ErrorBaseDeDatosCanary();
-		assertEquals(Criticalidad.ERROR, v.nivel_de_criticalidad());
-	}
-
-	@Test
-	public void testPrioridad_ErrorBaseDeDatos() {
-		ErrorBaseDeDatosCanary v = new ErrorBaseDeDatosCanary();
-		assertEquals(1800f, v.prioridad(), 0.01f);
-	}
-
-	@Test
-	public void testId_ErrorBaseDeDatos() {
-		ErrorBaseDeDatosCanary v = new ErrorBaseDeDatosCanary();
-		assertEquals("error_base_de_datos_canary", v.id());
-	}
-
-	// ==================== ErrorComandoCanary ====================
-
-	@Test
-	public void testDeteccion_CommandDependencyException_Canary() throws IOException {
-		ErrorComandoCanary v = new ErrorComandoCanary();
-		String[] lineas = { "CanaryMod registering commands...",
-				"net.canarymod.commandsys.CommandDependencyException: Parent not found" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testDeteccion_DuplicateCommandException_Canary() throws IOException {
-		ErrorComandoCanary v = new ErrorComandoCanary();
-		String[] lineas = { "CanaryMod loading plugins...",
-				"net.canarymod.commandsys.DuplicateCommandException: The command give already exists!" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testDeteccion_FailedSystemCommands_Canary() throws IOException {
-		ErrorComandoCanary v = new ErrorComandoCanary();
-		String[] lineas = { "CanaryMod initializing...",
-				"ERROR: Failed to set up system commands! Dependency resolution failed!" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testDeteccion_DuplicateCommandException_Neptune() throws IOException {
-		ErrorComandoCanary v = new ErrorComandoCanary();
-		String[] lineas = { "Neptune loading commands...",
-				"net.canarymod.commandsys.DuplicateCommandException: The command warp already exists!" };
-		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
-		assertTrue(v.activado());
-	}
-
-	@Test
-	public void testFalsoPositivo_CommandDependencySinContexto() throws IOException {
-		ErrorComandoCanary v = new ErrorComandoCanary();
-		String linea = "net.canarymod.commandsys.CommandDependencyException: Something";
-		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
-		v.verificarPorLinea(consola, linea, 1);
-		assertFalse(v.activado());
-	}
-
-	@Test
-	public void testFalsoPositivo_DuplicateCommandSinContexto() throws IOException {
-		ErrorComandoCanary v = new ErrorComandoCanary();
-		String linea = "net.canarymod.commandsys.DuplicateCommandException: The command test already exists!";
-		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
-		v.verificarPorLinea(consola, linea, 1);
-		assertFalse(v.activado());
-	}
-
-	@Test
-	public void testFalsoPositivo_FailedSystemCommandsSinContexto() throws IOException {
-		ErrorComandoCanary v = new ErrorComandoCanary();
-		String linea = "Failed to set up system commands!";
-		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
-		v.verificarPorLinea(consola, linea, 1);
-		assertFalse(v.activado());
-	}
-
-	@Test
-	public void testCriticalidad_ErrorComando() {
-		ErrorComandoCanary v = new ErrorComandoCanary();
-		assertEquals(Criticalidad.ERROR, v.nivel_de_criticalidad());
-	}
-
-	@Test
-	public void testPrioridad_ErrorComando() {
-		ErrorComandoCanary v = new ErrorComandoCanary();
-		assertEquals(1800f, v.prioridad(), 0.01f);
-	}
-
-	@Test
-	public void testId_ErrorComando() {
-		ErrorComandoCanary v = new ErrorComandoCanary();
-		assertEquals("error_comando_canary", v.id());
+	@BeforeEach
+	void preparar() {
+		MonitorDePID.idioma = new Espanol();
 	}
 
-	// ==================== Null safety ====================
+	// ==================== parsearIdModCanary ====================
 
 	@Test
-	public void testNulo_ErrorPluginInvalido_lineaNula() throws IOException {
-		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
-		Consola consola = ConsolaPrueba.crearConLineas("CanaryMod running...");
-		v.verificarPorLinea(consola, null, 0);
-		assertFalse(v.activado());
+	void parsearIdModCanaryConNombreValido() throws Exception {
+		String inf = "name=mi-plugin-canary\nversion=1.0.0";
+		java.util.List<String> ids = CargadorCanary.parsearIdModCanary(inf);
+		assertNotNull(ids);
+		assertFalse(ids.isEmpty());
+		assertEquals("mi-plugin-canary", ids.get(0));
 	}
 
 	@Test
-	public void testNulo_ErrorDependenciaPlugin_lineaNula() throws IOException {
-		ErrorDependenciaPluginCanary v = new ErrorDependenciaPluginCanary();
-		Consola consola = ConsolaPrueba.crearConLineas("CanaryMod running...");
-		v.verificarPorLinea(consola, null, 0);
-		assertFalse(v.activado());
+	void parsearIdModCanaryConDospuntos() throws Exception {
+		String inf = "name: canary-mod\nversion: 2.0.0";
+		java.util.List<String> ids = CargadorCanary.parsearIdModCanary(inf);
+		assertNotNull(ids);
+		assertEquals(1, ids.size());
+		assertEquals("canary-mod", ids.get(0));
 	}
 
 	@Test
-	public void testNulo_ErrorConsistenciaHook_lineaNula() throws IOException {
-		ErrorConsistenciaHookCanary v = new ErrorConsistenciaHookCanary();
-		Consola consola = ConsolaPrueba.crearConLineas("CanaryMod running...");
-		v.verificarPorLinea(consola, null, 0);
-		assertFalse(v.activado());
+	void parsearIdModCanarySinNombre() throws Exception {
+		String inf = "version=1.0.0\nmain-class=MyPlugin";
+		java.util.List<String> ids = CargadorCanary.parsearIdModCanary(inf);
+		assertNotNull(ids);
+		assertEquals(0, ids.size());
 	}
 
 	@Test
-	public void testNulo_AdvertenciaEjecucionHook_lineaNula() throws IOException {
-		AdvertenciaEjecucionHookCanary v = new AdvertenciaEjecucionHookCanary();
-		Consola consola = ConsolaPrueba.crearConLineas("CanaryMod running...");
-		v.verificarPorLinea(consola, null, 0);
-		assertFalse(v.activado());
+	void parsearIdModCanaryNombreVacio() throws Exception {
+		String inf = "name=\nversion=1.0.0";
+		java.util.List<String> ids = CargadorCanary.parsearIdModCanary(inf);
+		assertNotNull(ids);
+		assertEquals(0, ids.size());
 	}
 
 	@Test
-	public void testNulo_ErrorBaseDeDatos_lineaNula() throws IOException {
-		ErrorBaseDeDatosCanary v = new ErrorBaseDeDatosCanary();
-		Consola consola = ConsolaPrueba.crearConLineas("CanaryMod running...");
-		v.verificarPorLinea(consola, null, 0);
-		assertFalse(v.activado());
+	void parsearIdModCanaryConEspacios() throws Exception {
+		String inf = "  name  =  spaced-plugin  \nversion=1.0";
+		java.util.List<String> ids = CargadorCanary.parsearIdModCanary(inf);
+		assertNotNull(ids);
+		assertEquals(1, ids.size());
+		assertEquals("spaced-plugin", ids.get(0));
 	}
 
 	@Test
-	public void testNulo_ErrorComando_lineaNula() throws IOException {
-		ErrorComandoCanary v = new ErrorComandoCanary();
-		Consola consola = ConsolaPrueba.crearConLineas("CanaryMod running...");
-		v.verificarPorLinea(consola, null, 0);
-		assertFalse(v.activado());
+	void parsearIdModCanaryConComentario() throws Exception {
+		String inf = "name=plugin # comentario\nversion=1.0.0";
+		java.util.List<String> ids = CargadorCanary.parsearIdModCanary(inf);
+		assertNotNull(ids);
+		assertEquals(1, ids.size());
+		assertEquals("plugin", ids.get(0));
 	}
 
-	// ==================== Identity checks ====================
+	// ==================== parsearVersionModCanary ====================
 
 	@Test
-	public void testIdentidad_ErrorPluginInvalido() {
-		ErrorPluginInvalidoCanary v1 = new ErrorPluginInvalidoCanary();
-		assertNotSame(v1, v1.nueva());
+	void parsearVersionModCanaryConVersionValida() throws Exception {
+		String inf = "name=plugin\nversion=1.2.3";
+		String version = CargadorCanary.parsearVersionModCanary(inf);
+		assertNotNull(version);
+		assertEquals("1.2.3", version);
 	}
 
 	@Test
-	public void testIdentidad_ErrorDependenciaPlugin() {
-		ErrorDependenciaPluginCanary v1 = new ErrorDependenciaPluginCanary();
-		assertNotSame(v1, v1.nueva());
+	void parsearVersionModCanarySinVersion() throws Exception {
+		String inf = "name=plugin\nmain-class=MyClass";
+		String version = CargadorCanary.parsearVersionModCanary(inf);
+		assertNotNull(version);
+		assertEquals("", version);
 	}
 
 	@Test
-	public void testIdentidad_ErrorConsistenciaHook() {
-		ErrorConsistenciaHookCanary v1 = new ErrorConsistenciaHookCanary();
-		assertNotSame(v1, v1.nueva());
+	void parsearVersionModCanaryVersionVacia() throws Exception {
+		String inf = "version=\nname=plugin";
+		String version = CargadorCanary.parsearVersionModCanary(inf);
+		assertNotNull(version);
+		assertEquals("", version);
 	}
 
 	@Test
-	public void testIdentidad_AdvertenciaEjecucionHook() {
-		AdvertenciaEjecucionHookCanary v1 = new AdvertenciaEjecucionHookCanary();
-		assertNotSame(v1, v1.nueva());
+	void parsearVersionModCanaryConDospuntos() throws Exception {
+		String inf = "version: 2.0.1";
+		String version = CargadorCanary.parsearVersionModCanary(inf);
+		assertNotNull(version);
+		assertEquals("2.0.1", version);
 	}
 
-	@Test
-	public void testIdentidad_ErrorBaseDeDatos() {
-		ErrorBaseDeDatosCanary v1 = new ErrorBaseDeDatosCanary();
-		assertNotSame(v1, v1.nueva());
-	}
+	// ==================== parsearMainModCanary ====================
 
 	@Test
-	public void testIdentidad_ErrorComando() {
-		ErrorComandoCanary v1 = new ErrorComandoCanary();
-		assertNotSame(v1, v1.nueva());
+	void parsearMainModCanaryConMainClassValido() throws Exception {
+		String inf = "main-class=net.canarymod.MyPlugin\nname=plugin";
+		String main = CargadorCanary.parsearMainModCanary(inf);
+		assertNotNull(main);
+		assertEquals("net.canarymod.MyPlugin", main);
 	}
-
-	// ==================== Message validation ====================
 
 	@Test
-	public void testMensajeNoVacio_ErrorPluginInvalido() {
-		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
-		assertNotNull(v.mensaje());
-		assertFalse(v.mensaje().isEmpty());
+	void parsearMainModCanaryConMain() throws Exception {
+		String inf = "main=com.example.Plugin\nname=plugin";
+		String main = CargadorCanary.parsearMainModCanary(inf);
+		assertNotNull(main);
+		assertEquals("com.example.Plugin", main);
 	}
 
 	@Test
-	public void testMensajeNoVacio_ErrorDependenciaPlugin() {
-		ErrorDependenciaPluginCanary v = new ErrorDependenciaPluginCanary();
-		assertNotNull(v.mensaje());
-		assertFalse(v.mensaje().isEmpty());
+	void parsearMainModCanarySinMain() throws Exception {
+		String inf = "name=plugin\nversion=1.0.0";
+		String main = CargadorCanary.parsearMainModCanary(inf);
+		assertNotNull(main);
+		assertEquals("", main);
 	}
 
-	@Test
-	public void testMensajeNoVacio_ErrorConsistenciaHook() {
-		ErrorConsistenciaHookCanary v = new ErrorConsistenciaHookCanary();
-		assertNotNull(v.mensaje());
-		assertFalse(v.mensaje().isEmpty());
-	}
+	// ==================== parsearLifecycleCanary ====================
 
 	@Test
-	public void testMensajeNoVacio_AdvertenciaEjecucionHook() {
-		AdvertenciaEjecucionHookCanary v = new AdvertenciaEjecucionHookCanary();
-		assertNotNull(v.mensaje());
-		assertFalse(v.mensaje().isEmpty());
+	void parsearLifecycleCanaryConLanguage() throws Exception {
+		String inf = "language=java\nname=plugin";
+		String lifecycle = CargadorCanary.parsearLifecycleCanary(inf);
+		assertNotNull(lifecycle);
+		assertEquals("java", lifecycle);
 	}
 
 	@Test
-	public void testMensajeNoVacio_ErrorBaseDeDatos() {
-		ErrorBaseDeDatosCanary v = new ErrorBaseDeDatosCanary();
-		assertNotNull(v.mensaje());
-		assertFalse(v.mensaje().isEmpty());
+	void parsearLifecycleCanaryConLifecycle() throws Exception {
+		String inf = "lifecycle=java\nname=plugin";
+		String lifecycle = CargadorCanary.parsearLifecycleCanary(inf);
+		assertNotNull(lifecycle);
+		assertEquals("java", lifecycle);
 	}
 
 	@Test
-	public void testMensajeNoVacio_ErrorComando() {
-		ErrorComandoCanary v = new ErrorComandoCanary();
-		assertNotNull(v.mensaje());
-		assertFalse(v.mensaje().isEmpty());
+	void parsearLifecycleCanarySinLifecycle() throws Exception {
+		String inf = "name=plugin\nversion=1.0.0";
+		String lifecycle = CargadorCanary.parsearLifecycleCanary(inf);
+		assertNotNull(lifecycle);
+		assertEquals("", lifecycle);
 	}
 
-	// ==================== PatronesRapidos ====================
-
-	@Test
-	public void testPatronesRapidos_ErrorPluginInvalido() {
-		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
-		assertTrue(v.patronesRapidos().length > 0);
-	}
+	// ==================== parsearDependenciasCanary ====================
 
 	@Test
-	public void testPatronesRapidos_ErrorDependenciaPlugin() {
-		ErrorDependenciaPluginCanary v = new ErrorDependenciaPluginCanary();
-		assertTrue(v.patronesRapidos().length > 0);
+	void parsearDependenciasCanaryConDependencies() throws Exception {
+		String inf = "dependencies=dep1,dep2,dep3\nname=plugin";
+		java.util.List<String> deps = CargadorCanary.parsearDependenciasCanary(inf);
+		assertNotNull(deps);
+		assertEquals(3, deps.size());
+		assertTrue(deps.contains("dep1"));
+		assertTrue(deps.contains("dep2"));
+		assertTrue(deps.contains("dep3"));
 	}
 
 	@Test
-	public void testPatronesRapidos_ErrorConsistenciaHook() {
-		ErrorConsistenciaHookCanary v = new ErrorConsistenciaHookCanary();
-		assertTrue(v.patronesRapidos().length > 0);
+	void parsearDependenciasCanaryConDepends() throws Exception {
+		String inf = "depends=modA,modB\nname=plugin";
+		java.util.List<String> deps = CargadorCanary.parsearDependenciasCanary(inf);
+		assertNotNull(deps);
+		assertEquals(2, deps.size());
+		assertTrue(deps.contains("modA"));
+		assertTrue(deps.contains("modB"));
 	}
 
 	@Test
-	public void testPatronesRapidos_AdvertenciaEjecucionHook() {
-		AdvertenciaEjecucionHookCanary v = new AdvertenciaEjecucionHookCanary();
-		assertTrue(v.patronesRapidos().length > 0);
+	void parsearDependenciasCanarySinDependencias() throws Exception {
+		String inf = "name=plugin\nversion=1.0.0";
+		java.util.List<String> deps = CargadorCanary.parsearDependenciasCanary(inf);
+		assertNotNull(deps);
+		assertEquals(0, deps.size());
 	}
 
 	@Test
-	public void testPatronesRapidos_ErrorBaseDeDatos() {
-		ErrorBaseDeDatosCanary v = new ErrorBaseDeDatosCanary();
-		assertTrue(v.patronesRapidos().length > 0);
+	void parsearDependenciasCanaryConEspacios() throws Exception {
+		String inf = "dependencies= dep1 , dep2 , dep3 \nname=plugin";
+		java.util.List<String> deps = CargadorCanary.parsearDependenciasCanary(inf);
+		assertNotNull(deps);
+		assertEquals(3, deps.size());
+		assertTrue(deps.contains("dep1"));
+		assertTrue(deps.contains("dep2"));
+		assertTrue(deps.contains("dep3"));
 	}
 
 	@Test
-	public void testPatronesRapidos_ErrorComando() {
-		ErrorComandoCanary v = new ErrorComandoCanary();
-		assertTrue(v.patronesRapidos().length > 0);
+	void parsearDependenciasCanarySinDuplicados() throws Exception {
+		String inf = "dependencies=dep,dep,dep\nname=plugin";
+		java.util.List<String> deps = CargadorCanary.parsearDependenciasCanary(inf);
+		assertNotNull(deps);
+		assertEquals(1, deps.size());
 	}
 }

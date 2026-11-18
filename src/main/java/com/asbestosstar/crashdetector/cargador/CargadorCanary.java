@@ -7,10 +7,12 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import com.asbestosstar.crashdetector.buscar.ArchivoDeMod;
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 
 /**
  * Cargador para plugins de CanaryMod.
  */
+@ProbadoPor(valor = "com.asbestosstar.crashdetector.pruebas.PruebaCanary")
 public class CargadorCanary implements Cargador {
 
 	@Override
@@ -167,11 +169,21 @@ public class CargadorCanary implements Cargador {
 			return null;
 		}
 
-		Pattern p = Pattern.compile("(?im)^\\s*" + Pattern.quote(campo) + "\\s*[:=]\\s*(.+?)\\s*$");
-		Matcher m = p.matcher(texto);
-
-		if (m.find()) {
-			return m.group(1);
+		String[] lineas = texto.split("\n");
+		for (String linea : lineas) {
+			linea = linea.trim();
+			if (linea.toLowerCase().startsWith(campo.toLowerCase())) {
+				int indice = linea.indexOf(':');
+				if (indice == -1) {
+					indice = linea.indexOf('=');
+				}
+				if (indice != -1) {
+					String valor = linea.substring(indice + 1).trim();
+					if (!valor.isEmpty()) {
+						return valor;
+					}
+				}
+			}
 		}
 
 		return null;

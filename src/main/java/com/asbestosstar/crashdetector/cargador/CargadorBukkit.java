@@ -7,10 +7,12 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import com.asbestosstar.crashdetector.buscar.ArchivoDeMod;
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 
 /**
  * Cargador para plugins/mods de Bukkit, Spigot y Paper.
  */
+@ProbadoPor(valor = "com.asbestosstar.crashdetector.pruebas.PruebaBukkit")
 public class CargadorBukkit implements Cargador {
 
 	@Override
