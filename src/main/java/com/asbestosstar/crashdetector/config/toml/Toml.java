@@ -1,10 +1,12 @@
 package com.asbestosstar.crashdetector.config.toml;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import com.asbestosstar.crashdetector.CrashDetectorLogger;
 
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaToml" })
 public class Toml {
 
 	private static final Motor motor = seleccionarMotor();
@@ -42,7 +44,7 @@ public class Toml {
 	private static Motor seleccionarMotor() {
 		if (claseExiste("com.electronwill.nightconfig.toml.TomlParser"))
 			return new TomlElectronWill();
-		return null;
+		return new TomlPuro();
 	}
 
 	private static boolean claseExiste(String cn) {

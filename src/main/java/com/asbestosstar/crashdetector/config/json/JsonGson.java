@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.json;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,6 +15,7 @@ import com.google.gson.JsonPrimitive;
 /**
  * Motor basado en Gson. Nodos con contexto para operar como DMR.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaGson", "com.asbestosstar.crashdetector.pruebas.PruebaJson" })
 public class JsonGson implements Json.Motor {
 
 	@Override

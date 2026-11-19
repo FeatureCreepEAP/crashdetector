@@ -27,7 +27,8 @@ import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
  * }, nota = "Cubre deteccion de error de acceso a base de datos en Canary/Neptune")
  */
 @ProbadoPor(valor = {
-		"com.asbestosstar.crashdetector.pruebas.PruebaCanary" },
+		"com.asbestosstar.crashdetector.pruebas.PruebaCanary",
+		"com.asbestosstar.crashdetector.pruebas.PruebaVerificacionesCanary" },
 		nota = "Cubre deteccion de error de acceso a base de datos en Canary/Neptune")
 public class ErrorBaseDeDatosCanary implements Verificaciones {
 

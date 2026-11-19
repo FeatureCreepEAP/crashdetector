@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.json5;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.io.StringReader;
 import java.util.Map;
 
@@ -24,6 +25,7 @@ import de.marhali.json5.stream.Json5Parser;
  * Primero parsea JSON5, luego convierte el arbol JSON5 a JSON normal y deja que
  * Json.leer(...) cree el Json.Nodo con su motor correcto.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaJson5Motor" })
 public class Json5Motor implements Json5.Motor {
 
 	private final Json5Options options = Json5Options.DEFAULT;

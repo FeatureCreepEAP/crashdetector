@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.nbt;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.io.File;
 import java.util.List;
 
@@ -11,6 +12,7 @@ import com.asbestosstar.crashdetector.CrashDetectorLogger;
  * Esta clase NO toca directamente Querz ni ninguna libreria especifica. Solo
  * selecciona un motor y delega.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaNbt" })
 public class Nbt {
 
 	private static final Motor motor = seleccionarMotor();
@@ -106,7 +108,7 @@ public class Nbt {
 		if (claseExiste("net.querz.nbt.io.NBTDeserializer"))
 			return new NbtQuerz();
 
-		return null;
+		return new NbtPuro();
 	}
 
 	private static boolean claseExiste(String cn) {

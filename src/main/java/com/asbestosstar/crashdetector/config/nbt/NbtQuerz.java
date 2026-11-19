@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.nbt;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -37,6 +38,7 @@ import net.querz.nbt.tag.Tag;
  *
  * Esta es la unica clase que debe importar net.querz.*.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaNbt", "com.asbestosstar.crashdetector.pruebas.PruebaSnbt", "com.asbestosstar.crashdetector.pruebas.PruebaNbtQuerz" })
 public class NbtQuerz implements Nbt.Motor {
 
 	@Override

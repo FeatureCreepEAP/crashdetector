@@ -27,7 +27,8 @@ import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
  * }, nota = "Cubre deteccion de advertencia de ejecucion de hook en Canary/Neptune")
  */
 @ProbadoPor(valor = {
-		"com.asbestosstar.crashdetector.pruebas.PruebaCanary" },
+		"com.asbestosstar.crashdetector.pruebas.PruebaCanary",
+		"com.asbestosstar.crashdetector.pruebas.PruebaVerificacionesCanary" },
 		nota = "Cubre deteccion de advertencia de ejecucion de hook en Canary/Neptune")
 public class AdvertenciaEjecucionHookCanary implements Verificaciones {
 

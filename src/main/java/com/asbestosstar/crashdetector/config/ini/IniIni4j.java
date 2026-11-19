@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.ini;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.util.ArrayList;
@@ -10,6 +11,7 @@ import org.ini4j.Ini;
 /**
  * Motor INI basado en ini4j.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaIni", "com.asbestosstar.crashdetector.pruebas.PruebaIniIni4j" })
 public class IniIni4j implements com.asbestosstar.crashdetector.config.ini.Ini.Motor {
 
 	@Override

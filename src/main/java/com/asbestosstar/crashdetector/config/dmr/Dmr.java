@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.dmr;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import com.asbestosstar.crashdetector.CrashDetectorLogger;
 import com.asbestosstar.crashdetector.config.json.Json;
 
@@ -7,6 +8,7 @@ import com.asbestosstar.crashdetector.config.json.Json;
  * Punto de entrada para leer y escribir DMR. Usa solamente JBoss DMR como
  * motor.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaDmr" })
 public class Dmr {
 
 	private static final Motor motor = seleccionarMotor();
@@ -65,7 +67,8 @@ public class Dmr {
 	private static Motor seleccionarMotor() {
 		if (claseExiste("org.jboss.dmr.ModelNode"))
 			return new DmrJBoss();
-		return null;
+		// Respaldo en Java puro, de menor prioridad, sin dependencias externas.
+		return new DmrPuro();
 	}
 
 	private static boolean claseExiste(String cn) {

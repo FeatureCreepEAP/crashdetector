@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.hocon;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.StringReader;
@@ -12,6 +13,7 @@ import org.spongepowered.configurate.ConfigurationOptions;
 import org.spongepowered.configurate.hocon.HoconConfigurationLoader;
 import org.spongepowered.configurate.serialize.SerializationException;
 
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaHoconConfigurateHocon", "com.asbestosstar.crashdetector.pruebas.PruebaHocon" })
 public class HoconConfigurateHocon implements com.asbestosstar.crashdetector.config.hocon.Hocon.Motor {
 
 	@Override
@@ -46,8 +48,8 @@ public class HoconConfigurateHocon implements com.asbestosstar.crashdetector.con
 
 			HoconConfigurationLoader loader = HoconConfigurationLoader.builder().sink(() -> writer).build();
 
+			// El cargador cierra (y vacía) el escritor al terminar de guardar.
 			loader.save((CommentedConfigurationNode) nodo.interno);
-			writer.flush();
 			return stringWriter.toString();
 		} catch (Exception e) {
 			throw new RuntimeException("No se pudo escribir HOCON con configurate-hocon", e);

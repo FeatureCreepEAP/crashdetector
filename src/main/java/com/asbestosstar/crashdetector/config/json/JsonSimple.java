@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.json;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,6 +12,7 @@ import org.json.simple.parser.JSONParser;
  * Motor basado en json-simple. Es un respaldo liviano cuando no existe DMR,
  * Gson ni Jackson.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaJsonSimple", "com.asbestosstar.crashdetector.pruebas.PruebaJson" })
 public class JsonSimple implements Json.Motor {
 
 	@Override

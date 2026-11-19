@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.json;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,6 +10,7 @@ import org.jboss.dmr.ModelType;
 /**
  * Motor basado en JBoss DMR. Estilo de ModelNode con nombres en español.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaJson", "com.asbestosstar.crashdetector.pruebas.PruebaJsonDmr" })
 public class JsonDMR implements Json.Motor {
 
 	@Override

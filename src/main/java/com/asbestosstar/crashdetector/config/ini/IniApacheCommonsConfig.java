@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.ini;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.util.ArrayList;
@@ -12,6 +13,7 @@ import org.apache.commons.configuration2.SubnodeConfiguration;
 /**
  * Motor INI basado en Apache Commons Configuration 2.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaIni", "com.asbestosstar.crashdetector.pruebas.PruebaIniApacheCommonsConfig" })
 public class IniApacheCommonsConfig implements Ini.Motor {
 
 	@Override

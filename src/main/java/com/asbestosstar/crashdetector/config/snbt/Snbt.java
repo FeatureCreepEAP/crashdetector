@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.snbt;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -13,13 +14,33 @@ import com.asbestosstar.crashdetector.config.nbt.Nbt;
  * SNBT usa el mismo motor que NBT, pero con lectura/escritura textual. Esta
  * clase NO toca directamente Querz.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaSnbt", "com.asbestosstar.crashdetector.pruebas.PruebaSnbtQuerz" })
 public class Snbt extends Nbt {
+
+	private static final String NOMBRE_NBT_PURO = "nbt-puro";
+
+	/**
+	 * Motor SNBT puro, usado solo cuando NBT ya eligio su motor puro (el de menor
+	 * prioridad). Con otros motores se delega en el motor activo de NBT.
+	 */
+	private static final SnbtPuro MOTOR_PURO = seleccionarMotorPuro();
+
+	private static SnbtPuro seleccionarMotorPuro() {
+		String actual = Nbt.nombreMotor();
+		if (actual != null && actual.indexOf(NOMBRE_NBT_PURO) >= 0) {
+			return new SnbtPuro();
+		}
+		return null;
+	}
 
 	public Snbt() {
 		super();
 	}
 
 	public static Nodo leer(String snbt) {
+		if (MOTOR_PURO != null) {
+			return MOTOR_PURO.leerSnbt(snbt);
+		}
 		return Nbt.leerSnbt(snbt);
 	}
 
@@ -36,6 +57,9 @@ public class Snbt extends Nbt {
 	}
 
 	public static String escribir(Nodo nodo) {
+		if (MOTOR_PURO != null) {
+			return MOTOR_PURO.escribirSnbt(nodo);
+		}
 		return Nbt.escribirSnbt(nodo);
 	}
 

@@ -639,6 +639,16 @@
 
 		</dependency>
 
+		<!-- commons-configuration2 2.15.0 necesita commons-lang3 3.18 o superior
+		(clase Strings). Se fija la version para anular la 3.12.0 que llega
+		de forma transitiva desde FancyModLoader. -->
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-lang3</artifactId>
+			<version>3.18.0</version>
+			<scope>provided</scope>
+		</dependency>
+
 
 		<!-- Source: https://mvnrepository.com/artifact/org.ini4j/ini4j -->
 		<dependency>

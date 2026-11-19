@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.json5;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import com.asbestosstar.crashdetector.CrashDetectorLogger;
 import com.asbestosstar.crashdetector.config.json.Json;
 
@@ -9,6 +10,7 @@ import com.asbestosstar.crashdetector.config.json.Json;
  * JSON5 se lee con json5-java y luego se convierte al sistema Json normal. Esto
  * evita crear Json.Nodo con motorRef null.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaJson5" })
 public class Json5 {
 
 	private static final Motor motor = seleccionarMotor();
@@ -40,7 +42,7 @@ public class Json5 {
 	private static Motor seleccionarMotor() {
 		if (claseExiste("de.marhali.json5.stream.Json5Parser"))
 			return new Json5Motor();
-		return null;
+		return new Json5Puro();
 	}
 
 	private static boolean claseExiste(String cn) {

@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.yaml;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
@@ -9,6 +10,7 @@ import com.asbestosstar.crashdetector.CrashDetectorLogger;
  * Punto de entrada para leer y escribir YAML. Detecta SnakeYAML o
  * Configurate-YAML por clases disponibles.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaYaml" })
 public class Yaml {
 
 	private static final Motor motor = seleccionarMotor();
@@ -53,7 +55,7 @@ public class Yaml {
 //		if (claseExiste("com.fasterxml.jackson.dataformat.yaml.YAMLFactory"))
 //			return new YamlJackson();
 
-		return null;
+		return new YamlPuro();
 	}
 
 	private static boolean claseExiste(String cn) {

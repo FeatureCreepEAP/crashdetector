@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.ini;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
@@ -9,6 +10,7 @@ import com.asbestosstar.crashdetector.CrashDetectorLogger;
  * Punto de entrada para leer y escribir archivos INI. Detecta Apache Commons
  * Configuration o ini4j.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaIni" })
 public class Ini {
 
 	private static final Motor motor = seleccionarMotor();
@@ -42,7 +44,7 @@ public class Ini {
 		if (claseExiste("org.ini4j.Ini"))
 			return new IniIni4j();
 
-		return null;
+		return new IniPuro();
 	}
 
 	private static boolean claseExiste(String cn) {

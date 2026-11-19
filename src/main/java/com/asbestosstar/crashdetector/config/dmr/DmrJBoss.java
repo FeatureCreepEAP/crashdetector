@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.dmr;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 
@@ -12,6 +13,7 @@ import com.asbestosstar.crashdetector.config.json.JsonDMR;
  * Motor DMR basado en JBoss DMR. Reutiliza casi todo JsonDMR, pero cambia
  * lectura/escritura principal a DMR.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaDmr", "com.asbestosstar.crashdetector.pruebas.PruebaDmrJBoss" })
 public class DmrJBoss extends JsonDMR implements Dmr.Motor {
 
 	@Override
@@ -57,7 +59,8 @@ public class DmrJBoss extends JsonDMR implements Dmr.Motor {
 	public Json.Nodo leerBytes(byte[] bytes) {
 		try {
 			ByteArrayInputStream entrada = new ByteArrayInputStream(bytes);
-			ModelNode nodo = ModelNode.fromStream(entrada);
+			ModelNode nodo = new ModelNode();
+			nodo.readExternal(entrada);
 			return new Json.Nodo(nodo, this);
 		} catch (Throwable t) {
 			throw new IllegalStateException("No se pudo leer DMR binario", t);

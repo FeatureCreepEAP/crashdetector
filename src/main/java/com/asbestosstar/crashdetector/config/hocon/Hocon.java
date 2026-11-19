@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.hocon;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
@@ -7,6 +8,7 @@ import java.util.List;
  * Punto de entrada para leer y escribir archivos HOCON (Typesafe Config).
  * Motor: configurate-hocon
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaHocon" })
 public class Hocon {
 
 	private static final com.asbestosstar.crashdetector.config.hocon.Hocon.Motor motor = seleccionarMotor();
@@ -38,7 +40,7 @@ public class Hocon {
 			Class.forName("org.spongepowered.configurate.hocon.HoconConfigurationLoader");
 			return new com.asbestosstar.crashdetector.config.hocon.HoconConfigurateHocon();
 		} catch (Throwable t) {
-			return null;
+			return new com.asbestosstar.crashdetector.config.hocon.HoconPuro();
 		}
 	}
 

@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.json;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.nio.charset.StandardCharsets;
 
 import com.asbestosstar.crashdetector.CrashDetectorLogger;
@@ -9,6 +10,7 @@ import com.asbestosstar.crashdetector.CrashDetectorLogger;
  * DMR por clases disponibles. Expone una API estilo ModelNode con nombres en
  * español.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaJson" })
 public class Json {
 
 	private static final Motor motor = seleccionarMotor();
@@ -51,7 +53,8 @@ public class Json {
 		if (claseExiste("org.json.simple.parser.JSONParser"))
 			return new JsonSimple();
 
-		return null;
+		// Respaldo en Java puro, sin dependencias (prioridad mas baja)
+		return new JsonPuro();
 	}
 
 	private static boolean claseExiste(String cn) {

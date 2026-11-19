@@ -1,6 +1,8 @@
 package com.asbestosstar.crashdetector.config.jsonc;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import com.asbestosstar.crashdetector.config.json.Json;
+import com.asbestosstar.crashdetector.config.json.JsonPuro;
 
 /**
  * Punto de entrada para JSONC.
@@ -8,12 +10,44 @@ import com.asbestosstar.crashdetector.config.json.Json;
  * JSONC = JSON con comentarios. Internamente solo limpia comentarios y luego
  * usa el sistema JSON normal.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaJsonc", "com.asbestosstar.crashdetector.pruebas.PruebaJsoncProveedor" })
 public class Jsonc extends Json {
 
 	public Jsonc() {
 	}
 
+	/**
+	 * Motor JSONC puro, usado solo cuando JSON ya eligio su motor puro (el de
+	 * menor prioridad). Con otros motores se limpian los comentarios y se delega.
+	 */
+	private static final Json.Motor MOTOR_PURO = seleccionarMotorPuro();
+
+	private static Json.Motor seleccionarMotorPuro() {
+		if ("json-puro".equals(Json.nombreMotor())) {
+			return new MotorJsoncPuro();
+		}
+		return null;
+	}
+
+	/**
+	 * Adaptador que lee con JsoncPuro y reutiliza el modelo de JsonPuro.
+	 */
+	private static final class MotorJsoncPuro extends JsonPuro {
+		@Override
+		public String nombre() {
+			return "jsonc-puro";
+		}
+
+		@Override
+		public Json.Nodo leer(String texto) {
+			return new Json.Nodo(JsoncPuro.analizar(texto), this);
+		}
+	}
+
 	public static Json.Nodo leer(String jsonc) {
+		if (MOTOR_PURO != null) {
+			return MOTOR_PURO.leer(jsonc);
+		}
 		return Json.leer(quitarComentarios(jsonc));
 	}
 

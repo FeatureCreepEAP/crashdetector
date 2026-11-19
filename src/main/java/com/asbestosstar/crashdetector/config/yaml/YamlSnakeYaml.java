@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.yaml;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -10,6 +11,7 @@ import org.yaml.snakeyaml.DumperOptions;
 /**
  * Motor YAML basado en SnakeYAML.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaYaml", "com.asbestosstar.crashdetector.pruebas.PruebaYamlSnakeYaml" })
 public class YamlSnakeYaml implements com.asbestosstar.crashdetector.config.yaml.Yaml.Motor {
 
 	private final org.yaml.snakeyaml.Yaml yaml;

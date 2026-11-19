@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.config.toml;
 
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,6 +12,7 @@ import com.electronwill.nightconfig.toml.TomlWriter;
 /**
  * TOML motor using ElectronWill NightConfig.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaToml", "com.asbestosstar.crashdetector.pruebas.PruebaTomlElectronWill" })
 public class TomlElectronWill implements Toml.Motor {
 
 	private final TomlParser parser = new TomlParser();
@@ -171,7 +173,7 @@ public class TomlElectronWill implements Toml.Motor {
 
 	private void actualizarPadre(Toml.Nodo nodo, Object valor) {
 		if (nodo.padre instanceof Config && nodo.claveEnPadre != null) {
-			((Config) nodo.padre).add(nodo.claveEnPadre, valor);
+			((Config) nodo.padre).set(nodo.claveEnPadre, valor);
 		} else if (nodo.padre instanceof List && nodo.indiceEnPadre != null) {
 			((List<Object>) nodo.padre).set(nodo.indiceEnPadre, valor);
 		}
