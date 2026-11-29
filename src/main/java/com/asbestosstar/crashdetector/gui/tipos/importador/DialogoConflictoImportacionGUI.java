@@ -42,7 +42,6 @@ public abstract class DialogoConflictoImportacionGUI extends JDialog implements 
 	public JButton botonRenombrar;
 	public JButton botonCancelar;
 	public JButton botonFusionar;
-	public JButton botonDescargarDepsNbt;
 
 	public JPanel panelIzquierdo;
 	public JPanel panelCentro;
@@ -94,14 +93,12 @@ public abstract class DialogoConflictoImportacionGUI extends JDialog implements 
 		botonSaltar = new JButton(MonitorDePID.idioma.importadorBotonSaltar());
 		botonRenombrar = new JButton(MonitorDePID.idioma.importadorBotonRenombrar());
 		botonFusionar = new JButton(MonitorDePID.idioma.importadorBotonFusionar());
-		botonDescargarDepsNbt = new JButton(MonitorDePID.idioma.descargar_nbt_para_quests());
 		botonCancelar = new JButton(MonitorDePID.idioma.cancelar());
 
 		botonReemplazar.addActionListener(e -> cerrar(ConflictoImportacion.Decision.REEMPLAZAR));
 		botonSaltar.addActionListener(e -> cerrar(ConflictoImportacion.Decision.SALTAR));
 		botonRenombrar.addActionListener(e -> cerrar(ConflictoImportacion.Decision.RENOMBRAR));
 		botonFusionar.addActionListener(e -> cerrar(ConflictoImportacion.Decision.FUSIONAR));
-		botonDescargarDepsNbt.addActionListener(e -> accionDescargarDependenciasNbt());
 		botonCancelar.addActionListener(e -> cerrar(ConflictoImportacion.Decision.CANCELAR));
 
 		panelBotones.add(botonReemplazar);
@@ -111,9 +108,6 @@ public abstract class DialogoConflictoImportacionGUI extends JDialog implements 
 		if (puedeMostrarBotonFusionar()) {
 			panelBotones.add(botonFusionar);
 
-			if (!dependenciaNbtDisponible()) {
-				panelBotones.add(botonDescargarDepsNbt);
-			}
 		}
 
 		panelBotones.add(botonCancelar);
@@ -208,114 +202,6 @@ public abstract class DialogoConflictoImportacionGUI extends JDialog implements 
 		}
 
 		return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date(fecha));
-	}
-
-	public static final File CARPETA_DEPS_IMPORTADOR = new File(Statics.carpeta_mundial_como_archivo, "deps");
-
-	public boolean dependenciaNbtDisponible() {
-		if (nombreMotorNbtDisponible()) {
-			return true;
-		}
-
-		if (!CARPETA_DEPS_IMPORTADOR.exists() || !CARPETA_DEPS_IMPORTADOR.isDirectory()) {
-			return false;
-		}
-
-		File[] archivos = CARPETA_DEPS_IMPORTADOR.listFiles();
-
-		if (archivos == null) {
-			return false;
-		}
-
-		for (File archivo : archivos) {
-			if (archivo == null || !archivo.isFile()) {
-				continue;
-			}
-
-			String n = archivo.getName().toLowerCase();
-
-			if (archivo.length() > 0L && (n.equals("nbt-6.1.jar") || n.startsWith("nbt-"))) {
-				return true;
-			}
-		}
-
-		return false;
-	}
-
-	public boolean nombreMotorNbtDisponible() {
-		try {
-			return !"ninguno".equalsIgnoreCase(com.asbestosstar.crashdetector.config.nbt.Nbt.nombreMotor());
-		} catch (Throwable t) {
-			return false;
-		}
-	}
-
-	public void accionDescargarDependenciasNbt() {
-		int confirmar = JOptionPane.showConfirmDialog(this,
-				MonitorDePID.idioma.importador_confirmar_descargar_nbt_para_quests(),
-				MonitorDePID.idioma.descargar_nbt(), JOptionPane.YES_NO_OPTION);
-
-		if (confirmar != JOptionPane.YES_OPTION) {
-			return;
-		}
-
-		if (botonDescargarDepsNbt != null) {
-			botonDescargarDepsNbt.setEnabled(false);
-		}
-
-		new Thread(new Runnable() {
-			@Override
-			public void run() {
-				boolean exito = false;
-				String mensaje = "";
-
-				try {
-					if (!CARPETA_DEPS_IMPORTADOR.exists()) {
-						CARPETA_DEPS_IMPORTADOR.mkdirs();
-					}
-
-					List<DescargadorDependenciasMaven.CoordenadaMaven> coordenadas = new ArrayList<DescargadorDependenciasMaven.CoordenadaMaven>();
-
-					coordenadas.add(new DescargadorDependenciasMaven.CoordenadaMaven("com.github.Querz", "NBT", "6.1"));
-
-					DescargadorDependenciasMaven.ResultadoDescarga r = DescargadorDependenciasMaven
-							.descargarDependencias(coordenadas);
-
-					exito = r != null && r.exito;
-					mensaje = r == null ? MonitorDePID.idioma.resultado_nulo() : r.mensaje;
-				} catch (Throwable t) {
-					CrashDetectorLogger.logException(t);
-					mensaje = t.getMessage();
-				}
-
-				final boolean exitoFinal = exito;
-				final String mensajeFinal = mensaje;
-
-				javax.swing.SwingUtilities.invokeLater(new Runnable() {
-					@Override
-					public void run() {
-						if (botonDescargarDepsNbt != null) {
-							botonDescargarDepsNbt.setEnabled(!dependenciaNbtDisponible());
-						}
-
-						String texto;
-
-						if (exitoFinal) {
-							texto = MonitorDePID.idioma
-									.dependencia_nbt_descargada_reiniciar(Statics.nombre_cd.obtener());
-						} else {
-							texto = MonitorDePID.idioma.no_se_pudo_descargar_dependencia_nbt();
-
-							if (mensajeFinal != null && !mensajeFinal.trim().isEmpty()) {
-								texto += "\n\n" + mensajeFinal;
-							}
-						}
-
-						JOptionPane.showMessageDialog(DialogoConflictoImportacionGUI.this, texto);
-					}
-				});
-			}
-		}).start();
 	}
 
 }
