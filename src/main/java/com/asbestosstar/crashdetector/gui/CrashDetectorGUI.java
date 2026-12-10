@@ -2,25 +2,33 @@ package com.asbestosstar.crashdetector.gui;
 
 import com.asbestosstar.crashdetector.Statics;
 
+import java.awt.AWTEvent;
 import java.awt.Color;
+import java.awt.Component;
+import java.awt.Container;
 import java.awt.Desktop;
+import java.awt.GraphicsEnvironment;
+import java.awt.Toolkit;
+import java.awt.event.ContainerEvent;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.List;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JList;
-import javax.swing.JTabbedPane;
-import javax.swing.JTable;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.table.JTableHeader;
+import javax.swing.JTabbedPane;
+import javax.swing.JTable;
+import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.event.HyperlinkEvent;
-import javax.swing.SwingUtilities;
-import java.awt.Component;
+import javax.swing.table.JTableHeader;
+import javax.swing.text.JTextComponent;
 
 import com.asbestosstar.crashdetector.CrashDetectorLogger;
 import com.asbestosstar.crashdetector.Idioma;
@@ -110,6 +118,132 @@ public interface CrashDetectorGUI {
 	}
 
 	/**
+	 * Instala una comprobación de contraste para todas las ventanas Swing.
+	 */
+	public static void instalarAjusteDeContraste() {
+		if (GraphicsEnvironment.isHeadless()) {
+			return;
+		}
+		RegistroDeAjusteDeContraste.ajustarColoresDeSeleccion();
+		RegistroDeAjusteDeContraste.instalar();
+	}
+
+	/**
+	 * Corrige los colores de texto que no se distinguen del fondo visible.
+	 */
+	public static void corregirContraste(Component componente) {
+		if (componente == null) {
+			return;
+		}
+		if (componente instanceof JComboBox<?>) {
+			JComboBox<?> combo = (JComboBox<?>) componente;
+			combo.setOpaque(true);
+			Color fondoCombo = combo.getBackground();
+			if (fondoCombo == null || fondoCombo.getAlpha() == 0) {
+				Color fondoPadre = combo.getParent() == null ? null : combo.getParent().getBackground();
+				if (fondoPadre == null || fondoPadre.getAlpha() == 0) {
+					fondoPadre = UIManager.getColor("ComboBox.background");
+				}
+				if (fondoPadre == null || fondoPadre.getAlpha() == 0) {
+					fondoPadre = Color.WHITE;
+				}
+				combo.setBackground(fondoPadre);
+			}
+		}
+
+		Color fondo = obtenerFondoEfectivo(componente);
+		if (componente instanceof JButton) {
+			JButton boton = (JButton) componente;
+			Color fondoBoton = boton.getBackground();
+			if (boton.isContentAreaFilled() && fondoBoton != null && fondoBoton.getAlpha() == 255) {
+				fondo = fondoBoton;
+			}
+		}
+		if (fondo != null && componente.isEnabled() && componente.getForeground() != null) {
+			componente.setForeground(colorConContraste(fondo, componente.getForeground()));
+		}
+
+		if (componente instanceof JComboBox<?>) {
+			JComboBox<?> combo = (JComboBox<?>) componente;
+			if (!Boolean.TRUE.equals(combo.getClientProperty("crashdetector.combo.outline"))) {
+				Color colorBorde = colorConContraste(combo.getBackground(), combo.getForeground());
+				if (colorBorde == null) {
+					colorBorde = Color.GRAY;
+				}
+				combo.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(colorBorde),
+						combo.getBorder()));
+				combo.putClientProperty("crashdetector.combo.outline", Boolean.TRUE);
+			}
+		}
+
+		if (componente instanceof JTable) {
+			JTable tabla = (JTable) componente;
+			Color textoSeleccionado = colorConContraste(tabla.getSelectionBackground(), tabla.getSelectionForeground());
+			if (textoSeleccionado != null) {
+				tabla.setSelectionForeground(textoSeleccionado);
+			}
+		} else if (componente instanceof JList<?>) {
+			JList<?> lista = (JList<?>) componente;
+			Color textoSeleccionado = colorConContraste(lista.getSelectionBackground(), lista.getSelectionForeground());
+			if (textoSeleccionado != null) {
+				lista.setSelectionForeground(textoSeleccionado);
+			}
+		} else if (componente instanceof JTextComponent) {
+			JTextComponent texto = (JTextComponent) componente;
+			Color textoSeleccionado = colorConContraste(texto.getSelectionColor(), texto.getSelectedTextColor());
+			if (textoSeleccionado != null) {
+				texto.setSelectedTextColor(textoSeleccionado);
+			}
+		}
+
+		if (componente instanceof Container) {
+			for (Component hijo : ((Container) componente).getComponents()) {
+				corregirContraste(hijo);
+			}
+		}
+	}
+
+	public static Color obtenerFondoEfectivo(Component componente) {
+		Component actual = componente;
+		while (actual != null) {
+			if (!(actual instanceof javax.swing.JComponent) || ((javax.swing.JComponent) actual).isOpaque()) {
+				Color fondo = actual.getBackground();
+				if (fondo != null) {
+					return fondo;
+				}
+			}
+			actual = actual.getParent();
+		}
+		return null;
+	}
+
+	public static Color colorConContraste(Color fondo, Color texto) {
+		if (fondo == null || texto == null || calcularContraste(fondo, texto) >= 4.5) {
+			return texto;
+		}
+
+		return calcularContraste(fondo, Color.BLACK) >= calcularContraste(fondo, Color.WHITE) ? Color.BLACK : Color.WHITE;
+	}
+
+	public static double calcularContraste(Color primero, Color segundo) {
+		double luminanciaPrimero = calcularLuminancia(primero);
+		double luminanciaSegundo = calcularLuminancia(segundo);
+		double clara = Math.max(luminanciaPrimero, luminanciaSegundo);
+		double oscura = Math.min(luminanciaPrimero, luminanciaSegundo);
+		return (clara + 0.05) / (oscura + 0.05);
+	}
+
+	public static double calcularLuminancia(Color color) {
+		return 0.2126 * normalizarCanal(color.getRed()) + 0.7152 * normalizarCanal(color.getGreen())
+				+ 0.0722 * normalizarCanal(color.getBlue());
+	}
+
+	public static double normalizarCanal(int valor) {
+		double normalizado = valor / 255.0;
+		return normalizado <= 0.04045 ? normalizado / 12.92 : Math.pow((normalizado + 0.055) / 1.055, 2.4);
+	}
+
+	/**
 	 * Estila un botón con los colores personalizados.
 	 * Si el Look and Feel no acepta colores personalizados (por ejemplo GTK3),
 	 * utiliza los colores nativos para evitar conflictos de contraste.
@@ -124,7 +258,7 @@ public interface CrashDetectorGUI {
 			return;
 		}
 		boton.setBackground(customBg);
-		boton.setForeground(customFg);
+		boton.setForeground(colorConContraste(customBg, customFg));
 	}
 
 	/**
@@ -154,7 +288,7 @@ public interface CrashDetectorGUI {
 			boton.setBackground(nativeBg);
 		}
 		if (nativeFg != null) {
-			boton.setForeground(nativeFg);
+			boton.setForeground(colorConContraste(nativeBg, nativeFg));
 		}
 	}
 
@@ -208,10 +342,11 @@ public interface CrashDetectorGUI {
 			}
 		} else {
 			tabla.setBackground(customBg);
-			tabla.setForeground(customFg);
+			tabla.setForeground(colorConContraste(customBg, customFg));
 			tabla.setSelectionBackground(customSelection);
-			tabla.setSelectionForeground(customSelectionFg);
+			tabla.setSelectionForeground(colorConContraste(customSelection, customSelectionFg));
 		}
+		corregirContraste(tabla);
 	}
 
 	/**
@@ -234,12 +369,13 @@ public interface CrashDetectorGUI {
 				header.setBackground(nativeBg);
 			}
 			if (nativeFg != null) {
-				header.setForeground(nativeFg);
+				header.setForeground(colorConContraste(nativeBg, nativeFg));
 			}
 		} else {
 			header.setBackground(customBg);
-			header.setForeground(customFg);
+			header.setForeground(colorConContraste(customBg, customFg));
 		}
+		corregirContraste(header);
 	}
 
 	/**
@@ -266,6 +402,7 @@ public interface CrashDetectorGUI {
 			bg = customBg;
 			fg = customFg;
 		}
+		fg = colorConContraste(bg, fg);
 		pestanas.setBackground(bg);
 		pestanas.setForeground(fg);
 		try {
@@ -276,6 +413,7 @@ public interface CrashDetectorGUI {
 			// Some L&Fs (e.g., Motif on Solaris) don't support index -1 for the content area
 		}
 		for (int i = 0; i < pestanas.getTabCount(); i++) {
+			pestanas.setForegroundAt(i, colorConContraste(bg, fg));
 			Component comp = pestanas.getTabComponentAt(i);
 			if (comp != null) {
 				estilizarComponentePestania(comp, fg);
@@ -285,6 +423,49 @@ public interface CrashDetectorGUI {
 				} catch (IndexOutOfBoundsException e) {
 					// Some L&Fs don't support per-tab background setting
 				}
+			}
+		}
+		corregirContraste(pestanas);
+	}
+
+	/**
+	 * Fuerza etiquetas de pestaña con fondo y texto de contraste explícitos.
+	 * Algunos Look and Feel nativos ignoran los colores de texto por pestaña.
+	 *
+	 * @param pestanas el contenedor de pestañas
+	 * @param fondo el fondo visible de cada pestaña
+	 * @param texto el color de texto preferido
+	 */
+	public static void asegurarContrasteEnPestanas(JTabbedPane pestanas, Color fondo, Color texto) {
+		if (pestanas == null) {
+			return;
+		}
+		if (fondo == null) {
+			fondo = UIManager.getColor("TabbedPane.background");
+		}
+		if (fondo == null) {
+			fondo = Color.WHITE;
+		}
+		if (texto == null) {
+			texto = UIManager.getColor("TabbedPane.foreground");
+		}
+		if (texto == null) {
+			texto = Color.BLACK;
+		}
+		Color textoConContraste = colorConContraste(fondo, texto);
+		for (int i = 0; i < pestanas.getTabCount(); i++) {
+			Component componente = pestanas.getTabComponentAt(i);
+			JLabel etiqueta = componente instanceof JLabel ? (JLabel) componente : new JLabel();
+			etiqueta.setText(pestanas.getTitleAt(i));
+			etiqueta.setIcon(pestanas.getIconAt(i));
+			etiqueta.setHorizontalAlignment(JLabel.CENTER);
+			etiqueta.setOpaque(true);
+			etiqueta.setBackground(fondo);
+			etiqueta.setForeground(textoConContraste);
+			etiqueta.setToolTipText(pestanas.getToolTipTextAt(i));
+			etiqueta.setBorder(BorderFactory.createEmptyBorder(4, 8, 4, 8));
+			if (componente != etiqueta) {
+				pestanas.setTabComponentAt(i, etiqueta);
 			}
 		}
 	}
@@ -339,10 +520,11 @@ public interface CrashDetectorGUI {
 			}
 		} else {
 			lista.setBackground(customBg);
-			lista.setForeground(customFg);
+			lista.setForeground(colorConContraste(customBg, customFg));
 			lista.setSelectionBackground(customSelection);
-			lista.setSelectionForeground(customFg);
+			lista.setSelectionForeground(colorConContraste(customSelection, customFg));
 		}
+		corregirContraste(lista);
 	}
 
 	/**
@@ -369,8 +551,9 @@ public interface CrashDetectorGUI {
 			}
 		} else {
 			combo.setBackground(customBg);
-			combo.setForeground(customFg);
+			combo.setForeground(colorConContraste(customBg, customFg));
 		}
+		corregirContraste(combo);
 	}
 
 	public default void enlanceEvento(HyperlinkEvent e) {
@@ -431,4 +614,51 @@ public interface CrashDetectorGUI {
 	 */
 	public List<ElementoConfig> obtenerElementosConfigs();
 
+}
+
+final class RegistroDeAjusteDeContraste {
+	private static final String[][] COLORES_DE_SELECCION = {
+			{ "ComboBox.selectionBackground", "ComboBox.selectionForeground" },
+			{ "List.selectionBackground", "List.selectionForeground" },
+			{ "Table.selectionBackground", "Table.selectionForeground" },
+			{ "Tree.selectionBackground", "Tree.selectionForeground" }
+	};
+
+	private static boolean instalado;
+
+	private RegistroDeAjusteDeContraste() {
+	}
+
+	static void ajustarColoresDeSeleccion() {
+		for (String[] claves : COLORES_DE_SELECCION) {
+			Color fondo = UIManager.getColor(claves[0]);
+			Color texto = UIManager.getColor(claves[1]);
+			Color textoCorregido = CrashDetectorGUI.colorConContraste(fondo, texto);
+			if (texto != null && !texto.equals(textoCorregido)) {
+				UIManager.put(claves[1], textoCorregido);
+			}
+		}
+	}
+
+	static synchronized void instalar() {
+		if (instalado) {
+			return;
+		}
+
+		try {
+			Toolkit.getDefaultToolkit().addAWTEventListener(evento -> {
+				if (evento instanceof WindowEvent && evento.getID() == WindowEvent.WINDOW_OPENED) {
+					WindowEvent ventana = (WindowEvent) evento;
+					SwingUtilities.invokeLater(() -> CrashDetectorGUI.corregirContraste(ventana.getWindow()));
+				} else if (evento instanceof ContainerEvent && evento.getID() == ContainerEvent.COMPONENT_ADDED) {
+					ContainerEvent contenedor = (ContainerEvent) evento;
+					Component hijo = contenedor.getChild();
+					SwingUtilities.invokeLater(() -> CrashDetectorGUI.corregirContraste(hijo));
+				}
+			}, AWTEvent.WINDOW_EVENT_MASK | AWTEvent.CONTAINER_EVENT_MASK);
+			instalado = true;
+		} catch (SecurityException e) {
+			CrashDetectorLogger.logException(e);
+		}
+	}
 }

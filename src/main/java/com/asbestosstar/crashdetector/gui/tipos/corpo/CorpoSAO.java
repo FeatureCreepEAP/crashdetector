@@ -5,9 +5,11 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.GraphicsEnvironment;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Image;
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -85,12 +87,13 @@ public class CorpoSAO extends CorpoBase {
 
 	@Override
 	public void init() {
+		Rectangle areaUtil = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
 
 		setTitle(MonitorDePID.idioma.configuracionCorporativa());
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setResizable(true);
-		setMinimumSize(new Dimension(800, 700));
-		setPreferredSize(new Dimension(850, 700));
+		setMinimumSize(new Dimension(Math.min(800, areaUtil.width), Math.min(700, areaUtil.height)));
+		setPreferredSize(new Dimension(Math.min(850, areaUtil.width), Math.min(700, areaUtil.height)));
 
 		setAlwaysOnTop(false);
 		setModal(false);
@@ -340,8 +343,9 @@ public class CorpoSAO extends CorpoBase {
 		agregarListeners();
 
 		pack();
-		setSize(850, 650);
-		setLocationRelativeTo(null);
+		setSize(Math.min(getWidth(), areaUtil.width), Math.min(getHeight(), areaUtil.height));
+		setLocation(areaUtil.x + (areaUtil.width - getWidth()) / 2,
+				areaUtil.y + (areaUtil.height - getHeight()) / 2);
 		this.setVisible(true);
 	}
 

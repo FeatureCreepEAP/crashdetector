@@ -46,6 +46,7 @@ import com.asbestosstar.crashdetector.config.ConfigBoolean;
 import com.asbestosstar.crashdetector.config.ConfigString;
 import com.asbestosstar.crashdetector.detectorlanzer.DetectorLanzer;
 import com.asbestosstar.crashdetector.dto.modpack.CopiaDeSeguridadDeArchivos;
+import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
 import com.asbestosstar.crashdetector.gui.tipos.TipoGUI;
 import com.asbestosstar.crashdetector.gui.tipos.actualizador.ActualizadorModsMiwa;
 import com.asbestosstar.crashdetector.gui.tipos.antimanipulacion.AntiManipulacionGUIPanko;
@@ -2049,6 +2050,7 @@ public class MonitorDePID {
 		 */
 		if ("nativo".equalsIgnoreCase(valor)) {
 			establecerLookAndFeelNativo();
+			CrashDetectorGUI.instalarAjusteDeContraste();
 			return;
 		}
 
@@ -2066,6 +2068,7 @@ public class MonitorDePID {
 			 */
 			establecerLookAndFeelNativo();
 		}
+		CrashDetectorGUI.instalarAjusteDeContraste();
 	}
 
 	/**

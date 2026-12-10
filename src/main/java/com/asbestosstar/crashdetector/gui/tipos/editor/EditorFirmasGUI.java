@@ -507,7 +507,9 @@ public abstract class EditorFirmasGUI extends JFrame implements BotonDeBarraLate
 			((JTextField) comp).setBackground(fondoCampo.obtener());
 		if (comp instanceof JComboBox) {
 			JComboBox<?> combo = (JComboBox<?>) comp;
-			CrashDetectorGUI.estilizarComboBox(combo, fondoCampo.obtener(), textoCampo.obtener());
+			Color colorTexto = textoCampo != null ? textoCampo.obtener()
+					: textoOscuro != null ? textoOscuro.obtener() : combo.getForeground();
+			CrashDetectorGUI.estilizarComboBox(combo, fondoCampo.obtener(), colorTexto);
 		}
 	}
 
