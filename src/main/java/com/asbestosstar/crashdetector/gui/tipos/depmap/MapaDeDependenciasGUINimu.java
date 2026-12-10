@@ -160,6 +160,7 @@ public class MapaDeDependenciasGUINimu extends MapaDeDependenciasGUI {
 
 		// Pintar de forma consistente labels, tabs, paneles y scroll panes
 		ajustarTemaRecursivo(getContentPane(), fondo, panel, texto);
+		CrashDetectorGUI.asegurarContrasteEnPestanas(pestanas, panel, texto);
 
 		revalidate();
 		repaint();
