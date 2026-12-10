@@ -711,6 +711,13 @@ public class MonitorDePID {
 			return;
 		}
 
+		if (estaEnSandboxDeModrinth(ManagementFactory.getRuntimeMXBean().getInputArguments())) {
+			String mensaje = "CrashDetector no es compatible con el sandbox de Modrinth por el momento; no se intentará obtener otra JVM.";
+			System.out.println(mensaje);
+			CrashDetectorLogger.log(mensaje);
+			return;
+		}
+
 		// Get the Java binary path
 		String javaBinary = jvm();
 		if (javaBinary == null || javaBinary.isEmpty()) {
@@ -881,6 +888,15 @@ public class MonitorDePID {
 			System.out.println("completa con comenzando el proceso CD");
 		}
 
+	}
+
+	static boolean estaEnSandboxDeModrinth(List<String> argumentosJvm) {
+		for (String argumento : argumentosJvm) {
+			if (argumento.startsWith("-javaagent:") && argumento.contains("ModrinthSandboxAgent-")) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
