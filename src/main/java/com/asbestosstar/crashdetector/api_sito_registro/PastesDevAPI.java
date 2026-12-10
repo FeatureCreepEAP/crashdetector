@@ -102,24 +102,7 @@ public class PastesDevAPI implements APIdeSitioDeRegistro {
 
 	/** Extrae "key" de un JSON simple: {"key":"..."} */
 	private static String extraerKeyDeJson(String json) {
-		if (json == null)
-			return null;
-		String key = "\"key\"";
-		int i = json.indexOf(key);
-		if (i < 0)
-			return null;
-		int colon = json.indexOf(':', i);
-		if (colon < 0)
-			return null;
-		int pos = colon + 1;
-		while (pos < json.length() && Character.isWhitespace(json.charAt(pos)))
-			pos++;
-		if (pos >= json.length() || json.charAt(pos) != '\"')
-			return null;
-		int fin = json.indexOf('\"', pos + 1);
-		if (fin < 0)
-			return null;
-		return json.substring(pos + 1, fin);
+		return JsonDeRespuesta.campoCadena(JsonDeRespuesta.leer(json), "key", null);
 	}
 
 	/* ========================= Publicación básica ========================= */

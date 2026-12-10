@@ -17,6 +17,7 @@ import java.util.stream.Collectors;
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.CrashDetectorLogger;
 import com.asbestosstar.crashdetector.MonitorDePID;
+import com.asbestosstar.crashdetector.config.json.Json;
 import com.asbestosstar.crashdetector.mapas.BiMap;
 
 public class SecureLoggerAPI implements APIdeSitioDeRegistro {
@@ -75,35 +76,14 @@ public class SecureLoggerAPI implements APIdeSitioDeRegistro {
 
 	public static String extraerEnlace(String jsonString) {
 
-		if (jsonString == null)
+		Json.Nodo raiz = JsonDeRespuesta.leer(jsonString);
+
+		String enlace = JsonDeRespuesta.campoCadena(raiz, "link", null);
+
+		if (enlace == null || enlace.isEmpty())
 			return null;
 
-		String key = "\"link\"";
-
-		int keyIndex = jsonString.indexOf(key);
-
-		if (keyIndex < 0)
-			return null;
-
-		int valueStart = jsonString.indexOf(':', keyIndex);
-
-		if (valueStart < 0)
-			return null;
-
-		valueStart++;
-
-		while (valueStart < jsonString.length() && Character.isWhitespace(jsonString.charAt(valueStart)))
-			valueStart++;
-
-		if (valueStart >= jsonString.length() || jsonString.charAt(valueStart) != '"')
-			return null;
-
-		int valueEnd = jsonString.indexOf('"', valueStart + 1);
-
-		if (valueEnd < 0)
-			return null;
-
-		return jsonString.substring(valueStart + 1, valueEnd);
+		return enlace;
 	}
 
 	public String logRequest(String tipoCliente, String contenidoLog) throws LimteDeTasa {

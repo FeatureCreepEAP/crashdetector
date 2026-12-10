@@ -91,6 +91,9 @@ public interface DetectorLanzer {
 		} catch (ClassNotFoundException e) {
 			// La clase no fue encontrada en este class loader
 			return false;
+		} catch (LinkageError e) {
+			// La clase depende de otra clase que no está disponible en este class loader
+			return false;
 		}
 	}
 

@@ -17,6 +17,7 @@ import java.util.zip.GZIPOutputStream;
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.CrashDetectorLogger;
 import com.asbestosstar.crashdetector.Statics;
+import com.asbestosstar.crashdetector.config.json.Json;
 import com.asbestosstar.crashdetector.gui.tipos.TipoGUI;
 import com.asbestosstar.crashdetector.mapas.BiMap;
 
@@ -91,27 +92,10 @@ public class CrashDetectorPasteAPI implements APIdeSitioDeRegistro {
 
 	/** Extrae el valor del campo "link" de una respuesta JSON simple. */
 	private static String extraerLinkDeJson(String json) {
-		if (json == null)
+		String enlace = JsonDeRespuesta.campoCadena(JsonDeRespuesta.leer(json), "link", null);
+		if (enlace == null || enlace.isEmpty())
 			return null;
-		String clave = "\"link\"";
-		int i = json.indexOf(clave);
-		if (i < 0)
-			return null;
-		int dosPuntos = json.indexOf(':', i);
-		if (dosPuntos < 0)
-			return null;
-
-		int pos = dosPuntos + 1;
-		while (pos < json.length() && Character.isWhitespace(json.charAt(pos)))
-			pos++;
-
-		if (pos >= json.length() || json.charAt(pos) != '"')
-			return null;
-		int fin = json.indexOf('"', pos + 1);
-		if (fin < 0)
-			return null;
-
-		return json.substring(pos + 1, fin);
+		return enlace;
 	}
 
 	/** Publica texto arbitrario en el servidor remoto. */
@@ -335,30 +319,8 @@ public class CrashDetectorPasteAPI implements APIdeSitioDeRegistro {
 	}
 
 	private static String extraerRawLinkDeJson(String json) {
-		if (json == null)
-			return "";
-
-		String clave = "\"raw_link\"";
-		int i = json.indexOf(clave);
-		if (i < 0)
-			return "";
-
-		int dosPuntos = json.indexOf(':', i);
-		if (dosPuntos < 0)
-			return "";
-
-		int pos = dosPuntos + 1;
-		while (pos < json.length() && Character.isWhitespace(json.charAt(pos)))
-			pos++;
-
-		if (pos >= json.length() || json.charAt(pos) != '"')
-			return "";
-
-		int fin = json.indexOf('"', pos + 1);
-		if (fin < 0)
-			return "";
-
-		return json.substring(pos + 1, fin).replace("\\/", "/");
+		String valor = JsonDeRespuesta.campoCadena(JsonDeRespuesta.leer(json), "raw_link", null);
+		return (valor == null) ? "" : valor;
 	}
 
 	private static String extraerIdDesdeLink(String link) {
@@ -425,8 +387,8 @@ public class CrashDetectorPasteAPI implements APIdeSitioDeRegistro {
 			int code = con.getResponseCode();
 			String respuesta = leer(code >= 200 && code < 300 ? con.getInputStream() : con.getErrorStream());
 
-			if (code == HttpURLConnection.HTTP_OK && respuesta != null
-					&& respuesta.contains("\"status\":\"success\"")) {
+			if (code == HttpURLConnection.HTTP_OK && "success".equalsIgnoreCase(
+					JsonDeRespuesta.campoCadena(JsonDeRespuesta.leer(respuesta), "status", ""))) {
 				return true;
 			}
 

@@ -15,6 +15,7 @@ import java.util.function.Supplier;
 
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.Statics;
+import com.asbestosstar.crashdetector.config.json.Json;
 import com.asbestosstar.crashdetector.gui.tipos.TipoGUI;
 import com.asbestosstar.crashdetector.mapas.BiMap;
 
@@ -92,7 +93,7 @@ public class MCLogsAPI implements APIdeSitioDeRegistro {
 			}
 
 			String respuestaStr = respuesta.toString();
-			if (respuestaStr.contains("\"success\":true")) {
+			if (JsonDeRespuesta.campoBooleano(JsonDeRespuesta.leer(respuestaStr), "success", false)) {
 
 				HistoriaMCLogs.EntradaMCLogs entrada = extraerEntradaDeRespuesta(respuestaStr,
 						APIdeSitioDeRegistro.sitioDeConfig());
@@ -115,30 +116,16 @@ public class MCLogsAPI implements APIdeSitioDeRegistro {
 		return sitios;
 	}
 
-	/** Extrae el campo "url" del JSON de éxito. */
-	private String extraerUrlDeRespuesta(String respuestaJson) {
-		int inicio = respuestaJson.indexOf("\"url\":\"");
-		if (inicio < 0)
-			return null;
-		inicio += 7;
-		int fin = respuestaJson.indexOf("\"", inicio);
-		if (fin < 0)
-			return null;
-		String url = respuestaJson.substring(inicio, fin);
-		// El JSON de MCLogs escapa con barras invertidas, las retiramos
-		return url.replace("\\", "");
-	}
 
 	/** Extrae el campo "error" del JSON de error. */
 	private String extraerErrorDeRespuesta(String respuestaJson) {
-		int inicio = respuestaJson.indexOf("\"error\":\"");
-		if (inicio < 0)
+
+		String error = JsonDeRespuesta.campoCadena(JsonDeRespuesta.leer(respuestaJson), "error", "");
+
+		if (error == null || error.trim().isEmpty())
 			return "desconocido";
-		inicio += 9;
-		int fin = respuestaJson.indexOf("\"", inicio);
-		if (fin < 0)
-			fin = respuestaJson.length();
-		return respuestaJson.substring(inicio, fin).replace("\\\"", "\"");
+
+		return error;
 	}
 
 	// MCLogsAPI.java — versión con envío en bytes y longitud fija
@@ -193,7 +180,7 @@ public class MCLogsAPI implements APIdeSitioDeRegistro {
 			}
 
 			String respuestaStr = respuesta.toString();
-			if (respuestaStr.contains("\"success\":true")) {
+			if (JsonDeRespuesta.campoBooleano(JsonDeRespuesta.leer(respuestaStr), "success", false)) {
 
 				HistoriaMCLogs.EntradaMCLogs entrada = extraerEntradaDeRespuesta(respuestaStr,
 						APIdeSitioDeRegistro.sitioDeConfig());
@@ -297,106 +284,21 @@ public class MCLogsAPI implements APIdeSitioDeRegistro {
 		HistoriaMCLogs.EntradaMCLogs e = new HistoriaMCLogs.EntradaMCLogs();
 
 		e.endpoint = endpoint;
-		e.id = extraerString(respuestaJson, "id");
-		e.url = extraerString(respuestaJson, "url");
-		e.raw = extraerString(respuestaJson, "raw");
-		e.token = extraerString(respuestaJson, "token");
-		e.source = extraerString(respuestaJson, "source");
+		Json.Nodo raiz = JsonDeRespuesta.leer(respuestaJson);
 
-		e.created = extraerLong(respuestaJson, "created");
-		e.expires = extraerLong(respuestaJson, "expires");
-		e.size = extraerLong(respuestaJson, "size");
-		e.lines = extraerLong(respuestaJson, "lines");
-		e.errors = extraerLong(respuestaJson, "errors");
+		e.id = JsonDeRespuesta.campoCadena(raiz, "id", "");
+		e.url = JsonDeRespuesta.campoCadena(raiz, "url", "");
+		e.raw = JsonDeRespuesta.campoCadena(raiz, "raw", "");
+		e.token = JsonDeRespuesta.campoCadena(raiz, "token", "");
+		e.source = JsonDeRespuesta.campoCadena(raiz, "source", "");
+
+		e.created = JsonDeRespuesta.campoLargo(raiz, "created", 0L);
+		e.expires = JsonDeRespuesta.campoLargo(raiz, "expires", 0L);
+		e.size = JsonDeRespuesta.campoLargo(raiz, "size", 0L);
+		e.lines = JsonDeRespuesta.campoLargo(raiz, "lines", 0L);
+		e.errors = JsonDeRespuesta.campoLargo(raiz, "errors", 0L);
 
 		return e;
-	}
-
-	/**
-	 * Extrae un string simple de una respuesta JSON plana.
-	 */
-	private String extraerString(String json, String key) {
-		if (json == null || key == null)
-			return "";
-
-		String patron = "\"" + key + "\":";
-		int p = json.indexOf(patron);
-		if (p < 0)
-			return "";
-
-		p += patron.length();
-
-		while (p < json.length() && Character.isWhitespace(json.charAt(p)))
-			p++;
-
-		if (p >= json.length())
-			return "";
-
-		if (json.startsWith("null", p))
-			return "";
-
-		if (json.charAt(p) != '"')
-			return "";
-
-		p++;
-		StringBuilder sb = new StringBuilder();
-		boolean escape = false;
-
-		for (; p < json.length(); p++) {
-			char c = json.charAt(p);
-
-			if (escape) {
-				sb.append(c);
-				escape = false;
-				continue;
-			}
-
-			if (c == '\\') {
-				escape = true;
-				continue;
-			}
-
-			if (c == '"')
-				break;
-
-			sb.append(c);
-		}
-
-		return sb.toString().replace("\\/", "/");
-	}
-
-	/**
-	 * Extrae un número largo de una respuesta JSON plana.
-	 */
-	private long extraerLong(String json, String key) {
-		if (json == null || key == null)
-			return 0L;
-
-		String patron = "\"" + key + "\":";
-		int p = json.indexOf(patron);
-		if (p < 0)
-			return 0L;
-
-		p += patron.length();
-
-		while (p < json.length() && Character.isWhitespace(json.charAt(p)))
-			p++;
-
-		int inicio = p;
-		while (p < json.length()) {
-			char c = json.charAt(p);
-			if ((c >= '0' && c <= '9') || c == '-') {
-				p++;
-			} else {
-				break;
-			}
-		}
-
-		try {
-			return Long.parseLong(json.substring(inicio, p));
-		} catch (Exception e) {
-			return 0L;
-		}
 	}
 
 	/**
@@ -441,7 +343,8 @@ public class MCLogsAPI implements APIdeSitioDeRegistro {
 			}
 
 			String r = respuesta.toString();
-			if (codigo == HttpURLConnection.HTTP_OK && r.contains("\"success\":true")) {
+			if (codigo == HttpURLConnection.HTTP_OK
+					&& JsonDeRespuesta.campoBooleano(JsonDeRespuesta.leer(r), "success", false)) {
 				return true;
 			}
 
