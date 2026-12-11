@@ -835,6 +835,10 @@ public interface Idioma {
 
 	public String solucionEliminarChunk();
 
+	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion);
+
+	public String nombreErrorCargaFuncionDatapack();
+
 	public String mensajeExcepcionComandoPlugin(String nombrePlugin, String comando);
 
 	public String nombreProblemaExcepcionComandoPlugin();

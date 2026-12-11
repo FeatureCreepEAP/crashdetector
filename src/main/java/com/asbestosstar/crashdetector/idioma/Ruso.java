@@ -6961,6 +6961,19 @@ public class Ruso implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
+		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
+				: " <code>" + nombreFuncion + "</code>";
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorAdvertencia()
+				+ "'>Не удалось загрузить функцию datapack" + funcion + ".</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaFuncionDatapack() {
+		return "Ошибка загрузки функции datapack";
+	}
+
+	@Override
 	public String mensajeErrorParseoDataPack(String archivo, String pack) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Сбой при загрузке datapack или resourcepack.</b>" + "<p>Проблемный файл:</p>" + "<code>" + archivo

@@ -6967,6 +6967,19 @@ public class Portuges implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
+		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
+				: " <code>" + nombreFuncion + "</code>";
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorAdvertencia()
+				+ "'>Não foi possível carregar uma função do datapack" + funcion + ".</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaFuncionDatapack() {
+		return "Falha ao carregar uma função do datapack";
+	}
+
+	@Override
 	public String mensajeErrorParseoDataPack(String archivo, String pack) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Um datapack ou resourcepack falhou ao carregar.</b>" + "<p>Arquivo problemático:</p>" + "<code>"

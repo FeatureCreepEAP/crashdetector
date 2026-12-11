@@ -6559,6 +6559,19 @@ public class Chino implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
+		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
+				: " <code>" + nombreFuncion + "</code>";
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorAdvertencia()
+				+ "'>无法加载数据包函数" + funcion + "。</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaFuncionDatapack() {
+		return "数据包函数加载失败";
+	}
+
+	@Override
 	public String mensajeErrorParseoDataPack(String archivo, String pack) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "某个数据包（datapack）或资源包（resourcepack）加载失败。</b>" + "<p>问题文件：</p>" + "<code>" + archivo + "</code>"

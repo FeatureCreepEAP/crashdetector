@@ -7489,6 +7489,19 @@ public class Frances implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
+		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
+				: " <code>" + nombreFuncion + "</code>";
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorAdvertencia()
+				+ "'>Impossible de charger une fonction de datapack" + funcion + ".</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaFuncionDatapack() {
+		return "Échec du chargement d’une fonction de datapack";
+	}
+
+	@Override
 	public String mensajeErrorParseoDataPack(String archivo, String pack) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Un datapack ou resourcepack n'a pas pu se charger.</b>" + "<p>Fichier problématique :</p>" + "<code>"

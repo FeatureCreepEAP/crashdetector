@@ -173,6 +173,7 @@ public class Analizador {
 
 		// De Codex Aternos
 		verificaciones.add(new ProblemaCargaChunk());
+		verificaciones.add(new ErrorCargaFuncionDatapack());
 		verificaciones.add(new ProblemaCierreAuthMe());
 		verificaciones.add(new ProblemaCargaMultiverso());
 		verificaciones.add(new ProblemaConfiguracionPermissionsEx());

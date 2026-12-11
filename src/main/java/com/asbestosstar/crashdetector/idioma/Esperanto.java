@@ -6934,6 +6934,19 @@ public class Esperanto implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
+		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
+				: " <code>" + nombreFuncion + "</code>";
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorAdvertencia()
+				+ "'>Ne eblis ŝargi funkcion de datapack" + funcion + ".</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaFuncionDatapack() {
+		return "Eraro dum ŝargado de funkcio de datapack";
+	}
+
+	@Override
 	public String mensajeErrorParseoDataPack(String archivo, String pack) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Datapack aŭ resourcepack malsukcesis ŝargiĝi.</b>" + "<p>Problema dosiero:</p>" + "<code>" + archivo

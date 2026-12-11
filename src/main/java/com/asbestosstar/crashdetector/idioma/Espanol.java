@@ -1353,6 +1353,19 @@ public class Espanol implements Idioma {
 		return "Excepción al cargar chunks";
 	}
 
+	@Override
+	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
+		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
+				: " <code>" + nombreFuncion + "</code>";
+		return "<b style='color:#" + config.obtenerColorAdvertencia()
+				+ "'>No se pudo cargar una función de datapack" + funcion + ".</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaFuncionDatapack() {
+		return "Error al cargar una función de datapack";
+	}
+
 	/**
 	 * Devuelve la solución de eliminar el chunk problemático.
 	 */

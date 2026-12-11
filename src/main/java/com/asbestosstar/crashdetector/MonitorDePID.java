@@ -500,6 +500,9 @@ public class MonitorDePID {
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ProblemaCargaChunk.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/ProblemaCargaChunk.md").toFile());
 
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorCargaFuncionDatapack.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorCargaFuncionDatapack.md").toFile());
+
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/Git.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/Git.md").toFile());
 
@@ -566,6 +569,9 @@ public class MonitorDePID {
 
 		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ProblemaCargaChunk.md",
 				Statics.carpeta.resolve("docs/ingles/minecraft/ProblemaCargaChunk.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ErrorCargaFuncionDatapack.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/ErrorCargaFuncionDatapack.md").toFile());
 
 		copiarACarpetaDesdeJar("/docs/ingles/minecraft/Git.md",
 				Statics.carpeta.resolve("docs/ingles/minecraft/Git.md").toFile());

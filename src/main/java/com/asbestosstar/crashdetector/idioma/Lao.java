@@ -7414,6 +7414,19 @@ public class Lao implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
+		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
+				: " <code>" + nombreFuncion + "</code>";
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorAdvertencia()
+				+ "'>ບໍ່ສາມາດໂຫຼດຟັງຊັນ datapack ໄດ້" + funcion + ".</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaFuncionDatapack() {
+		return "ຂໍ້ຜິດພາດໃນການໂຫຼດຟັງຊັນ datapack";
+	}
+
+	@Override
 	public String mensajeErrorParseoDataPack(String archivo, String pack) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Datapack ຫຼື resourcepack ລົ້ມເຫຼວໃນການໂຫຼດ.</b>" + "<p>ໄຟລ໌ ທີ່ມີບັນຫາ:</p>" + "<code>" + archivo

@@ -6676,6 +6676,19 @@ public class Coreano implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
+		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
+				: " <code>" + nombreFuncion + "</code>";
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorAdvertencia()
+				+ "'>데이터팩 함수를 불러올 수 없습니다" + funcion + ".</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaFuncionDatapack() {
+		return "데이터팩 함수 로드 실패";
+	}
+
+	@Override
 	public String mensajeErrorParseoDataPack(String archivo, String pack) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "데이터팩(datapack) 또는 리소스팩(resourcepack)을 불러들이는 데 실패하였습니다.</b>" + "<p>문제 있는 파일:</p>" + "<code>" + archivo

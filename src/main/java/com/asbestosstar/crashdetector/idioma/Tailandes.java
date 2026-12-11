@@ -7214,6 +7214,19 @@ public class Tailandes implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
+		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
+				: " <code>" + nombreFuncion + "</code>";
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorAdvertencia()
+				+ "'>ไม่สามารถโหลดฟังก์ชัน datapack ได้" + funcion + "</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaFuncionDatapack() {
+		return "ข้อผิดพลาดในการโหลดฟังก์ชัน datapack";
+	}
+
+	@Override
 	public String mensajeErrorParseoDataPack(String archivo, String pack) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "datapack หรือ resourcepack โหลดไม่สำเร็จ</b>" + "<p>ไฟล์:</p><code>" + archivo + "</code>"

@@ -1277,6 +1277,19 @@ public class Ingles implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
+		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
+				: " <code>" + nombreFuncion + "</code>";
+		return "<b style='color:#" + config.obtenerColorAdvertencia()
+				+ "'>A data-pack function could not be loaded" + funcion + ".</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaFuncionDatapack() {
+		return "Data-pack function load failure";
+	}
+
+	@Override
 	public String solucionEliminarChunk() {
 		return "Remove the problematic chunk from the world, for example using MCEdit or by deleting the region file.";
 	}

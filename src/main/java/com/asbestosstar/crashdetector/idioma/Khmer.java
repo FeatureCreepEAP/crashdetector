@@ -7244,6 +7244,19 @@ public class Khmer implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
+		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
+				: " <code>" + nombreFuncion + "</code>";
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorAdvertencia()
+				+ "'>មិនអាចផ្ទុកមុខងារ datapack បានទេ" + funcion + ".</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaFuncionDatapack() {
+		return "កំហុសក្នុងការផ្ទុកមុខងារ datapack";
+	}
+
+	@Override
 	public String mensajeErrorParseoDataPack(String archivo, String pack) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "datapack ឬ resourcepack មិនអាចផ្ទុកបាន។</b>" + "<p>ឯកសារ:</p><code>" + archivo + "</code>"
