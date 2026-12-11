@@ -9,6 +9,7 @@ import com.asbestosstar.crashdetector.analizador.QuickFix.Builder;
 import com.asbestosstar.crashdetector.analizador.Verificaciones;
 import com.asbestosstar.crashdetector.analizador.rapido.EventoDeCoincidencia;
 import com.asbestosstar.crashdetector.gui.tipos.docs.Documento;
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 
 /**
  * Detecta errores de carga de chunks procesando línea por línea.
@@ -16,6 +17,8 @@ import com.asbestosstar.crashdetector.gui.tipos.docs.Documento;
  * Versión sin regex para evitar costo de Pattern/Matcher. Basado en Codex de
  * Aternos.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaProblemaCargaChunk" },
+		nota = "Cubre fallos genéricos de generación y carga de chunks")
 public class ProblemaCargaChunk implements Verificaciones {
 
 	private boolean activado = false;
@@ -41,13 +44,15 @@ public class ProblemaCargaChunk implements Verificaciones {
 	private static final String LOWER_UNEXPECTED_EXCEPTION = "encountered an unexpected exception";
 	private static final String LOWER_EXCEPTION_GENERATING_NEW_CHUNK = "exception generating new chunk";
 	private static final String LOWER_COULDNT_LOAD_CHUNK = "couldn't load chunk";
+	private static final String REQUESTED_CHUNK_UNAVAILABLE = "Requested chunk unavailable during world generation";
+	private static final String LOWER_REQUESTED_CHUNK_UNAVAILABLE = "requested chunk unavailable during world generation";
 	private static final String LOWER_LOAD_CHUNK = "loadchunk";
 	private static final String LOWER_LOAD_ENTITIES = "loadentities";
 
 	@Override
 	public String[] patronesRapidos() {
 		return new String[] { CHUNK_REGION_LOADER, EXCEPTION_GENERATING_NEW_CHUNK, COULDNT_LOAD_CHUNK,
-				UNEXPECTED_EXCEPTION };
+				UNEXPECTED_EXCEPTION, REQUESTED_CHUNK_UNAVAILABLE };
 	}
 
 	@Override
@@ -88,7 +93,8 @@ public class ProblemaCargaChunk implements Verificaciones {
 		}
 
 		// 3. Otros errores directos (no necesitan contexto previo)
-		if (lower.contains(LOWER_EXCEPTION_GENERATING_NEW_CHUNK) || lower.contains(LOWER_COULDNT_LOAD_CHUNK)) {
+		if (lower.contains(LOWER_EXCEPTION_GENERATING_NEW_CHUNK) || lower.contains(LOWER_COULDNT_LOAD_CHUNK)
+				|| lower.contains(LOWER_REQUESTED_CHUNK_UNAVAILABLE)) {
 			activar(consola, numero_de_linea);
 		}
 	}
@@ -193,7 +199,8 @@ public class ProblemaCargaChunk implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ProblemaCargaChunk.md")
+				.doc("en", "minecraft/ProblemaCargaChunk.md").build();
 	}
 
 	@Override

@@ -12,7 +12,10 @@ import com.asbestosstar.crashdetector.analizador.VerificacionDeStackTrace.TraceI
 import com.asbestosstar.crashdetector.analizador.Verificaciones;
 import com.asbestosstar.crashdetector.analizador.rapido.EventoDeCoincidencia;
 import com.asbestosstar.crashdetector.gui.tipos.docs.Documento;
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaFabricMCRuntimeErrorProvidedBy" },
+		nota = "Cubre la detección genérica de errores de inicialización de entrypoints de Fabric")
 public class FabricMCRuntimeErrorProvidedBy implements Verificaciones {
 
 	private boolean activado = false;
@@ -143,8 +146,8 @@ public class FabricMCRuntimeErrorProvidedBy implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		// TODO Auto-generated method stub
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/FabricMCRuntimeErrorProvidedBy.md")
+				.doc("en", "minecraft/FabricMCRuntimeErrorProvidedBy.md").build();
 	}
 
 }

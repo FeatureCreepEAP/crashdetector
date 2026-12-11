@@ -494,6 +494,12 @@ public class MonitorDePID {
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/DepMap.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/DepMap.md").toFile());
 
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/FabricMCRuntimeErrorProvidedBy.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/FabricMCRuntimeErrorProvidedBy.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ProblemaCargaChunk.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ProblemaCargaChunk.md").toFile());
+
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/Git.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/Git.md").toFile());
 
@@ -554,6 +560,12 @@ public class MonitorDePID {
 
 		copiarACarpetaDesdeJar("/docs/ingles/minecraft/DepMap.md",
 				Statics.carpeta.resolve("docs/ingles/minecraft/DepMap.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FabricMCRuntimeErrorProvidedBy.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FabricMCRuntimeErrorProvidedBy.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ProblemaCargaChunk.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/ProblemaCargaChunk.md").toFile());
 
 		copiarACarpetaDesdeJar("/docs/ingles/minecraft/Git.md",
 				Statics.carpeta.resolve("docs/ingles/minecraft/Git.md").toFile());
