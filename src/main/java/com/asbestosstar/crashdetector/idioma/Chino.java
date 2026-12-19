@@ -13899,6 +13899,20 @@ public class Chino implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>BigWater 的渲染注入与当前 Sodium API 不兼容。</b>"
+				+ "<p>堆栈显示 BigWater 的 Mixin redirect 调用了 ModelQuadView.getTexU(int)，但已加载的 Sodium 版本中不存在此方法。"
+				+ "因此在构建流体或区块几何数据时发生 NoSuchMethodError，导致渲染崩溃。</p>"
+				+ "<p>请查看 BigWater 和 Sodium 的发行说明及各自支持的 Minecraft 版本，并安装彼此兼容且适用于当前游戏版本的组合。"
+				+ "日志无法单独判断哪个模组版本过旧；若找不到兼容组合，请暂时移除 BigWater 进行验证，并向作者提供两个模组的准确版本和 getTexU(int) 错误。</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "BigWater 与 Sodium 渲染 API 不兼容";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "平台不支持 Java 原生链接器 (FFM)。</b>"

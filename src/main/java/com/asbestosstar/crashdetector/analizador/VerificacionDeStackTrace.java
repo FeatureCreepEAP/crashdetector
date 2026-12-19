@@ -16,7 +16,9 @@ import com.asbestosstar.crashdetector.analizador.apps.minecraft.StackTracesDeneg
 import com.asbestosstar.crashdetector.config.ConfigBoolean;
 import com.asbestosstar.crashdetector.mapas.BiMap;
 import com.asbestosstar.crashdetector.mapas.TriMap;
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaExtraccionModidStackTrace" }, nota = "Cubre la extracción de modids de handlers Mixin generados")
 public class VerificacionDeStackTrace {
 
 	Consola consola;
@@ -2179,6 +2181,11 @@ public class VerificacionDeStackTrace {
 			return null;
 		}
 
+		String modidHandlerMixin = extraerModidHandlerMixin(linea);
+		if (modidHandlerMixin != null) {
+			return modidHandlerMixin;
+		}
+
 		// ===================================================================
 		// 1. NUEVA LÓGICA: PRIORIDAD ABSOLUTA PARA PREFIJOS DE CARGADORES
 		// Si la línea empieza con TRANSFORMER/ o MC-BOOTSTRAP/, el modid real
@@ -2268,6 +2275,89 @@ public class VerificacionDeStackTrace {
 		}
 
 		return null;
+	}
+
+	private static String extraerModidHandlerMixin(String linea) {
+		String texto = linea.trim();
+		if (texto.startsWith("at ")) {
+			texto = texto.substring(3);
+		}
+		texto = limpiarPrefijosYCargadores(texto);
+
+		int inicioArgumentos = texto.indexOf('(');
+		if (inicioArgumentos >= 0) {
+			texto = texto.substring(0, inicioArgumentos);
+		}
+
+		int separadorClaseMetodo = texto.lastIndexOf('.');
+		if (separadorClaseMetodo < 0 || separadorClaseMetodo + 1 >= texto.length()) {
+			return null;
+		}
+
+		String metodo = texto.substring(separadorClaseMetodo + 1);
+		int separadorPrefijo = metodo.indexOf('$');
+		if (separadorPrefijo <= 0 || !esPrefijoHandlerMixin(metodo.substring(0, separadorPrefijo))) {
+			return null;
+		}
+
+		int inicioHandle = separadorPrefijo + 1;
+		int finHandle = metodo.indexOf('$', inicioHandle);
+		if (finHandle < 0) {
+			return null;
+		}
+
+		int finModid = metodo.indexOf('$', finHandle + 1);
+		if (finModid < 0 || finModid + 1 >= metodo.length()) {
+			return null;
+		}
+
+		String handle = metodo.substring(inicioHandle, finHandle);
+		String modid = metodo.substring(finHandle + 1, finModid);
+		if (!esHandleMixinGenerado(handle) || !esModIdPlausible(modid) || esModNoPermite(modid)) {
+			return null;
+		}
+
+		return modid;
+	}
+
+	private static boolean esPrefijoHandlerMixin(String prefijo) {
+		String[] prefijos = { "handler", "redirect", "modify", "modifyExpressionValue", "modifyReturnValue",
+				"modifyReceiver", "wrapOperation", "wrapWithCondition", "wrapMethod", "wrapAt" };
+		for (String candidato : prefijos) {
+			if (candidato.equals(prefijo)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean esHandleMixinGenerado(String handle) {
+		if (handle == null || handle.length() != 6) {
+			return false;
+		}
+		// Mixin MethodMapper.finagle encodes the class index as a-p letters,
+		// left-padded with z; getMethodUID appends three lowercase hex digits.
+		boolean encontroCaracterDeClase = false;
+		for (int i = 0; i < 3; i++) {
+			char c = handle.charAt(i);
+			if (c == 'z' && !encontroCaracterDeClase) {
+				continue;
+			}
+			if (c < 'a' || c > 'p') {
+				return false;
+			}
+			encontroCaracterDeClase = true;
+		}
+		if (!encontroCaracterDeClase) {
+			return false;
+		}
+		for (int i = 3; i < handle.length(); i++) {
+			char c = handle.charAt(i);
+			if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**

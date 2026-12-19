@@ -1673,6 +1673,20 @@ public class Malayo extends Indonesia {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Sisipan pemaparan BigWater tidak serasi dengan API Sodium yang dipasang.</b>"
+				+ "<p>Jejak menunjukkan redirect Mixin BigWater memanggil ModelQuadView.getTexU(int), tetapi kaedah itu tiada dalam versi Sodium yang dimuatkan. "
+				+ "Oleh itu NoSuchMethodError berlaku semasa geometri cecair atau chunk dibina, lalu pemaparan permainan gagal.</p>"
+				+ "<p>Semak nota keluaran dan versi Minecraft yang disokong oleh BigWater serta Sodium, kemudian pasang pasangan versi yang serasi antara satu sama lain dan dengan permainan anda. "
+				+ "Log tidak menentukan mod yang versinya lama. Jika tiada pasangan serasi yang disenaraikan, uji sementara tanpa BigWater dan laporkan versi tepat kedua-dua mod serta ralat getTexU(int) kepada pembangunnya.</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "API pemaparan BigWater dan Sodium tidak serasi";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "Platform tidak menyokong paut asli Java (FFM).</b>"

@@ -14134,6 +14134,20 @@ public class Japones implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>BigWaterの描画処理は、インストールされているSodium APIと互換性がありません。</b>"
+				+ "<p>スタックトレースでは、BigWaterのMixin redirectがModelQuadView.getTexU(int)を呼び出していますが、読み込まれたSodiumのバージョンにはこのメソッドがありません。 "
+				+ "そのため流体またはチャンクの形状を作成中にNoSuchMethodErrorが発生し、描画がクラッシュします。</p>"
+				+ "<p>BigWaterとSodiumのリリースノートおよび対応Minecraftバージョンを確認し、両方とゲームのバージョンに対応する組み合わせを使用してください。 "
+				+ "ログだけでは、どちらのバージョンが古いかは判断できません。対応する組み合わせが見つからない場合は、一時的にBigWaterを外して確認し、両Modの正確なバージョンとgetTexU(int)エラーを作者に報告してください。</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "BigWaterとSodiumの描画API非互換";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "プラットフォームがJavaネイティブリンカー(FFM)をサポートしていません。</b>"

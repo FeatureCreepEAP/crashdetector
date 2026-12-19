@@ -14514,6 +14514,20 @@ public class Vietnamita implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Mã can thiệp kết xuất của BigWater không tương thích với API Sodium đang cài đặt.</b>"
+				+ "<p>Dấu vết cho thấy Mixin redirect của BigWater gọi ModelQuadView.getTexU(int), nhưng phương thức này không có trong phiên bản Sodium đã tải. "
+				+ "Do đó NoSuchMethodError xảy ra khi tạo hình học chất lỏng hoặc chunk và quá trình kết xuất trò chơi bị lỗi.</p>"
+				+ "<p>Hãy kiểm tra ghi chú phát hành và các phiên bản Minecraft được BigWater cùng Sodium hỗ trợ, rồi cài một cặp phiên bản tương thích với nhau và với trò chơi. "
+				+ "Nhật ký không cho biết mod nào đã cũ. Nếu không tìm thấy cặp tương thích được công bố, hãy thử tạm thời bỏ BigWater và gửi phiên bản chính xác của cả hai mod cùng lỗi getTexU(int) cho tác giả.</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "API kết xuất BigWater và Sodium không tương thích";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "Nền tảng không hỗ trợ native linker của Java (FFM).</b>"

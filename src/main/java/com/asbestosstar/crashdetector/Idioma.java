@@ -5681,6 +5681,10 @@ public interface Idioma {
 
 	public String nombreErrorRenderSystemHiloIncorrectoSodium();
 
+	public String mensajeConflictoIncompatibilidadBigWaterSodium();
+
+	public String nombreConflictoIncompatibilidadBigWaterSodium();
+
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca);
 
 	public String nombreErrorEnlazadorNoSoportado();

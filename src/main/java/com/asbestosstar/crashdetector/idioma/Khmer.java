@@ -14726,6 +14726,20 @@ public class Khmer implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>ការបញ្ចូលការបង្ហាញរបស់ BigWater មិនឆបគ្នាជាមួយ Sodium API ដែលបានដំឡើងទេ។</b>"
+				+ "<p>Stack trace បង្ហាញថា Mixin redirect របស់ BigWater ហៅ ModelQuadView.getTexU(int) ប៉ុន្តែវិធីសាស្ត្រនេះមិនមានក្នុងកំណែ Sodium ដែលបានផ្ទុកទេ។ "
+				+ "ដូច្នេះ NoSuchMethodError កើតឡើងពេលបង្កើតរូបរាងទឹក ឬ chunk ហើយការបង្ហាញហ្គេមគាំង។</p>"
+				+ "<p>ពិនិត្យកំណត់ចំណាំចេញផ្សាយ និងកំណែ Minecraft ដែល BigWater និង Sodium គាំទ្រ រួចដំឡើងកំណែទាំងពីរដែលឆបគ្នានឹងគ្នា និងហ្គេមរបស់អ្នក។ "
+				+ "កំណត់ហេតុមិនបញ្ជាក់ថា mod មួយណាចាស់ទេ។ បើរកមិនឃើញកំណែដែលឆបគ្នា សាកល្បងដក BigWater ចេញបណ្ដោះអាសន្ន ហើយរាយការណ៍កំណែពិតប្រាកដទាំងពីរ និងកំហុស getTexU(int) ទៅអ្នកអភិវឌ្ឍន៍។</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "BigWater និង Sodium មិនឆបគ្នានៅ API បង្ហាញរូបភាព";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "ប្រព័ន្ធបានមិនគាំទ្រ Java native linker (FFM) ទេ។</b>"

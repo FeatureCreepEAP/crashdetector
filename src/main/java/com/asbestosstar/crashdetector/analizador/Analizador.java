@@ -391,6 +391,7 @@ public class Analizador {
 		verificaciones.add(new ErrorFatalJVM());
 		verificaciones.add(new ErrorJvmDllC2Sodium());
 		verificaciones.add(new ConflictoOverridesOpcionesSodium());
+		verificaciones.add(new ConflictoIncompatibilidadBigWaterSodium());
 		verificaciones.add(new ErrorRenderSystemHiloIncorrectoSodium());
 		verificaciones.add(new ErrorEnlazadorNoSoportado());
 		verificaciones.add(new AdvertenciaHotSpotAttachFeatureCreep());

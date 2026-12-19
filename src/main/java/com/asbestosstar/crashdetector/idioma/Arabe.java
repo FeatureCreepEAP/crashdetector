@@ -14427,6 +14427,22 @@ public class Arabe implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>واجهة عرض BigWater غير متوافقة مع واجهة Sodium المثبتة.</b>"
+				+ "<p>يُظهر التتبع أن redirect من Mixin في BigWater يستدعي "
+				+ "ModelQuadView.getTexU(int)، لكن هذا الأسلوب غير موجود في إصدار Sodium المحمّل. لذلك يحدث "
+				+ "NoSuchMethodError أثناء إنشاء هندسة السوائل أو المقاطع، ويتعطل العرض.</p>"
+				+ "<p>تحقق من ملاحظات الإصدار وإصدارات Minecraft المدعومة لكل من BigWater وSodium، ثم ثبّت إصدارين "
+				+ "متوافقين مع بعضهما ومع إصدار لعبتك. لا يحدد السجل وحده أي المودين قديم؛ إذا لم تجد مجموعة متوافقة، "
+				+ "اختبر اللعبة مؤقتًا دون BigWater وأرسل الإصدارين وخطأ getTexU(int) إلى المطورين.</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "عدم توافق واجهة العرض بين BigWater وSodium";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "المنصة لا تدعم الرابط الأصلي لـ Java (FFM).</b>"

@@ -541,6 +541,8 @@ public class MonitorDePID {
 				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorEntrypointFabric.md").toFile());
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/AdvertenciaCongelamientoVisceral.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/AdvertenciaCongelamientoVisceral.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ConflictoBigWaterSodium.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ConflictoBigWaterSodium.md").toFile());
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorCargaFatalMCForge112.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorCargaFatalMCForge112.md").toFile());
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorVersionMinecraftMCForge112.md",
@@ -674,6 +676,8 @@ public class MonitorDePID {
 				Statics.carpeta.resolve("docs/ingles/minecraft/FabricEntrypointInitializationError.md").toFile());
 		copiarACarpetaDesdeJar("/docs/ingles/minecraft/VisceralFreezeWatch.md",
 				Statics.carpeta.resolve("docs/ingles/minecraft/VisceralFreezeWatch.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/BigWaterSodiumIncompatibility.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/BigWaterSodiumIncompatibility.md").toFile());
 		copiarACarpetaDesdeJar("/docs/ingles/minecraft/Forge112FatalModLoadingError.md",
 				Statics.carpeta.resolve("docs/ingles/minecraft/Forge112FatalModLoadingError.md").toFile());
 		copiarACarpetaDesdeJar("/docs/ingles/minecraft/Forge112MinecraftVersionMismatch.md",

@@ -14742,6 +14742,20 @@ public class Suajili implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Uingizaji wa uchoraji wa BigWater hauoani na API ya Sodium iliyosakinishwa.</b>"
+				+ "<p>Ufuatiliaji unaonyesha kuwa redirect ya Mixin ya BigWater inaita ModelQuadView.getTexU(int), lakini njia hiyo haipo katika toleo la Sodium lililopakiwa. "
+				+ "Hivyo NoSuchMethodError hutokea wakati wa kuunda jiometri ya maji au chunk na uchoraji wa mchezo huanguka.</p>"
+				+ "<p>Angalia maelezo ya matoleo na matoleo ya Minecraft yanayoungwa mkono na BigWater na Sodium, kisha sakinisha matoleo yanayooana na kila moja na mchezo wako. "
+				+ "Kumbukumbu haionyeshi ni mod gani imepitwa na wakati. Ikiwa hakuna mchanganyiko unaotangazwa kuwa unaoana, jaribu kwa muda bila BigWater na uwatumie waandishi matoleo sahihi ya mod zote mbili pamoja na hitilafu ya getTexU(int).</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "API za uchoraji za BigWater na Sodium haziendani";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "Jukwaa halisaidii kiunganishi cha asili cha Java (FFM).</b>"

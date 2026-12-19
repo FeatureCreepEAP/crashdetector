@@ -14593,6 +14593,20 @@ public class Ingles implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>BigWater's rendering injection is incompatible with the installed Sodium API.</b>"
+				+ "<p>The trace shows a BigWater Mixin redirect calling ModelQuadView.getTexU(int), but that method is absent from the loaded Sodium version. "
+				+ "This causes a NoSuchMethodError while fluid or chunk geometry is being built, crashing rendering.</p>"
+				+ "<p>Check the release notes and supported Minecraft versions for both BigWater and Sodium, then install a pair that is compatible with each other and your game version. "
+				+ "The log does not establish which mod is outdated. If no compatible pair is documented, test temporarily without BigWater and report both exact mod versions and the getTexU(int) error to their authors.</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "BigWater/Sodium rendering API incompatibility";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "The platform does not support the Java native linker (FFM).</b>"

@@ -13623,6 +13623,20 @@ public class Ucraniano implements Idioma // ucraniano de Majnovschina. ¡NO SOMO
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Ін'єкція рендерингу BigWater несумісна з установленим API Sodium.</b>"
+				+ "<p>Трасування показує, що Mixin redirect від BigWater викликає ModelQuadView.getTexU(int), але цього методу немає у завантаженій версії Sodium. "
+				+ "Через це під час побудови геометрії рідини або чанка виникає NoSuchMethodError і рендеринг аварійно завершується.</p>"
+				+ "<p>Перевірте примітки до випусків і підтримувані версії Minecraft для BigWater та Sodium, а потім установіть сумісну пару для вашої гри. "
+				+ "Журнал не визначає, який мод застарів. Якщо сумісну пару не вказано, тимчасово перевірте гру без BigWater і повідомте авторам точні версії обох модів та помилку getTexU(int).</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "Несумісність API рендерингу BigWater і Sodium";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "Платформа не підтримує нативний лінкер Java (FFM).</b>"

@@ -14130,6 +14130,20 @@ public class Coreano implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>BigWater의 렌더링 주입 코드가 설치된 Sodium API와 호환되지 않습니다.</b>"
+				+ "<p>스택 추적에 따르면 BigWater의 Mixin redirect가 ModelQuadView.getTexU(int)를 호출하지만 현재 로드된 Sodium 버전에는 이 메서드가 없습니다. "
+				+ "그 결과 유체 또는 청크 렌더링 데이터를 만드는 중 NoSuchMethodError가 발생해 렌더링이 중단됩니다.</p>"
+				+ "<p>BigWater와 Sodium의 릴리스 정보 및 지원 Minecraft 버전을 확인하고 서로 호환되며 현재 게임 버전에 맞는 버전을 함께 설치하세요. "
+				+ "로그만으로 어느 모드가 오래된 것인지는 알 수 없습니다. 호환 조합을 찾지 못하면 BigWater를 잠시 제거해 확인한 뒤 두 모드의 정확한 버전과 getTexU(int) 오류를 개발자에게 전달하세요.</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "BigWater와 Sodium 렌더링 API 호환성 오류";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "플랫폼이 Java 네이티브 링커(FFM)를 지원하지 않습니다.</b>"

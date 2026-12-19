@@ -14524,6 +14524,20 @@ public class Esperanto implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>La bildiga injekto de BigWater ne kongruas kun la instalita Sodium-API.</b>"
+				+ "<p>La stakspuro montras, ke Mixin-redirect de BigWater vokas ModelQuadView.getTexU(int), sed tiu metodo mankas en la ŝargita Sodium-versio. "
+				+ "Tial NoSuchMethodError okazas dum kreado de fluida aŭ peceta geometrio kaj la bildigo paneas.</p>"
+				+ "<p>Kontrolu la eldonnotojn kaj Minecraft-subtenon de BigWater kaj Sodium, kaj instalu versiojn reciproke kongruajn kaj kongruajn kun via ludversio. "
+				+ "La protokolo ne montras, kiu mod estas malaktuala. Se vi ne trovas kongruan kombinaĵon, provu sen BigWater kaj raportu la precizajn versiojn kaj la getTexU(int)-eraron al la aŭtoroj.</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "Bildiga API-nekongruo inter BigWater kaj Sodium";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "La platformo ne subtenas la Java-nativan ligilon (FFM).</b>"

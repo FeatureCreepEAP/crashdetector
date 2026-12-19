@@ -14706,6 +14706,20 @@ public class Lao implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>ການແຊກການສະແດງຜົນຂອງ BigWater ບໍ່ເຂົ້າກັນກັບ Sodium API ທີ່ຕິດຕັ້ງ.</b>"
+				+ "<p>Stack trace ສະແດງວ່າ Mixin redirect ຂອງ BigWater ເອີ້ນ ModelQuadView.getTexU(int), ແຕ່ວິທີນີ້ບໍ່ມີໃນ Sodium ລຸ້ນທີ່ໂຫຼດ. "
+				+ "ຈຶ່ງເກີດ NoSuchMethodError ໃນຂະນະສ້າງຮູບຊົງຂອງນ້ຳ ຫຼື chunk ແລະການສະແດງຜົນເກມລົ້ມເຫຼວ.</p>"
+				+ "<p>ກວດເບິ່ງບັນທຶກລຸ້ນ ແລະລຸ້ນ Minecraft ທີ່ BigWater ແລະ Sodium ຮອງຮັບ ແລ້ວຕິດຕັ້ງຄູ່ລຸ້ນທີ່ເຂົ້າກັນ. "
+				+ "ບັນທຶກນີ້ບໍ່ລະບຸວ່າ mod ໃດເກົ່າ. ຖ້າບໍ່ພົບຄູ່ລຸ້ນທີ່ຮອງຮັບກັນ, ລອງເອົາ BigWater ອອກຊົ່ວຄາວ ແລະສົ່ງລຸ້ນທີ່ແນ່ນອນກັບຂໍ້ຜິດພາດ getTexU(int) ໃຫ້ຜູ້ພັດທະນາ.</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "BigWater ແລະ Sodium ບໍ່ເຂົ້າກັນຂອງ API ການສະແດງຜົນ";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "ແພລດຟອມບໍ່ສະໜັບສະໜູນ Java native linker (FFM).</b>"

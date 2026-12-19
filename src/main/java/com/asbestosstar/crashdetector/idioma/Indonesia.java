@@ -15112,6 +15112,20 @@ public class Indonesia implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Sisipan rendering BigWater tidak cocok dengan API Sodium yang dipasang.</b>"
+				+ "<p>Jejak menunjukkan redirect Mixin BigWater memanggil ModelQuadView.getTexU(int), tetapi metode itu tidak tersedia pada versi Sodium yang dimuat. "
+				+ "Akibatnya, NoSuchMethodError terjadi saat membuat geometri cairan atau chunk dan rendering game gagal.</p>"
+				+ "<p>Periksa catatan rilis dan versi Minecraft yang didukung oleh BigWater dan Sodium, lalu pasang pasangan versi yang kompatibel satu sama lain dan dengan versi game Anda. "
+				+ "Log tidak menunjukkan mod mana yang versinya usang. Jika tidak ada pasangan yang dinyatakan kompatibel, uji sementara tanpa BigWater lalu kirim versi pasti kedua mod dan error getTexU(int) kepada pengembangnya.</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "API rendering BigWater dan Sodium tidak kompatibel";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "Platform tidak mendukung linker asli Java (FFM).</b>"

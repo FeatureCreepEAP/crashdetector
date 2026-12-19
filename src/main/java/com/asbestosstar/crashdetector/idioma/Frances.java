@@ -15100,6 +15100,20 @@ public class Frances implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>L'injection de rendu de BigWater est incompatible avec l'API Sodium installée.</b>"
+				+ "<p>La trace montre qu'un redirect Mixin de BigWater appelle ModelQuadView.getTexU(int), mais cette méthode n'existe pas dans la version de Sodium chargée. "
+				+ "Une NoSuchMethodError survient donc pendant la création de la géométrie des fluides ou des chunks et le rendu plante.</p>"
+				+ "<p>Consultez les notes de version et les versions de Minecraft prises en charge par BigWater et Sodium, puis installez deux versions compatibles entre elles et avec votre jeu. "
+				+ "Le journal ne permet pas de savoir lequel des deux mods est obsolète. Si aucune combinaison compatible n'est indiquée, testez temporairement sans BigWater et transmettez aux auteurs les versions exactes ainsi que l'erreur getTexU(int).</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "Incompatibilité de l'API de rendu entre BigWater et Sodium";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "La plateforme ne prend pas en charge le lien natif Java (FFM).</b>"

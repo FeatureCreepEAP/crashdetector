@@ -14478,6 +14478,20 @@ public class Tailandes implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>โค้ดแทรกการเรนเดอร์ของ BigWater ไม่เข้ากันกับ Sodium API ที่ติดตั้งอยู่</b>"
+				+ "<p>สแตกเทรซแสดงว่า Mixin redirect ของ BigWater เรียก ModelQuadView.getTexU(int) แต่เมธอดนี้ไม่มีใน Sodium เวอร์ชันที่โหลดอยู่ "
+				+ "จึงเกิด NoSuchMethodError ระหว่างสร้างเรขาคณิตของของเหลวหรือชังก์และทำให้การเรนเดอร์เกมหยุดทำงาน</p>"
+				+ "<p>ตรวจสอบบันทึกการอัปเดตและเวอร์ชัน Minecraft ที่ BigWater กับ Sodium รองรับ แล้วติดตั้งเวอร์ชันทั้งคู่ที่เข้ากันได้และรองรับเกมของคุณ "
+				+ "บันทึกนี้ไม่ได้ระบุว่า mod ใดล้าสมัย หากไม่มีคู่เวอร์ชันที่ระบุว่าเข้ากันได้ ให้ทดลองปิด BigWater ชั่วคราวและแจ้งผู้พัฒนาด้วยเวอร์ชันที่แน่นอนของทั้งสอง mod และข้อผิดพลาด getTexU(int)</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "BigWater และ Sodium ใช้ Rendering API ที่ไม่เข้ากัน";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "แพลตฟอร์มไม่รองรับ Java native linker (FFM)</b>"

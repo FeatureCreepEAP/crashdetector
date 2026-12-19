@@ -14253,6 +14253,20 @@ public class Persa implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>تزریق رندر BigWater با API نصب‌شدهٔ Sodium سازگار نیست.</b>"
+				+ "<p>ردپای خطا نشان می‌دهد که Mixin redirect در BigWater متد ModelQuadView.getTexU(int) را فراخوانی می‌کند، اما این متد در نسخهٔ بارگذاری‌شدهٔ Sodium وجود ندارد. "
+				+ "در نتیجه هنگام ساخت هندسهٔ مایعات یا chunk خطای NoSuchMethodError رخ می‌دهد و رندر بازی از کار می‌افتد.</p>"
+				+ "<p>یادداشت‌های انتشار و نسخه‌های Minecraft پشتیبانی‌شدهٔ BigWater و Sodium را بررسی کنید و دو نسخهٔ سازگار با یکدیگر و بازی خود نصب کنید. "
+				+ "گزارش مشخص نمی‌کند کدام مود قدیمی است. اگر ترکیب سازگاری پیدا نکردید، موقتاً بدون BigWater آزمایش کنید و نسخه‌های دقیق هر دو مود و خطای getTexU(int) را به سازندگان گزارش دهید.</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "ناسازگاری API رندر BigWater و Sodium";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "پلتفرم از لینکر بومی Java (FFM) پشتیبانی نمی‌کند.</b>"

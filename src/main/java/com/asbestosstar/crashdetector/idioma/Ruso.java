@@ -14300,6 +14300,20 @@ public class Ruso implements Idioma {
 	}
 
 	@Override
+	public String mensajeConflictoIncompatibilidadBigWaterSodium() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Внедрение рендеринга BigWater несовместимо с установленным API Sodium.</b>"
+				+ "<p>Трассировка показывает, что Mixin redirect из BigWater вызывает ModelQuadView.getTexU(int), но в загруженной версии Sodium этого метода нет. "
+				+ "Из-за этого при построении геометрии жидкости или чанка возникает NoSuchMethodError и рендеринг аварийно завершается.</p>"
+				+ "<p>Проверьте примечания к версиям и поддерживаемые версии Minecraft для BigWater и Sodium, затем установите совместимую пару для вашей игры. "
+				+ "По журналу нельзя определить, какой мод устарел. Если совместимая пара не указана, временно проверьте игру без BigWater и сообщите авторам точные версии обоих модов и ошибку getTexU(int).</p>";
+	}
+
+	@Override
+	public String nombreConflictoIncompatibilidadBigWaterSodium() {
+		return "Несовместимость API рендеринга BigWater и Sodium";
+	}
+
+	@Override
 	public String mensajeErrorEnlazadorNoSoportado(String biblioteca) {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>" 
 				+ "Платформа не поддерживает нативный линковщик Java (FFM).</b>"
