@@ -2800,6 +2800,10 @@ public interface Idioma {
 
 	public String nombreErrorParseoDataPack();
 
+	public String mensajeErrorCargaDatapacks();
+
+	public String nombreErrorCargaDatapacks();
+
 	public String mensajeErrorCompilacionShader();
 
 	public String nombreErrorCompilacionShader();
@@ -4564,6 +4568,10 @@ public interface Idioma {
 
 	public String nombreErrorJvmDllC2Sodium();
 
+	public String mensajeErrorFatalJVM();
+
+	public String nombreErrorFatalJVM();
+
 	public String nombreConflictoOverridesOpcionesSodium();
 
 	public String mensajeConflictoOverridesOpcionesSodium(String opcion, String fuentes);
@@ -5767,6 +5775,40 @@ public interface Idioma {
 
 	public String nombreErrorDependenciaModuloModLoader();
 
+	public String mensajeErrorCargaModMeddle();
+
+	public String nombreErrorCargaModMeddle();
+
+	public String mensajeErrorCargaModSnapLoader();
+
+	public String nombreErrorCargaModSnapLoader();
+
+	public String mensajeErrorFatalLaunchWrapper(String detalle);
+
+	public String nombreErrorFatalLaunchWrapper();
+
+	public String mensajeErrorFatalModLauncher(String detalle);
+
+	public String nombreErrorFatalModLauncher();
+
+	public String mensajeErrorFatalMCForge(String detalle);
+
+	public String nombreErrorFatalMCForge();
+
+	public String mensajeErrorFatalNeoForge(String detalle);
+
+	public String nombreErrorFatalNeoForge();
+
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle);
+
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo);
+
+	public String mensajeErrorCongelamientoVisceral(String duracion);
+
+	public String nombreErrorCongelamientoVisceral();
+
 	public String mensajeAdvertenciaCanalInvalidoModLoader();
 
 	public String nombreAdvertenciaCanalInvalidoModLoader();
@@ -5818,4 +5860,11 @@ public interface Idioma {
 	public String mensajeErrorComandoCanary();
 
 	public String nombreErrorComandoCanary();
+
+	// Mod con requisito de Java no cumplido
+
+	public String nombreProblemaModFaltaCaracteristicaJava();
+
+	public String problemaModFaltaCaracteristicaJava(String mod, String idMod, String caracteristica,
+			String minimo, String maximo, String actual);
 }

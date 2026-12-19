@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.general;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.QuickFix;
@@ -33,8 +30,7 @@ public class ErrorDependenciaModuloFeatureCreep implements Verificaciones {
 
 	private boolean activado = false;
 	private String enlace = "";
-
-	private final Map<Consola, Boolean> tieneFeatureCreep = new IdentityHashMap<Consola, Boolean>();
+	private String detalleModulos = "";
 
 	private static final String INCOMPATIBLE_EVENT = "IncompatibleEventListenerMethodReference";
 
@@ -64,11 +60,8 @@ public class ErrorDependenciaModuloFeatureCreep implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneFeatureCreep(linea)) {
-			tieneFeatureCreep.put(consola, true);
-		}
-
-		if (lineaContieneErrorDependencia(linea) && tieneContextoFeatureCreep(consola)) {
+		if (lineaContieneErrorDependencia(linea) && lineaContieneFeatureCreep(linea)) {
+			detalleModulos = DetalleModuloFeatureCreep.extraerYFormatear(linea);
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -82,10 +75,6 @@ public class ErrorDependenciaModuloFeatureCreep implements Verificaciones {
 		return linea.toLowerCase().contains(FEATURECREEP_LOADER);
 	}
 
-	private boolean tieneContextoFeatureCreep(Consola consola) {
-		Boolean encontrado = tieneFeatureCreep.get(consola);
-		return encontrado != null && encontrado;
-	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
 		this.enlace = consola.agregarErrorALectador(numeroDeLinea, this);
@@ -109,7 +98,7 @@ public class ErrorDependenciaModuloFeatureCreep implements Verificaciones {
 
 	@Override
 	public String mensaje() {
-		return MonitorDePID.idioma.mensajeErrorDependenciaModuloFeatureCreep() + this.enlace;
+		return MonitorDePID.idioma.mensajeErrorDependenciaModuloFeatureCreep() + detalleModulos + this.enlace;
 	}
 
 	@Override
@@ -134,6 +123,7 @@ public class ErrorDependenciaModuloFeatureCreep implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorDependenciaModuloFeatureCreep.md")
+				.doc("en", "minecraft/FeatureCreepModuleDependencyError.md").build();
 	}
 }

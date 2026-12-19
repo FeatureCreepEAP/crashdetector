@@ -125,7 +125,7 @@ public class ErrorGroovyModloaderModuloFaltante implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		// TODO Auto-generated method stub
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorGroovyModloaderModuloFaltante.md")
+				.doc("en", "minecraft/GroovyModLoaderMissingModuleError.md").build();
 	}
 }

@@ -159,8 +159,8 @@ public class ErrorRutaModLauncher implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		// TODO Auto-generated method stub
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorRutaModLauncher.md")
+				.doc("en", "minecraft/ModLauncherPathError.md").build();
 	}
 
 	@Override

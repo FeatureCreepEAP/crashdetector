@@ -1886,6 +1886,130 @@ public class Malayo extends Indonesia {
 	}
 
 	@Override
+	public String mensajeErrorCargaModMeddle() {
+		return "<b style='color:#FF4444;'>Meddle tidak dapat memuat mod.</b>"
+				+ "<p>Kelas tweak atau transformer gagal dimuat atau dimulakan, atau kebergantungan yang diperlukan tiada.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModMeddle() {
+		return "Meddle: ralat pemuatan mod";
+	}
+
+	@Override
+	public String mensajeErrorCargaModSnapLoader() {
+		return "<b style='color:#FF4444;'>SnapLoader tidak dapat memuat mod.</b>"
+				+ "<p>Kelas tweak gagal dimuat atau dimulakan, atau kebergantungan yang diperlukan tiada.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModSnapLoader() {
+		return "SnapLoader: ralat pemuatan mod";
+	}
+
+	@Override
+	public String mensajeErrorFatalLaunchWrapper(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>LaunchWrapper gagal memulakan permainan.</b>"
+				+ "<p>Pengecualian tidak dikendalikan sampai ke laluan pelancaran LaunchWrapper, maka pemulaan permainan tidak selesai dan menu atau pelayan tidak bermula. Semak punca terdalam dan mulakan dengan mod atau kebergantungan yang dinamakan; pelancar mungkin hanya melaporkan kegagalan.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Pengecualian: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalLaunchWrapper() {
+		return "LaunchWrapper: ralat maut semasa permulaan";
+	}
+
+	@Override
+	public String mensajeErrorFatalModLauncher(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Permulaan dihentikan oleh pengecualian maut yang sampai ke ModLauncher.</b>"
+				+ "<p>Pengecualian tidak dikendalikan dalam laluan utama menghentikan pemulaan sebelum klien atau pelayan berjalan. Semak punca terdalam dan panggilan mod atau Forge yang pertama; ModLauncher mungkin sekadar menyampaikan pengecualian itu.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Pengecualian: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalModLauncher() {
+		return "ModLauncher: ralat maut semasa permulaan";
+	}
+
+	@Override
+	public String mensajeErrorFatalNeoForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForge menghentikan permulaan selepas kegagalan maut semasa mengesan mod, memeriksa kebergantungan atau memulakan mod.</b>"
+				+ "<p>Pemuatan tidak selesai, jadi klien atau pelayan tidak dapat bermula. Semak mod, kebergantungan atau metadata yang dinamakan; laporan ini tidak secara automatik bermakna NeoForge puncanya.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Butiran log: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
+		String penerangan;
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			penerangan = "Fabric menemui kegagalan maut semasa memulakan mod lalu menghentikan permulaan. Semak punca pertama; jika laporan menamakan penyedia, periksa mod tersebut dahulu.";
+			break;
+		case OVERRIDES_DEPENDENCIAS:
+			penerangan = "Fabric tidak dapat membaca konfigurasi penggantian kebergantungan lalu menghentikan pemuatan mod. Betulkan atau buang entri tidak sah dalam fabric_loader_dependencies.json.";
+			break;
+		case INICIO_MINECRAFT:
+			penerangan = "Fabric tidak dapat memanggil titik mula Minecraft. Rantaian pengecualian menunjukkan sama ada puncanya pemuat, mod atau persekitaran; mesej ini sahaja tidak menentukan pihak yang bersalah.";
+			break;
+		case CRASH_MINECRAFT:
+			penerangan = "Pengendali ranap Fabric melaporkan Minecraft gagal semasa permainan berjalan. Semak punca terdalam dan bingkai tindanan awal permainan atau mod; ini bukan ralat konfigurasi pemuat.";
+			break;
+		default:
+			throw new IllegalArgumentException("Jenis ralat maut Fabric tidak diketahui");
+		}
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + penerangan + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Baris log berkaitan: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			return "Fabric: kegagalan maut semasa memulakan mod";
+		case OVERRIDES_DEPENDENCIAS:
+			return "Fabric: ralat membaca penggantian kebergantungan";
+		case INICIO_MINECRAFT:
+			return "Fabric: Minecraft gagal dimulakan";
+		case CRASH_MINECRAFT:
+			return "Fabric: Minecraft ranap semasa permainan";
+		default:
+			throw new IllegalArgumentException("Jenis ralat maut Fabric tidak diketahui");
+		}
+	}
+
+	@Override
+	public String nombreErrorFatalNeoForge() {
+		return "NeoForge: ralat maut semasa memuatkan mod";
+	}
+
+	@Override
+	public String mensajeErrorFatalMCForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Forge menghentikan permulaan selepas kegagalan maut pada peringkat pemuatan mod.</b>"
+				+ "<p>Kegagalan mungkin berlaku semasa pengesanan mod, pemeriksaan kebergantungan, penciptaan bekas mod atau acara kitar hayat. Periksa mod dan kebergantungan yang dinamakan sebelum menyimpulkan Forge puncanya.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Butiran log: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalMCForge() {
+		return "Forge: ralat maut semasa memuatkan mod";
+	}
+
+	@Override
+	public String mensajeErrorCongelamientoVisceral(String duracion) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Pemantau kebekuan Visceral merekodkan bahawa Minecraft tidak memaparkan bingkai selama "
+				+ (duracion == null || duracion.isEmpty() ? "tempoh yang lama" : duracion)
+				+ ". Klien tidak dapat mengemas kini skrin, maka permainan mungkin tidak bertindak balas; jika keadaan tersekat tidak pulih, permainan boleh terus beku, perlu ditutup paksa atau mengalami ranap.</b>"
+				+ "<p>Periksa snapshot thread dalam log asal untuk mencari panggilan yang tersekat atau penantian kunci. Laporan ini sahaja tidak membuktikan Visceral atau mod lain sebagai puncanya.</p>";
+	}
+
+	@Override
+	public String nombreErrorCongelamientoVisceral() {
+		return "Visceral: permainan beku berpanjangan (ralat)";
+	}
+
+	@Override
 	public String mensajeAdvertenciaCanalInvalidoModLoader() {
 		return "<b style='color:#FFAA00;'>Nama saluran tidak sah dalam ModLoader.</b><p>Sebuah mod mendaftar saluran pakej dengan nama yang terlalu panjang (≥ 16 aksara). Komunikasi pakej mod ini mungkin tidak berfungsi dengan betul.</p><p><b>Solución:</b> Kemas kini mod untuk menggunakan nama saluran yang lebih pendek.</p>";
 	}

@@ -1,7 +1,7 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
+import java.util.List;
+import java.util.Locale;
 
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
@@ -34,20 +34,17 @@ public class ErrorCargaPluginHMod implements Verificaciones {
 
 	private boolean activado = false;
 	private String enlace = "";
-
-	private final Map<Consola, Boolean> tieneHMod = new IdentityHashMap<Consola, Boolean>();
+	private String elementoAfectado = "";
 
 	private static final String EXCEPTION_LOADING_PLUGIN = "Exception while loading plugin";
 
 	private static final String FAILED_PLUGIN_FILE = "Failed to find plugin file";
 
-	private static final String HMOD_CONTEXT = "hmod";
-
-	private static final String PLUGINLOADER = "pluginloader";
+	private static final String HMOD_CONTEXT = "[hmod]";
 
 	@Override
 	public String[] patronesRapidos() {
-		return new String[] { EXCEPTION_LOADING_PLUGIN, FAILED_PLUGIN_FILE, HMOD_CONTEXT, PLUGINLOADER };
+		return new String[] { EXCEPTION_LOADING_PLUGIN, FAILED_PLUGIN_FILE, HMOD_CONTEXT };
 	}
 
 	@Override
@@ -65,13 +62,29 @@ public class ErrorCargaPluginHMod implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneHMod(linea)) {
-			tieneHMod.put(consola, true);
-		}
-
-		if (lineaContieneErrorPlugin(linea) && tieneContextoHMod(consola)) {
+		if (lineaContieneErrorPlugin(linea) && lineaContieneHMod(linea)) {
+			elementoAfectado = extraerElementoAfectado(linea);
 			activar(consola, numeroDeLinea);
 		}
+	}
+
+	private String extraerElementoAfectado(String linea) {
+		List<String> archivos = DetalleElementoLoader.extraerNombresJar(linea);
+		if (!archivos.isEmpty()) {
+			return archivos.get(0);
+		}
+
+		int inicio = linea.indexOf(EXCEPTION_LOADING_PLUGIN);
+		if (inicio < 0) {
+			return "";
+		}
+		String resto = linea.substring(inicio + EXCEPTION_LOADING_PLUGIN.length());
+		int separadorExcepcion = resto.lastIndexOf(':');
+		String elemento = separadorExcepcion >= 0
+				? DetalleElementoLoader.extraerPrimerToken(resto.substring(separadorExcepcion + 1))
+				: DetalleElementoLoader.extraerPrimerToken(resto);
+		String minuscula = elemento.toLowerCase(Locale.ROOT);
+		return minuscula.endsWith("exception") || minuscula.endsWith("error") ? "" : elemento;
 	}
 
 	private boolean lineaContieneErrorPlugin(String linea) {
@@ -79,13 +92,7 @@ public class ErrorCargaPluginHMod implements Verificaciones {
 	}
 
 	private boolean lineaContieneHMod(String linea) {
-		String lower = linea.toLowerCase();
-		return lower.contains(HMOD_CONTEXT) || lower.contains(PLUGINLOADER);
-	}
-
-	private boolean tieneContextoHMod(Consola consola) {
-		Boolean encontrado = tieneHMod.get(consola);
-		return encontrado != null && encontrado;
+		return linea.toLowerCase().contains(HMOD_CONTEXT);
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -110,7 +117,8 @@ public class ErrorCargaPluginHMod implements Verificaciones {
 
 	@Override
 	public String mensaje() {
-		return MonitorDePID.idioma.mensajeErrorCargaPluginHMod() + this.enlace;
+		return MonitorDePID.idioma.mensajeErrorCargaPluginHMod()
+				+ DetalleElementoLoader.formatear(elementoAfectado) + this.enlace;
 	}
 
 	@Override
@@ -140,6 +148,7 @@ public class ErrorCargaPluginHMod implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorCargaPluginHMod.md")
+				.doc("en", "minecraft/HModPluginLoadError.md").build();
 	}
 }

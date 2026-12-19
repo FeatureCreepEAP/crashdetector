@@ -53,7 +53,7 @@ class PruebaErrorCargaFuncionDatapack {
 
 		assertEquals("error_carga_funcion_datapack", verificacion.id());
 		assertEquals("minecraft/ErrorCargaFuncionDatapack.md", verificacion.docs().DOCS.get("es"));
-		assertEquals("minecraft/ErrorCargaFuncionDatapack.md", verificacion.docs().DOCS.get("en"));
+		assertEquals("minecraft/DatapackFunctionLoadingError.md", verificacion.docs().DOCS.get("en"));
 		assertTrue(verificacion.nueva() instanceof ErrorCargaFuncionDatapack);
 		assertEquals(Criticalidad.ADVERTENCIA, verificacion.nivel_de_criticalidad());
 		assertTrue(verificacion.prioridad() < 850.0f,

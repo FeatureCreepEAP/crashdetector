@@ -7389,11 +7389,6 @@ public class Suajili implements Idioma {
 	}
 
 	@Override
-	public String nombreErrorParseoDataPack() {
-		return "Hitilafu Wakati wa Kupakia Datapack/Resourcepack";
-	}
-
-	@Override
 	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
 		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
 				: " <code>" + nombreFuncion + "</code>";
@@ -7404,6 +7399,22 @@ public class Suajili implements Idioma {
 	@Override
 	public String nombreErrorCargaFuncionDatapack() {
 		return "Hitilafu ya kupakia kazi ya datapack";
+	}
+
+	@Override
+	public String nombreErrorParseoDataPack() {
+		return "Hitilafu Wakati wa Kupakia Datapack/Resourcepack";
+	}
+
+	@Override
+	public String mensajeErrorCargaDatapacks() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>Minecraft haikuweza kupakia datapack; uanzishaji wa seva hauwezi kuendelea.</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaDatapacks() {
+		return "Imeshindwa kupakia datapack";
 	}
 
 	@Override
@@ -12100,6 +12111,17 @@ public class Suajili implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorFatalJVM() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>JVM ilisimama kwa sababu ya hitilafu mbaya; kagua ripoti ya kuanguka ya native.</b>";
+	}
+
+	@Override
+	public String nombreErrorFatalJVM() {
+		return "Hitilafu mbaya ya JVM";
+	}
+
+	@Override
 	public String mensajeErrorJvmDllC2Sodium() {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Java ilifungwa kwa sababu ya hitilafu ya asili katika jvm.dll wakati ikikompili kodi ya Sodium au mod inayofanana.</b>"
@@ -14933,6 +14955,130 @@ public class Suajili implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaModMeddle() {
+		return "<b style='color:#FF4444;'>Meddle imeshindwa kupakia mod.</b>"
+				+ "<p>Darasa la tweak au transformer halikuweza kupakiwa au kuanzishwa, au utegemezi unaohitajika haupo.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModMeddle() {
+		return "Meddle: hitilafu ya kupakia mod";
+	}
+
+	@Override
+	public String mensajeErrorCargaModSnapLoader() {
+		return "<b style='color:#FF4444;'>SnapLoader imeshindwa kupakia mod.</b>"
+				+ "<p>Darasa la tweak halikuweza kupakiwa au kuanzishwa, au utegemezi unaohitajika haupo.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModSnapLoader() {
+		return "SnapLoader: hitilafu ya kupakia mod";
+	}
+
+	@Override
+	public String mensajeErrorFatalLaunchWrapper(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>LaunchWrapper imeshindwa kuanzisha mchezo.</b>"
+				+ "<p>Ubaguzi ambao haukushughulikiwa ulifikia njia ya uzinduzi ya LaunchWrapper, hivyo uanzishaji wa mchezo haukukamilika na menyu au seva haikuanza. Kagua chanzo cha ndani kabisa na mod au utegemezi uliotajwa; kizindua huenda kiliripoti tu hitilafu hiyo.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Ubaguzi: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalLaunchWrapper() {
+		return "LaunchWrapper: hitilafu mbaya ya kuanzisha";
+	}
+
+	@Override
+	public String mensajeErrorFatalModLauncher(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Uanzishaji umesitishwa na ubaguzi mbaya uliofikia ModLauncher.</b>"
+				+ "<p>Ubaguzi ambao haukushughulikiwa katika njia kuu ulisitisha uanzishaji kabla ya mteja au seva kuanza. Kagua chanzo cha ndani kabisa na miito ya kwanza ya mod au Forge; ModLauncher huenda ilipitisha ubaguzi tu.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Ubaguzi: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalModLauncher() {
+		return "ModLauncher: hitilafu mbaya ya kuanzisha";
+	}
+
+	@Override
+	public String mensajeErrorFatalNeoForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForge ilisimamisha uanzishaji baada ya kushindwa vibaya kugundua mod, kukagua utegemezi au kuanzisha mod.</b>"
+				+ "<p>Upakiaji haukukamilika, hivyo mteja au seva haiwezi kuanza. Kagua mod, utegemezi au metadata iliyotajwa kwenye ripoti; ripoti hii haithibitishi kuwa NeoForge ndiyo chanzo.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Maelezo ya kumbukumbu: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
+		String maelezo;
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			maelezo = "Fabric imepata hitilafu kubwa wakati wa kuanzisha mod na imesimamisha uanzishaji. Kagua chanzo cha kwanza; ikiwa ripoti inataja mod iliyotoa hitilafu, anza nayo.";
+			break;
+		case OVERRIDES_DEPENDENCIAS:
+			maelezo = "Fabric haikuweza kuchanganua mipangilio ya ubadilishaji wa utegemezi na imesimamisha upakiaji wa mod. Rekebisha au ondoa vipengee visivyo sahihi kwenye fabric_loader_dependencies.json.";
+			break;
+		case INICIO_MINECRAFT:
+			maelezo = "Fabric haikuweza kuita sehemu ya kuanzisha Minecraft. Mfuatano wa hitilafu unaweza kuonyesha chanzo kuwa loader, mod au mazingira; ujumbe huu pekee hautaji mhusika.";
+			break;
+		case CRASH_MINECRAFT:
+			maelezo = "Kidhibiti cha hitilafu cha Fabric kinaripoti kuwa Minecraft imeshindwa wakati wa kucheza. Kagua chanzo cha ndani kabisa na fremu za kwanza za mchezo au mod; si lazima iwe hitilafu ya usanidi wa loader.";
+			break;
+		default:
+			throw new IllegalArgumentException("Aina ya hitilafu kubwa ya Fabric haijulikani");
+		}
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + maelezo + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Maandishi husika ya kumbukumbu: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			return "Fabric: hitilafu kubwa ya kuanzisha mod";
+		case OVERRIDES_DEPENDENCIAS:
+			return "Fabric: hitilafu ya kuchanganua ubadilishaji wa utegemezi";
+		case INICIO_MINECRAFT:
+			return "Fabric: Minecraft imeshindwa kuanza";
+		case CRASH_MINECRAFT:
+			return "Fabric: Minecraft imeanguka wakati wa kucheza";
+		default:
+			throw new IllegalArgumentException("Aina ya hitilafu kubwa ya Fabric haijulikani");
+		}
+	}
+
+	@Override
+	public String nombreErrorFatalNeoForge() {
+		return "NeoForge: hitilafu kubwa ya kupakia mod";
+	}
+
+	@Override
+	public String mensajeErrorFatalMCForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Forge ilisimamisha uanzishaji baada ya kushindwa vibaya katika hatua ya upakiaji wa mod.</b>"
+				+ "<p>Kushindwa kunaweza kutokea wakati wa kugundua mod, kukagua utegemezi, kuunda kontena la mod au kushughulikia tukio la mzunguko wa maisha. Kagua kwanza mod na utegemezi uliotajwa badala ya kulaumu Forge moja kwa moja.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Maelezo ya kumbukumbu: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalMCForge() {
+		return "Forge: hitilafu kubwa ya kupakia mod";
+	}
+
+	@Override
+	public String mensajeErrorCongelamientoVisceral(String duracion) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Kichunguzi cha kuganda cha Visceral kimerekodi kuwa Minecraft haikuonyesha fremu kwa "
+				+ (duracion == null || duracion.isEmpty() ? "muda mrefu" : duracion)
+				+ ". Mteja hakuweza kusasisha skrini, hivyo mchezo unaweza kuacha kujibu; ukikwama bila kupona, mchezo unaweza kubaki umeganda, kuhitaji kufungwa kwa lazima au kuharibika.</b>"
+				+ "<p>Kagua picha za nyuzi kwenye kumbukumbu asili ili kutafuta miito iliyokwama au kusubiri kufuli. Ripoti hii pekee haithibitishi kuwa Visceral au mod nyingine ndiyo chanzo.</p>";
+	}
+
+	@Override
+	public String nombreErrorCongelamientoVisceral() {
+		return "Visceral: mchezo kuganda kwa muda mrefu (hitilafu)";
+	}
+
+	@Override
 	public String mensajeAdvertenciaCanalInvalidoModLoader() {
 		return "<b style='color:#FFAA00;'>Jina la chaneli lisilo halali kwenye ModLoader.</b><p>Mod moja imesajili chaneli ya paketi yenye jina refu sana (≥ 16 herufi). Mawasiliano ya paketi ya mod hii yanaweza kushindwa kufanya kazi vizuri.</p><p><b>Suluhisho:</b> Sasisha mod ili kutumia jina fupi la chaneli.</p>";
 	}
@@ -15050,5 +15196,20 @@ public class Suajili implements Idioma {
 	@Override
 	public String nombreErrorComandoCanary() {
 		return "Canary/Neptune: kosa la amri";
+	}
+
+	@Override
+	public String nombreProblemaModFaltaCaracteristicaJava() {
+		return "Mod inayohitaji toleo la Java ambalo halipo";
+	}
+
+	@Override
+	public String problemaModFaltaCaracteristicaJava(String mod, String idMod, String caracteristica,
+			String minimo, String maximo, String actual) {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
+				+ "Mod '" + mod + "' (" + idMod + ") inahitaji kipengele '" + caracteristica + "': inahitajika "
+				+ minimo + " au zaidi na chini ya " + maximo + ", lakini toleo linalopatikana ni " + actual + ".</b>"
+				+ "<br><br>"
+				+ "<b>Suluhisho:</b> sakinisha toleo la Java linalokidhi hitaji au sasisha/ondoa mod.";
 	}
 }

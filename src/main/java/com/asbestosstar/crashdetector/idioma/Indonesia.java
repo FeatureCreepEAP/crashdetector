@@ -7072,11 +7072,6 @@ public class Indonesia implements Idioma {
 	}
 
 	@Override
-	public String nombreErrorParseoDataPack() {
-		return "Kesalahan memuat datapack/resourcepack";
-	}
-
-	@Override
 	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
 		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
 				: " <code>" + nombreFuncion + "</code>";
@@ -7087,6 +7082,22 @@ public class Indonesia implements Idioma {
 	@Override
 	public String nombreErrorCargaFuncionDatapack() {
 		return "Kesalahan memuat fungsi datapack";
+	}
+
+	@Override
+	public String nombreErrorParseoDataPack() {
+		return "Kesalahan memuat datapack/resourcepack";
+	}
+
+	@Override
+	public String mensajeErrorCargaDatapacks() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>Minecraft tidak dapat memuat datapack; server tidak dapat melanjutkan startup.</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaDatapacks() {
+		return "Gagal memuat datapack";
 	}
 
 	@Override
@@ -12241,6 +12252,17 @@ public class Indonesia implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorFatalJVM() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>JVM berhenti karena kesalahan fatal; periksa laporan crash native.</b>";
+	}
+
+	@Override
+	public String nombreErrorFatalJVM() {
+		return "Kesalahan fatal JVM";
+	}
+
+	@Override
 	public String mensajeErrorJvmDllC2Sodium() {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Java ditutup karena kesalahan native di jvm.dll saat mengompilasi kode Sodium atau mod serupa.</b>"
@@ -15303,6 +15325,130 @@ public class Indonesia implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaModMeddle() {
+		return "<b style='color:#FF4444;'>Meddle tidak dapat memuat mod.</b>"
+				+ "<p>Kelas tweak atau transformer gagal dimuat atau diinisialisasi, atau dependensi yang diperlukan tidak tersedia.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModMeddle() {
+		return "Meddle: kesalahan pemuatan mod";
+	}
+
+	@Override
+	public String mensajeErrorCargaModSnapLoader() {
+		return "<b style='color:#FF4444;'>SnapLoader tidak dapat memuat mod.</b>"
+				+ "<p>Kelas tweak gagal dimuat atau diinisialisasi, atau dependensi yang diperlukan tidak tersedia.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModSnapLoader() {
+		return "SnapLoader: kesalahan pemuatan mod";
+	}
+
+	@Override
+	public String mensajeErrorFatalLaunchWrapper(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>LaunchWrapper gagal memulai permainan.</b>"
+				+ "<p>Pengecualian yang tidak tertangani mencapai jalur peluncuran LaunchWrapper, sehingga inisialisasi game tidak selesai dan menu atau server tidak dimulai. Periksa penyebab terdalam dan mulai dari mod atau dependensi yang disebutkan; launcher mungkin hanya melaporkan kegagalan tersebut.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Pengecualian: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalLaunchWrapper() {
+		return "LaunchWrapper: kesalahan fatal saat memulai";
+	}
+
+	@Override
+	public String mensajeErrorFatalModLauncher(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Peluncuran dihentikan oleh pengecualian fatal yang mencapai ModLauncher.</b>"
+				+ "<p>Pengecualian yang tidak tertangani pada jalur utama menghentikan inisialisasi sebelum klien atau server berjalan. Periksa penyebab terdalam dan frame mod atau Forge pertama; ModLauncher mungkin hanya meneruskan pengecualian itu.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Pengecualian: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalModLauncher() {
+		return "ModLauncher: kesalahan fatal saat memulai";
+	}
+
+	@Override
+	public String mensajeErrorFatalNeoForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForge menghentikan proses mulai setelah kegagalan fatal saat menemukan, memeriksa dependensi, atau menginisialisasi mod.</b>"
+				+ "<p>Pemuatan belum selesai sehingga klien atau server tidak dapat dimulai. Periksa mod, dependensi, atau metadata yang disebutkan dalam laporan; laporan ini tidak otomatis berarti NeoForge penyebabnya.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Detail log: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
+		String penjelasan;
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			penjelasan = "Fabric menemukan kegagalan fatal saat menginisialisasi mod dan menghentikan proses mulai. Periksa penyebab pertama; jika laporan menyebut penyedia, mulai dari mod tersebut.";
+			break;
+		case OVERRIDES_DEPENDENCIAS:
+			penjelasan = "Fabric tidak dapat membaca konfigurasi penggantian dependensi sehingga pemuatan mod dihentikan. Perbaiki atau hapus entri yang salah di fabric_loader_dependencies.json.";
+			break;
+		case INICIO_MINECRAFT:
+			penjelasan = "Fabric tidak dapat memanggil titik masuk awal Minecraft. Rantai pengecualian menunjukkan apakah penyebabnya loader, mod, atau lingkungan; pesan ini saja tidak menentukan pihak yang salah.";
+			break;
+		case CRASH_MINECRAFT:
+			penjelasan = "Penangan crash Fabric melaporkan Minecraft gagal saat berjalan. Periksa penyebab terdalam dan frame game atau mod pertama; ini bukan kesalahan konfigurasi loader.";
+			break;
+		default:
+			throw new IllegalArgumentException("Jenis kesalahan fatal Fabric tidak dikenal");
+		}
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + penjelasan + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Baris log terkait: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			return "Fabric: kegagalan fatal inisialisasi mod";
+		case OVERRIDES_DEPENDENCIAS:
+			return "Fabric: kesalahan penguraian penggantian dependensi";
+		case INICIO_MINECRAFT:
+			return "Fabric: Minecraft gagal dimulai";
+		case CRASH_MINECRAFT:
+			return "Fabric: Minecraft mengalami crash saat berjalan";
+		default:
+			throw new IllegalArgumentException("Jenis kesalahan fatal Fabric tidak dikenal");
+		}
+	}
+
+	@Override
+	public String nombreErrorFatalNeoForge() {
+		return "NeoForge: kesalahan fatal saat memuat mod";
+	}
+
+	@Override
+	public String mensajeErrorFatalMCForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Forge menghentikan proses mulai setelah kegagalan fatal pada tahap pemuatan mod.</b>"
+				+ "<p>Kegagalan dapat terjadi saat menemukan mod, memeriksa dependensi, membuat kontainer mod, atau menjalankan tahap siklus hidup. Periksa mod dan dependensi yang disebutkan sebelum menyimpulkan Forge adalah penyebabnya.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Detail log: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalMCForge() {
+		return "Forge: kesalahan fatal saat memuat mod";
+	}
+
+	@Override
+	public String mensajeErrorCongelamientoVisceral(String duracion) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Pengawas kebekuan Visceral mencatat bahwa Minecraft tidak merender frame selama "
+				+ (duracion == null || duracion.isEmpty() ? "waktu yang lama" : duracion)
+				+ ". Klien tidak dapat menyelesaikan pembaruan layar sehingga game mungkin tidak merespons; jika macet tidak pulih, game dapat tetap membeku, perlu ditutup paksa, atau mengalami crash.</b>"
+				+ "<p>Periksa snapshot thread di log asli untuk mencari pemanggilan yang terblokir atau penantian kunci. Laporan ini saja tidak membuktikan bahwa Visceral atau mod lain adalah penyebabnya.</p>";
+	}
+
+	@Override
+	public String nombreErrorCongelamientoVisceral() {
+		return "Visceral: game membeku berkepanjangan (kesalahan)";
+	}
+
+	@Override
 	public String mensajeAdvertenciaCanalInvalidoModLoader() {
 		return "<b style='color:#FFAA00;'>Nama saluran tidak valid di ModLoader.</b><p>Sebuah mod mendaftarkan saluran paket dengan nama yang terlalu panjang (≥ 16 karakter). Komunikasi paket mod ini mungkin tidak berfungsi dengan benar.</p><p><b>Solusi:</b> Perbarui mod untuk menggunakan nama saluran yang lebih pendek.</p>";
 	}
@@ -15420,5 +15566,20 @@ public class Indonesia implements Idioma {
 	@Override
 	public String nombreErrorComandoCanary() {
 		return "Canary/Neptune: kesalahan perintah";
+	}
+
+	@Override
+	public String nombreProblemaModFaltaCaracteristicaJava() {
+		return "Mod dengan kebutuhan Java yang tidak terpenuhi";
+	}
+
+	@Override
+	public String problemaModFaltaCaracteristicaJava(String mod, String idMod, String caracteristica,
+			String minimo, String maximo, String actual) {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
+				+ "Mod '" + mod + "' (" + idMod + ") memerlukan fitur '" + caracteristica + "': dibutuhkan "
+				+ minimo + " atau lebih dan di bawah " + maximo + ", tetapi versi yang tersedia adalah " + actual + ".</b>"
+				+ "<br><br>"
+				+ "<b>Solusi:</b> pasang versi Java yang memenuhi syarat atau perbarui/hapus mod.";
 	}
 }

@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -34,17 +31,17 @@ public class ErrorJSONLauncherM3L implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	private final Map<Consola, Boolean> tieneM3L = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String UNABLE_READ_M3L = "Unable to read M3L installs";
 
 	private static final String INSTALLATION_FAILED = "Installation failed";
 
-	private static final String M3L_CONTEXT = "m3l";
+	private static final String JAVA_IO_EXCEPTION = "java.io.IOException";
+
+	private static final String LAUNCHER_PROFILES_JSON = "launcher_profiles.json";
 
 	@Override
 	public String[] patronesRapidos() {
-		return new String[] { UNABLE_READ_M3L, INSTALLATION_FAILED, M3L_CONTEXT };
+		return new String[] { UNABLE_READ_M3L, INSTALLATION_FAILED, JAVA_IO_EXCEPTION, LAUNCHER_PROFILES_JSON };
 	}
 
 	@Override
@@ -62,26 +59,14 @@ public class ErrorJSONLauncherM3L implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneM3L(linea)) {
-			tieneM3L.put(consola, true);
-		}
-
-		if (lineaContieneErrorJSON(linea) && tieneContextoM3L(consola)) {
+		if (lineaContieneErrorJSON(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
 
 	private boolean lineaContieneErrorJSON(String linea) {
-		return linea.contains(UNABLE_READ_M3L) || linea.contains(INSTALLATION_FAILED);
-	}
-
-	private boolean lineaContieneM3L(String linea) {
-		return linea.toLowerCase().contains(M3L_CONTEXT);
-	}
-
-	private boolean tieneContextoM3L(Consola consola) {
-		Boolean encontrado = tieneM3L.get(consola);
-		return encontrado != null && encontrado;
+		return linea.contains(UNABLE_READ_M3L) || (linea.contains(INSTALLATION_FAILED)
+				&& linea.contains(JAVA_IO_EXCEPTION) && linea.contains(LAUNCHER_PROFILES_JSON));
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -136,6 +121,7 @@ public class ErrorJSONLauncherM3L implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorJSONLauncherM3L.md")
+				.doc("en", "minecraft/M3LLauncherJsonError.md").build();
 	}
 }

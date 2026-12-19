@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -34,15 +31,11 @@ public class ErrorDependenciaModuloModLoader implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	private final Map<Consola, Boolean> tieneModLoader = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String MISSING_DEPENDENCY = "is missing dependency";
-
-	private static final String MODLOADER_CONTEXT = "modloader";
 
 	@Override
 	public String[] patronesRapidos() {
-		return new String[] { MISSING_DEPENDENCY, MODLOADER_CONTEXT };
+		return new String[] { MISSING_DEPENDENCY, "mod_" };
 	}
 
 	@Override
@@ -60,27 +53,20 @@ public class ErrorDependenciaModuloModLoader implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneModLoader(linea)) {
-			tieneModLoader.put(consola, true);
-		}
-
-		if (lineaContieneErrorDependencia(linea) && tieneContextoModLoader(consola)) {
+		if (lineaContieneErrorDependencia(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
 
 	private boolean lineaContieneErrorDependencia(String linea) {
-		return linea.contains(MISSING_DEPENDENCY);
-	}
-
-	private boolean lineaContieneModLoader(String linea) {
 		String lower = linea.toLowerCase();
-		return lower.contains(MODLOADER_CONTEXT);
-	}
-
-	private boolean tieneContextoModLoader(Consola consola) {
-		Boolean encontrado = tieneModLoader.get(consola);
-		return encontrado != null && encontrado;
+		int dependencia = lower.indexOf(MISSING_DEPENDENCY);
+		if (dependencia < 0) {
+			return false;
+		}
+		int modRequirente = lower.lastIndexOf("mod_", dependencia);
+		int dependenciaRequerida = lower.indexOf("mod_", dependencia + MISSING_DEPENDENCY.length());
+		return modRequirente >= 0 && dependenciaRequerida >= 0;
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -135,6 +121,7 @@ public class ErrorDependenciaModuloModLoader implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorDependenciaModuloModLoader.md")
+				.doc("en", "minecraft/ModLoaderMissingModuleDependency.md").build();
 	}
 }

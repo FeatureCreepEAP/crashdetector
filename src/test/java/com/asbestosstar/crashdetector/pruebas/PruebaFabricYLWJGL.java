@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
 import com.asbestosstar.crashdetector.analizador.general.ErrorDeMonitorLWJGL;
@@ -73,12 +74,27 @@ class PruebaFabricYLWJGL {
 	}
 
 	@Test
+	void entrypointFabricDejaElDiagnosticoDeEjecucionAlCheckEspecializado() throws Exception {
+		String[] lineas = {
+				"net.fabricmc.loader.api.EntrypointException: Exception while loading entries for entrypoint 'main' provided by 'modmenu'",
+				"Could not execute entrypoint stage 'client' due to errors, provided by 'modmenu' at 'example.Menu'!"
+		};
+		ErrorEntrypointFabric verificacion = new ErrorEntrypointFabric();
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		verificacion.verificarPorLinea(consola, lineas[0], 1);
+
+		assertFalse(verificacion.activado());
+	}
+
+	@Test
 	void entrypointFabricIdentidad() {
 		ErrorEntrypointFabric v = new ErrorEntrypointFabric();
 		assertEquals("error_entrypoint_fabric", v.id());
 		assertEquals(Criticalidad.ERROR, v.nivel_de_criticalidad());
 		assertTrue(v.nueva() instanceof ErrorEntrypointFabric);
 		assertEquals(1300.0f, v.prioridad());
+		assertEquals("minecraft/ErrorEntrypointFabric.md", v.docs().DOCS.get("es"));
+		assertEquals("minecraft/FabricEntrypointInitializationError.md", v.docs().DOCS.get("en"));
 	}
 
 	// ==================== ErrorDeMonitorLWJGL ====================

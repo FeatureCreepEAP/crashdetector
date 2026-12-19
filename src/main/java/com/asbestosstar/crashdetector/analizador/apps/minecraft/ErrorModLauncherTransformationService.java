@@ -187,8 +187,8 @@ public class ErrorModLauncherTransformationService implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		// TODO Auto-generated method stub
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorModLauncherTransformationService.md")
+				.doc("en", "minecraft/ModLauncherTransformationServiceError.md").build();
 	}
 
 }

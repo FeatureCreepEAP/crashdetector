@@ -2,17 +2,19 @@ package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
+import com.asbestosstar.crashdetector.analizador.Criticalidad;
 import com.asbestosstar.crashdetector.analizador.QuickFix;
-import com.asbestosstar.crashdetector.analizador.VerificacionDeStackTrace.TraceInfo;
 import com.asbestosstar.crashdetector.analizador.Verificaciones;
 import com.asbestosstar.crashdetector.analizador.rapido.EventoDeCoincidencia;
 import com.asbestosstar.crashdetector.gui.tipos.docs.Documento;
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 
 /**
- * Detecta problemas con el mod Supplementaries que impiden la carga del
- * servidor debido a errores en el registro de comportamientos de fuego,
- * causando un NullPointerException durante la carga de datapacks.
+ * Detecta un NullPointerException en el trazo de registro de comportamientos
+ * de fuego de Supplementaries durante la carga del servidor.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaErrorSupplementariesCargaServidor" },
+		nota = "Exige un NullPointerException en el mismo trazo que su registro de comportamientos de fuego")
 public class ErrorSupplementariesCargaServidor implements Verificaciones {
 
 	private boolean activado = false;
@@ -20,11 +22,7 @@ public class ErrorSupplementariesCargaServidor implements Verificaciones {
 	private String enlaceHtml = "";
 
 	private static final String SUPPLEMENTARIES_FIRE_BEHAVIOR = "net.mehvahdjukaar.supplementaries.common.block.fire_behaviors.FireBehaviorsManager.registerBehaviors";
-	private static final String FAILED_TO_LOAD_DATAPACKS = "Failed to load datapacks";
-	private static final String FAILED_TO_LOAD_DATAPACKS_COMPLETO = "Failed to load datapacks, can't proceed with server load";
-	private static final String EXECUTION_EXCEPTION = "java.util.concurrent.ExecutionException";
-	private static final String NULL_POINTER_EXCEPTION = "java.lang.NullPointerException";
-	private static final String CANNOT_INVOKE = "Cannot invoke";
+	private static final String NULL_POINTER_EXCEPTION = "NullPointerException";
 
 	/**
 	 * Método de compatibilidad — busca si Supplementaries está presente en el
@@ -32,7 +30,7 @@ public class ErrorSupplementariesCargaServidor implements Verificaciones {
 	 */
 	@Override
 	public String[] patronesRapidos() {
-		return new String[] { SUPPLEMENTARIES_FIRE_BEHAVIOR, FAILED_TO_LOAD_DATAPACKS };
+		return new String[] { SUPPLEMENTARIES_FIRE_BEHAVIOR };
 	}
 
 	@Override
@@ -53,18 +51,42 @@ public class ErrorSupplementariesCargaServidor implements Verificaciones {
 	 */
 	@Override
 	public void verificarPorLinea(Consola consola, String linea, int numero_de_linea) {
-
-		// Buscamos la combinación de mensajes que indican el problema de
-		// Supplementaries
-		if (linea.contains(FAILED_TO_LOAD_DATAPACKS)) {
-
-			// Enlazar a la línea del error en el lector
-			enlaceHtml = consola.agregarErrorALectador(numero_de_linea, this);
-
-			// Mensaje de error en HTML con referencia al problema de Supplementaries
-			mensaje = MonitorDePID.idioma.errorSupplementariesCargaServidor() + Verificaciones.nl_html;
-			activado = true;
+		if (linea == null || consola == null || !linea.contains(SUPPLEMENTARIES_FIRE_BEHAVIOR)
+				|| !esTrazoDeNullPointerException(consola.lineas_verificar)) {
+			return;
 		}
+
+		enlaceHtml = consola.agregarErrorALectador(numero_de_linea, this);
+		mensaje = MonitorDePID.idioma.errorSupplementariesCargaServidor() + Verificaciones.nl_html;
+		activado = true;
+	}
+
+	private boolean esTrazoDeNullPointerException(String[] lineas) {
+		if (lineas == null) {
+			return false;
+		}
+
+		for (int i = 0; i < lineas.length; i++) {
+			if (lineas[i] == null || !lineas[i].contains(NULL_POINTER_EXCEPTION)) {
+				continue;
+			}
+
+			for (int j = i + 1; j < lineas.length && j <= i + 80; j++) {
+				String linea = lineas[j];
+				if (linea == null || linea.trim().isEmpty()) {
+					continue;
+				}
+				String lineaLimpia = linea.trim();
+				if (lineaLimpia.contains(SUPPLEMENTARIES_FIRE_BEHAVIOR)) {
+					return true;
+				}
+				if (!lineaLimpia.startsWith("at ") && !lineaLimpia.startsWith("Caused by:")
+						&& !lineaLimpia.startsWith("Suppressed:") && !lineaLimpia.startsWith("... ")) {
+					break;
+				}
+			}
+		}
+		return false;
 	}
 
 	@Override
@@ -80,6 +102,11 @@ public class ErrorSupplementariesCargaServidor implements Verificaciones {
 	@Override
 	public float prioridad() {
 		return 1100.0f; // Alta prioridad: impide la carga del servidor
+	}
+
+	@Override
+	public Criticalidad nivel_de_criticalidad() {
+		return Criticalidad.FATAL;
 	}
 
 	@Override
@@ -112,8 +139,7 @@ public class ErrorSupplementariesCargaServidor implements Verificaciones {
 	 */
 	@Override
 	public String[] ocupaTrazo() {
-		return new String[] { FAILED_TO_LOAD_DATAPACKS_COMPLETO, EXECUTION_EXCEPTION, NULL_POINTER_EXCEPTION,
-				CANNOT_INVOKE, SUPPLEMENTARIES_FIRE_BEHAVIOR };
+		return new String[] { SUPPLEMENTARIES_FIRE_BEHAVIOR };
 	}
 
 	@Override
@@ -123,8 +149,8 @@ public class ErrorSupplementariesCargaServidor implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		// TODO Auto-generated method stub
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorSupplementariesCargaServidor.md")
+				.doc("en", "minecraft/SupplementariesServerLoadError.md").build();
 	}
 
 }

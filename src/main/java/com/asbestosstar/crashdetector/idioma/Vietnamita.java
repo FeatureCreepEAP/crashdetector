@@ -7214,11 +7214,6 @@ public class Vietnamita implements Idioma {
 	}
 
 	@Override
-	public String nombreErrorParseoDataPack() {
-		return "Lỗi khi tải datapack/resourcepack";
-	}
-
-	@Override
 	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
 		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
 				: " <code>" + nombreFuncion + "</code>";
@@ -7229,6 +7224,22 @@ public class Vietnamita implements Idioma {
 	@Override
 	public String nombreErrorCargaFuncionDatapack() {
 		return "Lỗi tải hàm datapack";
+	}
+
+	@Override
+	public String nombreErrorParseoDataPack() {
+		return "Lỗi khi tải datapack/resourcepack";
+	}
+
+	@Override
+	public String mensajeErrorCargaDatapacks() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>Minecraft không thể tải datapack; máy chủ không thể tiếp tục khởi động.</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaDatapacks() {
+		return "Lỗi tải datapack nghiêm trọng";
 	}
 
 	@Override
@@ -11873,6 +11884,17 @@ public class Vietnamita implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorFatalJVM() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>JVM đã dừng do lỗi nghiêm trọng; hãy xem báo cáo sự cố native.</b>";
+	}
+
+	@Override
+	public String nombreErrorFatalJVM() {
+		return "Lỗi nghiêm trọng của JVM";
+	}
+
+	@Override
 	public String mensajeErrorJvmDllC2Sodium() {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Java đã đóng do lỗi native trong jvm.dll trong khi biên dịch mã của Sodium hoặc mod tương tự.</b>"
@@ -14705,6 +14727,130 @@ public class Vietnamita implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaModMeddle() {
+		return "<b style='color:#FF4444;'>Meddle không thể tải mod.</b>"
+				+ "<p>Lớp tweak hoặc transformer không thể tải hay khởi tạo, hoặc thiếu dependency cần thiết.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModMeddle() {
+		return "Meddle: lỗi tải mod";
+	}
+
+	@Override
+	public String mensajeErrorCargaModSnapLoader() {
+		return "<b style='color:#FF4444;'>SnapLoader không thể tải mod.</b>"
+				+ "<p>Lớp tweak không thể tải hay khởi tạo, hoặc thiếu dependency cần thiết.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModSnapLoader() {
+		return "SnapLoader: lỗi tải mod";
+	}
+
+	@Override
+	public String mensajeErrorFatalLaunchWrapper(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>LaunchWrapper không thể khởi động trò chơi.</b>"
+				+ "<p>Ngoại lệ chưa được xử lý đã đi đến luồng khởi chạy của LaunchWrapper, khiến quá trình khởi tạo game không hoàn tất và menu hoặc máy chủ không bắt đầu. Hãy xem nguyên nhân sâu nhất và mod hoặc dependency được nêu; launcher có thể chỉ đang báo lỗi.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Ngoại lệ: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalLaunchWrapper() {
+		return "LaunchWrapper: lỗi khởi động nghiêm trọng";
+	}
+
+	@Override
+	public String mensajeErrorFatalModLauncher(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Quá trình khởi chạy bị dừng do ngoại lệ nghiêm trọng đi đến ModLauncher.</b>"
+				+ "<p>Ngoại lệ chưa được xử lý trong luồng khởi động chính đã dừng việc khởi tạo trước khi máy khách hoặc máy chủ chạy. Hãy xem nguyên nhân sâu nhất và các lời gọi mod hoặc Forge đầu tiên; ModLauncher có thể chỉ chuyển tiếp ngoại lệ.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Ngoại lệ: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalModLauncher() {
+		return "ModLauncher: lỗi khởi động nghiêm trọng";
+	}
+
+	@Override
+	public String mensajeErrorFatalNeoForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForge dừng khởi động sau lỗi nghiêm trọng khi phát hiện mod, kiểm tra dependency hoặc khởi tạo mod.</b>"
+				+ "<p>Quá trình tải chưa hoàn tất nên máy khách hoặc máy chủ không thể chạy. Hãy kiểm tra mod, dependency hoặc metadata được nêu; báo cáo này không tự chứng minh NeoForge là nguyên nhân.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Chi tiết nhật ký: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
+		String giaiThich;
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			giaiThich = "Fabric phát hiện lỗi nghiêm trọng khi khởi tạo mod và đã dừng khởi động. Hãy xem nguyên nhân đầu tiên; nếu báo cáo nêu mod cung cấp lỗi, hãy bắt đầu từ mod đó.";
+			break;
+		case OVERRIDES_DEPENDENCIAS:
+			giaiThich = "Fabric không thể phân tích cấu hình ghi đè dependency nên đã dừng tải mod. Hãy sửa hoặc xóa các mục không hợp lệ trong fabric_loader_dependencies.json.";
+			break;
+		case INICIO_MINECRAFT:
+			giaiThich = "Fabric không thể gọi điểm khởi động Minecraft. Chuỗi ngoại lệ cho biết nguyên nhân có thể nằm ở loader, mod hoặc môi trường; riêng thông báo này không xác định bên chịu trách nhiệm.";
+			break;
+		case CRASH_MINECRAFT:
+			giaiThich = "Trình xử lý lỗi của Fabric báo Minecraft gặp sự cố khi đang chạy. Hãy kiểm tra nguyên nhân sâu nhất và các khung đầu tiên của game hoặc mod; đây không nhất thiết là lỗi cấu hình loader.";
+			break;
+		default:
+			throw new IllegalArgumentException("Không rõ loại lỗi nghiêm trọng của Fabric");
+		}
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + giaiThich + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Các dòng nhật ký liên quan: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			return "Fabric: lỗi nghiêm trọng khi khởi tạo mod";
+		case OVERRIDES_DEPENDENCIAS:
+			return "Fabric: lỗi phân tích ghi đè dependency";
+		case INICIO_MINECRAFT:
+			return "Fabric: không thể khởi động Minecraft";
+		case CRASH_MINECRAFT:
+			return "Fabric: Minecraft gặp sự cố khi chạy";
+		default:
+			throw new IllegalArgumentException("Không rõ loại lỗi nghiêm trọng của Fabric");
+		}
+	}
+
+	@Override
+	public String nombreErrorFatalNeoForge() {
+		return "NeoForge: lỗi nghiêm trọng khi tải mod";
+	}
+
+	@Override
+	public String mensajeErrorFatalMCForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Forge dừng khởi động sau lỗi nghiêm trọng trong giai đoạn tải mod.</b>"
+				+ "<p>Lỗi có thể xảy ra khi phát hiện mod, kiểm tra dependency, tạo bộ chứa mod hoặc xử lý sự kiện vòng đời. Hãy kiểm tra mod và dependency được nêu trước khi kết luận Forge là nguyên nhân.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Chi tiết nhật ký: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalMCForge() {
+		return "Forge: lỗi nghiêm trọng khi tải mod";
+	}
+
+	@Override
+	public String mensajeErrorCongelamientoVisceral(String duracion) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Trình theo dõi treo của Visceral ghi nhận Minecraft không kết xuất khung hình trong "
+				+ (duracion == null || duracion.isEmpty() ? "một khoảng thời gian dài" : duracion)
+				+ ". Máy khách không thể cập nhật màn hình nên trò chơi có thể ngừng phản hồi; nếu tình trạng treo không hồi phục, trò chơi có thể tiếp tục đóng băng, cần buộc đóng hoặc gặp sự cố.</b>"
+				+ "<p>Hãy xem ảnh chụp luồng trong nhật ký gốc để tìm lời gọi bị chặn hoặc đang chờ khóa. Báo cáo này không tự chứng minh Visceral hay mod khác là nguyên nhân.</p>";
+	}
+
+	@Override
+	public String nombreErrorCongelamientoVisceral() {
+		return "Visceral: trò chơi bị treo kéo dài (lỗi)";
+	}
+
+	@Override
 	public String mensajeAdvertenciaCanalInvalidoModLoader() {
 		return "<b style='color:#FFAA00;'>Tên kênh không hợp lệ trong ModLoader.</b><p>Một mod đăng ký kênh gói với tên quá dài (≥ 16 ký tự). Truyền thông gói của mod này có thể không hoạt động đúng.</p><p><b>Giải pháp:</b> Cập nhật mod để sử dụng tên kênh ngắn hơn.</p>";
 	}
@@ -14822,5 +14968,20 @@ public class Vietnamita implements Idioma {
 	@Override
 	public String nombreErrorComandoCanary() {
 		return "Canary/Neptune: lỗi lệnh";
+	}
+
+	@Override
+	public String nombreProblemaModFaltaCaracteristicaJava() {
+		return "Mod có yêu cầu Java chưa được đáp ứng";
+	}
+
+	@Override
+	public String problemaModFaltaCaracteristicaJava(String mod, String idMod, String caracteristica,
+			String minimo, String maximo, String actual) {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
+				+ "Mod '" + mod + "' (" + idMod + ") yêu cầu tính năng '" + caracteristica + "': cần "
+				+ minimo + " trở lên và dưới " + maximo + ", nhưng phiên bản hiện có là " + actual + ".</b>"
+				+ "<br><br>"
+				+ "<b>Cách khắc phục:</b> cài đặt phiên bản Java đáp ứng yêu cầu hoặc cập nhật/xóa mod.";
 	}
 }

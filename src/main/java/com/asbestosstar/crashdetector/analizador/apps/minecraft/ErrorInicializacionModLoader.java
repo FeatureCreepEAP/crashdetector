@@ -33,6 +33,7 @@ public class ErrorInicializacionModLoader implements Verificaciones {
 
 	private boolean activado = false;
 	private String enlace = "";
+	private String elementoAfectado = "";
 
 	private final Map<Consola, Boolean> tieneModLoader = new IdentityHashMap<Consola, Boolean>();
 
@@ -65,6 +66,10 @@ public class ErrorInicializacionModLoader implements Verificaciones {
 		}
 
 		if (lineaContieneErrorInicializacion(linea) && tieneContextoModLoader(consola)) {
+			elementoAfectado = DetalleElementoLoader.extraerTokenTras(linea, "for mod");
+			if (elementoAfectado.isEmpty()) {
+				elementoAfectado = DetalleElementoLoader.extraerTokenTras(linea, "mod:");
+			}
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -105,7 +110,8 @@ public class ErrorInicializacionModLoader implements Verificaciones {
 
 	@Override
 	public String mensaje() {
-		return MonitorDePID.idioma.mensajeErrorInicializacionModLoader() + this.enlace;
+		return MonitorDePID.idioma.mensajeErrorInicializacionModLoader()
+				+ DetalleElementoLoader.formatear(elementoAfectado) + this.enlace;
 	}
 
 	@Override
@@ -135,6 +141,7 @@ public class ErrorInicializacionModLoader implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorInicializacionModLoader.md")
+				.doc("en", "minecraft/ModLoaderInitializationError.md").build();
 	}
 }

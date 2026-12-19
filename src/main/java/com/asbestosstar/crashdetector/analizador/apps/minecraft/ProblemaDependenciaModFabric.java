@@ -7,12 +7,16 @@ import java.util.Set;
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.CrashDetectorLogger;
 import com.asbestosstar.crashdetector.MonitorDePID;
+import com.asbestosstar.crashdetector.analizador.Criticalidad;
 import com.asbestosstar.crashdetector.analizador.QuickFix;
 import com.asbestosstar.crashdetector.analizador.QuickFix.Builder;
 import com.asbestosstar.crashdetector.analizador.Verificaciones;
 import com.asbestosstar.crashdetector.analizador.rapido.EventoDeCoincidencia;
 import com.asbestosstar.crashdetector.gui.tipos.docs.Documento;
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaProblemaDependenciaModFabric" },
+		nota = "Cubre incompatibilidades fatales de un mod con la versión instalada de Minecraft")
 public class ProblemaDependenciaModFabric implements Verificaciones {
 
 	private boolean activado = false;
@@ -69,6 +73,10 @@ public class ProblemaDependenciaModFabric implements Verificaciones {
 		}
 
 		if (procesarFaltanteWildcard(consola, numero_de_linea, lineaLimpia, lower)) {
+			return;
+		}
+
+		if (procesarVersionExactaIncorrecta(consola, numero_de_linea, lineaLimpia, lower)) {
 			return;
 		}
 
@@ -326,6 +334,45 @@ public class ProblemaDependenciaModFabric implements Verificaciones {
 		return true;
 	}
 
+	private boolean procesarVersionExactaIncorrecta(Consola consola, int numeroDeLinea, String linea, String lower) {
+		if (!lower.startsWith("- mod ")) {
+			return false;
+		}
+
+		int idxRequires = lower.indexOf(" requires version ");
+		int idxOf = lower.indexOf(" of ", idxRequires);
+		int idxWrong = lower.indexOf(WRONG_VERSION, idxOf);
+		if (idxRequires < 0 || idxOf <= idxRequires || idxWrong < 0) {
+			return false;
+		}
+
+		String mod = extraerUltimoParentesisAntesDe(linea, idxRequires);
+		String dependencia = extraerUltimoParentesisAntesDe(linea, idxWrong).toLowerCase(Locale.ROOT);
+		if (mod.isEmpty() || !esIdModValido(mod) || dependencia.isEmpty() || !esIdModValido(dependencia)) {
+			return false;
+		}
+
+		int inicioVersionRequerida = idxRequires + " requires version ".length();
+		String versionRequerida = normalizarVersion(linea.substring(inicioVersionRequerida, idxOf));
+		int inicioVersionPresente = idxWrong + WRONG_VERSION.length();
+		while (inicioVersionPresente < linea.length() && Character.isWhitespace(linea.charAt(inicioVersionPresente))) {
+			inicioVersionPresente++;
+		}
+		int finVersionPresente = linea.indexOf('!', inicioVersionPresente);
+		if (finVersionPresente < 0) {
+			finVersionPresente = linea.length();
+		}
+
+		String versionPresente = normalizarVersion(linea.substring(inicioVersionPresente, finVersionPresente));
+		if (versionRequerida.isEmpty() || versionPresente.isEmpty()) {
+			return false;
+		}
+
+		registrarProblema(consola, numeroDeLinea, MonitorDePID.idioma.dependenciaVersionIncorrecta(mod, dependencia,
+				versionRequerida, versionRequerida, versionPresente));
+		return true;
+	}
+
 	private static int textoEncontradoLength(String lower, int idx, String conEspacioInicial,
 			String sinEspacioInicial) {
 		if (idx >= 0 && lower.startsWith(conEspacioInicial, idx)) {
@@ -483,6 +530,11 @@ public class ProblemaDependenciaModFabric implements Verificaciones {
 	}
 
 	@Override
+	public Criticalidad nivel_de_criticalidad() {
+		return Criticalidad.FATAL;
+	}
+
+	@Override
 	public String mensaje() {
 		if (problemasSalida.isEmpty()) {
 			CrashDetectorLogger.log("No problemas");
@@ -526,7 +578,8 @@ public class ProblemaDependenciaModFabric implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ProblemaDependenciaModFabric.md")
+				.doc("en", "minecraft/FabricModDependencyIssue.md").build();
 	}
 
 }

@@ -1,13 +1,14 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.HashMap;
-import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.QuickFix;
+import com.asbestosstar.crashdetector.analizador.QuickFix.Builder;
 import com.asbestosstar.crashdetector.analizador.VerificacionDeStackTrace.TraceInfo;
 import com.asbestosstar.crashdetector.analizador.Verificaciones;
 import com.asbestosstar.crashdetector.analizador.rapido.EventoDeCoincidencia;
@@ -19,8 +20,8 @@ import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 public class FabricMCRuntimeErrorProvidedBy implements Verificaciones {
 
 	private boolean activado = false;
-	private final Set<String> modIdsProblematicos = new HashSet<>();
-	private final Map<String, String> enlacesPorModId = new HashMap<>();
+	private final Set<String> modIdsProblematicos = new LinkedHashSet<>();
+	private final Map<String, String> enlacesPorModId = new LinkedHashMap<>();
 
 	private static final String ENTRYPOINT_STAGE = "Could not execute entrypoint stage";
 	private static final String PROVIDED_BY = "provided by";
@@ -100,24 +101,36 @@ public class FabricMCRuntimeErrorProvidedBy implements Verificaciones {
 		if (modIdsProblematicos.isEmpty())
 			return "";
 
-		StringBuilder html = new StringBuilder("<ul>");
+		StringBuilder html = new StringBuilder();
 		for (String modId : modIdsProblematicos) {
+			if (html.length() > 0) {
+				html.append(Verificaciones.nl_html);
+			}
+			html.append(MonitorDePID.idioma.error_entrypoint_fabric_html(modId));
 			String enlace = enlacesPorModId.getOrDefault(modId, "");
-			html.append("<li>").append(MonitorDePID.idioma.modids_problematicos()).append(" <b>").append(modId)
-					.append("</b> ").append(enlace).append("</li>").append(Verificaciones.nl_html);
+			if (!enlace.isEmpty()) {
+				html.append(" ").append(enlace);
+			}
 		}
-		html.append("</ul>");
 		return html.toString();
 	}
 
 	@Override
 	public String nombre() {
-		return MonitorDePID.idioma.nombre_de_fabricmc_runtime_error_provided_by();
+		return MonitorDePID.idioma.nombre_error_entrypoint_fabric();
 	}
 
 	@Override
 	public QuickFix solucion() {
-		return QuickFix.NINGUN;// TODO
+		if (modIdsProblematicos.isEmpty()) {
+			return QuickFix.NINGUN;
+		}
+		Builder builder = new Builder(nombre());
+		for (String modId : modIdsProblematicos) {
+			builder.agregarEtiqueta(MonitorDePID.idioma.solucion_eliminar_mod(modId));
+			builder.agregarEtiqueta(MonitorDePID.idioma.solucion_actualizar_mod(modId));
+		}
+		return builder.construir();
 	}
 
 	@Override
@@ -146,8 +159,8 @@ public class FabricMCRuntimeErrorProvidedBy implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.builder().doc("es", "minecraft/FabricMCRuntimeErrorProvidedBy.md")
-				.doc("en", "minecraft/FabricMCRuntimeErrorProvidedBy.md").build();
+		return Documento.builder().doc("es", "minecraft/ErrorEntrypointFabric.md")
+				.doc("en", "minecraft/FabricEntrypointInitializationError.md").build();
 	}
 
 }

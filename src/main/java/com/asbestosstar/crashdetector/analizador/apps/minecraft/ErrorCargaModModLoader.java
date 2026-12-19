@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -33,12 +30,11 @@ public class ErrorCargaModModLoader implements Verificaciones {
 
 	private boolean activado = false;
 	private String enlace = "";
-
-	private final Map<Consola, Boolean> tieneModLoader = new IdentityHashMap<Consola, Boolean>();
+	private String elementoAfectado = "";
 
 	private static final String FAILED_TO_LOAD_MOD = "Failed to load mod from";
 
-	private static final String MODLOADER_CONTEXT = "modloader";
+	private static final String MODLOADER_CONTEXT = "[modloader]";
 
 	@Override
 	public String[] patronesRapidos() {
@@ -60,11 +56,8 @@ public class ErrorCargaModModLoader implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneModLoader(linea)) {
-			tieneModLoader.put(consola, true);
-		}
-
-		if (lineaContieneErrorCarga(linea) && tieneContextoModLoader(consola)) {
+		if (lineaContieneErrorCarga(linea) && lineaContieneModLoader(linea)) {
+			elementoAfectado = DetalleElementoLoader.extraerTokenTras(linea, FAILED_TO_LOAD_MOD);
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -74,13 +67,7 @@ public class ErrorCargaModModLoader implements Verificaciones {
 	}
 
 	private boolean lineaContieneModLoader(String linea) {
-		String lower = linea.toLowerCase();
-		return lower.contains(MODLOADER_CONTEXT);
-	}
-
-	private boolean tieneContextoModLoader(Consola consola) {
-		Boolean encontrado = tieneModLoader.get(consola);
-		return encontrado != null && encontrado;
+		return linea.toLowerCase().contains(MODLOADER_CONTEXT);
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -105,7 +92,8 @@ public class ErrorCargaModModLoader implements Verificaciones {
 
 	@Override
 	public String mensaje() {
-		return MonitorDePID.idioma.mensajeErrorCargaModModLoader() + this.enlace;
+		return MonitorDePID.idioma.mensajeErrorCargaModModLoader()
+				+ DetalleElementoLoader.formatear(elementoAfectado) + this.enlace;
 	}
 
 	@Override
@@ -135,6 +123,7 @@ public class ErrorCargaModModLoader implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorCargaModModLoader.md")
+				.doc("en", "minecraft/ModLoaderModLoadError.md").build();
 	}
 }

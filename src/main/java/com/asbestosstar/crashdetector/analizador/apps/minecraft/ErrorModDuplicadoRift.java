@@ -1,7 +1,7 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
@@ -32,12 +32,11 @@ public class ErrorModDuplicadoRift implements Verificaciones {
 
 	private boolean activado = false;
 	private String enlace = "";
-
-	private final Map<Consola, Boolean> tieneRift = new IdentityHashMap<Consola, Boolean>();
+	private String detalleElementos = "";
 
 	private static final String DUPLICATE_MOD = "Duplicate mod";
 
-	private static final String RIFT_LOADER = "rift";
+	private static final String RIFT_LOADER = "[riftloader]";
 
 	@Override
 	public String[] patronesRapidos() {
@@ -59,11 +58,14 @@ public class ErrorModDuplicadoRift implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneRift(linea)) {
-			tieneRift.put(consola, true);
-		}
-
-		if (lineaContieneErrorModDuplicado(linea) && tieneContextoRift(consola)) {
+		if (lineaContieneErrorModDuplicado(linea) && lineaContieneRift(linea)) {
+			List<String> elementos = new ArrayList<String>();
+			String idMod = DetalleElementoLoader.extraerTokenTras(linea, DUPLICATE_MOD);
+			if (!idMod.isEmpty()) {
+				elementos.add(idMod);
+			}
+			elementos.addAll(DetalleElementoLoader.extraerNombresJar(linea));
+			detalleElementos = DetalleElementoLoader.formatear(elementos);
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -74,11 +76,6 @@ public class ErrorModDuplicadoRift implements Verificaciones {
 
 	private boolean lineaContieneRift(String linea) {
 		return linea.toLowerCase().contains(RIFT_LOADER);
-	}
-
-	private boolean tieneContextoRift(Consola consola) {
-		Boolean encontrado = tieneRift.get(consola);
-		return encontrado != null && encontrado;
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -103,7 +100,7 @@ public class ErrorModDuplicadoRift implements Verificaciones {
 
 	@Override
 	public String mensaje() {
-		return MonitorDePID.idioma.mensajeErrorModDuplicadoRift() + this.enlace;
+		return MonitorDePID.idioma.mensajeErrorModDuplicadoRift() + detalleElementos + this.enlace;
 	}
 
 	@Override
@@ -133,6 +130,7 @@ public class ErrorModDuplicadoRift implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorModDuplicadoRift.md")
+				.doc("en", "minecraft/RiftDuplicateModError.md").build();
 	}
 }

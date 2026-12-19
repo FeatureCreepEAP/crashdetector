@@ -22,11 +22,14 @@ import com.asbestosstar.crashdetector.CrashDetectorLogger;
 import com.asbestosstar.crashdetector.buscar.ArchivoDeMod.MixinCampoInfo;
 import com.asbestosstar.crashdetector.buscar.ArchivoDeMod.MixinInfo;
 import com.asbestosstar.crashdetector.buscar.ArchivoDeMod.MixinMetodoInfo;
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 
 /**
  * Analizador de bytecode utilizando la biblioteca ASM. Proporciona métodos para
  * inspeccionar clases, métodos, referencias y mixins sin depender de Javassist.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaAnalizadoresBytecode" },
+		nota = "Cubre la extracción de mixins, métodos, campos, constantes y referencias con ASM")
 public class AnalizadorBytecodeASM {
 
 	/**
@@ -159,7 +162,7 @@ public class AnalizadorBytecodeASM {
 
 				// @Inject
 				if ("Lorg/spongepowered/asm/mixin/injection/Inject;".equals(ann.desc)) {
-					MixinMetodoInfo info = new MixinMetodoInfo(method.name, method.desc, new ArrayList<>(), false);
+					List<String> targets = new ArrayList<>();
 
 					if (ann.values != null) {
 						for (int i = 0; i + 1 < ann.values.size(); i += 2) {
@@ -167,12 +170,12 @@ public class AnalizadorBytecodeASM {
 							Object value = ann.values.get(i + 1);
 
 							if ("method".equals(key)) {
-								agregarStringsDesdeValorDeAnotacion(value, info.obtenerTargets());
+								agregarStringsDesdeValorDeAnotacion(value, targets);
 							}
 						}
 					}
 
-					resultados.add(info);
+					resultados.add(new MixinMetodoInfo(method.name, method.desc, targets, false));
 				}
 
 				// @Overwrite

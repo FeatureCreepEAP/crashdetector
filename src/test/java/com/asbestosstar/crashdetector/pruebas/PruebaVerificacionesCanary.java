@@ -43,18 +43,19 @@ class PruebaVerificacionesCanary {
 	void testDeteccion_InvalidPluginException_Canary() throws IOException {
 		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
 		String[] lineas = { "Starting: CanaryMod 1.0.0",
-				"net.canarymod.exceptions.InvalidPluginException: Plugin is corrupted" };
+				"net.canarymod.exceptions.InvalidPluginException: Could not load plugin ExampleCanaryPlugin" };
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
 		assertTrue(v.activado());
+		assertTrue(v.mensaje().contains("ExampleCanaryPlugin"));
 	}
 
 	@Test
 	void testDeteccion_CouldNotFindMainclass_Canary() throws IOException {
 		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
 		String[] lineas = { "Canary Path: /opt/canary",
-				"ERROR: Could not find databases mainclass" };
+				"[Canary] ERROR: Could not find databases mainclass" };
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
@@ -91,6 +92,16 @@ class PruebaVerificacionesCanary {
 	}
 
 	@Test
+	void testFalsoPositivo_InvalidPluginDeOtroSistemaTrasIniciarCanary() throws IOException {
+		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
+		String[] lineas = { "Starting: CanaryMod 1.0.0", "org.ejemplo.exceptions.InvalidPluginException: Other system" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
+		assertFalse(v.activado());
+	}
+
+	@Test
 	void testCriticalidad_ErrorPluginInvalido() {
 		ErrorPluginInvalidoCanary v = new ErrorPluginInvalidoCanary();
 		assertEquals(Criticalidad.ERROR, v.nivel_de_criticalidad());
@@ -114,11 +125,13 @@ class PruebaVerificacionesCanary {
 	void testDeteccion_PluginDependencyException_Canary() throws IOException {
 		ErrorDependenciaPluginCanary v = new ErrorDependenciaPluginCanary();
 		String[] lineas = { "CanaryMod loading plugins...",
-				"net.canarymod.exceptions.PluginDependencyException: Missing dependency" };
+				"net.canarymod.exceptions.PluginDependencyException: Plugin ExampleCanaryPlugin requires missing dependency WorldEdit" };
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
 		assertTrue(v.activado());
+		assertTrue(v.mensaje().contains("ExampleCanaryPlugin"));
+		assertTrue(v.mensaje().contains("WorldEdit"));
 	}
 
 	@Test
@@ -130,6 +143,7 @@ class PruebaVerificacionesCanary {
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
 		assertTrue(v.activado());
+		assertTrue(v.mensaje().contains("WorldEdit"));
 	}
 
 	@Test
@@ -138,6 +152,16 @@ class PruebaVerificacionesCanary {
 		String linea = "org.ejemplo.exceptions.PluginDependencyException: Missing";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void testFalsoPositivo_PluginDependencyDeOtroSistemaTrasIniciarCanary() throws IOException {
+		ErrorDependenciaPluginCanary v = new ErrorDependenciaPluginCanary();
+		String[] lineas = { "CanaryMod loading plugins...", "org.ejemplo.exceptions.PluginDependencyException: Missing" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -193,6 +217,16 @@ class PruebaVerificacionesCanary {
 	}
 
 	@Test
+	void testFalsoPositivo_HookConsistencyDeOtroSistemaTrasIniciarCanary() throws IOException {
+		ErrorConsistenciaHookCanary v = new ErrorConsistenciaHookCanary();
+		String[] lineas = { "CanaryMod loading hooks...", "org.ejemplo.hook.HookConsistencyException: Other system" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
+		assertFalse(v.activado());
+	}
+
+	@Test
 	void testCriticalidad_ErrorConsistenciaHook() {
 		ErrorConsistenciaHookCanary v = new ErrorConsistenciaHookCanary();
 		assertEquals(Criticalidad.ERROR, v.nivel_de_criticalidad());
@@ -216,7 +250,7 @@ class PruebaVerificacionesCanary {
 	void testDeteccion_ExceptionWhileExecutingHook_Canary() throws IOException {
 		AdvertenciaEjecucionHookCanary v = new AdvertenciaEjecucionHookCanary();
 		String[] lineas = { "CanaryMod running...",
-				"ERROR: Exception while executing Hook: PlayerJoinHook in PluginListener: MyListener (Plugin: MyPlugin)" };
+				"[Canary] ERROR: Exception while executing Hook: PlayerJoinHook in PluginListener: MyListener (Plugin: MyPlugin)" };
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
@@ -227,7 +261,7 @@ class PruebaVerificacionesCanary {
 	void testDeteccion_ExceptionWhileExecutingHook_Neptune() throws IOException {
 		AdvertenciaEjecucionHookCanary v = new AdvertenciaEjecucionHookCanary();
 		String[] lineas = { "Neptune server running...",
-				"ERROR: Exception while executing Hook: BlockBreakHook in PluginListener: Handler (Plugin: Test)" };
+				"[Neptune] ERROR: Exception while executing Hook: BlockBreakHook in PluginListener: Handler (Plugin: Test)" };
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
@@ -240,6 +274,16 @@ class PruebaVerificacionesCanary {
 		String linea = "Exception while executing Hook: Something";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void testFalsoPositivo_HookDeOtroSistemaTrasIniciarCanary() throws IOException {
+		AdvertenciaEjecucionHookCanary v = new AdvertenciaEjecucionHookCanary();
+		String[] lineas = { "CanaryMod running...", "ERROR: Exception while executing Hook: unrelated hook" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -288,7 +332,7 @@ class PruebaVerificacionesCanary {
 	void testDeteccion_CouldNotAddDatabase_Canary() throws IOException {
 		ErrorBaseDeDatosCanary v = new ErrorBaseDeDatosCanary();
 		String[] lineas = { "Canary loading db adapters...",
-				"ERROR: Could not add database: already registered" };
+				"[Canary] ERROR: Could not add database: already registered" };
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
@@ -321,6 +365,16 @@ class PruebaVerificacionesCanary {
 		String linea = "Could not add database to the system";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void testFalsoPositivo_BaseDeDatosDeOtroSistemaTrasIniciarCanary() throws IOException {
+		ErrorBaseDeDatosCanary v = new ErrorBaseDeDatosCanary();
+		String[] lineas = { "Canary loading db adapters...", "ERROR: Could not add database: already registered" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -370,7 +424,7 @@ class PruebaVerificacionesCanary {
 	void testDeteccion_FailedSystemCommands_Canary() throws IOException {
 		ErrorComandoCanary v = new ErrorComandoCanary();
 		String[] lineas = { "CanaryMod initializing...",
-				"ERROR: Failed to set up system commands! Dependency resolution failed!" };
+				"[Canary] ERROR: Failed to set up system commands! Dependency resolution failed!" };
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
@@ -412,6 +466,16 @@ class PruebaVerificacionesCanary {
 		String linea = "Failed to set up system commands!";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void testFalsoPositivo_ComandosDeOtroSistemaTrasIniciarCanary() throws IOException {
+		ErrorComandoCanary v = new ErrorComandoCanary();
+		String[] lineas = { "CanaryMod initializing...", "ERROR: Failed to set up system commands!" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 

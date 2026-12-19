@@ -40,7 +40,7 @@ class PruebaHMod {
 		ErrorMySQLConexionHMod v = new ErrorMySQLConexionHMod();
 		String[] lineas = {
 			"[HMod] Initializing MySQL data source",
-			"[SEVERE] Unable to retreive connection java.sql.SQLException: Communications link failure"
+			"[HMod] [SEVERE] Unable to retreive connection java.sql.SQLException: Communications link failure"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -53,7 +53,7 @@ class PruebaHMod {
 		ErrorMySQLConexionHMod v = new ErrorMySQLConexionHMod();
 		String[] lineas = {
 			"MySQLSource.initialize() called",
-			"SEVERE: Unable to retreive connection"
+			"[HMod] SEVERE: Unable to retreive connection"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -66,7 +66,7 @@ class PruebaHMod {
 		ErrorMySQLConexionHMod v = new ErrorMySQLConexionHMod();
 		String[] lineas = {
 			"getSQLConnection() called",
-			"SEVERE: Unable to retreive connection"
+			"[HMod] SEVERE: Unable to retreive connection"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -79,7 +79,7 @@ class PruebaHMod {
 		ErrorMySQLConexionHMod v = new ErrorMySQLConexionHMod();
 		String[] lineas = {
 			"hmod server starting",
-			"SEVERE: Unable to retreive connection"
+			"[HMod] SEVERE: Unable to retreive connection"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -93,6 +93,16 @@ class PruebaHMod {
 		String linea = "SEVERE: Unable to retreive connection from some other app";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void mysqlConexionFalsoPositivoConHModEnOtraLinea() throws Exception {
+		ErrorMySQLConexionHMod v = new ErrorMySQLConexionHMod();
+		String[] lineas = { "[HMod] Initializing MySQL data source", "SEVERE: Unable to retreive connection" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -140,12 +150,13 @@ class PruebaHMod {
 		ErrorCargaPluginHMod v = new ErrorCargaPluginHMod();
 		String[] lineas = {
 			"[HMod] Loading plugins...",
-			"[SEVERE] Exception while loading plugin java.lang.ClassNotFoundException: MyPlugin"
+			"[HMod] [SEVERE] Exception while loading plugin java.lang.ClassNotFoundException: MyPlugin"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
 		assertTrue(v.activado());
+		assertTrue(v.mensaje().contains("MyPlugin"));
 	}
 
 	@Test
@@ -153,12 +164,13 @@ class PruebaHMod {
 		ErrorCargaPluginHMod v = new ErrorCargaPluginHMod();
 		String[] lineas = {
 			"[HMod] Loading plugins...",
-			"[SEVERE] Failed to find plugin file: plugins/MyPlugin.jar. Please ensure the file exists"
+			"[HMod] [SEVERE] Failed to find plugin file: plugins/MyPlugin.jar. Please ensure the file exists"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
 		assertTrue(v.activado());
+		assertTrue(v.mensaje().contains("MyPlugin.jar"));
 	}
 
 	@Test
@@ -166,7 +178,7 @@ class PruebaHMod {
 		ErrorCargaPluginHMod v = new ErrorCargaPluginHMod();
 		String[] lineas = {
 			"PluginLoader.loadPlugins() called",
-			"SEVERE: Exception while loading plugin"
+			"[HMod] SEVERE: Exception while loading plugin"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -179,7 +191,7 @@ class PruebaHMod {
 		ErrorCargaPluginHMod v = new ErrorCargaPluginHMod();
 		String[] lineas = {
 			"hmod server starting",
-			"SEVERE: Failed to find plugin file: plugins/Test.jar"
+			"[HMod] SEVERE: Failed to find plugin file: plugins/Test.jar"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -193,6 +205,16 @@ class PruebaHMod {
 		String linea = "Exception while loading plugin from some other app";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void cargaPluginFalsoPositivoConHModEnOtraLinea() throws Exception {
+		ErrorCargaPluginHMod v = new ErrorCargaPluginHMod();
+		String[] lineas = { "[HMod] Loading plugins...", "[SEVERE] Exception while loading plugin from another system" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -253,7 +275,7 @@ class PruebaHMod {
 		ErrorGrupoPorDefectoHMod v = new ErrorGrupoPorDefectoHMod();
 		String[] lineas = {
 			"[HMod] Loading data source",
-			"[SEVERE] No default group! Expect lots of errors!"
+			"[HMod] [SEVERE] No default group! Expect lots of errors!"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -266,7 +288,7 @@ class PruebaHMod {
 		ErrorGrupoPorDefectoHMod v = new ErrorGrupoPorDefectoHMod();
 		String[] lineas = {
 			"DataSource.getDefaultGroup() called",
-			"SEVERE: No default group! Expect lots of errors!"
+			"[HMod] SEVERE: No default group! Expect lots of errors!"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -279,7 +301,7 @@ class PruebaHMod {
 		ErrorGrupoPorDefectoHMod v = new ErrorGrupoPorDefectoHMod();
 		String[] lineas = {
 			"hmod server starting",
-			"SEVERE: No default group! Expect lots of errors!"
+			"[HMod] SEVERE: No default group! Expect lots of errors!"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -293,6 +315,16 @@ class PruebaHMod {
 		String linea = "No default group found in some other app";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void grupoPorDefectoFalsoPositivoConHModEnOtraLinea() throws Exception {
+		ErrorGrupoPorDefectoHMod v = new ErrorGrupoPorDefectoHMod();
+		String[] lineas = { "[HMod] Loading data source", "[SEVERE] No default group found in another system" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -353,7 +385,7 @@ class PruebaHMod {
 		AdvertenciaPluginHookHMod v = new AdvertenciaPluginHookHMod();
 		String[] lineas = {
 			"[HMod] Plugin system active",
-			"[SEVERE] Exception while calling plugin function in 'MyPlugin' while calling hook: 'CHAT'."
+			"[HMod] [SEVERE] Exception while calling plugin function in 'MyPlugin' while calling hook: 'CHAT'."
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -366,7 +398,7 @@ class PruebaHMod {
 		AdvertenciaPluginHookHMod v = new AdvertenciaPluginHookHMod();
 		String[] lineas = {
 			"PluginLoader.callHook() invoked",
-			"SEVERE: Exception while calling plugin function in 'com.example.MyPlugin'"
+			"[HMod] SEVERE: Exception while calling plugin function in 'com.example.MyPlugin'"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -379,7 +411,7 @@ class PruebaHMod {
 		AdvertenciaPluginHookHMod v = new AdvertenciaPluginHookHMod();
 		String[] lineas = {
 			"hmod server running",
-			"SEVERE: Exception while calling plugin function in 'TestPlugin' while calling hook: 'LOGIN'."
+			"[HMod] SEVERE: Exception while calling plugin function in 'TestPlugin' while calling hook: 'LOGIN'."
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -392,7 +424,7 @@ class PruebaHMod {
 		AdvertenciaPluginHookHMod v = new AdvertenciaPluginHookHMod();
 		String[] lineas = {
 			"[HMod] Plugin system active",
-			"[SEVERE] Exception while calling plugin function in 'AntiCheat' while calling hook: 'DAMAGE'."
+			"[HMod] [SEVERE] Exception while calling plugin function in 'AntiCheat' while calling hook: 'DAMAGE'."
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -406,6 +438,16 @@ class PruebaHMod {
 		String linea = "Exception while calling plugin function in some other app";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void pluginHookFalsoPositivoConHModEnOtraLinea() throws Exception {
+		AdvertenciaPluginHookHMod v = new AdvertenciaPluginHookHMod();
+		String[] lineas = { "[HMod] Plugin system active", "[SEVERE] Exception while calling plugin function in another system" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 

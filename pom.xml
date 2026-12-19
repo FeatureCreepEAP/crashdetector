@@ -586,14 +586,15 @@
 		</dependency>
 
 
+		<!-- AvoidLib / Avoid (Modrinth: avoid) -->
 		<dependency>
 			<groupId>maven.modrinth</groupId>
 			<artifactId>LitgU0gE</artifactId>
-			<version>yTWF6eVO</version>
+			<version>dW10lhfG</version>
 			<scope>provided</scope>
 		</dependency>
 
-		<!-- AVOID -->
+		<!-- LoaderComplex (Modrinth: loadercomplex) -->
 		<dependency>
 			<groupId>maven.modrinth</groupId>
 			<artifactId>loadercomplex</artifactId>

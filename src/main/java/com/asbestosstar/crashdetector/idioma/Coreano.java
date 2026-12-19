@@ -6671,11 +6671,6 @@ public class Coreano implements Idioma {
 	}
 
 	@Override
-	public String nombreErrorParseoDataPack() {
-		return "데이터팩/리소스팩 로드 오류";
-	}
-
-	@Override
 	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
 		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
 				: " <code>" + nombreFuncion + "</code>";
@@ -6686,6 +6681,22 @@ public class Coreano implements Idioma {
 	@Override
 	public String nombreErrorCargaFuncionDatapack() {
 		return "데이터팩 함수 로드 실패";
+	}
+
+	@Override
+	public String nombreErrorParseoDataPack() {
+		return "데이터팩/리소스팩 로드 오류";
+	}
+
+	@Override
+	public String mensajeErrorCargaDatapacks() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>Minecraft에서 데이터팩을 불러오지 못해 서버 시작을 중단했습니다.</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaDatapacks() {
+		return "데이터팩 로드 실패";
 	}
 
 	@Override
@@ -11277,6 +11288,17 @@ public class Coreano implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorFatalJVM() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>Java 가상 머신에서 치명적인 오류가 발생했습니다. 네이티브 충돌 보고서를 확인하세요.</b>";
+	}
+
+	@Override
+	public String nombreErrorFatalJVM() {
+		return "Java 가상 머신 치명 오류";
+	}
+
+	@Override
 	public String mensajeErrorJvmDllC2Sodium() {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Sodium 또는 유사한 mod의 코드를 컴파일하는 중 jvm.dll의 네이티브 오류로 인해 Java가 종료되었습니다.</b>"
@@ -14321,6 +14343,130 @@ public class Coreano implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaModMeddle() {
+		return "<b style='color:#FF4444;'>Meddle이 모드를 로드하지 못했습니다.</b>"
+				+ "<p>모드의 tweak 또는 transformer 클래스를 로드하거나 초기화하지 못했거나 필요한 종속성이 없습니다.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModMeddle() {
+		return "Meddle: 모드 로드 오류";
+	}
+
+	@Override
+	public String mensajeErrorCargaModSnapLoader() {
+		return "<b style='color:#FF4444;'>SnapLoader가 모드를 로드하지 못했습니다.</b>"
+				+ "<p>모드의 tweak 클래스를 로드하거나 초기화하지 못했거나 필요한 종속성이 없습니다.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModSnapLoader() {
+		return "SnapLoader: 모드 로드 오류";
+	}
+
+	@Override
+	public String mensajeErrorFatalLaunchWrapper(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>LaunchWrapper가 게임을 시작하지 못했습니다.</b>"
+				+ "<p>처리되지 않은 예외가 LaunchWrapper의 시작 경로까지 전달되어 게임 초기화가 완료되지 않았습니다. 메인 메뉴나 서버가 시작되지 않은 상태입니다. 아래 예외와 가장 안쪽 원인을 확인하고, 로그가 지목한 모드나 의존성부터 점검하세요. 런처는 문제를 전달했을 뿐일 수 있습니다.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>예외: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalLaunchWrapper() {
+		return "LaunchWrapper: 치명적인 시작 오류";
+	}
+
+	@Override
+	public String mensajeErrorFatalModLauncher(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>ModLauncher에 도달한 치명적인 예외로 실행이 중단되었습니다.</b>"
+				+ "<p>주 시작 경로의 예외가 처리되지 않아 클라이언트나 서버가 실행되기 전에 게임 초기화가 중단되었습니다. 가장 안쪽 원인과 로그에서 처음 나타나는 모드 또는 Forge 호출을 확인하세요. ModLauncher는 예외를 전달했을 수 있습니다.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>예외: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalModLauncher() {
+		return "ModLauncher: 치명적인 시작 오류";
+	}
+
+	@Override
+	public String mensajeErrorFatalNeoForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForge가 모드 검색, 의존성 검사 또는 모드 초기화 단계에서 치명적인 실패를 발견해 시작을 중단했습니다.</b>"
+				+ "<p>모드 로딩이 완료되지 않아 클라이언트나 서버를 시작할 수 없습니다. 보고서에 표시된 모드, 의존성 또는 메타데이터를 확인하세요. 이 오류만으로 NeoForge 자체가 원인이라고 단정하지 마세요.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>로그 상세 정보: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
+		String explicacion;
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			explicacion = "Fabric이 모드 초기화 중 치명적인 오류를 발견해 시작을 중단했습니다. 첫 번째 원인을 확인하고, 보고서에 제공 모드가 표시되면 해당 모드부터 점검하세요.";
+			break;
+		case OVERRIDES_DEPENDENCIAS:
+			explicacion = "Fabric이 의존성 재정의 설정을 해석하지 못해 모드 로딩을 중단했습니다. fabric_loader_dependencies.json의 잘못된 항목을 수정하거나 제거하세요.";
+			break;
+		case INICIO_MINECRAFT:
+			explicacion = "Fabric이 Minecraft 시작 진입점을 호출하지 못했습니다. 예외 체인에서 로더, 모드 또는 환경 중 원인을 확인하세요. 이 메시지만으로 책임 대상을 단정할 수 없습니다.";
+			break;
+		case CRASH_MINECRAFT:
+			explicacion = "Fabric 충돌 처리기가 실행 중 Minecraft 오류를 보고했습니다. 가장 깊은 원인과 게임 또는 모드의 첫 스택 프레임을 확인하세요. 로더 설정 오류와는 구분해야 합니다.";
+			break;
+		default:
+			throw new IllegalArgumentException("알 수 없는 Fabric 치명적 오류 유형");
+		}
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + explicacion + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>관련 로그 행: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			return "Fabric: 치명적인 모드 초기화 오류";
+		case OVERRIDES_DEPENDENCIAS:
+			return "Fabric: 의존성 재정의 분석 오류";
+		case INICIO_MINECRAFT:
+			return "Fabric: Minecraft 시작 실패";
+		case CRASH_MINECRAFT:
+			return "Fabric: Minecraft 실행 중 충돌";
+		default:
+			throw new IllegalArgumentException("알 수 없는 Fabric 치명적 오류 유형");
+		}
+	}
+
+	@Override
+	public String nombreErrorFatalNeoForge() {
+		return "NeoForge: 치명적인 모드 로딩 오류";
+	}
+
+	@Override
+	public String mensajeErrorFatalMCForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Forge가 모드 로딩 단계에서 치명적인 실패를 발견해 게임 시작을 중단했습니다.</b>"
+				+ "<p>모드 검색, 의존성 검사, 모드 컨테이너 생성 또는 수명 주기 이벤트에서 실패했을 수 있습니다. 보고서에 표시된 모드와 의존성을 먼저 확인하세요. Forge 자체가 원인이라고 단정하지 마세요.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>로그 상세 정보: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalMCForge() {
+		return "Forge: 치명적인 모드 로딩 오류";
+	}
+
+	@Override
+	public String mensajeErrorCongelamientoVisceral(String duracion) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Visceral 정지 감시기가 Minecraft에서 "
+				+ (duracion == null || duracion.isEmpty() ? "오랜 시간 동안" : duracion + " 동안")
+				+ " 프레임이 렌더링되지 않았다고 기록했습니다. 화면 업데이트가 완료되지 않아 게임이 응답하지 않을 수 있으며, 정지가 풀리지 않으면 계속 멈춰 강제 종료되거나 충돌할 수 있습니다.</b>"
+				+ "<p>원본 로그의 스레드 스냅샷에서 멈춘 호출이나 잠금 대기를 확인하세요. 이 기록만으로 Visceral이나 다른 모드가 원인이라고 단정할 수는 없습니다.</p>";
+	}
+
+	@Override
+	public String nombreErrorCongelamientoVisceral() {
+		return "Visceral: 게임 장시간 정지 (오류)";
+	}
+
+	@Override
 	public String mensajeAdvertenciaCanalInvalidoModLoader() {
 		return "<b style='color:#FFAA00;'>ModLoader 유효하지 않은 채널 이름.</b><p>모드가 너무 긴 이름(≥16자)의 패킷 채널을 등록했습니다. 패킷 통신이 제대로 작동하지 않을 수 있습니다.</p><p><b>해결 방법:</b> 더 짧은 채널 이름을 사용하도록 모드를 업데이트하세요.</p>";
 	}
@@ -14438,5 +14584,20 @@ public class Coreano implements Idioma {
 	@Override
 	public String nombreErrorComandoCanary() {
 		return "Canary/Neptune: 명령 오류";
+	}
+
+	@Override
+	public String nombreProblemaModFaltaCaracteristicaJava() {
+		return "Java 요구 사항이 충족되지 않은 모드";
+	}
+
+	@Override
+	public String problemaModFaltaCaracteristicaJava(String mod, String idMod, String caracteristica,
+			String minimo, String maximo, String actual) {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
+				+ "모드 '" + mod + "' (" + idMod + ") 가 요구하는 기능 '" + caracteristica + "': 필요: "
+				+ minimo + " 이상, " + maximo + ",  미만이지만 사용 가능한 버전은 " + actual + ".</b>"
+				+ "<br><br>"
+				+ "<b>해결 방법:</b> 요구 사항을 충족하는 Java 버전을 설치하거나 모드를 업데이트/제거하세요.";
 	}
 }

@@ -6929,11 +6929,6 @@ public class Esperanto implements Idioma {
 	}
 
 	@Override
-	public String nombreErrorParseoDataPack() {
-		return "Eraro dum ŝargado de datapack/resourcepack";
-	}
-
-	@Override
 	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
 		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
 				: " <code>" + nombreFuncion + "</code>";
@@ -6944,6 +6939,22 @@ public class Esperanto implements Idioma {
 	@Override
 	public String nombreErrorCargaFuncionDatapack() {
 		return "Eraro dum ŝargado de funkcio de datapack";
+	}
+
+	@Override
+	public String nombreErrorParseoDataPack() {
+		return "Eraro dum ŝargado de datapack/resourcepack";
+	}
+
+	@Override
+	public String mensajeErrorCargaDatapacks() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>Minecraft ne povis ŝargi la datapack-ojn, do la servilo ne povas starti.</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaDatapacks() {
+		return "Malsukcesis ŝargi datapack-ojn";
 	}
 
 	@Override
@@ -11658,6 +11669,17 @@ public class Esperanto implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorFatalJVM() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>La Java Virtual Machine haltis pro fatala eraro; kontrolu la denaskan kraŝraporton.</b>";
+	}
+
+	@Override
+	public String nombreErrorFatalJVM() {
+		return "Fatala eraro de la Java Virtual Machine";
+	}
+
+	@Override
 	public String mensajeErrorJvmDllC2Sodium() {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Java fermiĝis pro neta eraro en jvm.dll dum kompilado de kodo de Sodium aŭ simila modo.</b>"
@@ -14715,6 +14737,130 @@ public class Esperanto implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaModMeddle() {
+		return "<b style='color:#FF4444;'>Meddle ne povis ŝargi modon.</b>"
+				+ "<p>La tweak- aŭ transform-klaso ne ŝargiĝis aŭ startiĝis, aŭ mankas bezonataj dependecoj.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModMeddle() {
+		return "Meddle: modŝarga eraro";
+	}
+
+	@Override
+	public String mensajeErrorCargaModSnapLoader() {
+		return "<b style='color:#FF4444;'>SnapLoader ne povis ŝargi modon.</b>"
+				+ "<p>La tweak-klaso ne ŝargiĝis aŭ startiĝis, aŭ mankas bezonataj dependecoj.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModSnapLoader() {
+		return "SnapLoader: modŝarga eraro";
+	}
+
+	@Override
+	public String mensajeErrorFatalLaunchWrapper(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>LaunchWrapper ne povis startigi la ludon.</b>"
+				+ "<p>Netraktita escepto atingis la lanĉan vojon de LaunchWrapper, do ludkomencigo ne finiĝis kaj la ĉefa menuo aŭ servilo ne startis. Kontrolu la escepton kaj ĝian plej profundan kaŭzon; komencu per la nomita modo aŭ dependeco, ĉar la lanĉilo eble nur raportas la problemon.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Escepto: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalLaunchWrapper() {
+		return "LaunchWrapper: fatala startiga eraro";
+	}
+
+	@Override
+	public String mensajeErrorFatalModLauncher(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Lanĉo haltis pro fatala escepto atinginta ModLauncher.</b>"
+				+ "<p>Netraktita escepto en la ĉefa lanĉa vojo haltigis ludkomencigon antaŭ ol startis la kliento aŭ servilo. Kontrolu la plej profundan kaŭzon kaj la unuajn modajn aŭ Forge-vokojn; ModLauncher eble nur transdonis la escepton.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Escepto: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalModLauncher() {
+		return "ModLauncher: fatala startiga eraro";
+	}
+
+	@Override
+	public String mensajeErrorFatalNeoForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForge haltigis lanĉon post fatala fiasko dum malkovro, dependeckontrolo aŭ inicialigo de modoj.</b>"
+				+ "<p>Modŝargado ne finiĝis, do la kliento aŭ servilo ne povis starti. Kontrolu nomitajn modojn, dependecojn kaj metadatumojn; la raporto ne aŭtomate kulpigas NeoForge mem.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Protokola detalo: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
+		String klarigo;
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			klarigo = "Fabric trovis fatalan eraron dum modula inicialigo kaj haltigis la lanĉon. Kontrolu la unuan kaŭzon; se raporto nomas provizanton, komencu per tiu modo.";
+			break;
+		case OVERRIDES_DEPENDENCIAS:
+			klarigo = "Fabric ne povis analizi la agordon de dependecaj anstataŭigoj kaj haltigis modulan ŝargadon. Korektu aŭ forigu malvalidajn erojn en fabric_loader_dependencies.json.";
+			break;
+		case INICIO_MINECRAFT:
+			klarigo = "Fabric ne povis voki la lanĉan enirejon de Minecraft. La escepta ĉeno montras ĉu la kaŭzo estas ŝargilo, modo aŭ medio; ĉi tiu mesaĝo sola ne atribuas kulpon.";
+			break;
+		case CRASH_MINECRAFT:
+			klarigo = "La erartraktilo de Fabric raportas fiaskon de Minecraft dum rulado. Kontrolu la plej profundan kaŭzon kaj la unuajn ludajn aŭ modajn kadrojn; tio ne estas eraro de ŝargila agordo.";
+			break;
+		default:
+			throw new IllegalArgumentException("Nekonata fatalerara tipo de Fabric");
+		}
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + klarigo + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Rilataj protokolaj linioj: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			return "Fabric: fatala eraro dum modula inicialigo";
+		case OVERRIDES_DEPENDENCIAS:
+			return "Fabric: eraro dum analizo de dependecaj anstataŭigoj";
+		case INICIO_MINECRAFT:
+			return "Fabric: malsukcesa starto de Minecraft";
+		case CRASH_MINECRAFT:
+			return "Fabric: Minecraft paneis dum rulado";
+		default:
+			throw new IllegalArgumentException("Nekonata fatalerara tipo de Fabric");
+		}
+	}
+
+	@Override
+	public String nombreErrorFatalNeoForge() {
+		return "NeoForge: fatala eraro dum ŝargado de modoj";
+	}
+
+	@Override
+	public String mensajeErrorFatalMCForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Forge haltigis lanĉon post fatala fiasko dum modŝargado.</b>"
+				+ "<p>La fiasko povas okazi dum malkovro de modoj, dependeckontrolo, kreado de modaj ujoj aŭ vivcikla evento. Kontrolu la nomitan modon kaj dependecojn antaŭ ol kulpigi Forge mem.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Protokola detalo: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalMCForge() {
+		return "Forge: fatala eraro dum ŝargado de modoj";
+	}
+
+	@Override
+	public String mensajeErrorCongelamientoVisceral(String duracion) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>La frostkontrolilo de Visceral registris, ke Minecraft ne desegnis kadron dum "
+				+ (duracion == null || duracion.isEmpty() ? "longa intervalo" : duracion)
+				+ ". La kliento ne povis ĝisdatigi la ekranon, do la ludo povas ne plu respondi; se la blokiĝo ne finiĝas, la ludo povas resti frostigita kaj bezoni devigan fermon aŭ panei.</b>"
+				+ "<p>Kontrolu la fadenajn momentfotojn en la originala protokolo por blokitaj vokoj aŭ atendado de seruroj. Ĉi tiu raporto sola ne pruvas, ke Visceral aŭ alia mod kaŭzis la problemon.</p>";
+	}
+
+	@Override
+	public String nombreErrorCongelamientoVisceral() {
+		return "Visceral: longdaŭra ludfrostiĝo (eraro)";
+	}
+
+	@Override
 	public String mensajeAdvertenciaCanalInvalidoModLoader() {
 		return "<b style='color:#FFAA00;'>Nevalida kanala nomo en ModLoader.</b><p>Modo registris pakettkanalon kun tro longa nomo (≥ 16 signoj). La pakettkomunikado de ĉi tiu modo eble ne ĝuste funkcios.</p><p><b>Solvo:</b> Ĝisdatigu la modon por uzi pli kortuĝan kanalan nomon.</p>";
 	}
@@ -14832,5 +14978,20 @@ public class Esperanto implements Idioma {
 	@Override
 	public String nombreErrorComandoCanary() {
 		return "Canary/Neptune: komanda eraro";
+	}
+
+	@Override
+	public String nombreProblemaModFaltaCaracteristicaJava() {
+		return "Modo kun neplenumita Gxava postulo";
+	}
+
+	@Override
+	public String problemaModFaltaCaracteristicaJava(String mod, String idMod, String caracteristica,
+			String minimo, String maximo, String actual) {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
+				+ "La modo '" + mod + "' (" + idMod + ") postulas la funkcion '" + caracteristica + "': necesas "
+				+ minimo + " aux pli kaj malpli ol " + maximo + ", sed la havebla versio estas " + actual + ".</b>"
+				+ "<br><br>"
+				+ "<b>Solvo:</b> instalu Gxavan version kiu plenumas la postulon aux gxisdatigu forigu la modon.";
 	}
 }

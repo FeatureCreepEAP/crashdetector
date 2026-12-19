@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -34,17 +31,13 @@ public class ErrorGrupoPorDefectoHMod implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	private final Map<Consola, Boolean> tieneHMod = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String NO_DEFAULT_GROUP = "No default group";
 
-	private static final String HMOD_CONTEXT = "hmod";
-
-	private static final String DATASOURCE = "datasource";
+	private static final String HMOD_CONTEXT = "[hmod]";
 
 	@Override
 	public String[] patronesRapidos() {
-		return new String[] { NO_DEFAULT_GROUP, HMOD_CONTEXT, DATASOURCE };
+		return new String[] { NO_DEFAULT_GROUP, HMOD_CONTEXT };
 	}
 
 	@Override
@@ -62,11 +55,7 @@ public class ErrorGrupoPorDefectoHMod implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneHMod(linea)) {
-			tieneHMod.put(consola, true);
-		}
-
-		if (lineaContieneErrorGrupo(linea) && tieneContextoHMod(consola)) {
+		if (lineaContieneErrorGrupo(linea) && lineaContieneHMod(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -76,13 +65,7 @@ public class ErrorGrupoPorDefectoHMod implements Verificaciones {
 	}
 
 	private boolean lineaContieneHMod(String linea) {
-		String lower = linea.toLowerCase();
-		return lower.contains(HMOD_CONTEXT) || lower.contains(DATASOURCE);
-	}
-
-	private boolean tieneContextoHMod(Consola consola) {
-		Boolean encontrado = tieneHMod.get(consola);
-		return encontrado != null && encontrado;
+		return linea.toLowerCase().contains(HMOD_CONTEXT);
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -137,6 +120,7 @@ public class ErrorGrupoPorDefectoHMod implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorGrupoPorDefectoHMod.md")
+				.doc("en", "minecraft/HModMissingDefaultGroupError.md").build();
 	}
 }

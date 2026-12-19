@@ -1353,19 +1353,6 @@ public class Espanol implements Idioma {
 		return "Excepción al cargar chunks";
 	}
 
-	@Override
-	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
-		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
-				: " <code>" + nombreFuncion + "</code>";
-		return "<b style='color:#" + config.obtenerColorAdvertencia()
-				+ "'>No se pudo cargar una función de datapack" + funcion + ".</b>";
-	}
-
-	@Override
-	public String nombreErrorCargaFuncionDatapack() {
-		return "Error al cargar una función de datapack";
-	}
-
 	/**
 	 * Devuelve la solución de eliminar el chunk problemático.
 	 */
@@ -7678,8 +7665,32 @@ public class Espanol implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
+		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
+				: " <code>" + nombreFuncion + "</code>";
+		return "<b style='color:#" + config.obtenerColorAdvertencia()
+				+ "'>No se pudo cargar una función de datapack" + funcion + ".</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaFuncionDatapack() {
+		return "Error al cargar una función de datapack";
+	}
+
+	@Override
 	public String nombreErrorParseoDataPack() {
 		return "Error al cargar datapack/resourcepack";
+	}
+
+	@Override
+	public String mensajeErrorCargaDatapacks() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>Minecraft no pudo cargar los datapacks; el servidor no puede continuar.</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaDatapacks() {
+		return "Error fatal al cargar datapacks";
 	}
 
 	@Override
@@ -12373,6 +12384,17 @@ public class Espanol implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorFatalJVM() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>La JVM terminó por un error fatal; revisa el reporte nativo.</b>";
+	}
+
+	@Override
+	public String nombreErrorFatalJVM() {
+		return "Fallo fatal de la JVM";
+	}
+
+	@Override
 	public String mensajeErrorJvmDllC2Sodium() {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Java se cerró por un fallo nativo en jvm.dll mientras compilaba código de Sodium o un mod similar.</b>"
@@ -15728,14 +15750,14 @@ public class Espanol implements Idioma {
 	@Override
 	public String mensajeAdvertenciaOSNoDetectadoM3L() {
 		return "<b style='color:#" + config.obtenerColorAdvertencia()
-				+ "'>M3L no detecta correctamente tu sistema operativo.</b>"
-				+ "<p>M3L usa commons-lang3 para detectar el sistema operativo, pero solo reconoce Windows, Mac y Linux.</p>"
-				+ "<p>En Solaris/SPARC, M3L se clasifica como Linux, lo cual puede causar problemas con rutas de directorios o archivos nativos.</p>"
+				+ "'>M3L no identifica correctamente los sistemas operativos distintos de Windows, Mac y Linux.</b>"
+				+ "<p>En otros sistemas operativos, M3L puede clasificarlos incorrectamente (por ejemplo, como Linux), "
+				+ "lo cual puede causar problemas con rutas de directorios o archivos nativos.</p>"
 				+ "<p><b>Impacto:</b> M3L puede funcionar parcialmente, pero las rutas pueden ser incorrectas.</p>"
 				+ "<p><b>Solución recomendada:</b></p>"
 				+ "<ul>"
 				+ "<li>Verifica manualmente que las rutas de .minecraft sean correctas.</li>"
-				+ "<li>Si M3L no funciona, considera usar un launcher alternativo compatible con Solaris.</li>"
+				+ "<li>Si M3L no funciona, considera usar un launcher alternativo compatible con tu sistema operativo.</li>"
 				+ "</ul>";
 	}
 
@@ -15851,6 +15873,133 @@ public class Espanol implements Idioma {
 	@Override
 	public String nombreErrorDependenciaModuloModLoader() {
 		return "ModLoader: dependencia faltante";
+	}
+
+	@Override
+	public String mensajeErrorCargaModMeddle() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Meddle no pudo cargar uno de sus mods.</b>"
+				+ "<p>El registro indica que una clase de tweak o transformador no pudo cargarse o inicializarse, "
+				+ "o que el mod requiere dependencias ausentes.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModMeddle() {
+		return "Meddle: error al cargar mod";
+	}
+
+	@Override
+	public String mensajeErrorCargaModSnapLoader() {
+		return "<b style='color:#" + config.obtenerColorError() + "'>SnapLoader no pudo cargar uno de sus mods.</b>"
+				+ "<p>El registro indica que una clase de tweak no pudo cargarse o inicializarse, "
+				+ "o que el mod requiere dependencias ausentes.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModSnapLoader() {
+		return "SnapLoader: error al cargar mod";
+	}
+
+	@Override
+	public String mensajeErrorFatalLaunchWrapper(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>LaunchWrapper no pudo iniciar el juego.</b>"
+				+ "<p>LaunchWrapper registró el mensaje explícito \"Unable to launch\", por lo que su flujo de inicio se detuvo antes de completar la inicialización, el menú o el servidor de Minecraft. Revisa la causa más profunda y cualquier mod o dependencia nombrados; el mensaje por sí solo no demuestra que LaunchWrapper sea la causa raíz.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Excepción: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalLaunchWrapper() {
+		return "LaunchWrapper: error fatal de arranque";
+	}
+
+	@Override
+	public String mensajeErrorFatalModLauncher(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>El arranque se interrumpió por una excepción que llegó a ModLauncher.</b>"
+				+ "<p>La causa puede ser un mod, Forge o Minecraft; no necesariamente ModLauncher.</p>"
+				+ (detalle.isEmpty() ? "" : "<p>Excepción: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalModLauncher() {
+		return "ModLauncher: error fatal de arranque";
+	}
+
+	@Override
+	public String mensajeErrorFatalNeoForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForge detuvo el arranque tras un fallo fatal al descubrir mods, comprobar dependencias o inicializar un mod.</b>"
+				+ "<p>La carga no terminó y el cliente o servidor no pudo iniciarse. Revisa el mod, la dependencia o los metadatos mencionados en el informe; este mensaje no demuestra por sí solo que NeoForge sea la causa.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Detalle del registro: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
+		String explicacion;
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			explicacion = "Fabric encontró un fallo fatal al inicializar un mod y detuvo el arranque. Revisa la primera causa; si el informe nombra un proveedor, empieza por ese mod.";
+			break;
+		case OVERRIDES_DEPENDENCIAS:
+			explicacion = "Fabric no pudo analizar las sobrescrituras de dependencias y detuvo la carga de mods. Revisa o elimina las entradas mal formadas de config/fabric_loader_dependencies.json.";
+			break;
+		case INICIO_MINECRAFT:
+			explicacion = "Fabric no pudo invocar el punto de entrada de Minecraft. La cadena de excepciones indica si el origen está en el cargador, un mod o el entorno; este aviso por sí solo no atribuye la culpa.";
+			break;
+		case CRASH_MINECRAFT:
+			explicacion = "El gestor de errores de Fabric informa que Minecraft falló durante la ejecución. Revisa la causa más profunda y los primeros marcos de Minecraft o de los mods; no es un error de configuración del cargador.";
+			break;
+		default:
+			throw new IllegalArgumentException("Tipo de error fatal de Fabric desconocido");
+		}
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + explicacion + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Líneas relevantes del registro: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			return "Fabric: error fatal al inicializar un mod";
+		case OVERRIDES_DEPENDENCIAS:
+			return "Fabric: error al analizar sobrescrituras de dependencias";
+		case INICIO_MINECRAFT:
+			return "Fabric: fallo al iniciar Minecraft";
+		case CRASH_MINECRAFT:
+			return "Fabric: Minecraft se cerró con un error";
+		default:
+			throw new IllegalArgumentException("Tipo de error fatal de Fabric desconocido");
+		}
+	}
+
+	@Override
+	public String nombreErrorFatalNeoForge() {
+		return "NeoForge: error fatal al cargar mods";
+	}
+
+	@Override
+	public String mensajeErrorFatalMCForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Forge detuvo el arranque tras un fallo fatal durante la carga de mods.</b>"
+				+ "<p>El fallo puede ocurrir al descubrir mods, comprobar dependencias, construir contenedores o ejecutar un evento del ciclo de vida. Empieza por los mods y dependencias nombrados en el informe, en lugar de asumir que Forge es responsable.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Detalle del registro: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalMCForge() {
+		return "Forge: error fatal al cargar mods";
+	}
+
+	@Override
+	public String mensajeErrorCongelamientoVisceral(String duracion) {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>El vigilante de congelamientos de Visceral registró que no se dibujó ningún fotograma durante "
+				+ (duracion == null || duracion.isEmpty() ? "un intervalo prolongado" : duracion)
+				+ ". El cliente no pudo completar las actualizaciones de pantalla, por lo que el juego puede dejar de responder; si la pausa no se resuelve, puede quedarse congelado y requerir un cierre forzado o terminar en un cierre inesperado.</b>"
+				+ "<p>Revisa en el registro original las capturas de los hilos para encontrar llamadas bloqueadas o esperas por bloqueos. Este mensaje omite esas pilas y no demuestra por sí solo que Visceral u otro mod sea la causa.</p>";
+	}
+
+	@Override
+	public String nombreErrorCongelamientoVisceral() {
+		return "Visceral: congelamiento prolongado del juego (error)";
 	}
 
 	@Override
@@ -16015,5 +16164,20 @@ public class Espanol implements Idioma {
 	@Override
 	public String nombreErrorComandoCanary() {
 		return "Canary/Neptune: error de comando";
+	}
+
+	@Override
+	public String nombreProblemaModFaltaCaracteristicaJava() {
+		return "Mod con requisito de Java no cumplido";
+	}
+
+	@Override
+	public String problemaModFaltaCaracteristicaJava(String mod, String idMod, String caracteristica,
+			String minimo, String maximo, String actual) {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
+				+ "El mod '" + mod + "' (" + idMod + ") requiere la caracteristica '" + caracteristica + "': se necesita "
+				+ minimo + " o superior y por debajo de " + maximo + ", pero la version disponible es " + actual + ".</b>"
+				+ "<br><br>"
+				+ "<b>Solucion:</b> instala una version de Java que cumpla el requisito o actualiza/elimina el mod.";
 	}
 }

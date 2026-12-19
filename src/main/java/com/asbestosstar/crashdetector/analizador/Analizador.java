@@ -147,6 +147,10 @@ public class Analizador {
 		verificaciones.add(new OptifineObsoleta());
 		verificaciones.add(new ServicioDeModLauncherNoFunciona());
 		verificaciones.add(new FabricMCRuntimeErrorProvidedBy());
+		verificaciones.add(new ErrorInicializacionModFabric());
+		verificaciones.add(new ErrorOverridesDependenciasFabric());
+		verificaciones.add(new ErrorInicioMinecraftFabric());
+		verificaciones.add(new ErrorCrashMinecraftFabric());
 		verificaciones.add(new MCForgeModsSuspechoso());
 		verificaciones.add(new JavaVersiones());
 		verificaciones.add(new FaltasClases()); // regla distinta a la "advertencia"
@@ -154,6 +158,18 @@ public class Analizador {
 		verificaciones.add(new ErrorDeMonitorLWJGL());
 		verificaciones.add(new OpcionesJavaGCInvalidas());
 		verificaciones.add(new ErrorConfiguracionMCForge());
+		verificaciones.add(new ErrorCargaFatalMCForge112());
+		verificaciones.add(new ErrorVersionMinecraftMCForge112());
+		verificaciones.add(new ErrorDependenciasFaltantesMCForge112());
+		verificaciones.add(new ErrorModsDuplicadosMCForge112());
+		verificaciones.add(new ErrorCicloDependenciasMCForge());
+		verificaciones.add(new ErrorCargaFatalMCForgeModerno());
+		verificaciones.add(new ErrorCargaFatalNeoForge());
+		verificaciones.add(new ErrorLimiteCaracteristicaMCForge());
+		verificaciones.add(new ErrorTomlModMCForgeInvalido());
+		verificaciones.add(new ErrorClasesModsMCForgeInconsistentes());
+		verificaciones.add(new ErrorVersionProveedorLenguajeMCForge());
+		verificaciones.add(new ErrorLicenciaModMCForgeFaltante());
 		verificaciones.add(new EarlyWindow());
 		verificaciones.add(new NecesitasSodium());
 		verificaciones.add(new FaltasDependenciasModLaunche());
@@ -170,6 +186,7 @@ public class Analizador {
 		verificaciones.add(new AdvertenciaFaltasClases());
 		verificaciones.add(new MalwareFalsoCrashAssistant());
 		verificaciones.add(new LegacyRandomSourceMultiHilos());
+		verificaciones.add(new ErrorCargaDatapacks());
 
 		// De Codex Aternos
 		verificaciones.add(new ProblemaCargaChunk());
@@ -196,6 +213,7 @@ public class Analizador {
 		verificaciones.add(new ProblemaVersionDowngrade());
 		verificaciones.add(new ProblemaVersionModMundo());
 		verificaciones.add(new ProblemaDependenciaModFabric());
+		verificaciones.add(new ProblemaModFaltaCaracteristicaJava());
 		// Fin de Codex Aternos
 
 		verificaciones.add(new MCForgeInstallacionNoEstaCompleta());
@@ -370,6 +388,7 @@ public class Analizador {
 		verificaciones.add(new ErrorVerificacionBytecode());
 		verificaciones.add(new ErrorMetodoFinalSobrescrito());
 		verificaciones.add(new CrashProvocadoPorComando());
+		verificaciones.add(new ErrorFatalJVM());
 		verificaciones.add(new ErrorJvmDllC2Sodium());
 		verificaciones.add(new ConflictoOverridesOpcionesSodium());
 		verificaciones.add(new ErrorRenderSystemHiloIncorrectoSodium());
@@ -393,6 +412,13 @@ public class Analizador {
 		verificaciones.add(new AdvertenciaPluginHookHMod());
 		verificaciones.add(new ErrorInicializacionModLoader());
 		verificaciones.add(new ErrorCargaModModLoader());
+		verificaciones.add(new ErrorCargaModMeddle());
+		verificaciones.add(new ErrorCargaModSnapLoader());
+		verificaciones.add(new ErrorFatalLaunchWrapper());
+		verificaciones.add(new AdvertenciaCongelamientoVisceral());
+		verificaciones.add(new ErrorCargaModAvoid());
+		verificaciones.add(new ErrorManifiestoModAvoid());
+		verificaciones.add(new ErrorDependenciaModAvoid());
 		verificaciones.add(new ErrorDependenciaModuloModLoader());
 		verificaciones.add(new AdvertenciaCanalInvalidoModLoader());
 		verificaciones.add(new ErrorRegistroPacketModLoaderMP());

@@ -158,8 +158,8 @@ public class ModsDuplicadosModLauncher implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		// TODO Auto-generated method stub
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ModsDuplicadosModLauncher.md")
+				.doc("en", "minecraft/ModLauncherDuplicateModsError.md").build();
 	}
 
 }

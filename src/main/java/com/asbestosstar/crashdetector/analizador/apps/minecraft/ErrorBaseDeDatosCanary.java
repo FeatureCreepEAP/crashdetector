@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -35,19 +32,19 @@ public class ErrorBaseDeDatosCanary implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	private final Map<Consola, Boolean> tieneCanary = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String DATABASE_ACCESS = "DatabaseAccessException";
 
 	private static final String COULD_NOT_ADD_DATABASE = "Could not add database";
 
-	private static final String CANARY_CONTEXT = "canary";
+	private static final String CANARY_CONTEXT = "[canary]";
 
-	private static final String NEPTUNE_CONTEXT = "neptune";
+	private static final String NEPTUNE_CONTEXT = "[neptune]";
+
+	private static final String CANARY_PACKAGE = "net.canarymod.";
 
 	@Override
 	public String[] patronesRapidos() {
-		return new String[] { DATABASE_ACCESS, COULD_NOT_ADD_DATABASE, CANARY_CONTEXT, NEPTUNE_CONTEXT };
+		return new String[] { DATABASE_ACCESS, COULD_NOT_ADD_DATABASE, CANARY_CONTEXT, NEPTUNE_CONTEXT, CANARY_PACKAGE };
 	}
 
 	@Override
@@ -65,11 +62,7 @@ public class ErrorBaseDeDatosCanary implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneCanary(linea)) {
-			tieneCanary.put(consola, true);
-		}
-
-		if (lineaContieneError(linea) && tieneContextoCanary(consola)) {
+		if (lineaContieneError(linea) && lineaContieneCanary(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -80,12 +73,7 @@ public class ErrorBaseDeDatosCanary implements Verificaciones {
 
 	private boolean lineaContieneCanary(String linea) {
 		String lower = linea.toLowerCase();
-		return lower.contains(CANARY_CONTEXT) || lower.contains(NEPTUNE_CONTEXT);
-	}
-
-	private boolean tieneContextoCanary(Consola consola) {
-		Boolean encontrado = tieneCanary.get(consola);
-		return encontrado != null && encontrado;
+		return lower.contains(CANARY_PACKAGE) || lower.contains(CANARY_CONTEXT) || lower.contains(NEPTUNE_CONTEXT);
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -140,6 +128,7 @@ public class ErrorBaseDeDatosCanary implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorBaseDeDatosCanary.md")
+				.doc("en", "minecraft/CanaryDatabaseError.md").build();
 	}
 }

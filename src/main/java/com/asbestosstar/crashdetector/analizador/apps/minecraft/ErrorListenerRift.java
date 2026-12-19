@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -33,11 +30,9 @@ public class ErrorListenerRift implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	private final Map<Consola, Boolean> tieneRift = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String FAILED_TO_FIND_LISTENER = "Failed to find listener class";
 
-	private static final String RIFT_LOADER = "rift";
+	private static final String RIFT_LOADER = "[riftloader]";
 
 	@Override
 	public String[] patronesRapidos() {
@@ -59,11 +54,7 @@ public class ErrorListenerRift implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneRift(linea)) {
-			tieneRift.put(consola, true);
-		}
-
-		if (lineaContieneErrorListener(linea) && tieneContextoRift(consola)) {
+		if (lineaContieneErrorListener(linea) && lineaContieneRift(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -74,11 +65,6 @@ public class ErrorListenerRift implements Verificaciones {
 
 	private boolean lineaContieneRift(String linea) {
 		return linea.toLowerCase().contains(RIFT_LOADER);
-	}
-
-	private boolean tieneContextoRift(Consola consola) {
-		Boolean encontrado = tieneRift.get(consola);
-		return encontrado != null && encontrado;
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -133,6 +119,7 @@ public class ErrorListenerRift implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorListenerRift.md")
+				.doc("en", "minecraft/RiftListenerError.md").build();
 	}
 }

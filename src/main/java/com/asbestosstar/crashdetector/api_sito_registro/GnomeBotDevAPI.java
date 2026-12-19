@@ -70,7 +70,7 @@ public class GnomeBotDevAPI extends MCLogsAPI {
 	 *
 	 * NO se recomienda depender de este comportamiento.
 	 */
-	private String convertirUrlAMirror(String urlOriginal) {
+	String convertirUrlAMirror(String urlOriginal) {
 		if (urlOriginal == null || urlOriginal.isEmpty()) {
 			return urlOriginal;
 		}

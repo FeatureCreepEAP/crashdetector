@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -34,15 +31,15 @@ public class AdvertenciaCanalInvalidoModLoader implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	private final Map<Consola, Boolean> tieneModLoader = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String INVALID_CHANNEL_NAME = "Invalid channel name";
 
-	private static final String MODLOADER_CONTEXT = "modloader";
+	private static final String INVALID_CHANNEL_LENGTH = "Must be less than 16 characters";
+
+	private static final String MODLOADER_CONTEXT = "[modloader]";
 
 	@Override
 	public String[] patronesRapidos() {
-		return new String[] { INVALID_CHANNEL_NAME, MODLOADER_CONTEXT };
+		return new String[] { INVALID_CHANNEL_NAME, INVALID_CHANNEL_LENGTH, MODLOADER_CONTEXT };
 	}
 
 	@Override
@@ -60,27 +57,17 @@ public class AdvertenciaCanalInvalidoModLoader implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneModLoader(linea)) {
-			tieneModLoader.put(consola, true);
-		}
-
-		if (lineaContieneErrorCanal(linea) && tieneContextoModLoader(consola)) {
+		if (lineaContieneErrorCanal(linea) && lineaContieneModLoader(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
 
 	private boolean lineaContieneErrorCanal(String linea) {
-		return linea.contains(INVALID_CHANNEL_NAME);
+		return linea.contains(INVALID_CHANNEL_NAME) && linea.contains(INVALID_CHANNEL_LENGTH);
 	}
 
 	private boolean lineaContieneModLoader(String linea) {
-		String lower = linea.toLowerCase();
-		return lower.contains(MODLOADER_CONTEXT);
-	}
-
-	private boolean tieneContextoModLoader(Consola consola) {
-		Boolean encontrado = tieneModLoader.get(consola);
-		return encontrado != null && encontrado;
+		return linea.toLowerCase().contains(MODLOADER_CONTEXT);
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -135,6 +122,7 @@ public class AdvertenciaCanalInvalidoModLoader implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/AdvertenciaCanalInvalidoModLoader.md")
+				.doc("en", "minecraft/ModLoaderInvalidChannelWarning.md").build();
 	}
 }

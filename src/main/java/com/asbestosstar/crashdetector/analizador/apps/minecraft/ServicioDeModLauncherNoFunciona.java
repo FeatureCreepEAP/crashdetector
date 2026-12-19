@@ -126,8 +126,8 @@ public class ServicioDeModLauncherNoFunciona implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		// TODO Auto-generated method stub
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ServicioDeModLauncherNoFunciona.md")
+				.doc("en", "minecraft/ModLauncherServiceFailure.md").build();
 	}
 
 }

@@ -297,6 +297,22 @@ Para crear MÁS verificaciones (checks) del analizador:
    `VerificacionDeStackTrace`, `Criticalidad`, `ListaDenegadosTrace`, `QuickFix`,
    y subpaquetes `firmas` / `rapido`.
 
+- Cuando el registro identifique explícitamente el mod, plugin o archivo responsable
+  de un error, extrae y muestra ese nombre en el diagnóstico. No lo infieras cuando
+  el registro no proporcione información suficiente.
+- Las verificaciones de fallos distintos deben ser clases separadas cuando cambien
+  la causa, el significado o los pasos para resolverlos. Cada una debe tener un
+  nombre y una explicación localizada que diga qué ocurrió y qué hacer; los detalles
+  del registro complementan esa explicación, no la sustituyen. Reutiliza una clase
+  base solo para lógica de análisis común y conserva mensajes, documentación y
+  pruebas específicas por error.
+- No uses regex en verificaciones ni extractores de registros: evita `Pattern`,
+  `Matcher` y `String.matches()`. Prefiere `contains`, `indexOf`, comparación de
+  prefijos y recorrido explícito de caracteres, con límites y falsos positivos
+  cubiertos por pruebas.
+- Cada diagnóstico de error nuevo debe tener documentación de solución en español
+  e inglés, enlazada desde `docs()` y copiada por `MonitorDePID` cuando corresponda.
+
 ### 7.1 Error vs Advertencia al crear verificaciones
 
 - **ERROR (default)**: la verificación detecta la causa directa del crash.
@@ -340,8 +356,8 @@ public boolean anularNormal() {
 - Sigue el estilo existente: llaves en la misma línea, tabulación con tabs,
   nombres descriptivos en español (`CargadorExtensiones`, `EscanerMCreator`,
   `VisorHeapDumpGUI`, `GeneradorDeInformacion`).
-- Preferir búsqueda de subcadenas (`indexOf`/`contains`) sobre regex en el camino
-  caliente del análisis (ver `RaptorLakeInestable`).
+- En verificaciones del analizador, no usar regex; preferir búsqueda de subcadenas
+  (`indexOf`/`contains`) o recorrido explícito de caracteres (ver `RaptorLakeInestable`).
 - No romper los puntos de registro: `TIPOS_DE_GUI`, `IDIOMAS_REGISTRADOS`,
   `GUIS` de cada familia, y el registro de verificaciones en `Analizador.java`.
 - Documentar funcionalidades nuevas en `src/main/resources/docs/espanol/minecraft/`

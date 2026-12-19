@@ -1,7 +1,7 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
@@ -34,18 +34,19 @@ public class ErrorDependenciaPluginCanary implements Verificaciones {
 
 	private boolean activado = false;
 	private String enlace = "";
-
-	private final Map<Consola, Boolean> tieneCanary = new IdentityHashMap<Consola, Boolean>();
+	private String detalleElementos = "";
 
 	private static final String PLUGIN_DEPENDENCY = "PluginDependencyException";
 
-	private static final String CANARY_CONTEXT = "canary";
+	private static final String CANARY_CONTEXT = "[canary]";
 
-	private static final String NEPTUNE_CONTEXT = "neptune";
+	private static final String NEPTUNE_CONTEXT = "[neptune]";
+
+	private static final String CANARY_PACKAGE = "net.canarymod.";
 
 	@Override
 	public String[] patronesRapidos() {
-		return new String[] { PLUGIN_DEPENDENCY, CANARY_CONTEXT, NEPTUNE_CONTEXT };
+		return new String[] { PLUGIN_DEPENDENCY, CANARY_CONTEXT, NEPTUNE_CONTEXT, CANARY_PACKAGE };
 	}
 
 	@Override
@@ -63,13 +64,27 @@ public class ErrorDependenciaPluginCanary implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneCanary(linea)) {
-			tieneCanary.put(consola, true);
-		}
-
-		if (lineaContieneError(linea) && tieneContextoCanary(consola)) {
+		if (lineaContieneError(linea) && lineaContieneCanary(linea)) {
+			detalleElementos = extraerDetalleElementos(linea);
 			activar(consola, numeroDeLinea);
 		}
+	}
+
+	private String extraerDetalleElementos(String linea) {
+		List<String> elementos = new ArrayList<String>();
+		String nombrePlugin = DetalleElementoLoader.extraerTokenTras(linea, "Plugin ");
+		if (!nombrePlugin.isEmpty()) {
+			elementos.add(nombrePlugin);
+		}
+		String dependencia = DetalleElementoLoader.extraerTokenTras(linea, " dependency");
+		if (dependencia.isEmpty()) {
+			dependencia = DetalleElementoLoader.extraerTokenTras(linea, "Requires");
+		}
+		if (!dependencia.isEmpty()) {
+			elementos.add(dependencia);
+		}
+		elementos.addAll(DetalleElementoLoader.extraerNombresJar(linea));
+		return DetalleElementoLoader.formatear(elementos);
 	}
 
 	private boolean lineaContieneError(String linea) {
@@ -78,12 +93,7 @@ public class ErrorDependenciaPluginCanary implements Verificaciones {
 
 	private boolean lineaContieneCanary(String linea) {
 		String lower = linea.toLowerCase();
-		return lower.contains(CANARY_CONTEXT) || lower.contains(NEPTUNE_CONTEXT);
-	}
-
-	private boolean tieneContextoCanary(Consola consola) {
-		Boolean encontrado = tieneCanary.get(consola);
-		return encontrado != null && encontrado;
+		return lower.contains(CANARY_PACKAGE) || lower.contains(CANARY_CONTEXT) || lower.contains(NEPTUNE_CONTEXT);
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -108,7 +118,7 @@ public class ErrorDependenciaPluginCanary implements Verificaciones {
 
 	@Override
 	public String mensaje() {
-		return MonitorDePID.idioma.mensajeErrorDependenciaPluginCanary() + this.enlace;
+		return MonitorDePID.idioma.mensajeErrorDependenciaPluginCanary() + detalleElementos + this.enlace;
 	}
 
 	@Override
@@ -138,6 +148,7 @@ public class ErrorDependenciaPluginCanary implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorDependenciaPluginCanary.md")
+				.doc("en", "minecraft/CanaryPluginDependencyError.md").build();
 	}
 }

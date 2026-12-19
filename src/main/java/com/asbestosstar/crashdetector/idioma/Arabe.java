@@ -6862,11 +6862,6 @@ public class Arabe implements Idioma {
 	}
 
 	@Override
-	public String nombreErrorParseoDataPack() {
-		return "خطأ في تحميل datapack/resourcepack";
-	}
-
-	@Override
 	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
 		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
 				: " <code>" + nombreFuncion + "</code>";
@@ -6877,6 +6872,22 @@ public class Arabe implements Idioma {
 	@Override
 	public String nombreErrorCargaFuncionDatapack() {
 		return "خطأ في تحميل وظيفة datapack";
+	}
+
+	@Override
+	public String nombreErrorParseoDataPack() {
+		return "خطأ في تحميل datapack/resourcepack";
+	}
+
+	@Override
+	public String mensajeErrorCargaDatapacks() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>تعذر على Minecraft تحميل حزم البيانات، ولا يمكن للخادم متابعة التشغيل.</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaDatapacks() {
+		return "فشل تحميل حزم البيانات";
 	}
 
 	@Override
@@ -11563,6 +11574,17 @@ public class Arabe implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorFatalJVM() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>توقفت آلة جافا الافتراضية بسبب خطأ فادح؛ راجع تقرير التعطل الأصلي.</b>";
+	}
+
+	@Override
+	public String nombreErrorFatalJVM() {
+		return "خطأ فادح في آلة جافا الافتراضية";
+	}
+
+	@Override
 	public String mensajeErrorJvmDllC2Sodium() {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "تم إغلاق Java بسبب فشل أصلي في jvm.dll أثناء تجميع كود Sodium أو mod مشابه.</b>"
@@ -14618,6 +14640,130 @@ public class Arabe implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaModMeddle() {
+		return "<b style='color:#FF4444;'>Meddle: تعذر تحميل أحد التعديلات.</b>"
+				+ "<p>تعذر تحميل أو تهيئة فئة tweak أو transformer، أو توجد تبعيات مفقودة.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModMeddle() {
+		return "Meddle: خطأ في تحميل التعديل";
+	}
+
+	@Override
+	public String mensajeErrorCargaModSnapLoader() {
+		return "<b style='color:#FF4444;'>SnapLoader: تعذر تحميل أحد التعديلات.</b>"
+				+ "<p>تعذر تحميل أو تهيئة فئة tweak، أو توجد تبعيات مفقودة.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModSnapLoader() {
+		return "SnapLoader: خطأ في تحميل التعديل";
+	}
+
+	@Override
+	public String mensajeErrorFatalLaunchWrapper(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>فشل LaunchWrapper في بدء اللعبة.</b>"
+				+ "<p>وصل استثناء غير معالج إلى مسار تشغيل LaunchWrapper، لذلك لم تكتمل تهيئة اللعبة ولم تظهر القائمة أو الخادم. افحص سبب الاستثناء أدناه، وابدأ بالتعديل أو التبعية التي يسميها؛ فالـ launcher قد يكون أبلغ عن المشكلة فقط.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>الاستثناء: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalLaunchWrapper() {
+		return "LaunchWrapper: خطأ بدء قاتل";
+	}
+
+	@Override
+	public String mensajeErrorFatalModLauncher(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>توقف التشغيل بسبب استثناء وصل إلى ModLauncher.</b>"
+				+ "<p>لم تتم معالجة استثناء في مسار بدء التشغيل الرئيسي، فتوقفت تهيئة اللعبة قبل تشغيل العميل أو الخادم. افحص السبب الأعمق وأول إطار تابع لتعديل أو Forge؛ قد يكون ModLauncher مجرد الناقل للاستثناء.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>الاستثناء: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalModLauncher() {
+		return "ModLauncher: خطأ بدء قاتل";
+	}
+
+	@Override
+	public String mensajeErrorFatalNeoForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>أوقف NeoForge التشغيل لأن مرحلة اكتشاف التعديلات أو التحقق من تبعياتها أو تهيئتها فشلت.</b>"
+				+ "<p>لم تكتمل عملية التحميل، لذلك لم يبدأ العميل أو الخادم. افحص اسم التعديل والتبعية أو بيانات التعريف المذكورة في التقرير؛ لا يحدد هذا الخطأ NeoForge نفسه كسبب تلقائياً.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>تفاصيل السجل: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
+		String explicacion;
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			explicacion = "اكتشف Fabric فشلاً قاتلاً أثناء تهيئة تعديل وأوقف بدء التشغيل. افحص السبب الأول؛ وإذا ذكر التقرير مزوداً فابدأ بذلك التعديل.";
+			break;
+		case OVERRIDES_DEPENDENCIAS:
+			explicacion = "تعذر على Fabric تحليل إعدادات تجاوز التبعيات، لذلك أوقف تحميل التعديلات. صحح أو احذف الإدخالات غير الصالحة في fabric_loader_dependencies.json.";
+			break;
+		case INICIO_MINECRAFT:
+			explicacion = "تعذر على Fabric استدعاء نقطة بدء Minecraft. تكشف سلسلة الاستثناءات ما إذا كان السبب من المحمل أو تعديل أو البيئة؛ ولا يحدد هذا التنبيه المسؤول وحده.";
+			break;
+		case CRASH_MINECRAFT:
+			explicacion = "يفيد معالج أعطال Fabric بأن Minecraft تعطل أثناء التشغيل. افحص أعمق سبب وأول إطارات اللعبة أو التعديلات لتحديد العطل، وليس كخطأ إعداد للمحمل.";
+			break;
+		default:
+			throw new IllegalArgumentException("نوع خطأ Fabric القاتل غير معروف");
+		}
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + explicacion + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>الأسطر ذات الصلة: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			return "Fabric: فشل قاتل في تهيئة تعديل";
+		case OVERRIDES_DEPENDENCIAS:
+			return "Fabric: تعذر تحليل تجاوزات التبعيات";
+		case INICIO_MINECRAFT:
+			return "Fabric: فشل بدء Minecraft";
+		case CRASH_MINECRAFT:
+			return "Fabric: تعطل Minecraft أثناء التشغيل";
+		default:
+			throw new IllegalArgumentException("نوع خطأ Fabric القاتل غير معروف");
+		}
+	}
+
+	@Override
+	public String nombreErrorFatalNeoForge() {
+		return "NeoForge: خطأ قاتل في تحميل التعديلات";
+	}
+
+	@Override
+	public String mensajeErrorFatalMCForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>أوقف Forge التشغيل لأن تحميل التعديلات فشل قبل بدء اللعبة.</b>"
+				+ "<p>قد يكون الفشل أثناء اكتشاف تعديل أو فحص تبعية أو إنشاء حاوية تعديل أو تنفيذ مرحلة من دورة الحياة. راجع التعديل والتبعية المحددين في التقرير؛ لا تفترض أن Forge نفسه هو السبب.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>تفاصيل السجل: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalMCForge() {
+		return "Forge: خطأ قاتل في تحميل التعديلات";
+	}
+
+	@Override
+	public String mensajeErrorCongelamientoVisceral(String duracion) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>سجّل مراقب Visceral عدم رسم أي إطار لمدة "
+				+ (duracion == null || duracion.isEmpty() ? "فترة طويلة" : duracion)
+				+ ". لم يتمكن العميل من تحديث الشاشة، لذلك قد تتوقف اللعبة عن الاستجابة؛ وإذا لم يتعافَ التوقف فقد تبقى اللعبة مجمدة أو تنتهي بإغلاق قسري أو تعطل.</b>"
+				+ "<p>راجع لقطات خيوط التنفيذ في السجل الأصلي للعثور على استدعاءات متوقفة أو انتظار الأقفال. لا يثبت هذا التقرير وحده أن Visceral أو تعديلاً آخر هو السبب.</p>";
+	}
+
+	@Override
+	public String nombreErrorCongelamientoVisceral() {
+		return "Visceral: تجمد مطول للعبة (خطأ)";
+	}
+
+	@Override
 	public String mensajeAdvertenciaCanalInvalidoModLoader() {
 		return "<b style='color:#FFAA00;'>اسم قناة غير صالح في ModLoader.</b><p>سجل تعديل قناة حزم باسم طويل جداً (≥ 16 حرفاً). قد لا تعمل اتصالات الحزم لهذا التعديل بشكل صحيح.</p><p><b>الحل:</b> قم بتحديث التعديل لاستخدام اسم قناة أقصر.</p>";
 	}
@@ -14735,5 +14881,20 @@ public class Arabe implements Idioma {
 	@Override
 	public String nombreErrorComandoCanary() {
 		return "Canary/Neptune: خطأ في الأمر";
+	}
+
+	@Override
+	public String nombreProblemaModFaltaCaracteristicaJava() {
+		return "مود يتطلب إصدار جافا غير متوفر";
+	}
+
+	@Override
+	public String problemaModFaltaCaracteristicaJava(String mod, String idMod, String caracteristica,
+			String minimo, String maximo, String actual) {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
+				+ "المود '" + mod + "' (" + idMod + ") يتطلب الميزة '" + caracteristica + "': المطلوب "
+				+ minimo + " أو أعلى وأقل من " + maximo + ", لكن الإصدار المتوفر هو " + actual + ".</b>"
+				+ "<br><br>"
+				+ "<b>الحل:</b> قم بتثبيت إصدار جافا يلبي المتطلبات أو قم بتحديث أو إزالة المود.";
 	}
 }

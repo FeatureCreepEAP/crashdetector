@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -32,16 +29,13 @@ public class ErrorRiftModJSONRift implements Verificaciones {
 
 	private boolean activado = false;
 	private String enlace = "";
-
-	private final Map<Consola, Boolean> tieneRift = new IdentityHashMap<Consola, Boolean>();
+	private String archivoAfectado = "";
 
 	private static final String COULD_NOT_READ_RIFTMOD = "Could not read riftmod.json";
 
-	private static final String RIFT_LOADER = "rift";
-
 	@Override
 	public String[] patronesRapidos() {
-		return new String[] { COULD_NOT_READ_RIFTMOD, RIFT_LOADER };
+		return new String[] { COULD_NOT_READ_RIFTMOD };
 	}
 
 	@Override
@@ -59,11 +53,9 @@ public class ErrorRiftModJSONRift implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneRift(linea)) {
-			tieneRift.put(consola, true);
-		}
-
-		if (lineaContieneErrorRiftModJSON(linea) && tieneContextoRift(consola)) {
+		if (lineaContieneErrorRiftModJSON(linea)) {
+			archivoAfectado = DetalleElementoLoader.extraerNombreArchivo(
+					DetalleElementoLoader.extraerTokenTras(linea, COULD_NOT_READ_RIFTMOD + " in"));
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -72,14 +64,6 @@ public class ErrorRiftModJSONRift implements Verificaciones {
 		return linea.contains(COULD_NOT_READ_RIFTMOD);
 	}
 
-	private boolean lineaContieneRift(String linea) {
-		return linea.toLowerCase().contains(RIFT_LOADER);
-	}
-
-	private boolean tieneContextoRift(Consola consola) {
-		Boolean encontrado = tieneRift.get(consola);
-		return encontrado != null && encontrado;
-	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
 		this.enlace = consola.agregarErrorALectador(numeroDeLinea, this);
@@ -103,7 +87,8 @@ public class ErrorRiftModJSONRift implements Verificaciones {
 
 	@Override
 	public String mensaje() {
-		return MonitorDePID.idioma.mensajeErrorRiftModJSONRift() + this.enlace;
+		return MonitorDePID.idioma.mensajeErrorRiftModJSONRift()
+				+ DetalleElementoLoader.formatear(archivoAfectado) + this.enlace;
 	}
 
 	@Override
@@ -133,6 +118,7 @@ public class ErrorRiftModJSONRift implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorRiftModJSONRift.md")
+				.doc("en", "minecraft/RiftModJsonError.md").build();
 	}
 }

@@ -17,7 +17,6 @@ import java.util.zip.GZIPOutputStream;
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.CrashDetectorLogger;
 import com.asbestosstar.crashdetector.Statics;
-import com.asbestosstar.crashdetector.config.json.Json;
 import com.asbestosstar.crashdetector.gui.tipos.TipoGUI;
 import com.asbestosstar.crashdetector.mapas.BiMap;
 
@@ -91,7 +90,7 @@ public class CrashDetectorPasteAPI implements APIdeSitioDeRegistro {
 	}
 
 	/** Extrae el valor del campo "link" de una respuesta JSON simple. */
-	private static String extraerLinkDeJson(String json) {
+	static String extraerLinkDeJson(String json) {
 		String enlace = JsonDeRespuesta.campoCadena(JsonDeRespuesta.leer(json), "link", null);
 		if (enlace == null || enlace.isEmpty())
 			return null;
@@ -135,8 +134,6 @@ public class CrashDetectorPasteAPI implements APIdeSitioDeRegistro {
 			if (link == null || link.isEmpty()) {
 				throw new ErrorConPublicar("Respuesta sin link");
 			}
-
-			link = link.replace("\\/", "/");
 
 			// Guardar historial local para poder abrir/eliminar después desde la GUI.
 			HistoriaCDPaste.EntradaCDPaste entrada = new HistoriaCDPaste.EntradaCDPaste();
@@ -318,7 +315,7 @@ public class CrashDetectorPasteAPI implements APIdeSitioDeRegistro {
 		return publicarTexto(nombre, texto);
 	}
 
-	private static String extraerRawLinkDeJson(String json) {
+	static String extraerRawLinkDeJson(String json) {
 		String valor = JsonDeRespuesta.campoCadena(JsonDeRespuesta.leer(json), "raw_link", null);
 		return (valor == null) ? "" : valor;
 	}

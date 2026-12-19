@@ -12,10 +12,11 @@ import com.asbestosstar.crashdetector.CrashDetectorLogger;
 import com.asbestosstar.crashdetector.buscar.ArchivoDeMod.MixinCampoInfo;
 import com.asbestosstar.crashdetector.buscar.ArchivoDeMod.MixinInfo;
 import com.asbestosstar.crashdetector.buscar.ArchivoDeMod.MixinMetodoInfo;
+import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 
 import javassist.ClassPool;
+import javassist.CtBehavior;
 import javassist.CtClass;
-import javassist.CtMethod;
 import javassist.bytecode.AccessFlag;
 import javassist.bytecode.AnnotationsAttribute;
 import javassist.bytecode.ClassFile;
@@ -34,6 +35,8 @@ import javassist.expr.MethodCall;
  * métodos para inspeccionar clases, métodos, referencias y mixins sin depender
  * de ASM.
  */
+@ProbadoPor(valor = { "com.asbestosstar.crashdetector.pruebas.PruebaAnalizadoresBytecode" },
+		nota = "Cubre la extracción de mixins, métodos, campos, constantes y referencias con Javassist")
 public class AnalizadorBytecodeJavassist {
 
 	/**
@@ -300,12 +303,12 @@ public class AnalizadorBytecodeJavassist {
 			// @Inject
 			Annotation injectAnn = obtenerAnotacionMetodo(mi, "org.spongepowered.asm.mixin.injection.Inject");
 			if (injectAnn != null) {
-				MixinMetodoInfo info = new MixinMetodoInfo(mi.getName(), mi.getDescriptor(), new ArrayList<>(), false);
+				List<String> targets = new ArrayList<>();
 
 				MemberValue methodVal = injectAnn.getMemberValue("method");
-				agregarStringsDesdeMemberValue(methodVal, info.obtenerTargets());
+				agregarStringsDesdeMemberValue(methodVal, targets);
 
-				resultados.add(info);
+				resultados.add(new MixinMetodoInfo(mi.getName(), mi.getDescriptor(), targets, false));
 				continue;
 			}
 
@@ -528,8 +531,8 @@ public class AnalizadorBytecodeJavassist {
 				List<ArchivoDeMod.Referencia> refMetodos = new ArrayList<>();
 				List<ArchivoDeMod.Referencia> refCampos = new ArrayList<>();
 
-				CtMethod ctMethod = ctClass.getMethod(methodName, descriptor);
-				ctMethod.instrument(new ExprEditor() {
+				CtBehavior behavior = obtenerComportamientoDeclarado(ctClass, methodName, descriptor);
+				behavior.instrument(new ExprEditor() {
 					@Override
 					public void edit(MethodCall m) {
 						refMetodos.add(convertirAMiReferencia(m, claseOrigen, methodName, descriptor));
@@ -597,9 +600,9 @@ public class AnalizadorBytecodeJavassist {
 
 			List<ArchivoDeMod.Referencia> resultados = new ArrayList<>();
 			CtClass ctClass = pool.makeClass(classFile, false);
-			CtMethod ctMethod = ctClass.getMethod(nombreMetodo, descriptor);
+			CtBehavior behavior = obtenerComportamientoDeclarado(ctClass, nombreMetodo, descriptor);
 
-			ctMethod.instrument(new ExprEditor() {
+			behavior.instrument(new ExprEditor() {
 				@Override
 				public void edit(MethodCall m) {
 					resultados.add(convertirAMiReferencia(m, claseOrigen, nombreMetodo, descriptor));
@@ -640,15 +643,16 @@ public class AnalizadorBytecodeJavassist {
 
 				String claseOrigen = classFile.getName().replace('.', '/');
 
-				for (CtMethod method : ctClass.getDeclaredMethods()) {
-					if ((method.getMethodInfo().getAccessFlags() & (AccessFlag.ABSTRACT | AccessFlag.NATIVE)) != 0) {
+				for (MethodInfo methodInfo : classFile.getMethods()) {
+					if ((methodInfo.getAccessFlags() & (AccessFlag.ABSTRACT | AccessFlag.NATIVE)) != 0) {
 						continue;
 					}
 
-					String metodoOrigen = method.getName();
-					String descriptorOrigen = method.getSignature();
+					String metodoOrigen = methodInfo.getName();
+					String descriptorOrigen = methodInfo.getDescriptor();
+					CtBehavior behavior = obtenerComportamientoDeclarado(ctClass, metodoOrigen, descriptorOrigen);
 
-					method.instrument(new ExprEditor() {
+					behavior.instrument(new ExprEditor() {
 						@Override
 						public void edit(MethodCall m) {
 							String owner = m.getClassName().replace('.', '/');
@@ -669,6 +673,17 @@ public class AnalizadorBytecodeJavassist {
 		}
 
 		return resultados;
+	}
+
+	private static CtBehavior obtenerComportamientoDeclarado(CtClass clase, String nombre, String descriptor)
+			throws Exception {
+		for (CtBehavior behavior : clase.getDeclaredBehaviors()) {
+			MethodInfo methodInfo = behavior.getMethodInfo();
+			if (nombre.equals(methodInfo.getName()) && descriptor.equals(methodInfo.getDescriptor())) {
+				return behavior;
+			}
+		}
+		throw new IllegalArgumentException("No se encontró el comportamiento " + nombre + descriptor);
 	}
 
 	public static ArchivoDeMod.Referencia convertirAMiReferencia(MethodCall m) {

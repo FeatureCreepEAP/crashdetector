@@ -23,6 +23,7 @@ public class ProblemaCargaChunk implements Verificaciones {
 
 	private boolean activado = false;
 	private String enlace = "";
+	private boolean cicloOrdenFeatures = false;
 
 	/**
 	 * Estado temporal:
@@ -45,14 +46,16 @@ public class ProblemaCargaChunk implements Verificaciones {
 	private static final String LOWER_EXCEPTION_GENERATING_NEW_CHUNK = "exception generating new chunk";
 	private static final String LOWER_COULDNT_LOAD_CHUNK = "couldn't load chunk";
 	private static final String REQUESTED_CHUNK_UNAVAILABLE = "Requested chunk unavailable during world generation";
+	private static final String FEATURE_ORDER_CYCLE = "Feature order cycle found";
 	private static final String LOWER_REQUESTED_CHUNK_UNAVAILABLE = "requested chunk unavailable during world generation";
+	private static final String LOWER_FEATURE_ORDER_CYCLE = "feature order cycle found";
 	private static final String LOWER_LOAD_CHUNK = "loadchunk";
 	private static final String LOWER_LOAD_ENTITIES = "loadentities";
 
 	@Override
 	public String[] patronesRapidos() {
 		return new String[] { CHUNK_REGION_LOADER, EXCEPTION_GENERATING_NEW_CHUNK, COULDNT_LOAD_CHUNK,
-				UNEXPECTED_EXCEPTION, REQUESTED_CHUNK_UNAVAILABLE };
+				UNEXPECTED_EXCEPTION, REQUESTED_CHUNK_UNAVAILABLE, FEATURE_ORDER_CYCLE };
 	}
 
 	@Override
@@ -68,6 +71,11 @@ public class ProblemaCargaChunk implements Verificaciones {
 	public void verificarPorLinea(Consola consola, String linea, int numero_de_linea) {
 
 		String lower = linea.toLowerCase(Locale.ROOT);
+		if (lower.contains(LOWER_FEATURE_ORDER_CYCLE)) {
+			cicloOrdenFeatures = true;
+			activar(consola, numero_de_linea);
+			return;
+		}
 
 		// Reiniciar estado si la línea no está relacionada
 		if (!contieneAlguna(lower, LOWER_EXCEPTION, LOWER_CHUNK, LOWER_LOAD, LOWER_GENERATE)) {
@@ -164,6 +172,10 @@ public class ProblemaCargaChunk implements Verificaciones {
 	public String mensaje() {
 		if (!activado)
 			return "";
+		if (cicloOrdenFeatures) {
+			return MonitorDePID.idioma.nombreProblemaCargaChunk() + ": <code>" + FEATURE_ORDER_CYCLE + "</code>"
+					+ (enlace.isEmpty() ? "" : " " + enlace);
+		}
 
 		return MonitorDePID.idioma.mensajeCargaChunk() + (enlace.isEmpty() ? "" : " " + enlace);
 	}
@@ -175,6 +187,9 @@ public class ProblemaCargaChunk implements Verificaciones {
 
 	@Override
 	public QuickFix solucion() {
+		if (cicloOrdenFeatures) {
+			return QuickFix.NINGUN;
+		}
 
 		Builder builder = new Builder(nombre());
 
@@ -200,7 +215,7 @@ public class ProblemaCargaChunk implements Verificaciones {
 	@Override
 	public Documento docs() {
 		return Documento.builder().doc("es", "minecraft/ProblemaCargaChunk.md")
-				.doc("en", "minecraft/ProblemaCargaChunk.md").build();
+				.doc("en", "minecraft/ChunkLoadingIssue.md").build();
 	}
 
 	@Override

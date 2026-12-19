@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -34,13 +31,11 @@ public class AdvertenciaJarNoValidoRift implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	private final Map<Consola, Boolean> tieneRift = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String COULD_NOT_READ_AS_JAR = "Could not read file";
 
 	private static final String AS_JAR_FILE = "as a jar file";
 
-	private static final String RIFT_LOADER = "rift";
+	private static final String RIFT_LOADER = "[riftloader]";
 
 	@Override
 	public String[] patronesRapidos() {
@@ -62,11 +57,7 @@ public class AdvertenciaJarNoValidoRift implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneRift(linea)) {
-			tieneRift.put(consola, true);
-		}
-
-		if (lineaContieneErrorJar(linea) && tieneContextoRift(consola)) {
+		if (lineaContieneErrorJar(linea) && lineaContieneRift(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -79,10 +70,6 @@ public class AdvertenciaJarNoValidoRift implements Verificaciones {
 		return linea.toLowerCase().contains(RIFT_LOADER);
 	}
 
-	private boolean tieneContextoRift(Consola consola) {
-		Boolean encontrado = tieneRift.get(consola);
-		return encontrado != null && encontrado;
-	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
 		this.enlace = consola.agregarErrorALectador(numeroDeLinea, this);
@@ -136,6 +123,7 @@ public class AdvertenciaJarNoValidoRift implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/AdvertenciaJarNoValidoRift.md")
+				.doc("en", "minecraft/RiftInvalidJarWarning.md").build();
 	}
 }

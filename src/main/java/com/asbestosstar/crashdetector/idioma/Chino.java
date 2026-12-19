@@ -6554,11 +6554,6 @@ public class Chino implements Idioma {
 	}
 
 	@Override
-	public String nombreErrorParseoDataPack() {
-		return "加载 datapack/resourcepack 时出错";
-	}
-
-	@Override
 	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
 		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
 				: " <code>" + nombreFuncion + "</code>";
@@ -6569,6 +6564,22 @@ public class Chino implements Idioma {
 	@Override
 	public String nombreErrorCargaFuncionDatapack() {
 		return "数据包函数加载失败";
+	}
+
+	@Override
+	public String nombreErrorParseoDataPack() {
+		return "加载 datapack/resourcepack 时出错";
+	}
+
+	@Override
+	public String mensajeErrorCargaDatapacks() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>Minecraft 无法加载数据包，服务器启动已中止。</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaDatapacks() {
+		return "数据包加载失败";
 	}
 
 	@Override
@@ -11058,6 +11069,17 @@ public class Chino implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorFatalJVM() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>Java 虚拟机发生致命错误；请检查原生崩溃报告。</b>";
+	}
+
+	@Override
+	public String nombreErrorFatalJVM() {
+		return "Java 虚拟机致命错误";
+	}
+
+	@Override
 	public String mensajeErrorJvmDllC2Sodium() {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Java 因在编译 Sodium 或类似 mod 代码时 jvm.dll 的原生故障而关闭。</b>"
@@ -14090,6 +14112,130 @@ public class Chino implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaModMeddle() {
+		return "<b style='color:#FF4444;'>Meddle 无法加载某个模组。</b>"
+				+ "<p>模组的 tweak 或 transformer 类无法加载或初始化，或者缺少依赖项。</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModMeddle() {
+		return "Meddle：模组加载错误";
+	}
+
+	@Override
+	public String mensajeErrorCargaModSnapLoader() {
+		return "<b style='color:#FF4444;'>SnapLoader 无法加载某个模组。</b>"
+				+ "<p>模组的 tweak 类无法加载或初始化，或者缺少依赖项。</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModSnapLoader() {
+		return "SnapLoader：模组加载错误";
+	}
+
+	@Override
+	public String mensajeErrorFatalLaunchWrapper(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>LaunchWrapper 无法启动游戏。</b>"
+				+ "<p>未处理的异常到达 LaunchWrapper 的启动路径，因此游戏初始化未能完成，主菜单或服务器没有启动。请检查下方异常及其根本原因，并优先排查日志点名的模组或依赖；启动器也可能只是报告了问题。</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>异常：" + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalLaunchWrapper() {
+		return "LaunchWrapper：致命启动错误";
+	}
+
+	@Override
+	public String mensajeErrorFatalModLauncher(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>ModLauncher 发生致命启动异常，导致启动中断。</b>"
+				+ "<p>主启动流程中的异常未被处理，游戏在客户端或服务器启动前就停止了。请查看最深层原因及最早出现的模组或 Forge 调用；ModLauncher 可能只是传递异常的一方。</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>异常：" + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalModLauncher() {
+		return "ModLauncher：致命启动错误";
+	}
+
+	@Override
+	public String mensajeErrorFatalNeoForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForge 在发现模组、检查依赖或初始化模组时遇到致命失败，因此中止启动。</b>"
+				+ "<p>加载过程未完成，客户端或服务器无法启动。请检查报告中指出的模组、依赖或元数据；不要仅凭此错误认定 NeoForge 本身有问题。</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>日志详情：" + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
+		String explicacion;
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			explicacion = "Fabric 在初始化模组时遇到致命故障并中止启动。请检查首个异常原因；如果报告指出提供者模组，请从该模组开始排查。";
+			break;
+		case OVERRIDES_DEPENDENCIAS:
+			explicacion = "Fabric 无法解析依赖覆盖配置，因此停止加载模组。请修正或删除 fabric_loader_dependencies.json 中格式错误的条目。";
+			break;
+		case INICIO_MINECRAFT:
+			explicacion = "Fabric 无法调用 Minecraft 的启动入口。异常链可以指出问题来自加载器、模组或运行环境；仅凭此消息不能确定责任方。";
+			break;
+		case CRASH_MINECRAFT:
+			explicacion = "Fabric 的崩溃处理器报告 Minecraft 在运行期间发生故障。请检查最深层原因及最早的游戏或模组堆栈帧，而不是将其视为加载器配置错误。";
+			break;
+		default:
+			throw new IllegalArgumentException("未知的 Fabric 致命错误类型");
+		}
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + explicacion + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>相关日志行：" + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			return "Fabric：模组初始化致命错误";
+		case OVERRIDES_DEPENDENCIAS:
+			return "Fabric：依赖覆盖解析错误";
+		case INICIO_MINECRAFT:
+			return "Fabric：Minecraft 启动失败";
+		case CRASH_MINECRAFT:
+			return "Fabric：Minecraft 运行时崩溃";
+		default:
+			throw new IllegalArgumentException("未知的 Fabric 致命错误类型");
+		}
+	}
+
+	@Override
+	public String nombreErrorFatalNeoForge() {
+		return "NeoForge：模组加载致命错误";
+	}
+
+	@Override
+	public String mensajeErrorFatalMCForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Forge 在模组加载阶段遇到致命失败，游戏因此无法启动。</b>"
+				+ "<p>失败可能发生在发现模组、检查依赖、创建模组容器或执行生命周期阶段。请先排查报告中点名的模组和依赖；不能仅凭此错误断定 Forge 本身有问题。</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>日志详情：" + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalMCForge() {
+		return "Forge：模组加载致命错误";
+	}
+
+	@Override
+	public String mensajeErrorCongelamientoVisceral(String duracion) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Visceral 的冻结监视器记录到 Minecraft 有 "
+				+ (duracion == null || duracion.isEmpty() ? "一段较长时间" : duracion)
+				+ "没有渲染任何帧。客户端无法完成画面更新，游戏可能停止响应；若停顿未能恢复，游戏会持续冻结，可能需要强制关闭或最终崩溃。</b>"
+				+ "<p>请查看原始日志中的线程快照，寻找被阻塞的调用或锁等待。此报告本身不能证明问题由 Visceral 或其他模组造成。</p>";
+	}
+
+	@Override
+	public String nombreErrorCongelamientoVisceral() {
+		return "Visceral：游戏长时间冻结（错误）";
+	}
+
+	@Override
 	public String mensajeAdvertenciaCanalInvalidoModLoader() {
 		return "<b style='color:#FFAA00;'>ModLoader无效的通道名称。</b><p>一个模组注册了一个太长的数据包通道名称（≥16个字符）。该模组的数据包通信可能无法正常工作。</p><p><b>解决方案：</b>更新模组以使用更短的通道名称。</p>";
 	}
@@ -14207,5 +14353,20 @@ public class Chino implements Idioma {
 	@Override
 	public String nombreErrorComandoCanary() {
 		return "Canary/Neptune: 命令错误";
+	}
+
+	@Override
+	public String nombreProblemaModFaltaCaracteristicaJava() {
+		return "模组的 Java 要求未满足";
+	}
+
+	@Override
+	public String problemaModFaltaCaracteristicaJava(String mod, String idMod, String caracteristica,
+			String minimo, String maximo, String actual) {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
+				+ "模组 '" + mod + "' (" + idMod + ") 需要功能 '" + caracteristica + "': 需要 "
+				+ minimo + " 或更高且低于 " + maximo + ", 但可用版本为 " + actual + ".</b>"
+				+ "<br><br>"
+				+ "<b>解决方案：</b> 请安装符合要求的 Java 版本，或更新/删除该模组。";
 	}
 }

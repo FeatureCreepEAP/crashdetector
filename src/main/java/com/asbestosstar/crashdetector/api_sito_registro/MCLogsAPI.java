@@ -118,7 +118,7 @@ public class MCLogsAPI implements APIdeSitioDeRegistro {
 
 
 	/** Extrae el campo "error" del JSON de error. */
-	private String extraerErrorDeRespuesta(String respuestaJson) {
+	String extraerErrorDeRespuesta(String respuestaJson) {
 
 		String error = JsonDeRespuesta.campoCadena(JsonDeRespuesta.leer(respuestaJson), "error", "");
 
@@ -280,7 +280,7 @@ public class MCLogsAPI implements APIdeSitioDeRegistro {
 		return enlaces;
 	}
 
-	private HistoriaMCLogs.EntradaMCLogs extraerEntradaDeRespuesta(String respuestaJson, String endpoint) {
+	HistoriaMCLogs.EntradaMCLogs extraerEntradaDeRespuesta(String respuestaJson, String endpoint) {
 		HistoriaMCLogs.EntradaMCLogs e = new HistoriaMCLogs.EntradaMCLogs();
 
 		e.endpoint = endpoint;

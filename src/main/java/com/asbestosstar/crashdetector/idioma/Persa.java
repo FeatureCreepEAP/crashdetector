@@ -6922,11 +6922,6 @@ public class Persa implements Idioma {
 	}
 
 	@Override
-	public String nombreErrorParseoDataPack() {
-		return "خطا در بارگیری datapack/resourcepack";
-	}
-
-	@Override
 	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
 		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
 				: " <code>" + nombreFuncion + "</code>";
@@ -6937,6 +6932,22 @@ public class Persa implements Idioma {
 	@Override
 	public String nombreErrorCargaFuncionDatapack() {
 		return "خطا در بارگیری تابع datapack";
+	}
+
+	@Override
+	public String nombreErrorParseoDataPack() {
+		return "خطا در بارگیری datapack/resourcepack";
+	}
+
+	@Override
+	public String mensajeErrorCargaDatapacks() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>Minecraft نتوانست datapackها را بارگیری کند و راه‌اندازی سرور متوقف شد.</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaDatapacks() {
+		return "خطای بارگیری datapack";
 	}
 
 	@Override
@@ -11611,6 +11622,17 @@ public class Persa implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorFatalJVM() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>JVM به‌دلیل یک خطای مرگبار متوقف شد؛ گزارش خرابی native را بررسی کنید.</b>";
+	}
+
+	@Override
+	public String nombreErrorFatalJVM() {
+		return "خطای مرگبار JVM";
+	}
+
+	@Override
 	public String mensajeErrorJvmDllC2Sodium() {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "جاوا به دلیل خطای بومی در jvm.dll در حین کامپایل کد Sodium یا mod مشابه بسته شد.</b>"
@@ -14444,6 +14466,130 @@ public class Persa implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaModMeddle() {
+		return "<b style='color:#FF4444;'>Meddle نتوانست یک ماد را بارگذاری کند.</b>"
+				+ "<p>کلاس tweak یا transformer بارگذاری یا مقداردهی اولیه نشد، یا وابستگی‌های لازم موجود نیستند.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModMeddle() {
+		return "Meddle: خطای بارگذاری ماد";
+	}
+
+	@Override
+	public String mensajeErrorCargaModSnapLoader() {
+		return "<b style='color:#FF4444;'>SnapLoader نتوانست یک ماد را بارگذاری کند.</b>"
+				+ "<p>کلاس tweak بارگذاری یا مقداردهی اولیه نشد، یا وابستگی‌های لازم موجود نیستند.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModSnapLoader() {
+		return "SnapLoader: خطای بارگذاری ماد";
+	}
+
+	@Override
+	public String mensajeErrorFatalLaunchWrapper(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>LaunchWrapper نتوانست بازی را آغاز کند.</b>"
+				+ "<p>یک استثنای مدیریت‌نشده به مسیر راه‌اندازی LaunchWrapper رسیده است؛ بنابراین آماده‌سازی بازی کامل نشده و منو یا سرور اجرا نشده است. علت عمیق‌تر و ماد یا وابستگی نام‌برده‌شده را بررسی کنید؛ ممکن است لانچر فقط گزارش‌دهنده مشکل باشد.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>استثنا: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalLaunchWrapper() {
+		return "LaunchWrapper: خطای مهلک هنگام راه‌اندازی";
+	}
+
+	@Override
+	public String mensajeErrorFatalModLauncher(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>راه‌اندازی به‌دلیل یک استثنای مهلک که به ModLauncher رسیده، متوقف شد.</b>"
+				+ "<p>یک استثنای مدیریت‌نشده در مسیر اصلی، راه‌اندازی را پیش از شروع کلاینت یا سرور متوقف کرد. عمیق‌ترین علت و نخستین فراخوانی ماد یا Forge را بررسی کنید؛ ModLauncher ممکن است فقط استثنا را منتقل کرده باشد.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>استثنا: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalModLauncher() {
+		return "ModLauncher: خطای مهلک هنگام راه‌اندازی";
+	}
+
+	@Override
+	public String mensajeErrorFatalNeoForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForge پس از شکست مهلک در کشف مادها، بررسی وابستگی‌ها یا مقداردهی اولیه، راه‌اندازی را متوقف کرد.</b>"
+				+ "<p>بارگذاری کامل نشده و کلاینت یا سرور نمی‌تواند شروع شود. ماد، وابستگی یا فراداده‌ای را که گزارش نام می‌برد بررسی کنید؛ این گزارش به‌تنهایی NeoForge را مقصر نمی‌داند.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>جزئیات گزارش: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
+		String sharh;
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			sharh = "Fabric هنگام راه‌اندازی یک ماد با خطای مهلک روبه‌رو شد و شروع را متوقف کرد. نخستین علت را بررسی کنید و اگر گزارش نام ماد ارائه‌دهنده را نشان می‌دهد، از همان ماد شروع کنید.";
+			break;
+		case OVERRIDES_DEPENDENCIAS:
+			sharh = "Fabric نتوانست پیکربندی بازنویسی وابستگی‌ها را تجزیه کند و بارگذاری مادها را متوقف کرد. ورودی‌های نامعتبر fabric_loader_dependencies.json را اصلاح یا حذف کنید.";
+			break;
+		case INICIO_MINECRAFT:
+			sharh = "Fabric نتوانست نقطه ورود راه‌اندازی Minecraft را فراخوانی کند. زنجیره استثناها مشخص می‌کند علت از بارگذار، ماد یا محیط است؛ این پیام به‌تنهایی مقصر را مشخص نمی‌کند.";
+			break;
+		case CRASH_MINECRAFT:
+			sharh = "مدیر خطای Fabric گزارش می‌دهد Minecraft هنگام اجرا از کار افتاده است. عمیق‌ترین علت و نخستین فریم‌های بازی یا ماد را بررسی کنید؛ این لزوماً خطای پیکربندی بارگذار نیست.";
+			break;
+		default:
+			throw new IllegalArgumentException("نوع خطای مهلک Fabric ناشناخته است");
+		}
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + sharh + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>خطوط مرتبط گزارش: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			return "Fabric: خطای مهلک راه‌اندازی ماد";
+	case OVERRIDES_DEPENDENCIAS:
+			return "Fabric: خطای تجزیه بازنویسی وابستگی‌ها";
+		case INICIO_MINECRAFT:
+			return "Fabric: شکست در راه‌اندازی Minecraft";
+		case CRASH_MINECRAFT:
+			return "Fabric: ازکارافتادن Minecraft هنگام اجرا";
+		default:
+			throw new IllegalArgumentException("نوع خطای مهلک Fabric ناشناخته است");
+		}
+	}
+
+	@Override
+	public String nombreErrorFatalNeoForge() {
+		return "NeoForge: خطای مهلک بارگذاری ماد";
+	}
+
+	@Override
+	public String mensajeErrorFatalMCForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Forge پس از شکست مهلک در مرحله بارگذاری مادها، شروع بازی را متوقف کرد.</b>"
+				+ "<p>شکست می‌تواند هنگام کشف ماد، بررسی وابستگی، ساخت ظرف ماد یا اجرای رویداد چرخه عمر رخ دهد. ابتدا ماد و وابستگی نام‌برده‌شده را بررسی کنید و Forge را خودکار مقصر ندانید.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>جزئیات گزارش: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalMCForge() {
+		return "Forge: خطای مهلک بارگذاری ماد";
+	}
+
+	@Override
+	public String mensajeErrorCongelamientoVisceral(String duracion) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>ناظر توقف Visceral ثبت کرد که Minecraft برای "
+				+ (duracion == null || duracion.isEmpty() ? "مدتی طولانی" : duracion)
+				+ " هیچ فریمی نمایش نداده است. کلاینت نتوانسته صفحه را به‌روزرسانی کند و ممکن است بازی پاسخ ندهد؛ اگر توقف برطرف نشود، بازی منجمد می‌ماند و ممکن است نیاز به بستن اجباری داشته باشد یا از کار بیفتد.</b>"
+				+ "<p>برای یافتن فراخوانی مسدود یا انتظار قفل، تصویر وضعیت نخ‌ها را در گزارش اصلی بررسی کنید. این گزارش به‌تنهایی ثابت نمی‌کند Visceral یا ماد دیگری علت بوده است.</p>";
+	}
+
+	@Override
+	public String nombreErrorCongelamientoVisceral() {
+		return "Visceral: انجماد طولانی بازی (خطا)";
+	}
+
+	@Override
 	public String mensajeAdvertenciaCanalInvalidoModLoader() {
 		return "<b style='color:#FFAA00;'>نام کانال نامعتبر در ModLoader.</b><p>یک ماد کانال بسته‌ای با نام خیلی طولانی (≥ 16 کاراکتر) ثبت کرد. ارتباط بسته این ماد ممکن است به درستی کار نکند.</p><p><b>راه‌حل:</b> ماد را برای استفاده از نام کانال کوتاه‌تر به‌روزرسانی کنید.</p>";
 	}
@@ -14561,5 +14707,20 @@ public class Persa implements Idioma {
 	@Override
 	public String nombreErrorComandoCanary() {
 		return "Canary/Neptune: خطای دستور";
+	}
+
+	@Override
+	public String nombreProblemaModFaltaCaracteristicaJava() {
+		return "ماد با نیازمندی جاوا برآورده نشده";
+	}
+
+	@Override
+	public String problemaModFaltaCaracteristicaJava(String mod, String idMod, String caracteristica,
+			String minimo, String maximo, String actual) {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
+				+ "ماد '" + mod + "' (" + idMod + ") ویژگی مورد نیاز '" + caracteristica + "': نیاز به "
+				+ minimo + " یا بالاتر و کمتر از " + maximo + ", اما نسخه در دسترس " + actual + ".</b>"
+				+ "<br><br>"
+				+ "<b>راه حل:</b> نسخه ای از جاوا را نصب کنید که نیاز را برآورده کند یا ماد را به روزرسانی یا حذف کنید.";
 	}
 }

@@ -128,6 +128,6 @@ public class ErrorCargaFuncionDatapack implements Verificaciones {
 	@Override
 	public Documento docs() {
 		return Documento.builder().doc("es", "minecraft/ErrorCargaFuncionDatapack.md")
-				.doc("en", "minecraft/ErrorCargaFuncionDatapack.md").build();
+				.doc("en", "minecraft/DatapackFunctionLoadingError.md").build();
 	}
 }

@@ -103,6 +103,8 @@ public class EnlanceMD {
 	private static final String[] PATRONES_NOMBRE_LOG = { "latest\\.log", "launcher_log\\.txt", "debug\\.log",
 			"tlauncher.*\\.log", "stderr_stream\\.log", "hs_err_pid.*\\.log", "crash-.*\\.(?:log|txt)",
 			"modlist\\.txt" };
+	private static final Pattern PATRON_NOMBRE_STDOUT = Pattern.compile(
+			"(?i)(?:\\bstdout\\b|\\bstd[-_ ]?out(?:put)?\\b|\\bstandard[-_ ]output\\b)(?:[-_ ]logs?)?(?:\\.(?:txt|log))?");
 
 	/**
 	 * Punto de entrada: limpia la carpeta temporal, extrae enlaces Markdown y
@@ -769,6 +771,10 @@ public class EnlanceMD {
 			return null;
 		}
 
+		if ("stdout-logs.txt".equalsIgnoreCase(nombreBase)) {
+			return null;
+		}
+
 		TipoFragmento tipo = detectarTipoFragmento(enlace.texto);
 		int indiceParte = extraerIndiceParte(enlace.texto);
 		return new Fragmento(enlace, nombreBase, tipo, indiceParte);
@@ -905,6 +911,9 @@ public class EnlanceMD {
 		if (texto == null || texto.isEmpty()) {
 			return false;
 		}
+		if (PATRON_NOMBRE_STDOUT.matcher(texto).find()) {
+			return true;
+		}
 		for (String p : PATRONES_NOMBRE_LOG) {
 			if (texto.matches(".*" + p + ".*")) {
 				return true;
@@ -918,6 +927,9 @@ public class EnlanceMD {
 	 * puede, genera un nombre genérico.
 	 */
 	private static String extraerNombreLog(String texto) {
+		if (PATRON_NOMBRE_STDOUT.matcher(texto == null ? "" : texto).find()) {
+			return "stdout-logs.txt";
+		}
 		for (String p : PATRONES_NOMBRE_LOG) {
 			Matcher m = Pattern.compile("(" + p + ")").matcher(texto == null ? "" : texto);
 			if (m.find()) {

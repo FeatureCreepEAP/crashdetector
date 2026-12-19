@@ -86,7 +86,7 @@ public class PastesDevAPI implements APIdeSitioDeRegistro {
 	}
 
 	/** Extrae la clave desde la cabecera Location. */
-	private static String extraerKeyDeLocation(String location) {
+	static String extraerKeyDeLocation(String location) {
 		if (location == null || location.isEmpty())
 			return null;
 		String loc = location.trim();
@@ -101,7 +101,7 @@ public class PastesDevAPI implements APIdeSitioDeRegistro {
 	}
 
 	/** Extrae "key" de un JSON simple: {"key":"..."} */
-	private static String extraerKeyDeJson(String json) {
+	static String extraerKeyDeJson(String json) {
 		return JsonDeRespuesta.campoCadena(JsonDeRespuesta.leer(json), "key", null);
 	}
 

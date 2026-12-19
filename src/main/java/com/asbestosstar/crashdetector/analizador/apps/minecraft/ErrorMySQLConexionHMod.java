@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -34,19 +31,13 @@ public class ErrorMySQLConexionHMod implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	private final Map<Consola, Boolean> tieneHMod = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String UNABLE_RETRIEVE_CONNECTION = "Unable to retreive connection";
 
-	private static final String HMOD_CONTEXT = "hmod";
-
-	private static final String MYSQL_SOURCE = "mysqlsource";
-
-	private static final String SQL_CONNECTION = "sqlconnection";
+	private static final String HMOD_CONTEXT = "[hmod]";
 
 	@Override
 	public String[] patronesRapidos() {
-		return new String[] { UNABLE_RETRIEVE_CONNECTION, HMOD_CONTEXT, MYSQL_SOURCE, SQL_CONNECTION };
+		return new String[] { UNABLE_RETRIEVE_CONNECTION, HMOD_CONTEXT };
 	}
 
 	@Override
@@ -64,11 +55,7 @@ public class ErrorMySQLConexionHMod implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneHMod(linea)) {
-			tieneHMod.put(consola, true);
-		}
-
-		if (lineaContieneErrorMySQL(linea) && tieneContextoHMod(consola)) {
+		if (lineaContieneErrorMySQL(linea) && lineaContieneHMod(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -78,13 +65,7 @@ public class ErrorMySQLConexionHMod implements Verificaciones {
 	}
 
 	private boolean lineaContieneHMod(String linea) {
-		String lower = linea.toLowerCase();
-		return lower.contains(HMOD_CONTEXT) || lower.contains(MYSQL_SOURCE) || lower.contains(SQL_CONNECTION);
-	}
-
-	private boolean tieneContextoHMod(Consola consola) {
-		Boolean encontrado = tieneHMod.get(consola);
-		return encontrado != null && encontrado;
+		return linea.toLowerCase().contains(HMOD_CONTEXT);
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -139,6 +120,7 @@ public class ErrorMySQLConexionHMod implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorMySQLConexionHMod.md")
+				.doc("en", "minecraft/HModMySQLConnectionError.md").build();
 	}
 }

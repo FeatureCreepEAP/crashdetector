@@ -35,13 +35,29 @@ class PruebaSodiumYLWJGL {
 		ErrorRenderSystemHiloIncorrectoSodium v = new ErrorRenderSystemHiloIncorrectoSodium();
 		String[] lineas = {
 			"[main/INFO]: Found mod file \"net.caffeinemc.sodium-neoforge-0.8.13+mc1.21.1-mod.jar\"",
-			"java.lang.IllegalStateException: Rendersystem called from wrong thread"
+			"java.lang.IllegalStateException: Rendersystem called from wrong thread",
+			"at net.caffeinemc.mods.sodium.client.render.RenderSystem.run(RenderSystem.java:10)"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola,
-			"java.lang.IllegalStateException: Rendersystem called from wrong thread", 2);
+		for (int i = 0; i < lineas.length; i++) {
+			v.verificarPorLinea(consola, lineas[i], i + 1);
+		}
 		assertTrue(v.activado());
+	}
+
+	@Test
+	void sodiumIgnoraErrorDeHiloEnUnTrazoNoRelacionado() throws Exception {
+		ErrorRenderSystemHiloIncorrectoSodium v = new ErrorRenderSystemHiloIncorrectoSodium();
+		String[] lineas = {
+			"[main/INFO]: Sodium 0.8.13 loaded",
+			"java.lang.IllegalStateException: Rendersystem called from wrong thread",
+			"at example.other.RenderSystem.run(RenderSystem.java:10)"
+		};
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		for (int i = 0; i < lineas.length; i++) {
+			v.verificarPorLinea(consola, lineas[i], i + 1);
+		}
+		assertFalse(v.activado());
 	}
 
 	@Test
@@ -49,11 +65,13 @@ class PruebaSodiumYLWJGL {
 		ErrorRenderSystemHiloIncorrectoSodium v = new ErrorRenderSystemHiloIncorrectoSodium();
 		String[] lineas = {
 			"Sodium 0.8.13+mc1.21.1 (sodium)",
-			"java.lang.IllegalStateException: Rendersystem called from wrong thread"
+			"java.lang.IllegalStateException: Rendersystem called from wrong thread",
+			"at net.caffeinemc.mods.sodium.client.render.RenderSystem.run(RenderSystem.java:10)"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
+		for (int i = 0; i < lineas.length; i++) {
+			v.verificarPorLinea(consola, lineas[i], i + 1);
+		}
 		assertTrue(v.activado());
 	}
 
@@ -62,11 +80,13 @@ class PruebaSodiumYLWJGL {
 		ErrorRenderSystemHiloIncorrectoSodium v = new ErrorRenderSystemHiloIncorrectoSodium();
 		String[] lineas = {
 			"[main/INFO]: Embeddium mod loaded",
-			"java.lang.IllegalStateException: Rendersystem called from wrong thread"
+			"java.lang.IllegalStateException: Rendersystem called from wrong thread",
+			"at org.embeddedt.embeddium.client.render.RenderSystem.run(RenderSystem.java:10)"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
+		for (int i = 0; i < lineas.length; i++) {
+			v.verificarPorLinea(consola, lineas[i], i + 1);
+		}
 		assertTrue(v.activado());
 	}
 
@@ -75,11 +95,13 @@ class PruebaSodiumYLWJGL {
 		ErrorRenderSystemHiloIncorrectoSodium v = new ErrorRenderSystemHiloIncorrectoSodium();
 		String[] lineas = {
 			"[main/INFO]: Rubidium mod loaded",
-			"Rendersystem called from wrong thread"
+			"Rendersystem called from wrong thread",
+			"at org.embeddedt.rubidium.client.render.RenderSystem.run(RenderSystem.java:10)"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
+		for (int i = 0; i < lineas.length; i++) {
+			v.verificarPorLinea(consola, lineas[i], i + 1);
+		}
 		assertTrue(v.activado());
 	}
 
@@ -88,11 +110,13 @@ class PruebaSodiumYLWJGL {
 		ErrorRenderSystemHiloIncorrectoSodium v = new ErrorRenderSystemHiloIncorrectoSodium();
 		String[] lineas = {
 			"net.caffeinemc.mods.sodium.service.SodiumServiceModLocator",
-			"java.lang.IllegalStateException: Rendersystem called from wrong thread"
+			"java.lang.IllegalStateException: Rendersystem called from wrong thread",
+			"at net.caffeinemc.mods.sodium.client.render.RenderSystem.run(RenderSystem.java:10)"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
-		v.verificarPorLinea(consola, lineas[0], 1);
-		v.verificarPorLinea(consola, lineas[1], 2);
+		for (int i = 0; i < lineas.length; i++) {
+			v.verificarPorLinea(consola, lineas[i], i + 1);
+		}
 		assertTrue(v.activado());
 	}
 
@@ -106,7 +130,8 @@ class PruebaSodiumYLWJGL {
 			"[main/INFO]: Found mod file \"net.caffeinemc.sodium-neoforge-0.8.13+mc1.21.1-mod.jar\"",
 			"[main/INFO]: Sodium 0.8.13+mc1.21.1 (sodium)",
 			"[main/WARN]: Failed to get system info for GL Caps",
-			"java.lang.IllegalStateException: Rendersystem called from wrong thread"
+			"java.lang.IllegalStateException: Rendersystem called from wrong thread",
+			"at net.caffeinemc.mods.sodium.client.render.RenderSystem.run(RenderSystem.java:10)"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		for (int i = 0; i < lineas.length; i++) {

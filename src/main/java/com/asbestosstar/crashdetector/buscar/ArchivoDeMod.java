@@ -9,8 +9,8 @@ import com.asbestosstar.crashdetector.cargador.Cargador;
 
 /**
  * Interfaz que representa un archivo de mod (JAR, ZIP, directorio) y sus
- * contenidos. Proporciona métodos para explorar y analizar mods sin depender
- * directamente de ASM o Javassist.
+ * contenidos. Proporciona métodos para explorar y analizar mods con ASM,
+ * Javassist o la API Class-File del JDK cuando está disponible.
  * 
  * <p>
  * Para análisis de mixins, delega toda la lógica de parsing a
@@ -123,6 +123,7 @@ public interface ArchivoDeMod {
 	// VERIFICACIÓN DE BIBLIOTECAS DE BYTECODE
 	public static final boolean ASM_DISPONIBLE = verificarClaseEnClasspath("org.objectweb.asm.ClassReader");
 	public static final boolean JAVASSIST_DISPONIBLE = verificarClaseEnClasspath("javassist.bytecode.ClassFile");
+	public static final boolean JDK25_DISPONIBLE = verificarClaseEnClasspath("java.lang.classfile.ClassFile");
 
 	/**
 	 * Verifica si una clase está disponible en el classpath.
@@ -142,12 +143,12 @@ public interface ArchivoDeMod {
 	}
 
 	/**
-	 * Verifica si alguna biblioteca de análisis de bytecode está disponible.
+	 * Verifica si algún analizador de bytecode está disponible.
 	 * 
-	 * @return true si ASM o Javassist están disponibles, false en caso contrario
+	 * @return true si ASM, Javassist o la API Class-File del JDK están disponibles
 	 */
 	public static boolean esAnalisisDeBytecodeDisponible() {
-		return ASM_DISPONIBLE || JAVASSIST_DISPONIBLE;
+		return ASM_DISPONIBLE || JAVASSIST_DISPONIBLE || JDK25_DISPONIBLE;
 	}
 
 	// ========================================================================
@@ -200,6 +201,8 @@ public interface ArchivoDeMod {
 		// Fallback a análisis de bytecode
 		if (ASM_DISPONIBLE) {
 			return AnalizadorBytecodeASM.analizarMetodos(this, nombreClase);
+		} else if (JDK25_DISPONIBLE) {
+			return AnalizadorBytecodeJDK25.analizarMetodos(this, nombreClase);
 		} else if (JAVASSIST_DISPONIBLE) {
 			return AnalizadorBytecodeJavassist.analizarMetodos(this, nombreClase);
 		} else {
@@ -226,6 +229,8 @@ public interface ArchivoDeMod {
 
 		if (ASM_DISPONIBLE) {
 			return AnalizadorBytecodeASM.analizarCampos(this, nombreClase);
+		} else if (JDK25_DISPONIBLE) {
+			return AnalizadorBytecodeJDK25.analizarCampos(this, nombreClase);
 		} else if (JAVASSIST_DISPONIBLE) {
 			return AnalizadorBytecodeJavassist.analizarCampos(this, nombreClase);
 		} else {
@@ -263,6 +268,8 @@ public interface ArchivoDeMod {
 
 		if (ASM_DISPONIBLE) {
 			return AnalizadorBytecodeASM.analizarReferenciasEnMetodo(this, nombreClase, nombreMetodo, descriptor);
+		} else if (JDK25_DISPONIBLE) {
+			return AnalizadorBytecodeJDK25.analizarReferenciasEnMetodo(this, nombreClase, nombreMetodo, descriptor);
 		} else if (JAVASSIST_DISPONIBLE) {
 			return AnalizadorBytecodeJavassist.analizarReferenciasEnMetodo(this, nombreClase, nombreMetodo, descriptor);
 		} else {
@@ -283,6 +290,9 @@ public interface ArchivoDeMod {
 		if (ASM_DISPONIBLE) {
 			return AnalizadorBytecodeASM.analizarReferenciasAMetodo(this, claseObjetivo, metodoObjetivo,
 					descriptorObjetivo);
+		} else if (JDK25_DISPONIBLE) {
+			return AnalizadorBytecodeJDK25.analizarReferenciasAMetodo(this, claseObjetivo, metodoObjetivo,
+					descriptorObjetivo);
 		} else if (JAVASSIST_DISPONIBLE) {
 			return AnalizadorBytecodeJavassist.analizarReferenciasAMetodo(this, claseObjetivo, metodoObjetivo,
 					descriptorObjetivo);
@@ -300,6 +310,8 @@ public interface ArchivoDeMod {
 	public default List<String> obtenerNombresDeModuleInfo(byte[] moduleinfo) {
 		if (ASM_DISPONIBLE) {
 			return AnalizadorBytecodeASM.obtenerNombreModuloInfo(moduleinfo);
+		} else if (JDK25_DISPONIBLE) {
+			return AnalizadorBytecodeJDK25.obtenerNombreModuloInfo(moduleinfo);
 		} else if (JAVASSIST_DISPONIBLE) {
 			return AnalizadorBytecodeJavassist.obtenerNombreModuloInfo(moduleinfo);
 		} else {
@@ -329,6 +341,8 @@ public interface ArchivoDeMod {
 
 		if (ASM_DISPONIBLE) {
 			return AnalizadorBytecodeASM.esClaseMixin(this, nombreClase);
+		} else if (JDK25_DISPONIBLE) {
+			return AnalizadorBytecodeJDK25.esClaseMixin(this, nombreClase);
 		} else if (JAVASSIST_DISPONIBLE) {
 			return AnalizadorBytecodeJavassist.esClaseMixin(this, nombreClase);
 		} else {
@@ -356,6 +370,8 @@ public interface ArchivoDeMod {
 
 		if (ASM_DISPONIBLE) {
 			return AnalizadorBytecodeASM.obtenerInfoMixin(this, nombreClase);
+		} else if (JDK25_DISPONIBLE) {
+			return AnalizadorBytecodeJDK25.obtenerInfoMixin(this, nombreClase);
 		} else if (JAVASSIST_DISPONIBLE) {
 			return AnalizadorBytecodeJavassist.obtenerInfoMixin(this, nombreClase);
 		} else {
@@ -956,6 +972,9 @@ public interface ArchivoDeMod {
 	default List<Constante> buscarConstantesEnMetodo(String nombreClase, String nombreMetodo, String descriptorMetodo) {
 		if (ASM_DISPONIBLE) {
 			return AnalizadorBytecodeASM.analizarConstantesEnMetodo(this, nombreClase, nombreMetodo, descriptorMetodo);
+		} else if (JDK25_DISPONIBLE) {
+			return AnalizadorBytecodeJDK25.analizarConstantesEnMetodo(this, nombreClase, nombreMetodo,
+					descriptorMetodo);
 		} else if (JAVASSIST_DISPONIBLE) {
 			return AnalizadorBytecodeJavassist.analizarConstantesEnMetodo(this, nombreClase, nombreMetodo,
 					descriptorMetodo);

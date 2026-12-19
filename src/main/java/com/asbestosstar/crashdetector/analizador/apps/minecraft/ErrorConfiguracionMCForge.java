@@ -332,8 +332,8 @@ public class ErrorConfiguracionMCForge implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		// TODO Auto-generated method stub
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorConfiguracionMCForge.md")
+				.doc("en", "minecraft/ForgeConfigurationError.md").build();
 	}
 
 	@Override

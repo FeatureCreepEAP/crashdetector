@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -35,8 +32,6 @@ public class AdvertenciaRegistroDuplicadoModLoaderMP implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	private final Map<Consola, Boolean> tieneModLoaderMP = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String ALREADY_REGISTERED = "already registered";
 
 	private static final String MODLOADERMP_CONTEXT = "modloadermp";
@@ -61,11 +56,7 @@ public class AdvertenciaRegistroDuplicadoModLoaderMP implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneModLoaderMP(linea)) {
-			tieneModLoaderMP.put(consola, true);
-		}
-
-		if (lineaContieneError(linea) && tieneContextoModLoaderMP(consola)) {
+		if (lineaContieneError(linea) && lineaContieneModLoaderMP(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -79,10 +70,6 @@ public class AdvertenciaRegistroDuplicadoModLoaderMP implements Verificaciones {
 		return lower.contains(MODLOADERMP_CONTEXT);
 	}
 
-	private boolean tieneContextoModLoaderMP(Consola consola) {
-		Boolean encontrado = tieneModLoaderMP.get(consola);
-		return encontrado != null && encontrado;
-	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
 		this.enlace = consola.agregarErrorALectador(numeroDeLinea, this);
@@ -136,6 +123,7 @@ public class AdvertenciaRegistroDuplicadoModLoaderMP implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/AdvertenciaRegistroDuplicadoModLoaderMP.md")
+				.doc("en", "minecraft/ModLoaderMPDuplicateRegistrationWarning.md").build();
 	}
 }

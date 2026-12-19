@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -37,21 +34,22 @@ public class ErrorComandoCanary implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	private final Map<Consola, Boolean> tieneCanary = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String COMMAND_DEPENDENCY = "CommandDependencyException";
 
 	private static final String DUPLICATE_COMMAND = "DuplicateCommandException";
 
 	private static final String FAILED_SYSTEM_COMMANDS = "Failed to set up system commands";
 
-	private static final String CANARY_CONTEXT = "canary";
+	private static final String CANARY_CONTEXT = "[canary]";
 
-	private static final String NEPTUNE_CONTEXT = "neptune";
+	private static final String NEPTUNE_CONTEXT = "[neptune]";
+
+	private static final String CANARY_PACKAGE = "net.canarymod.";
 
 	@Override
 	public String[] patronesRapidos() {
-		return new String[] { COMMAND_DEPENDENCY, DUPLICATE_COMMAND, FAILED_SYSTEM_COMMANDS, CANARY_CONTEXT, NEPTUNE_CONTEXT };
+		return new String[] { COMMAND_DEPENDENCY, DUPLICATE_COMMAND, FAILED_SYSTEM_COMMANDS, CANARY_CONTEXT,
+				NEPTUNE_CONTEXT, CANARY_PACKAGE };
 	}
 
 	@Override
@@ -69,11 +67,7 @@ public class ErrorComandoCanary implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneCanary(linea)) {
-			tieneCanary.put(consola, true);
-		}
-
-		if (lineaContieneError(linea) && tieneContextoCanary(consola)) {
+		if (lineaContieneError(linea) && lineaContieneCanary(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -85,12 +79,7 @@ public class ErrorComandoCanary implements Verificaciones {
 
 	private boolean lineaContieneCanary(String linea) {
 		String lower = linea.toLowerCase();
-		return lower.contains(CANARY_CONTEXT) || lower.contains(NEPTUNE_CONTEXT);
-	}
-
-	private boolean tieneContextoCanary(Consola consola) {
-		Boolean encontrado = tieneCanary.get(consola);
-		return encontrado != null && encontrado;
+		return lower.contains(CANARY_PACKAGE) || lower.contains(CANARY_CONTEXT) || lower.contains(NEPTUNE_CONTEXT);
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -145,6 +134,7 @@ public class ErrorComandoCanary implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorComandoCanary.md")
+				.doc("en", "minecraft/CanaryCommandError.md").build();
 	}
 }

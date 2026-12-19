@@ -91,11 +91,7 @@ public class StikkedAPI implements APIdeSitioDeRegistro {
 				}
 			}
 
-			String out = response.toString();
-			if (out.startsWith("Error:")) {
-				throw new ErrorConPublicar(out);
-			}
-			return out;
+			return extraerEnlaceDeRespuesta(response.toString());
 		} catch (IOException e) {
 			throw new ErrorConPublicar("error de red: " + e.getMessage());
 		}
@@ -149,14 +145,17 @@ public class StikkedAPI implements APIdeSitioDeRegistro {
 				}
 			}
 
-			String out = response.toString();
-			if (out.startsWith("Error:")) {
-				throw new ErrorConPublicar(out);
-			}
-			return out;
+			return extraerEnlaceDeRespuesta(response.toString());
 		} catch (IOException e) {
 			throw new ErrorConPublicar("error de red: " + e.getMessage());
 		}
+	}
+
+	static String extraerEnlaceDeRespuesta(String respuesta) throws ErrorConPublicar {
+		if (respuesta.startsWith("Error:")) {
+			throw new ErrorConPublicar(respuesta);
+		}
+		return respuesta;
 	}
 
 	/**

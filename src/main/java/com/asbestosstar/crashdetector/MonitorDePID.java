@@ -503,6 +503,69 @@ public class MonitorDePID {
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorCargaFuncionDatapack.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorCargaFuncionDatapack.md").toFile());
 
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorSupplementariesCargaServidor.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorSupplementariesCargaServidor.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorCargaDatapacks.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorCargaDatapacks.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ProblemaModIncompatibleFabric.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ProblemaModIncompatibleFabric.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorFatalJVM.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorFatalJVM.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ProblemaDependenciaModFabric.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ProblemaDependenciaModFabric.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorCargaModMeddle.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorCargaModMeddle.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorCargaModSnapLoader.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorCargaModSnapLoader.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorFatalLaunchWrapper.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorFatalLaunchWrapper.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorFatalModLauncher.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorFatalModLauncher.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorFatalFabric.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorFatalFabric.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorOverridesDependenciasFabric.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorOverridesDependenciasFabric.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorInicioMinecraftFabric.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorInicioMinecraftFabric.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorCrashMinecraftFabric.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorCrashMinecraftFabric.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorEntrypointFabric.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorEntrypointFabric.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/AdvertenciaCongelamientoVisceral.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/AdvertenciaCongelamientoVisceral.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorCargaFatalMCForge112.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorCargaFatalMCForge112.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorVersionMinecraftMCForge112.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorVersionMinecraftMCForge112.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorDependenciasFaltantesMCForge112.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorDependenciasFaltantesMCForge112.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorModsDuplicadosMCForge112.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorModsDuplicadosMCForge112.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorCicloDependenciasMCForge.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorCicloDependenciasMCForge.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorCargaFatalMCForgeModerno.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorCargaFatalMCForgeModerno.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorCargaFatalNeoForge.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorCargaFatalNeoForge.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorLimiteCaracteristicaMCForge.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorLimiteCaracteristicaMCForge.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorTomlModMCForgeInvalido.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorTomlModMCForgeInvalido.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorClasesModsMCForgeInconsistentes.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorClasesModsMCForgeInconsistentes.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorVersionProveedorLenguajeMCForge.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorVersionProveedorLenguajeMCForge.md").toFile());
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorLicenciaModMCForgeFaltante.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorLicenciaModMCForgeFaltante.md").toFile());
+
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/Git.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/Git.md").toFile());
 
@@ -533,11 +596,11 @@ public class MonitorDePID {
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/SpongeMixins.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/SpongeMixins.md").toFile());
 
-		copiarACarpetaDesdeJar("/docs/ingles/minecraft/INTEGRACION_ANSIBLE.md",
-				Statics.carpeta.resolve("docs/ingles/minecraft/INTEGRACION_ANSIBLE.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ANSIBLE_INTEGRATION.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/ANSIBLE_INTEGRATION.md").toFile());
 
-		copiarACarpetaDesdeJar("/docs/ingles/minecraft/INTEGRACIONES_DE_CONTENEDORES.md",
-				Statics.carpeta.resolve("docs/ingles/minecraft/INTEGRACIONES_DE_CONTENEDORES.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/CONTAINER_INTEGRATIONS.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/CONTAINER_INTEGRATIONS.md").toFile());
 
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/RESULTADO_CLI_SIN_INTERFAZ_GRAFICA.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/RESULTADO_CLI_SIN_INTERFAZ_GRAFICA.md").toFile());
@@ -567,11 +630,74 @@ public class MonitorDePID {
 		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FabricMCRuntimeErrorProvidedBy.md",
 				Statics.carpeta.resolve("docs/ingles/minecraft/FabricMCRuntimeErrorProvidedBy.md").toFile());
 
-		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ProblemaCargaChunk.md",
-				Statics.carpeta.resolve("docs/ingles/minecraft/ProblemaCargaChunk.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ChunkLoadingIssue.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/ChunkLoadingIssue.md").toFile());
 
-		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ErrorCargaFuncionDatapack.md",
-				Statics.carpeta.resolve("docs/ingles/minecraft/ErrorCargaFuncionDatapack.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/DatapackFunctionLoadingError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/DatapackFunctionLoadingError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/SupplementariesServerLoadError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/SupplementariesServerLoadError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/DatapackLoadingError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/DatapackLoadingError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FabricModIncompatibilityIssue.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FabricModIncompatibilityIssue.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FatalJvmError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FatalJvmError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FabricModDependencyIssue.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FabricModDependencyIssue.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/MeddleModLoadingError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/MeddleModLoadingError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/SnapLoaderModLoadingError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/SnapLoaderModLoadingError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/LaunchWrapperFatalError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/LaunchWrapperFatalError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ModLauncherFatalError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/ModLauncherFatalError.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FabricFatalStartupError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FabricFatalStartupError.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FabricDependencyOverridesError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FabricDependencyOverridesError.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FabricMinecraftLaunchFailure.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FabricMinecraftLaunchFailure.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FabricMinecraftCrashError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FabricMinecraftCrashError.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FabricEntrypointInitializationError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FabricEntrypointInitializationError.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/VisceralFreezeWatch.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/VisceralFreezeWatch.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/Forge112FatalModLoadingError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/Forge112FatalModLoadingError.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/Forge112MinecraftVersionMismatch.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/Forge112MinecraftVersionMismatch.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/Forge112MissingModDependencies.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/Forge112MissingModDependencies.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/Forge112DuplicateMods.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/Forge112DuplicateMods.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ForgeModDependencyCycle.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/ForgeModDependencyCycle.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ModernForgeFatalModLoadingError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/ModernForgeFatalModLoadingError.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/NeoForgeFatalModLoadingError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/NeoForgeFatalModLoadingError.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ForgeFeatureBoundFailure.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/ForgeFeatureBoundFailure.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ForgeInvalidModToml.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/ForgeInvalidModToml.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ForgeModClassMetadataMismatch.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/ForgeModClassMetadataMismatch.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ForgeLanguageProviderVersionFailure.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/ForgeLanguageProviderVersionFailure.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ForgeModMissingLicense.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/ForgeModMissingLicense.md").toFile());
 
 		copiarACarpetaDesdeJar("/docs/ingles/minecraft/Git.md",
 				Statics.carpeta.resolve("docs/ingles/minecraft/Git.md").toFile());
@@ -727,13 +853,6 @@ public class MonitorDePID {
 		} catch (Exception e) {
 			e.printStackTrace();
 			System.err.println(idioma.no_se_donde_esta_jar());
-			return;
-		}
-
-		if (estaEnSandboxDeModrinth(ManagementFactory.getRuntimeMXBean().getInputArguments())) {
-			String mensaje = "CrashDetector no es compatible con el sandbox de Modrinth por el momento; no se intentará obtener otra JVM.";
-			System.out.println(mensaje);
-			CrashDetectorLogger.log(mensaje);
 			return;
 		}
 
@@ -907,15 +1026,6 @@ public class MonitorDePID {
 			System.out.println("completa con comenzando el proceso CD");
 		}
 
-	}
-
-	static boolean estaEnSandboxDeModrinth(List<String> argumentosJvm) {
-		for (String argumento : argumentosJvm) {
-			if (argumento.startsWith("-javaagent:") && argumento.contains("ModrinthSandboxAgent-")) {
-				return true;
-			}
-		}
-		return false;
 	}
 
 	/**

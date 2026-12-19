@@ -40,7 +40,7 @@ class PruebaFeatureCreep {
 		AdvertenciaHotSpotAttachFeatureCreep v = new AdvertenciaHotSpotAttachFeatureCreep();
 		String[] lineas = {
 			"[FeatureCreep] Loading featurecreep-loader",
-			"java.io.IOException: Direct HotSpot attach is unsupported on Solaris 5.11"
+			"[FeatureCreep] java.io.IOException: Direct HotSpot attach is unsupported on Solaris 5.11"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -68,6 +68,19 @@ class PruebaFeatureCreep {
 		String linea = "java.io.IOException: Direct HotSpot attach is unsupported on Unknown";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void hotspotAttachFalsoPositivoConFeatureCreepEnOtraLinea() throws Exception {
+		AdvertenciaHotSpotAttachFeatureCreep v = new AdvertenciaHotSpotAttachFeatureCreep();
+		String[] lineas = {
+			"[FeatureCreep] Loader initialized",
+			"java.io.IOException: Direct HotSpot attach is unsupported on Solaris"
+		};
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -129,12 +142,14 @@ class PruebaFeatureCreep {
 		ErrorDependenciaModuloFeatureCreep v = new ErrorDependenciaModuloFeatureCreep();
 		String[] lineas = {
 			"[FeatureCreep] Resolving module graph...",
-			"[FeatureCreep] Unmet dependency: module A requires module B"
+			"[FeatureCreep] Unmet dependency: module ExampleAddon requires module LibraryAddon"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
 		assertTrue(v.activado());
+		assertTrue(v.mensaje().contains("ExampleAddon"));
+		assertTrue(v.mensaje().contains("LibraryAddon"));
 	}
 
 	@Test
@@ -142,12 +157,14 @@ class PruebaFeatureCreep {
 		ErrorDependenciaModuloFeatureCreep v = new ErrorDependenciaModuloFeatureCreep();
 		String[] lineas = {
 			"[FeatureCreep] Checking dependencies...",
-			"[FeatureCreep] Cyclic dependency detected between modules"
+			"[FeatureCreep] Cyclic dependency detected between modules ModuleAlpha and ModuleBeta"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
 		assertTrue(v.activado());
+		assertTrue(v.mensaje().contains("ModuleAlpha"));
+		assertTrue(v.mensaje().contains("ModuleBeta"));
 	}
 
 	@Test
@@ -156,6 +173,19 @@ class PruebaFeatureCreep {
 		String linea = "Some unmet dependency in another system";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void dependenciaModuloFalsoPositivoConFeatureCreepEnOtraLinea() throws Exception {
+		ErrorDependenciaModuloFeatureCreep v = new ErrorDependenciaModuloFeatureCreep();
+		String[] lineas = {
+			"[FeatureCreep] Loader initialized",
+			"Some other loader reported an unmet dependency for ExampleMod"
+		};
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -191,12 +221,13 @@ class PruebaFeatureCreep {
 		ErrorVersionModuloFeatureCreep v = new ErrorVersionModuloFeatureCreep();
 		String[] lineas = {
 			"[FeatureCreep] Checking module versions...",
-			"featurecreep.loader.FCModuleCompatibility: version mismatch for module X"
+			"featurecreep.loader.FCModuleCompatibility: version mismatch for module ExampleVersionedMod"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
 		assertTrue(v.activado());
+		assertTrue(v.mensaje().contains("ExampleVersionedMod"));
 	}
 
 	@Test
@@ -218,6 +249,19 @@ class PruebaFeatureCreep {
 		String linea = "FCModuleCompatibility check passed";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void versionModuloFalsoPositivoConFeatureCreepEnOtraLinea() throws Exception {
+		ErrorVersionModuloFeatureCreep v = new ErrorVersionModuloFeatureCreep();
+		String[] lineas = {
+			"[FeatureCreep] Loader initialized",
+			"other.loader.rangeMismatch: expected 1.21, found 1.20"
+		};
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -306,6 +350,19 @@ class PruebaFeatureCreep {
 		String linea = "Standalone Mixin bootstrap failed in another context";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void mixinBootstrapFalsoPositivoConFeatureCreepEnOtraLinea() throws Exception {
+		ErrorMixinBootstrapFeatureCreep v = new ErrorMixinBootstrapFeatureCreep();
+		String[] lineas = {
+			"[FeatureCreep] Loader initialized",
+			"[OtherMixin] Mixin transform failed for net/minecraft/Block"
+		};
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 

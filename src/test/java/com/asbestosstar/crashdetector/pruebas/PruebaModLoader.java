@@ -53,12 +53,13 @@ class PruebaModLoader {
 		ErrorInicializacionModLoader v = new ErrorInicializacionModLoader();
 		String[] lineas = {
 			"[ModLoader] Loading mods",
-			"ModLoader has failed to initialize."
+			"ModLoader has failed to initialize for mod: OldExampleMod"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
 		assertTrue(v.activado());
+		assertTrue(v.mensaje().contains("OldExampleMod"));
 	}
 
 	@Test
@@ -138,12 +139,13 @@ class PruebaModLoader {
 		ErrorCargaModModLoader v = new ErrorCargaModModLoader();
 		String[] lineas = {
 			"ModLoader 1.6.2 Initializing...",
-			"Failed to load mod from \"mod_BiomesOPlenty\""
+			"[ModLoader] Failed to load mod from \"mod_BiomesOPlenty\""
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
 		assertTrue(v.activado());
+		assertTrue(v.mensaje().contains("mod_BiomesOPlenty"));
 	}
 
 	@Test
@@ -151,7 +153,7 @@ class PruebaModLoader {
 		ErrorCargaModModLoader v = new ErrorCargaModModLoader();
 		String[] lineas = {
 			"[ModLoader] Loading mods",
-			"Failed to load mod from \"mod_Example\""
+			"[ModLoader] Failed to load mod from \"mod_Example\""
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -165,7 +167,7 @@ class PruebaModLoader {
 		String[] lineas = {
 			"ModLoader 1.6.2 Initializing...",
 			"java.lang.ClassNotFoundException: mod_BrokenMod",
-			"Failed to load mod from \"mod_BrokenMod\""
+			"[ModLoader] Failed to load mod from \"mod_BrokenMod\""
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -180,7 +182,7 @@ class PruebaModLoader {
 		String[] lineas = {
 			"ModLoader Initializing...",
 			"java.lang.NoClassDefFoundError: net/minecraft/block/Block",
-			"Failed to load mod from \"mod_OldMod\""
+			"[ModLoader] Failed to load mod from \"mod_OldMod\""
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -195,6 +197,16 @@ class PruebaModLoader {
 		String linea = "Failed to load mod from some other context";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void cargaModFalsoPositivoConModLoaderEnOtraLinea() throws Exception {
+		ErrorCargaModModLoader v = new ErrorCargaModModLoader();
+		String[] lineas = { "ModLoader 1.6.2 Initializing...", "Failed to load mod from another system" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -299,6 +311,16 @@ class PruebaModLoader {
 	}
 
 	@Test
+	void dependenciaFalsoPositivoConModLoaderEnOtraLinea() throws Exception {
+		ErrorDependenciaModuloModLoader v = new ErrorDependenciaModuloModLoader();
+		String[] lineas = { "ModLoader 1.6.2 Initializing...", "SomeOtherMod is missing dependency: RequiredMod" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
+		assertFalse(v.activado());
+	}
+
+	@Test
 	void dependenciaFalsoPositivoSinError() throws Exception {
 		ErrorDependenciaModuloModLoader v = new ErrorDependenciaModuloModLoader();
 		String[] lineas = {
@@ -355,7 +377,7 @@ class PruebaModLoader {
 		AdvertenciaCanalInvalidoModLoader v = new AdvertenciaCanalInvalidoModLoader();
 		String[] lineas = {
 			"ModLoader 1.6.2 Initializing...",
-			"java.lang.RuntimeException: Invalid channel name: this_is_a_very_long_channel. Must be less than 16 characters."
+			"[ModLoader] java.lang.RuntimeException: Invalid channel name: this_is_a_very_long_channel. Must be less than 16 characters."
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -368,7 +390,7 @@ class PruebaModLoader {
 		AdvertenciaCanalInvalidoModLoader v = new AdvertenciaCanalInvalidoModLoader();
 		String[] lineas = {
 			"[ModLoader] Registering packet channels",
-			"Invalid channel name: too_long_channel_name"
+			"[ModLoader] Invalid channel name: too_long_channel_name. Must be less than 16 characters."
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -382,6 +404,16 @@ class PruebaModLoader {
 		String linea = "Invalid channel name in some other context";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void canalInvalidoFalsoPositivoConModLoaderEnOtraLinea() throws Exception {
+		AdvertenciaCanalInvalidoModLoader v = new AdvertenciaCanalInvalidoModLoader();
+		String[] lineas = { "ModLoader 1.6.2 Initializing...", "Invalid channel name: reported by another system" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 

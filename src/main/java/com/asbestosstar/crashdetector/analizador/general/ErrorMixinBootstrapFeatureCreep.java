@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.general;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.QuickFix;
@@ -35,8 +32,6 @@ public class ErrorMixinBootstrapFeatureCreep implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	private final Map<Consola, Boolean> tieneFeatureCreep = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String MIXIN_BOOTSTRAP_FAILED = "Standalone Mixin bootstrap failed";
 
 	private static final String MIXIN_TRANSFORM_FAILED = "Mixin transform failed for";
@@ -68,11 +63,7 @@ public class ErrorMixinBootstrapFeatureCreep implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneFeatureCreep(linea)) {
-			tieneFeatureCreep.put(consola, true);
-		}
-
-		if (lineaContieneErrorMixin(linea) && tieneContextoFeatureCreep(consola)) {
+		if (lineaContieneErrorMixin(linea) && lineaContieneFeatureCreep(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -86,10 +77,6 @@ public class ErrorMixinBootstrapFeatureCreep implements Verificaciones {
 		return linea.toLowerCase().contains(FEATURECREEP_LOADER);
 	}
 
-	private boolean tieneContextoFeatureCreep(Consola consola) {
-		Boolean encontrado = tieneFeatureCreep.get(consola);
-		return encontrado != null && encontrado;
-	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
 		this.enlace = consola.agregarErrorALectador(numeroDeLinea, this);
@@ -138,6 +125,7 @@ public class ErrorMixinBootstrapFeatureCreep implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorMixinBootstrapFeatureCreep.md")
+				.doc("en", "minecraft/FeatureCreepMixinBootstrapError.md").build();
 	}
 }

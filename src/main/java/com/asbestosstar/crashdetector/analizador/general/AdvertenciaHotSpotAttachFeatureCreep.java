@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.general;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -36,13 +33,6 @@ public class AdvertenciaHotSpotAttachFeatureCreep implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	/*
-	 * La misma instancia de Verificaciones puede recibir líneas procedentes de más
-	 * de una Consola. El estado se conserva por identidad de Consola para evitar
-	 * combinar pruebas procedentes de archivos diferentes.
-	 */
-	private final Map<Consola, Boolean> tieneFeatureCreep = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String HOTSPOT_ATTACH_UNSUPPORTED = "Direct HotSpot attach is unsupported on";
 
 	private static final String FEATURECREEP_ATTACH_FAILED = "FeatureCreep direct attach failed";
@@ -69,18 +59,7 @@ public class AdvertenciaHotSpotAttachFeatureCreep implements Verificaciones {
 			return;
 		}
 
-		/*
-		 * Registra si esta consola menciona FeatureCreep.
-		 */
-		if (lineaContieneFeatureCreep(linea)) {
-			tieneFeatureCreep.put(consola, true);
-		}
-
-		/*
-		 * El error principal es el fallo de adjuncion HotSpot. Se activa solo si el
-		 * registro menciona FeatureCreep.
-		 */
-		if (lineaContieneErrorAttach(linea) && tieneContextoFeatureCreep(consola)) {
+		if (lineaContieneErrorAttach(linea) && lineaContieneFeatureCreep(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -99,13 +78,6 @@ public class AdvertenciaHotSpotAttachFeatureCreep implements Verificaciones {
 		return linea.toLowerCase().contains(FEATURECREEP_LOADER);
 	}
 
-	/**
-	 * Verifica si la consola ya registró menciones de FeatureCreep.
-	 */
-	private boolean tieneContextoFeatureCreep(Consola consola) {
-		Boolean encontrado = tieneFeatureCreep.get(consola);
-		return encontrado != null && encontrado;
-	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
 		this.enlace = consola.agregarErrorALectador(numeroDeLinea, this);
@@ -159,6 +131,7 @@ public class AdvertenciaHotSpotAttachFeatureCreep implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/AdvertenciaHotSpotAttachFeatureCreep.md")
+				.doc("en", "minecraft/FeatureCreepHotSpotAttachWarning.md").build();
 	}
 }

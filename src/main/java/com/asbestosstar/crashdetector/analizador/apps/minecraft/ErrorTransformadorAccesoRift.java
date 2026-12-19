@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -34,11 +31,9 @@ public class ErrorTransformadorAccesoRift implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	private final Map<Consola, Boolean> tieneRift = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String FAILED_INIT_ACCESS_TRANSFORMERS = "Failed to initialize access transformers";
 
-	private static final String RIFT_LOADER = "rift";
+	private static final String RIFT_LOADER = "[riftloader]";
 
 	@Override
 	public String[] patronesRapidos() {
@@ -60,11 +55,7 @@ public class ErrorTransformadorAccesoRift implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneRift(linea)) {
-			tieneRift.put(consola, true);
-		}
-
-		if (lineaContieneErrorTransformador(linea) && tieneContextoRift(consola)) {
+		if (lineaContieneErrorTransformador(linea) && lineaContieneRift(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -75,11 +66,6 @@ public class ErrorTransformadorAccesoRift implements Verificaciones {
 
 	private boolean lineaContieneRift(String linea) {
 		return linea.toLowerCase().contains(RIFT_LOADER);
-	}
-
-	private boolean tieneContextoRift(Consola consola) {
-		Boolean encontrado = tieneRift.get(consola);
-		return encontrado != null && encontrado;
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -134,6 +120,7 @@ public class ErrorTransformadorAccesoRift implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorTransformadorAccesoRift.md")
+				.doc("en", "minecraft/RiftAccessTransformerError.md").build();
 	}
 }

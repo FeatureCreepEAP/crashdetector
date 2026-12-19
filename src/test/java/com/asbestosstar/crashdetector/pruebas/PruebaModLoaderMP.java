@@ -42,7 +42,7 @@ class PruebaModLoaderMP {
 		ErrorRegistroPacketModLoaderMP v = new ErrorRegistroPacketModLoaderMP();
 		String[] lineas = {
 			"ModLoaderMP 1.3.2v1 Initialized",
-			"An impossible error has occurred!"
+			"[ModLoaderMp] An impossible error has occurred!"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -82,6 +82,16 @@ class PruebaModLoaderMP {
 	}
 
 	@Test
+	void registroPacketFalsoPositivoConModLoaderMPEnOtraLinea() throws Exception {
+		ErrorRegistroPacketModLoaderMP v = new ErrorRegistroPacketModLoaderMP();
+		String[] lineas = { "ModLoaderMP initialized", "An impossible error has occurred!" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
+		assertFalse(v.activado());
+	}
+
+	@Test
 	void registroPacketFalsoPositivoInicializacionExitosa() throws Exception {
 		ErrorRegistroPacketModLoaderMP v = new ErrorRegistroPacketModLoaderMP();
 		String linea = "ModLoaderMP 1.3.2v1 Initialized";
@@ -114,7 +124,7 @@ class PruebaModLoaderMP {
 		ErrorEntidadPersonalizadaModLoaderMP v = new ErrorEntidadPersonalizadaModLoaderMP();
 		String[] lineas = {
 			"ModLoaderMP 1.3.2v1 Initialized",
-			"Error initializing entity of type 90."
+			"[ModLoaderMp] Error initializing entity of type 90."
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -136,7 +146,7 @@ class PruebaModLoaderMP {
 		ErrorEntidadPersonalizadaModLoaderMP v = new ErrorEntidadPersonalizadaModLoaderMP();
 		String[] lineas = {
 			"ModLoaderMP initialized",
-			"FINE: ModLoader.handleCustomSpawn - Error initializing entity of type 60."
+			"FINE: ModLoaderMp.handleCustomSpawn - Error initializing entity of type 60."
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -150,6 +160,16 @@ class PruebaModLoaderMP {
 		String linea = "Error initializing entity of type zombie.";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void entidadFalsoPositivoConModLoaderMPEnOtraLinea() throws Exception {
+		ErrorEntidadPersonalizadaModLoaderMP v = new ErrorEntidadPersonalizadaModLoaderMP();
+		String[] lineas = { "ModLoaderMP initialized", "Error initializing entity of type unrelated" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -212,12 +232,12 @@ class PruebaModLoaderMP {
 	}
 
 	@Test
-	void modNuloFalsoPositivoSinContexto() throws Exception {
+	void modNuloDetectaLaFirmaEspecificaSinContexto() throws Exception {
 		ErrorModNuloModLoaderMP v = new ErrorModNuloModLoaderMP();
 		String linea = "baseModMp cannot be null.";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
-		assertFalse(v.activado());
+		assertTrue(v.activado());
 	}
 
 	@Test
@@ -235,7 +255,7 @@ class PruebaModLoaderMP {
 		ErrorDatosPacketModLoaderMP v = new ErrorDatosPacketModLoaderMP();
 		String[] lineas = {
 			"ModLoaderMP 1.3.2v1 Initialized",
-			"java.io.IOException: Integer data size of 70000 is higher than the max (65535)."
+			"[ModLoaderMp] java.io.IOException: Integer data size of 70000 is higher than the max (65535)."
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -257,7 +277,7 @@ class PruebaModLoaderMP {
 		ErrorDatosPacketModLoaderMP v = new ErrorDatosPacketModLoaderMP();
 		String[] lineas = {
 			"ModLoaderMP initialized",
-			"Double data size of 99999 is higher than the max (65535)."
+			"[ModLoaderMp] Double data size of 99999 is higher than the max (65535)."
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -270,7 +290,7 @@ class PruebaModLoaderMP {
 		ErrorDatosPacketModLoaderMP v = new ErrorDatosPacketModLoaderMP();
 		String[] lineas = {
 			"ModLoaderMP 1.3.2v1 Initialized",
-			"String data size of 70000 is higher than the max (65535)."
+			"[ModLoaderMp] String data size of 70000 is higher than the max (65535)."
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -293,6 +313,16 @@ class PruebaModLoaderMP {
 		String linea = "Integer data size of 70000 is higher than the max (65535).";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void datosPacketFalsoPositivoConModLoaderMPEnOtraLinea() throws Exception {
+		ErrorDatosPacketModLoaderMP v = new ErrorDatosPacketModLoaderMP();
+		String[] lineas = { "ModLoaderMP initialized", "Integer data size of 70000 is higher than the max (65535)." };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -337,7 +367,7 @@ class PruebaModLoaderMP {
 		AdvertenciaRegistroDuplicadoModLoaderMP v = new AdvertenciaRegistroDuplicadoModLoaderMP();
 		String[] lineas = {
 			"ModLoaderMP 1.3.2v1 Initialized",
-			"RegisterGUI error: inventoryType already registered."
+			"[ModLoaderMp] RegisterGUI error: inventoryType already registered."
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -369,6 +399,16 @@ class PruebaModLoaderMP {
 		String linea = "inventoryType already registered.";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void registroDuplicadoFalsoPositivoConModLoaderMPEnOtraLinea() throws Exception {
+		AdvertenciaRegistroDuplicadoModLoaderMP v = new AdvertenciaRegistroDuplicadoModLoaderMP();
+		String[] lineas = { "ModLoaderMP initialized", "inventoryType already registered." };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 

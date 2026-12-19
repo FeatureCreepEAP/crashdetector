@@ -7209,11 +7209,6 @@ public class Tailandes implements Idioma {
 	}
 
 	@Override
-	public String nombreErrorParseoDataPack() {
-		return "เกิดข้อผิดพลาดขณะโหลด datapack/resourcepack";
-	}
-
-	@Override
 	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
 		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
 				: " <code>" + nombreFuncion + "</code>";
@@ -7224,6 +7219,22 @@ public class Tailandes implements Idioma {
 	@Override
 	public String nombreErrorCargaFuncionDatapack() {
 		return "ข้อผิดพลาดในการโหลดฟังก์ชัน datapack";
+	}
+
+	@Override
+	public String nombreErrorParseoDataPack() {
+		return "เกิดข้อผิดพลาดขณะโหลด datapack/resourcepack";
+	}
+
+	@Override
+	public String mensajeErrorCargaDatapacks() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>Minecraft โหลด datapack ไม่สำเร็จ จึงไม่สามารถเริ่มเซิร์ฟเวอร์ต่อได้</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaDatapacks() {
+		return "โหลด datapack ไม่สำเร็จ";
 	}
 
 	@Override
@@ -11842,6 +11853,17 @@ public class Tailandes implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorFatalJVM() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>JVM หยุดทำงานเนื่องจากข้อผิดพลาดร้ายแรง โปรดตรวจสอบรายงานข้อขัดข้อง native</b>";
+	}
+
+	@Override
+	public String nombreErrorFatalJVM() {
+		return "ข้อผิดพลาดร้ายแรงของ JVM";
+	}
+
+	@Override
 	public String mensajeErrorJvmDllC2Sodium() {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Java ปิดเนื่องจากข้อผิดพลาด native ใน jvm.dll ขณะที่กำลังคอมไพล์โค้ดของ Sodium หรือ mod ที่คล้ายกัน</b>"
@@ -14669,6 +14691,130 @@ public class Tailandes implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaModMeddle() {
+		return "<b style='color:#FF4444;'>Meddle ไม่สามารถโหลดม็อดได้</b>"
+				+ "<p>ไม่สามารถโหลดหรือเริ่มคลาส tweak หรือ transformer ได้ หรือไม่มี dependency ที่จำเป็น</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModMeddle() {
+		return "Meddle: ข้อผิดพลาดในการโหลดม็อด";
+	}
+
+	@Override
+	public String mensajeErrorCargaModSnapLoader() {
+		return "<b style='color:#FF4444;'>SnapLoader ไม่สามารถโหลดม็อดได้</b>"
+				+ "<p>ไม่สามารถโหลดหรือเริ่มคลาส tweak ได้ หรือไม่มี dependency ที่จำเป็น</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModSnapLoader() {
+		return "SnapLoader: ข้อผิดพลาดในการโหลดม็อด";
+	}
+
+	@Override
+	public String mensajeErrorFatalLaunchWrapper(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>LaunchWrapper ไม่สามารถเริ่มเกมได้</b>"
+				+ "<p>ข้อยกเว้นที่ไม่ได้รับการจัดการไปถึงเส้นทางเริ่มเกมของ LaunchWrapper ทำให้การเตรียมเกมไม่เสร็จและเมนูหรือเซิร์ฟเวอร์ไม่เริ่ม ตรวจสอบสาเหตุที่ลึกที่สุดและม็อดหรือ dependency ที่ระบุ ตัว launcher อาจเพียงรายงานความล้มเหลว</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>ข้อยกเว้น: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalLaunchWrapper() {
+		return "LaunchWrapper: ข้อผิดพลาดร้ายแรงขณะเริ่มเกม";
+	}
+
+	@Override
+	public String mensajeErrorFatalModLauncher(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>การเริ่มเกมถูกหยุดโดยข้อยกเว้นร้ายแรงที่ไปถึง ModLauncher</b>"
+				+ "<p>ข้อยกเว้นที่ไม่ได้รับการจัดการในเส้นทางหลักหยุดการเตรียมเกมก่อนที่ไคลเอนต์หรือเซิร์ฟเวอร์จะเริ่ม ตรวจสอบสาเหตุที่ลึกที่สุดและการเรียกจากม็อดหรือ Forge แรกสุด; ModLauncher อาจเพียงส่งต่อข้อยกเว้น</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>ข้อยกเว้น: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalModLauncher() {
+		return "ModLauncher: ข้อผิดพลาดร้ายแรงขณะเริ่มเกม";
+	}
+
+	@Override
+	public String mensajeErrorFatalNeoForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForge หยุดการเริ่มเกมหลังเกิดความล้มเหลวร้ายแรงระหว่างค้นหาม็อด ตรวจ dependency หรือเริ่มต้นม็อด</b>"
+				+ "<p>โหลดม็อดไม่เสร็จ จึงไม่สามารถเริ่มไคลเอนต์หรือเซิร์ฟเวอร์ได้ ตรวจสอบม็อด dependency หรือ metadata ที่ระบุในรายงาน; รายงานนี้ไม่ได้ยืนยันว่า NeoForge เป็นสาเหตุ</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>รายละเอียดบันทึก: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
+		String khamAtThibai;
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			khamAtThibai = "Fabric พบข้อผิดพลาดร้ายแรงขณะเริ่มต้นม็อดและหยุดการเริ่มเกม ตรวจสอบสาเหตุแรก และเริ่มจากม็อดที่รายงานระบุหากมีชื่อ";
+			break;
+		case OVERRIDES_DEPENDENCIAS:
+			khamAtThibai = "Fabric อ่านการตั้งค่าแทนที่ dependency ไม่ได้ จึงหยุดโหลดม็อด แก้ไขหรือลบรายการที่ไม่ถูกต้องใน fabric_loader_dependencies.json";
+			break;
+		case INICIO_MINECRAFT:
+			khamAtThibai = "Fabric เรียกจุดเริ่มต้นของ Minecraft ไม่ได้ ตรวจสอบสายข้อยกเว้นเพื่อหาสาเหตุจาก loader, mod หรือสภาพแวดล้อม ข้อความนี้เพียงอย่างเดียวไม่ได้ระบุผู้รับผิดชอบ";
+			break;
+		case CRASH_MINECRAFT:
+			khamAtThibai = "ตัวจัดการข้อขัดข้องของ Fabric รายงานว่า Minecraft ล้มเหลวระหว่างทำงาน ตรวจสอบสาเหตุที่ลึกที่สุดและ stack แรกของเกมหรือม็อด ไม่ใช่ข้อผิดพลาดการตั้งค่า loader โดยตรง";
+			break;
+		default:
+			throw new IllegalArgumentException("ไม่รู้จักประเภทข้อผิดพลาดร้ายแรงของ Fabric");
+		}
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + khamAtThibai + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>บรรทัดบันทึกที่เกี่ยวข้อง: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			return "Fabric: ข้อผิดพลาดร้ายแรงขณะเริ่มม็อด";
+		case OVERRIDES_DEPENDENCIAS:
+			return "Fabric: ข้อผิดพลาดในการอ่านการแทนที่ dependency";
+		case INICIO_MINECRAFT:
+			return "Fabric: เริ่ม Minecraft ไม่สำเร็จ";
+		case CRASH_MINECRAFT:
+			return "Fabric: Minecraft ขัดข้องระหว่างทำงาน";
+		default:
+			throw new IllegalArgumentException("ไม่รู้จักประเภทข้อผิดพลาดร้ายแรงของ Fabric");
+		}
+	}
+
+	@Override
+	public String nombreErrorFatalNeoForge() {
+		return "NeoForge: ข้อผิดพลาดร้ายแรงในการโหลดม็อด";
+	}
+
+	@Override
+	public String mensajeErrorFatalMCForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Forge หยุดการเริ่มเกมหลังเกิดความล้มเหลวร้ายแรงในขั้นตอนโหลดม็อด</b>"
+				+ "<p>ความล้มเหลวอาจเกิดระหว่างค้นหาม็อด ตรวจ dependency สร้างคอนเทนเนอร์ม็อด หรือประมวลผล lifecycle event ตรวจสอบม็อดและ dependency ที่รายงานระบุก่อน อย่าสรุปว่า Forge เป็นต้นเหตุทันที</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>รายละเอียดบันทึก: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalMCForge() {
+		return "Forge: ข้อผิดพลาดร้ายแรงในการโหลดม็อด";
+	}
+
+	@Override
+	public String mensajeErrorCongelamientoVisceral(String duracion) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>ตัวตรวจจับการค้างของ Visceral บันทึกว่า Minecraft ไม่ได้แสดงเฟรมเป็นเวลา "
+				+ (duracion == null || duracion.isEmpty() ? "ระยะเวลานาน" : duracion)
+				+ " ไคลเอนต์ไม่สามารถอัปเดตหน้าจอได้ เกมจึงอาจไม่ตอบสนอง หากอาการค้างไม่ฟื้นตัว เกมอาจค้างต่อไป ต้องปิดแบบบังคับ หรือเกิดข้อขัดข้อง</b>"
+				+ "<p>ตรวจสอบภาพสถานะเธรดในบันทึกต้นฉบับเพื่อหาการเรียกที่ติดขัดหรือการรอล็อก รายงานนี้เพียงอย่างเดียวไม่ได้พิสูจน์ว่า Visceral หรือม็อดอื่นเป็นสาเหตุ</p>";
+	}
+
+	@Override
+	public String nombreErrorCongelamientoVisceral() {
+		return "Visceral: เกมค้างเป็นเวลานาน (ข้อผิดพลาด)";
+	}
+
+	@Override
 	public String mensajeAdvertenciaCanalInvalidoModLoader() {
 		return "<b style='color:#FFAA00;'>ชื่อช่องไม่ถูกต้องใน ModLoader</b><p>มอดหนึ่งลงทะเบียนช่องแพ็กเก็ตด้วยชื่อที่ยาวเกินไป (≥ 16 ตัวอักษร) การสื่อสารแพ็กเก็ตของมอดนี้อาจไม่ทำงานอย่างถูกต้อง</p><p><b>วิธีแก้ไข:</b> อัปเดตมอดเพื่อใช้ชื่อช่องที่สั้นกว่า</p>";
 	}
@@ -14786,5 +14932,20 @@ public class Tailandes implements Idioma {
 	@Override
 	public String nombreErrorComandoCanary() {
 		return "Canary/Neptune: ข้อผิดพลาดคำสั่ง";
+	}
+
+	@Override
+	public String nombreProblemaModFaltaCaracteristicaJava() {
+		return "มอดที่ความต้องการ Java ไม่ครบ";
+	}
+
+	@Override
+	public String problemaModFaltaCaracteristicaJava(String mod, String idMod, String caracteristica,
+			String minimo, String maximo, String actual) {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
+				+ "มอด '" + mod + "' (" + idMod + ") ต้องการคุณสมบัติ '" + caracteristica + "': ต้องการ "
+				+ minimo + " ขึ้นไปและต่ำกว่า " + maximo + ", แต่เวอร์ชันที่มีคือ " + actual + ".</b>"
+				+ "<br><br>"
+				+ "<b>วิธีแก้ไข:</b> ติดตั้งเวอร์ชัน Java ที่ตรงตามข้อกำหนด หรืออัปเดต/ลบมอด";
 	}
 }

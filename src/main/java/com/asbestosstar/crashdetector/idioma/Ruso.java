@@ -6956,11 +6956,6 @@ public class Ruso implements Idioma {
 	}
 
 	@Override
-	public String nombreErrorParseoDataPack() {
-		return "Ошибка загрузки datapack/resourcepack";
-	}
-
-	@Override
 	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
 		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
 				: " <code>" + nombreFuncion + "</code>";
@@ -6971,6 +6966,22 @@ public class Ruso implements Idioma {
 	@Override
 	public String nombreErrorCargaFuncionDatapack() {
 		return "Ошибка загрузки функции datapack";
+	}
+
+	@Override
+	public String nombreErrorParseoDataPack() {
+		return "Ошибка загрузки datapack/resourcepack";
+	}
+
+	@Override
+	public String mensajeErrorCargaDatapacks() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>Minecraft не удалось загрузить datapack; запуск сервера прерван.</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaDatapacks() {
+		return "Сбой загрузки datapack";
 	}
 
 	@Override
@@ -11657,6 +11668,17 @@ public class Ruso implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorFatalJVM() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>JVM завершила работу из-за критической ошибки; изучите отчет о сбое native.</b>";
+	}
+
+	@Override
+	public String nombreErrorFatalJVM() {
+		return "Критическая ошибка JVM";
+	}
+
+	@Override
 	public String mensajeErrorJvmDllC2Sodium() {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Java закрылась из-за нативного сбоя в jvm.dll во время компиляции кода Sodium или подобного мода.</b>"
@@ -14491,6 +14513,130 @@ public class Ruso implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaModMeddle() {
+		return "<b style='color:#FF4444;'>Meddle не удалось загрузить мод.</b>"
+				+ "<p>Класс tweak или transformer не удалось загрузить или инициализировать, либо отсутствуют необходимые зависимости.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModMeddle() {
+		return "Meddle: ошибка загрузки мода";
+	}
+
+	@Override
+	public String mensajeErrorCargaModSnapLoader() {
+		return "<b style='color:#FF4444;'>SnapLoader не удалось загрузить мод.</b>"
+				+ "<p>Класс tweak не удалось загрузить или инициализировать, либо отсутствуют необходимые зависимости.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModSnapLoader() {
+		return "SnapLoader: ошибка загрузки мода";
+	}
+
+	@Override
+	public String mensajeErrorFatalLaunchWrapper(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>LaunchWrapper не удалось запустить игру.</b>"
+				+ "<p>Необработанное исключение дошло до пути запуска LaunchWrapper, поэтому инициализация игры не завершилась и меню или сервер не запустились. Проверьте первопричину и указанные мод или зависимость; возможно, загрузчик лишь сообщил о сбое.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Исключение: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalLaunchWrapper() {
+		return "LaunchWrapper: критическая ошибка запуска";
+	}
+
+	@Override
+	public String mensajeErrorFatalModLauncher(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Запуск прерван из-за критического исключения, дошедшего до ModLauncher.</b>"
+				+ "<p>Необработанное исключение в основном пути запуска остановило инициализацию до старта клиента или сервера. Проверьте самую глубокую причину и первые вызовы мода или Forge; ModLauncher мог лишь передать исключение.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Исключение: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalModLauncher() {
+		return "ModLauncher: критическая ошибка запуска";
+	}
+
+	@Override
+	public String mensajeErrorFatalNeoForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForge остановил запуск после критического сбоя при обнаружении модов, проверке зависимостей или инициализации.</b>"
+				+ "<p>Загрузка не завершилась, поэтому клиент или сервер не запустится. Проверьте названные в отчёте мод, зависимость или метаданные; сам отчёт не доказывает, что виноват NeoForge.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Подробности журнала: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
+		String opisanie;
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			opisanie = "Fabric обнаружил критическую ошибку при инициализации мода и остановил запуск. Проверьте первую причину; если в отчёте указан мод-поставщик, начните с него.";
+			break;
+		case OVERRIDES_DEPENDENCIAS:
+			opisanie = "Fabric не смог разобрать настройки переопределения зависимостей и остановил загрузку модов. Исправьте или удалите некорректные записи в fabric_loader_dependencies.json.";
+			break;
+		case INICIO_MINECRAFT:
+			opisanie = "Fabric не смог вызвать точку входа Minecraft. Цепочка исключений указывает на загрузчик, мод или окружение; само сообщение не устанавливает виновника.";
+			break;
+		case CRASH_MINECRAFT:
+			opisanie = "Обработчик сбоев Fabric сообщает об ошибке Minecraft во время работы. Проверьте самую глубокую причину и первые кадры игры или модов; это не обязательно ошибка конфигурации загрузчика.";
+			break;
+		default:
+			throw new IllegalArgumentException("Неизвестный тип критической ошибки Fabric");
+		}
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + opisanie + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Связанные строки журнала: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			return "Fabric: критическая ошибка инициализации мода";
+		case OVERRIDES_DEPENDENCIAS:
+			return "Fabric: ошибка разбора переопределений зависимостей";
+		case INICIO_MINECRAFT:
+			return "Fabric: не удалось запустить Minecraft";
+		case CRASH_MINECRAFT:
+			return "Fabric: сбой Minecraft во время работы";
+		default:
+			throw new IllegalArgumentException("Неизвестный тип критической ошибки Fabric");
+		}
+	}
+
+	@Override
+	public String nombreErrorFatalNeoForge() {
+		return "NeoForge: критическая ошибка загрузки модов";
+	}
+
+	@Override
+	public String mensajeErrorFatalMCForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Forge остановил запуск после критического сбоя на этапе загрузки модов.</b>"
+				+ "<p>Сбой мог произойти при обнаружении мода, проверке зависимостей, создании контейнера или обработке события жизненного цикла. Сначала проверьте названные моды и зависимости, не обвиняя Forge автоматически.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Подробности журнала: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalMCForge() {
+		return "Forge: критическая ошибка загрузки модов";
+	}
+
+	@Override
+	public String mensajeErrorCongelamientoVisceral(String duracion) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Система контроля зависания Visceral зафиксировала отсутствие кадров Minecraft в течение "
+				+ (duracion == null || duracion.isEmpty() ? "длительного времени" : duracion)
+				+ ". Клиент не смог обновить экран, поэтому игра может перестать отвечать; если зависание не прекратится, игра может остаться замороженной, потребовать принудительного закрытия или завершиться сбоем.</b>"
+				+ "<p>Изучите снимки потоков в исходном журнале, чтобы найти заблокированные вызовы или ожидание блокировок. Этот отчёт сам по себе не доказывает, что причиной стали Visceral или другой мод.</p>";
+	}
+
+	@Override
+	public String nombreErrorCongelamientoVisceral() {
+		return "Visceral: длительное зависание игры (ошибка)";
+	}
+
+	@Override
 	public String mensajeAdvertenciaCanalInvalidoModLoader() {
 		return "<b style='color:#FFAA00;'>Недействительное имя канала в ModLoader.</b><p>Мод зарегистрировал канал пакетов с именем, которое слишком длинное (≥ 16 символов). Передача пакетов этого мода может работать некорректно.</p><p><b>Решение:</b> Обновите мод, чтобы использовать более короткое имя канала.</p>";
 	}
@@ -14608,5 +14754,20 @@ public class Ruso implements Idioma {
 	@Override
 	public String nombreErrorComandoCanary() {
 		return "Canary/Neptune: ошибка команды";
+	}
+
+	@Override
+	public String nombreProblemaModFaltaCaracteristicaJava() {
+		return "Мод с невыполненным требованием Java";
+	}
+
+	@Override
+	public String problemaModFaltaCaracteristicaJava(String mod, String idMod, String caracteristica,
+			String minimo, String maximo, String actual) {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
+				+ "Мод '" + mod + "' (" + idMod + ") требует функцию '" + caracteristica + "': требуется "
+				+ minimo + " или выше и ниже " + maximo + ", но доступна версия " + actual + ".</b>"
+				+ "<br><br>"
+				+ "<b>Решение:</b> установите подходящую версию Java или обновите/удалите мод.";
 	}
 }

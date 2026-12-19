@@ -6682,11 +6682,6 @@ public class Japones implements Idioma {
 	}
 
 	@Override
-	public String nombreErrorParseoDataPack() {
-		return "datapack/resourcepack の読み込みエラー";
-	}
-
-	@Override
 	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
 		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
 				: " <code>" + nombreFuncion + "</code>";
@@ -6697,6 +6692,22 @@ public class Japones implements Idioma {
 	@Override
 	public String nombreErrorCargaFuncionDatapack() {
 		return "datapack 関数の読み込みエラー";
+	}
+
+	@Override
+	public String nombreErrorParseoDataPack() {
+		return "datapack/resourcepack の読み込みエラー";
+	}
+
+	@Override
+	public String mensajeErrorCargaDatapacks() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>Minecraft がデータパックを読み込めず、サーバーの起動を続行できません。</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaDatapacks() {
+		return "データパックの読み込み失敗";
 	}
 
 	@Override
@@ -11283,6 +11294,17 @@ public class Japones implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorFatalJVM() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>JVM が致命的なエラーで終了しました。ネイティブクラッシュレポートを確認してください。</b>";
+	}
+
+	@Override
+	public String nombreErrorFatalJVM() {
+		return "JVM の致命的なエラー";
+	}
+
+	@Override
 	public String mensajeErrorJvmDllC2Sodium() {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Sodiumまたは類似のmodのコードをコンパイル中にjvm.dllのネイティブ障害によりJavaが終了しました。</b>"
@@ -14325,6 +14347,130 @@ public class Japones implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaModMeddle() {
+		return "<b style='color:#FF4444;'>Meddleがmodを読み込めませんでした。</b>"
+				+ "<p>tweakまたはtransformerクラスの読み込み・初期化に失敗したか、必要な依存modがありません。</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModMeddle() {
+		return "Meddle: mod読み込みエラー";
+	}
+
+	@Override
+	public String mensajeErrorCargaModSnapLoader() {
+		return "<b style='color:#FF4444;'>SnapLoaderがmodを読み込めませんでした。</b>"
+				+ "<p>tweakクラスの読み込み・初期化に失敗したか、必要な依存modがありません。</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModSnapLoader() {
+		return "SnapLoader: mod読み込みエラー";
+	}
+
+	@Override
+	public String mensajeErrorFatalLaunchWrapper(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>LaunchWrapperがゲームを起動できませんでした。</b>"
+				+ "<p>未処理の例外がLaunchWrapperの起動経路まで到達し、ゲームの初期化が完了しませんでした。メニューやサーバーは起動していません。例外の根本原因を確認し、ログに記載されたMODや依存関係から調べてください。ランチャーは問題を報告しただけの場合があります。</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>例外: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalLaunchWrapper() {
+		return "LaunchWrapper: 致命的な起動エラー";
+	}
+
+	@Override
+	public String mensajeErrorFatalModLauncher(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>ModLauncherに到達した致命的な例外により、起動が中断されました。</b>"
+				+ "<p>メイン起動経路で未処理の例外が発生し、クライアントまたはサーバーの開始前に初期化が止まりました。最深部の原因と最初に現れるMODまたはForgeの呼び出しを確認してください。ModLauncherは例外を伝えただけかもしれません。</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>例外: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalModLauncher() {
+		return "ModLauncher: 致命的な起動エラー";
+	}
+
+	@Override
+	public String mensajeErrorFatalNeoForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForgeはMODの検出、依存関係の検証、または初期化中に致命的な失敗を検出し、起動を中止しました。</b>"
+				+ "<p>読み込みが完了せず、クライアントやサーバーを起動できません。レポートに記載されたMOD、依存関係、メタデータを確認してください。この報告だけでNeoForge自体が原因とは限りません。</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>ログの詳細: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
+		String setsumei;
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			setsumei = "FabricはMODの初期化中に致命的な問題を検出し、起動を中止しました。最初の原因を確認し、提供元が記録されている場合はそのMODから調査してください。";
+			break;
+		case OVERRIDES_DEPENDENCIAS:
+			setsumei = "Fabricは依存関係の上書き設定を解析できず、MODの読み込みを停止しました。fabric_loader_dependencies.jsonの不正な項目を修正または削除してください。";
+			break;
+		case INICIO_MINECRAFT:
+			setsumei = "FabricはMinecraftの起動エントリーポイントを呼び出せませんでした。例外チェーンからローダー、MOD、環境のどれが原因か確認してください。この通知だけでは責任を特定できません。";
+			break;
+		case CRASH_MINECRAFT:
+			setsumei = "Fabricのクラッシュ処理が実行中のMinecraftエラーを報告しました。最深部の原因とゲームまたはMODの最初のスタックを確認してください。ローダー設定のエラーとは限りません。";
+			break;
+		default:
+			throw new IllegalArgumentException("不明なFabric致命的エラー種別");
+		}
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + setsumei + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>関連するログ行: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			return "Fabric: MOD初期化の致命的エラー";
+		case OVERRIDES_DEPENDENCIAS:
+			return "Fabric: 依存関係上書きの解析エラー";
+		case INICIO_MINECRAFT:
+			return "Fabric: Minecraftの起動失敗";
+		case CRASH_MINECRAFT:
+			return "Fabric: Minecraft実行中のクラッシュ";
+		default:
+			throw new IllegalArgumentException("不明なFabric致命的エラー種別");
+		}
+	}
+
+	@Override
+	public String nombreErrorFatalNeoForge() {
+		return "NeoForge: MOD読み込みの致命的エラー";
+	}
+
+	@Override
+	public String mensajeErrorFatalMCForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>ForgeはMOD読み込み段階で致命的な失敗を検出し、ゲームの起動を中止しました。</b>"
+				+ "<p>MODの検出、依存関係の検証、コンテナ作成、ライフサイクルイベントのいずれかで失敗した可能性があります。まずレポートに記載されたMODと依存関係を確認し、Forge自体が原因と決めつけないでください。</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>ログの詳細: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalMCForge() {
+		return "Forge: MOD読み込みの致命的エラー";
+	}
+
+	@Override
+	public String mensajeErrorCongelamientoVisceral(String duracion) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Visceralのフリーズ監視機能が、Minecraftでフレームが描画されない状態を"
+				+ (duracion == null || duracion.isEmpty() ? "長時間" : duracion + "間")
+				+ "記録しました。画面を更新できず、ゲームが応答しなくなることがあります。停止が解消しない場合、ゲームが固まったままになり、強制終了やクラッシュに至る可能性があります。</b>"
+				+ "<p>元のログにあるスレッドのスナップショットで、停止した呼び出しやロック待ちを確認してください。この報告だけではVisceralや他のModが原因とは断定できません。</p>";
+	}
+
+	@Override
+	public String nombreErrorCongelamientoVisceral() {
+		return "Visceral: ゲームの長時間フリーズ（エラー）";
+	}
+
+	@Override
 	public String mensajeAdvertenciaCanalInvalidoModLoader() {
 		return "<b style='color:#FFAA00;'>ModLoaderの無効なチャンネル名。</b><p>モッドが長すぎる名前のパケットチャンネル（≥16文字）を登録しました。パケット通信が正しく動作しない可能性があります。</p><p><b>解決方法:</b> より短いチャンネル名を使用するようにモッドを更新してください。</p>";
 	}
@@ -14442,5 +14588,20 @@ public class Japones implements Idioma {
 	@Override
 	public String nombreErrorComandoCanary() {
 		return "Canary/Neptune: コマンドエラー";
+	}
+
+	@Override
+	public String nombreProblemaModFaltaCaracteristicaJava() {
+		return "Java 要件を満たしていない MOD";
+	}
+
+	@Override
+	public String problemaModFaltaCaracteristicaJava(String mod, String idMod, String caracteristica,
+			String minimo, String maximo, String actual) {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
+				+ "MOD '" + mod + "' (" + idMod + ") が必要とする機能 '" + caracteristica + "': 必要: "
+				+ minimo + " 以上かつ " + maximo + ",  未満ですが、利用可能なバージョンは " + actual + ".</b>"
+				+ "<br><br>"
+				+ "<b>解決方法:</b> 要件を満たす Java バージョンをインストールするか、MOD を更新/削除してください。";
 	}
 }

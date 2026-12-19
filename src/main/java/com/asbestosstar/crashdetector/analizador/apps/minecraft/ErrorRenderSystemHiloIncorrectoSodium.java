@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.QuickFix;
@@ -23,9 +20,8 @@ import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
  * con el hardware (como SPARC/Solaris con llvmpipe), conflictos con otros mods,
  * o problemas con la API de renderizado de Fabric/NeoForge.
  *
- * La verificación requiere que el registro mencione Sodium (o Embeddium/Rubidium)
- * para activarse, evitando falsos positivos con otros mods que puedan generar
- * el mismo error de hilo.
+ * La verificación requiere un frame de Sodium (o Embeddium/Rubidium) en el
+ * mismo trazo de excepción, evitando atribuir un error de otro mod a Sodium.
  *
  * @ProbadoPor(valor = {
  *     "com.asbestosstar.crashdetector.pruebas.PruebaSodiumYLWJGL"
@@ -38,13 +34,6 @@ public class ErrorRenderSystemHiloIncorrectoSodium implements Verificaciones {
 
 	private boolean activado = false;
 	private String enlace = "";
-
-	/*
-	 * La misma instancia de Verificaciones puede recibir líneas procedentes de más
-	 * de una Consola. El estado se conserva por identidad de Consola para evitar
-	 * combinar pruebas procedentes de archivos diferentes.
-	 */
-	private final Map<Consola, Boolean> tieneSodium = new IdentityHashMap<Consola, Boolean>();
 
 	private static final String RENDER_SYSTEM_WRONG_THREAD = "Rendersystem called from wrong thread";
 
@@ -77,18 +66,8 @@ public class ErrorRenderSystemHiloIncorrectoSodium implements Verificaciones {
 			return;
 		}
 
-		/*
-		 * Registra si esta consola menciona Sodium o uno de sus derivados.
-		 */
-		if (lineaContieneSodium(linea)) {
-			tieneSodium.put(consola, true);
-		}
-
-		/*
-		 * El error principal es "Rendersystem called from wrong thread". Se activa
-		 * solo si el registro menciona Sodium (o Embeddium/Rubidium).
-		 */
-		if (lineaContieneErrorDeHilo(linea) && tieneContextoSodium(consola)) {
+		if (lineaContieneErrorDeHilo(linea)
+				&& trazoContieneSodium(consola.lineas_verificar, linea, numeroDeLinea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -111,12 +90,43 @@ public class ErrorRenderSystemHiloIncorrectoSodium implements Verificaciones {
 				|| lineaMinuscula.contains(EMBEDDIUM) || lineaMinuscula.contains(RUBIDIUM);
 	}
 
-	/**
-	 * Verifica si la consola ya registró menciones de Sodium.
-	 */
-	private boolean tieneContextoSodium(Consola consola) {
-		Boolean encontrado = tieneSodium.get(consola);
-		return encontrado != null && encontrado;
+	private boolean trazoContieneSodium(String[] lineas, String error, int numeroDeLinea) {
+		if (lineas == null) {
+			return false;
+		}
+
+		int inicio = -1;
+		if (numeroDeLinea > 0 && numeroDeLinea <= lineas.length
+				&& error.equals(lineas[numeroDeLinea - 1])) {
+			inicio = numeroDeLinea - 1;
+		} else {
+			for (int i = 0; i < lineas.length; i++) {
+				if (error.equals(lineas[i])) {
+					inicio = i;
+					break;
+				}
+			}
+		}
+		if (inicio < 0) {
+			return false;
+		}
+
+		for (int i = inicio + 1; i < lineas.length && i <= inicio + 80; i++) {
+			String linea = lineas[i];
+			if (linea == null || linea.trim().isEmpty()) {
+				continue;
+			}
+			String lineaLimpia = linea.trim();
+			if (lineaLimpia.startsWith("at ") && lineaContieneSodium(lineaLimpia)) {
+				return true;
+			}
+			if (lineaLimpia.startsWith("Caused by:") || lineaLimpia.startsWith("Suppressed:")
+					|| lineaLimpia.startsWith("at ") || lineaLimpia.startsWith("... ")) {
+				continue;
+			}
+			break;
+		}
+		return false;
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {

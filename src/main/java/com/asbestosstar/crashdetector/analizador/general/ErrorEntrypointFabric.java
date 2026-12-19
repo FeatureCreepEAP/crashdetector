@@ -26,6 +26,7 @@ public class ErrorEntrypointFabric implements Verificaciones {
 	private static final String EXCEPTION_WHILE_LOADING = "Exception while loading entries for entrypoint";
 	private static final String PROVIDED_BY = "provided by '";
 	private static final String MOD_DESCONOCIDO = "mod desconocido";
+	private static final String ENTRYPOINT_STAGE = "Could not execute entrypoint stage";
 
 	@Override
 	public String[] patronesRapidos() {
@@ -43,9 +44,8 @@ public class ErrorEntrypointFabric implements Verificaciones {
 
 	@Override
 	public void verificarPorLinea(Consola consola, String linea, int numero_de_linea) {
-
-		// Buscar el patrón base sin regex
-		if (lineaContieneErrorEntrypoint(linea)) {
+		if (linea != null && lineaContieneErrorEntrypoint(linea)
+				&& !hayErrorDeEjecucionEntrypoint(consola == null ? null : consola.lineas_verificar)) {
 
 			// Extraer el nombre del mod entre comillas simples después de "provided by '"
 			int inicio = linea.indexOf(PROVIDED_BY);
@@ -71,6 +71,18 @@ public class ErrorEntrypointFabric implements Verificaciones {
 	private boolean lineaContieneErrorEntrypoint(String linea) {
 		return linea.contains(ENTRYPOINT_EXCEPTION) && linea.contains(EXCEPTION_WHILE_LOADING)
 				&& linea.contains(PROVIDED_BY);
+	}
+
+	private boolean hayErrorDeEjecucionEntrypoint(String[] lineas) {
+		if (lineas == null) {
+			return false;
+		}
+		for (String linea : lineas) {
+			if (linea != null && linea.contains(ENTRYPOINT_STAGE) && linea.contains(PROVIDED_BY)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	@Override
@@ -118,8 +130,8 @@ public class ErrorEntrypointFabric implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		// TODO Auto-generated method stub
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorEntrypointFabric.md")
+				.doc("en", "minecraft/FabricEntrypointInitializationError.md").build();
 	}
 
 }

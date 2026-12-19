@@ -1,8 +1,5 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -34,15 +31,11 @@ public class ErrorModNuloModLoaderMP implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	private final Map<Consola, Boolean> tieneModLoaderMP = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String BASEMODMP_NULL = "baseModMp cannot be null";
-
-	private static final String MODLOADERMP_CONTEXT = "modloadermp";
 
 	@Override
 	public String[] patronesRapidos() {
-		return new String[] { BASEMODMP_NULL, MODLOADERMP_CONTEXT };
+		return new String[] { BASEMODMP_NULL };
 	}
 
 	@Override
@@ -60,11 +53,7 @@ public class ErrorModNuloModLoaderMP implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneModLoaderMP(linea)) {
-			tieneModLoaderMP.put(consola, true);
-		}
-
-		if (lineaContieneError(linea) && tieneContextoModLoaderMP(consola)) {
+		if (lineaContieneError(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -73,15 +62,6 @@ public class ErrorModNuloModLoaderMP implements Verificaciones {
 		return linea.contains(BASEMODMP_NULL);
 	}
 
-	private boolean lineaContieneModLoaderMP(String linea) {
-		String lower = linea.toLowerCase();
-		return lower.contains(MODLOADERMP_CONTEXT);
-	}
-
-	private boolean tieneContextoModLoaderMP(Consola consola) {
-		Boolean encontrado = tieneModLoaderMP.get(consola);
-		return encontrado != null && encontrado;
-	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
 		this.enlace = consola.agregarErrorALectador(numeroDeLinea, this);
@@ -135,6 +115,7 @@ public class ErrorModNuloModLoaderMP implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorModNuloModLoaderMP.md")
+				.doc("en", "minecraft/ModLoaderMPNullModError.md").build();
 	}
 }

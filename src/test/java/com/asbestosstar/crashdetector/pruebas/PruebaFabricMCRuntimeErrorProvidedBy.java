@@ -2,6 +2,7 @@ package com.asbestosstar.crashdetector.pruebas;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
@@ -34,6 +35,7 @@ class PruebaFabricMCRuntimeErrorProvidedBy {
 
 		assertTrue(verificacion.activado());
 		assertTrue(verificacion.mensaje().contains("midnightlib"));
+		assertTrue(verificacion.mensaje().contains("falló al inicializar uno de sus componentes"));
 	}
 
 	@Test
@@ -64,8 +66,10 @@ class PruebaFabricMCRuntimeErrorProvidedBy {
 		FabricMCRuntimeErrorProvidedBy verificacion = new FabricMCRuntimeErrorProvidedBy();
 
 		assertEquals("fabricmc_runtime_error_providedby", verificacion.id());
-		assertEquals("minecraft/FabricMCRuntimeErrorProvidedBy.md", verificacion.docs().DOCS.get("es"));
-		assertEquals("minecraft/FabricMCRuntimeErrorProvidedBy.md", verificacion.docs().DOCS.get("en"));
+		assertEquals("minecraft/ErrorEntrypointFabric.md", verificacion.docs().DOCS.get("es"));
+		assertEquals("minecraft/FabricEntrypointInitializationError.md", verificacion.docs().DOCS.get("en"));
+		assertNotNull(getClass().getResource("/docs/espanol/minecraft/ErrorEntrypointFabric.md"));
+		assertNotNull(getClass().getResource("/docs/ingles/minecraft/FabricEntrypointInitializationError.md"));
 		assertTrue(verificacion.nueva() instanceof FabricMCRuntimeErrorProvidedBy);
 	}
 }

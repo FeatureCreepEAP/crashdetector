@@ -7409,11 +7409,6 @@ public class Lao implements Idioma {
 	}
 
 	@Override
-	public String nombreErrorParseoDataPack() {
-		return "ຜິດພາດໃນການໂຫຼດ datapack/resourcepack";
-	}
-
-	@Override
 	public String mensajeErrorCargaFuncionDatapack(String nombreFuncion) {
 		String funcion = nombreFuncion == null || nombreFuncion.isEmpty() ? ""
 				: " <code>" + nombreFuncion + "</code>";
@@ -7424,6 +7419,22 @@ public class Lao implements Idioma {
 	@Override
 	public String nombreErrorCargaFuncionDatapack() {
 		return "ຂໍ້ຜິດພາດໃນການໂຫຼດຟັງຊັນ datapack";
+	}
+
+	@Override
+	public String nombreErrorParseoDataPack() {
+		return "ຜິດພາດໃນການໂຫຼດ datapack/resourcepack";
+	}
+
+	@Override
+	public String mensajeErrorCargaDatapacks() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>Minecraft ບໍ່ສາມາດໂຫຼດ datapack ໄດ້; ເຊີບເວີບໍ່ສາມາດເລີ່ມຕໍ່ໄດ້.</b>";
+	}
+
+	@Override
+	public String nombreErrorCargaDatapacks() {
+		return "ການໂຫຼດ datapack ລົ້ມເຫຼວ";
 	}
 
 	@Override
@@ -12070,6 +12081,17 @@ public class Lao implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorFatalJVM() {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError()
+				+ "'>JVM ຢຸດເຮັດວຽກເນື່ອງຈາກຂໍ້ຜິດພາດຮ້າຍແຮງ; ກະລຸນາກວດລາຍງານການຂັດຂ້ອງ native.</b>";
+	}
+
+	@Override
+	public String nombreErrorFatalJVM() {
+		return "ຂໍ້ຜິດພາດຮ້າຍແຮງຂອງ JVM";
+	}
+
+	@Override
 	public String mensajeErrorJvmDllC2Sodium() {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "Java ຖືກປິດຍ້ອນຂໍ້ຜິດພາດ native ໃນ jvm.dll ໃນຂະນະທີ່ compile ໂຄ້ດຂອງ Sodium ຫຼື mod ທີ່ຄ້າຍຄືກັນ.</b>"
@@ -14897,6 +14919,130 @@ public class Lao implements Idioma {
 	}
 
 	@Override
+	public String mensajeErrorCargaModMeddle() {
+		return "<b style='color:#FF4444;'>Meddle ບໍ່ສາມາດໂຫຼດ mod ໄດ້.</b>"
+				+ "<p>ບໍ່ສາມາດໂຫຼດ ຫຼື ເລີ່ມຄລາສ tweak ຫຼື transformer ໄດ້, ຫຼື ຂາດ dependency ທີ່ຈຳເປັນ.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModMeddle() {
+		return "Meddle: ຂໍ້ຜິດພາດໃນການໂຫຼດ mod";
+	}
+
+	@Override
+	public String mensajeErrorCargaModSnapLoader() {
+		return "<b style='color:#FF4444;'>SnapLoader ບໍ່ສາມາດໂຫຼດ mod ໄດ້.</b>"
+				+ "<p>ບໍ່ສາມາດໂຫຼດ ຫຼື ເລີ່ມຄລາສ tweak ໄດ້, ຫຼື ຂາດ dependency ທີ່ຈຳເປັນ.</p>";
+	}
+
+	@Override
+	public String nombreErrorCargaModSnapLoader() {
+		return "SnapLoader: ຂໍ້ຜິດພາດໃນການໂຫຼດ mod";
+	}
+
+	@Override
+	public String mensajeErrorFatalLaunchWrapper(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>LaunchWrapper ບໍ່ສາມາດເລີ່ມເກມໄດ້.</b>"
+				+ "<p>ຂໍ້ຍົກເວັ້ນທີ່ບໍ່ໄດ້ຈັດການໄປເຖິງເສັ້ນທາງເລີ່ມຂອງ LaunchWrapper, ດັ່ງນັ້ນການຕັ້ງຄ່າເກມບໍ່ສຳເລັດ ແລະເມນູ ຫຼື server ບໍ່ໄດ້ເລີ່ມ. ກວດເບິ່ງສາເຫດທີ່ຕົ້ນຕໍ ແລະ mod ຫຼື dependency ທີ່ລະບຸ; launcher ອາດພຽງແຕ່ລາຍງານບັນຫາ.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>ຂໍ້ຍົກເວັ້ນ: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalLaunchWrapper() {
+		return "LaunchWrapper: ຂໍ້ຜິດພາດຮ້າຍແຮງໃນການເລີ່ມ";
+	}
+
+	@Override
+	public String mensajeErrorFatalModLauncher(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>ການເລີ່ມເກມຖືກຢຸດໂດຍຂໍ້ຜິດພາດຮ້າຍແຮງທີ່ໄປເຖິງ ModLauncher.</b>"
+				+ "<p>ຂໍ້ຍົກເວັ້ນທີ່ບໍ່ໄດ້ຈັດການໃນເສັ້ນທາງເລີ່ມຫຼັກໄດ້ຢຸດການຕັ້ງຄ່າເກມ ກ່ອນ client ຫຼື server ຈະເລີ່ມ. ກວດສາເຫດທີ່ເລິກທີ່ສຸດ ແລະການເອີ້ນ mod ຫຼື Forge ທຳອິດ; ModLauncher ອາດພຽງແຕ່ສົ່ງຕໍ່ຂໍ້ຍົກເວັ້ນ.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>ຂໍ້ຍົກເວັ້ນ: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalModLauncher() {
+		return "ModLauncher: ຂໍ້ຜິດພາດຮ້າຍແຮງໃນການເລີ່ມ";
+	}
+
+	@Override
+	public String mensajeErrorFatalNeoForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForge ຢຸດການເລີ່ມເກມ ຫຼັງຈາກການຄົ້ນຫາ, ກວດ dependency ຫຼືເລີ່ມ mod ລົ້ມເຫຼວຢ່າງຮ້າຍແຮງ.</b>"
+				+ "<p>ການໂຫຼດບໍ່ສຳເລັດ ຈຶ່ງບໍ່ສາມາດເລີ່ມ client ຫຼື server ໄດ້. ກວດ mod, dependency ຫຼື metadata ທີ່ລາຍງານລະບຸ; ຢ່າສັນນິຖານວ່າ NeoForge ເປັນສາເຫດ.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>ລາຍລະອຽດບັນທຶກ: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
+		String khamAtThibai;
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			khamAtThibai = "Fabric ພົບຂໍ້ຜິດພາດຮ້າຍແຮງຂະນະເລີ່ມ mod ແລະໄດ້ຢຸດການເລີ່ມເກມ. ກວດເບິ່ງສາເຫດທຳອິດ ແລະ mod ທີ່ລະບຸໃນລາຍງານ.";
+			break;
+		case OVERRIDES_DEPENDENCIAS:
+			khamAtThibai = "Fabric ບໍ່ສາມາດອ່ານການຕັ້ງຄ່າການທັບຊ້ອນ dependency ໄດ້ ຈຶ່ງຢຸດການໂຫຼດ mod. ແກ້ໄຂ ຫຼືລຶບລາຍການທີ່ຜິດໃນ fabric_loader_dependencies.json.";
+			break;
+		case INICIO_MINECRAFT:
+			khamAtThibai = "Fabric ບໍ່ສາມາດເອີ້ນຈຸດເລີ່ມ Minecraft ໄດ້. ກວດເບິ່ງລຳດັບ exception ເພື່ອຫາສາເຫດຈາກ loader, mod ຫຼືສະພາບແວດລ້ອມ.";
+			break;
+		case CRASH_MINECRAFT:
+			khamAtThibai = "ຕົວຈັດການ crash ຂອງ Fabric ລາຍງານວ່າ Minecraft ລົ້ມເຫຼວຂະນະຫຼິ້ນ. ກວດເບິ່ງສາເຫດຊັ້ນໃນສຸດ ແລະ stack ທຳອິດຂອງເກມ ຫຼື mod.";
+			break;
+		default:
+			throw new IllegalArgumentException("ບໍ່ຮູ້ປະເພດຂໍ້ຜິດພາດ Fabric");
+		}
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + khamAtThibai + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>ບັນທັດບັນທຶກທີ່ກ່ຽວຂ້ອງ: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalFabric(
+			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
+		switch (tipo) {
+		case INICIALIZACION_MOD:
+			return "Fabric: ຂໍ້ຜິດພາດຮ້າຍແຮງໃນການເລີ່ມ mod";
+		case OVERRIDES_DEPENDENCIAS:
+			return "Fabric: ອ່ານການທັບຊ້ອນ dependency ບໍ່ໄດ້";
+		case INICIO_MINECRAFT:
+			return "Fabric: ເລີ່ມ Minecraft ບໍ່ສຳເລັດ";
+		case CRASH_MINECRAFT:
+			return "Fabric: Minecraft ລົ້ມເຫຼວຂະນະຫຼິ້ນ";
+		default:
+			throw new IllegalArgumentException("ບໍ່ຮູ້ປະເພດຂໍ້ຜິດພາດ Fabric");
+		}
+	}
+
+	@Override
+	public String nombreErrorFatalNeoForge() {
+		return "NeoForge: ຂໍ້ຜິດພາດຮ້າຍແຮງໃນການໂຫຼດ mod";
+	}
+
+	@Override
+	public String mensajeErrorFatalMCForge(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>Forge ຢຸດການເລີ່ມເກມ ຫຼັງຈາກການໂຫຼດ mod ລົ້ມເຫຼວຢ່າງຮ້າຍແຮງ.</b>"
+				+ "<p>ຄວາມລົ້ມເຫຼວອາດເກີດໃນຂະນະຄົ້ນຫາ mod, ກວດ dependency, ສ້າງ mod container ຫຼືຈັດການ lifecycle event. ກວດ mod ແລະ dependency ທີ່ລາຍງານລະບຸກ່ອນ ກ່ອນຈະສະຫຼຸບວ່າ Forge ເປັນສາເຫດ.</p>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>ລາຍລະອຽດບັນທຶກ: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorFatalMCForge() {
+		return "Forge: ຂໍ້ຜິດພາດຮ້າຍແຮງໃນການໂຫຼດ mod";
+	}
+
+	@Override
+	public String mensajeErrorCongelamientoVisceral(String duracion) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>ຕົວກວດກາອາການຄ້າງຂອງ Visceral ບັນທຶກວ່າ Minecraft ບໍ່ໄດ້ສະແດງພາບເປັນເວລາ "
+				+ (duracion == null || duracion.isEmpty() ? "ດົນນານ" : duracion)
+				+ ". ເກມບໍ່ສາມາດອັບເດດໜ້າຈໍໄດ້ ແລະອາດບໍ່ຕອບສະໜອງ; ຖ້າອາການຄ້າງບໍ່ຫາຍ ເກມອາດຄ້າງຕໍ່, ຕ້ອງປິດແບບບັງຄັບ ຫຼືຂັດຂ້ອງ.</b>"
+				+ "<p>ກວດເບິ່ງພາບສະຖານະ threads ໃນບັນທຶກຕົ້ນສະບັບ ເພື່ອຊອກຫາຄຳສັ່ງທີ່ຄ້າງ ຫຼືການລໍຖ້າ lock. ລາຍງານນີ້ບໍ່ໄດ້ພິສູດວ່າ Visceral ຫຼື mod ອື່ນເປັນສາເຫດ.</p>";
+	}
+
+	@Override
+	public String nombreErrorCongelamientoVisceral() {
+		return "Visceral: ເກມຄ້າງເປັນເວລາດົນ (ຂໍ້ຜິດພາດ)";
+	}
+
+	@Override
 	public String mensajeAdvertenciaCanalInvalidoModLoader() {
 		return "<b style='color:#FFAA00;'>ຊື່ channel ບໍ່ຖືກຕ້ອງໃນ ModLoader.</b><p>mod ໜຶ່ງໄດ້ລົງທະບຽນ channel ພາເຄັດທີ່ມີຊື່ຍາວເກີນໄປ (≥ 16 ຕົວອັກສອນ). ການສື່ສານພາເຄັດຂອງ mod ນີ້ອາດບໍ່ເຮັດວຽກໄດ້ຢ່າງຖືກຕ້ອງ.</p><p><b>ວິທີແກ້ໄຂ:</b> ອັບເດດ mod ເພື່ອໃຊ້ຊື່ channel ທີ່ສັ້ນກວ່າ.</p>";
 	}
@@ -15014,5 +15160,20 @@ public class Lao implements Idioma {
 	@Override
 	public String nombreErrorComandoCanary() {
 		return "Canary/Neptune: ຄວາມຜິດພາດຄຳສັ່ງ";
+	}
+
+	@Override
+	public String nombreProblemaModFaltaCaracteristicaJava() {
+		return "ໂມດທີ່ຄວາມຕ້ອງການ Java ບໍ່ຄົບ";
+	}
+
+	@Override
+	public String problemaModFaltaCaracteristicaJava(String mod, String idMod, String caracteristica,
+			String minimo, String maximo, String actual) {
+		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
+				+ "ໂມດ '" + mod + "' (" + idMod + ") ຕ້ອງການຄຸນສົມບັດ '" + caracteristica + "': ຕ້ອງການ "
+				+ minimo + " ຂຶ້ນໄປ ແລະຕ່ຳກວ່າ " + maximo + ", ແຕ່ເວີຊັນທີ່ມີແມ່ນ " + actual + ".</b>"
+				+ "<br><br>"
+				+ "<b>ວິທີແກ້ໄຂ:</b> ຕິດຕັ້ງເວີຊັນ Java ທີ່ຕອບສະໜອງ ຫຼືອັບເດດ ຫຼືລຶບໂມດ";
 	}
 }

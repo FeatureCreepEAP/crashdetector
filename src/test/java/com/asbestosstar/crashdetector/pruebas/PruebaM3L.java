@@ -214,7 +214,7 @@ class PruebaM3L {
 		ErrorJSONLauncherM3L v = new ErrorJSONLauncherM3L();
 		String[] lineas = {
 			"[M3L Client Installer] Installing M3L",
-			"Installation failed! java.io.IOException: Could not write to launcher_profiles.json"
+			"[M3L Client Installer] Installation failed! java.io.IOException: Could not write to launcher_profiles.json"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -267,8 +267,7 @@ class PruebaM3L {
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
-		// "Installation failed" matches the pattern, so this should activate
-		assertTrue(v.activado());
+		assertFalse(v.activado());
 	}
 
 	@Test
@@ -302,7 +301,7 @@ class PruebaM3L {
 		AdvertenciaOSNoDetectadoM3L v = new AdvertenciaOSNoDetectadoM3L();
 		String[] lineas = {
 			"[M3L Client Installer] Starting M3L installer",
-			"Java runtime: SunOS 5.11 sparcv9"
+			"[M3L Client Installer] Java runtime: SunOS 5.11 sparcv9"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -315,7 +314,20 @@ class PruebaM3L {
 		AdvertenciaOSNoDetectadoM3L v = new AdvertenciaOSNoDetectadoM3L();
 		String[] lineas = {
 			"m3l installer starting",
-			"os.name=SunOS"
+			"[M3L Client Installer] os.name=SunOS"
+		};
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
+		assertTrue(v.activado());
+	}
+
+	@Test
+	void osNoDetectadoDetectaOtrosSO() throws Exception {
+		AdvertenciaOSNoDetectadoM3L v = new AdvertenciaOSNoDetectadoM3L();
+		String[] lineas = {
+			"m3l installer starting",
+			"[M3L Client Installer] os.name=FreeBSD"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -333,11 +345,34 @@ class PruebaM3L {
 	}
 
 	@Test
-	void osNoDetectadoFalsoPositivoSinSolaris() throws Exception {
+	void osNoDetectadoFalsoPositivoConM3LEnOtraLinea() throws Exception {
+		AdvertenciaOSNoDetectadoM3L v = new AdvertenciaOSNoDetectadoM3L();
+		String[] lineas = { "[M3L Client Installer] Starting M3L installer", "[Minecraft] Operating system: Solaris" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void osNoDetectadoFalsoPositivoLinux() throws Exception {
 		AdvertenciaOSNoDetectadoM3L v = new AdvertenciaOSNoDetectadoM3L();
 		String[] lineas = {
 			"[M3L Client Installer] Starting",
 			"Java runtime: Linux 5.15.0"
+		};
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void osNoDetectadoFalsoPositivoMac() throws Exception {
+		AdvertenciaOSNoDetectadoM3L v = new AdvertenciaOSNoDetectadoM3L();
+		String[] lineas = {
+			"[M3L Client Installer] Starting",
+			"os.name=Mac OS X"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);

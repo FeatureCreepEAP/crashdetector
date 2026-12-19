@@ -133,6 +133,7 @@ public class ErrorJavaVersionM3L implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/ErrorJavaVersionM3L.md")
+				.doc("en", "minecraft/M3LJavaVersionError.md").build();
 	}
 }

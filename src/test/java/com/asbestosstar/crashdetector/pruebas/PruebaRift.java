@@ -42,12 +42,15 @@ class PruebaRift {
 		ErrorModDuplicadoRift v = new ErrorModDuplicadoRift();
 		String[] lineas = {
 			"[RiftLoader] Loading Rift mods",
-			"java.lang.RuntimeException: Duplicate mod examplemod:\r\n - /mods/mod1.jar\r\n - /mods/mod2.jar"
+			"[RiftLoader] java.lang.RuntimeException: Duplicate mod examplemod:\r\n - /mods/mod1.jar\r\n - /mods/mod2.jar"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
 		assertTrue(v.activado());
+		assertTrue(v.mensaje().contains("examplemod"));
+		assertTrue(v.mensaje().contains("mod1.jar"));
+		assertTrue(v.mensaje().contains("mod2.jar"));
 	}
 
 	@Test
@@ -55,7 +58,7 @@ class PruebaRift {
 		ErrorModDuplicadoRift v = new ErrorModDuplicadoRift();
 		String[] lineas = {
 			"[RiftLoader] Searching for mods",
-			"Duplicate mod sodium:"
+			"[RiftLoader] Duplicate mod sodium:"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -69,6 +72,16 @@ class PruebaRift {
 		String linea = "Duplicate mod something in another loader";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void modDuplicadoFalsoPositivoConRiftEnOtraLinea() throws Exception {
+		ErrorModDuplicadoRift v = new ErrorModDuplicadoRift();
+		String[] lineas = { "[RiftLoader] Loading mods", "Duplicate mod reported by another loader" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -122,6 +135,7 @@ class PruebaRift {
 		v.verificarPorLinea(consola, lineas[0], 1);
 		v.verificarPorLinea(consola, lineas[1], 2);
 		assertTrue(v.activado());
+		assertTrue(v.mensaje().contains("broken-mod.jar"));
 	}
 
 	@Test
@@ -192,7 +206,7 @@ class PruebaRift {
 		ErrorListenerRift v = new ErrorListenerRift();
 		String[] lineas = {
 			"[RiftLoader] Initializing mods",
-			"java.lang.RuntimeException: Failed to find listener class org.example.ModListener"
+			"[RiftLoader] java.lang.RuntimeException: Failed to find listener class org.example.ModListener"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -205,7 +219,7 @@ class PruebaRift {
 		ErrorListenerRift v = new ErrorListenerRift();
 		String[] lineas = {
 			"[RiftLoader] Loading mods",
-			"Failed to find listener class com.test.Listener"
+			"[RiftLoader] Failed to find listener class com.test.Listener"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -219,6 +233,16 @@ class PruebaRift {
 		String linea = "Failed to find listener class in some other context";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void listenerFalsoPositivoConRiftEnOtraLinea() throws Exception {
+		ErrorListenerRift v = new ErrorListenerRift();
+		String[] lineas = { "[RiftLoader] Loading mods", "Failed to find listener class in another system" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -266,7 +290,7 @@ class PruebaRift {
 		ErrorTransformadorAccesoRift v = new ErrorTransformadorAccesoRift();
 		String[] lineas = {
 			"[RiftLoader] Initializing access transformers",
-			"java.lang.RuntimeException: Failed to initialize access transformers"
+			"[RiftLoader] java.lang.RuntimeException: Failed to initialize access transformers"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -279,7 +303,7 @@ class PruebaRift {
 		ErrorTransformadorAccesoRift v = new ErrorTransformadorAccesoRift();
 		String[] lineas = {
 			"[RiftLoader] Loading mods",
-			"Failed to initialize access transformers"
+			"[RiftLoader] Failed to initialize access transformers"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -293,6 +317,16 @@ class PruebaRift {
 		String linea = "Failed to initialize access transformers in another loader";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void transformadorAccesoFalsoPositivoConRiftEnOtraLinea() throws Exception {
+		ErrorTransformadorAccesoRift v = new ErrorTransformadorAccesoRift();
+		String[] lineas = { "[RiftLoader] Loading mods", "Failed to initialize access transformers in another loader" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 
@@ -353,7 +387,7 @@ class PruebaRift {
 		AdvertenciaJarNoValidoRift v = new AdvertenciaJarNoValidoRift();
 		String[] lineas = {
 			"[RiftLoader] Loading mods",
-			"Could not read file broken.jar as a jar file"
+			"[RiftLoader] Could not read file broken.jar as a jar file"
 		};
 		Consola consola = ConsolaPrueba.crearConLineas(lineas);
 		v.verificarPorLinea(consola, lineas[0], 1);
@@ -367,6 +401,16 @@ class PruebaRift {
 		String linea = "Could not read file something.jar as a jar file";
 		Consola consola = ConsolaPrueba.crearConLineas(new String[] { linea });
 		v.verificarPorLinea(consola, linea, 1);
+		assertFalse(v.activado());
+	}
+
+	@Test
+	void jarNoValidoFalsoPositivoConRiftEnOtraLinea() throws Exception {
+		AdvertenciaJarNoValidoRift v = new AdvertenciaJarNoValidoRift();
+		String[] lineas = { "[RiftLoader] Loading mods", "Could not read file other.jar as a jar file" };
+		Consola consola = ConsolaPrueba.crearConLineas(lineas);
+		v.verificarPorLinea(consola, lineas[0], 1);
+		v.verificarPorLinea(consola, lineas[1], 2);
 		assertFalse(v.activado());
 	}
 

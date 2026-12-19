@@ -1,7 +1,6 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
+import java.util.Locale;
 
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
@@ -15,13 +14,12 @@ import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 /**
  * Detecta cuando M3L no detecta correctamente el sistema operativo.
  *
- * M3L usa commons-lang3 SystemUtils para detectar Windows/Mac, y cualquier
- * otro OS se clasifica como Linux. En Solaris/SPARC, esto significa que
- * M3L se comporta como si fuera Linux, lo cual puede causar problemas con
- * rutas de directorios o archivos nativos.
+ * M3L solo reconoce Windows, Mac y Linux. En otros sistemas operativos puede
+ * clasificarlos incorrectamente, lo cual puede causar problemas con rutas de
+ * directorios o archivos nativos.
  *
  * Esto es una advertencia de baja prioridad porque M3L puede funcionar
- * parcialmente en Solaris, pero las rutas pueden ser incorrectas.
+ * parcialmente en esos sistemas, pero las rutas pueden ser incorrectas.
  *
  * @ProbadoPor(valor = {
  *     "com.asbestosstar.crashdetector.pruebas.PruebaM3L"
@@ -35,17 +33,29 @@ public class AdvertenciaOSNoDetectadoM3L implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 
-	private final Map<Consola, Boolean> tieneM3L = new IdentityHashMap<Consola, Boolean>();
-
 	private static final String M3L_CLIENT_INSTALLER = "M3L Client Installer";
-
-	private static final String SUNOS = "sunos";
 
 	private static final String OS_NAME = "os.name";
 
+	private static final String OS_ETIQUETA = "os:";
+
+	private static final String OS_ASIGNACION = "os=";
+
+	private static final String JAVA_RUNTIME = "java runtime:";
+
+	private static final String JVM_IDENTIFIED_AS = "jvm identified as";
+
+	private static final String OPERATING_SYSTEM = "operating system:";
+
+	private static final String RUNNING_ON = "running on ";
+
+	private static final String[] SISTEMAS_OPERATIVOS_RECONOCIDOS = { "windows", "mac", "linux" };
+
 	@Override
 	public String[] patronesRapidos() {
-		return new String[] { M3L_CLIENT_INSTALLER, SUNOS };
+		return new String[] { M3L_CLIENT_INSTALLER, OS_NAME, OS_ETIQUETA, "OS:", OS_ASIGNACION, "OS=", JAVA_RUNTIME,
+				"Java runtime:", JVM_IDENTIFIED_AS, "JVM identified as", OPERATING_SYSTEM, "Operating system:",
+				RUNNING_ON, "Running on " };
 	}
 
 	@Override
@@ -63,27 +73,33 @@ public class AdvertenciaOSNoDetectadoM3L implements Verificaciones {
 			return;
 		}
 
-		if (lineaContieneM3L(linea)) {
-			tieneM3L.put(consola, true);
-		}
-
-		if (lineaContieneSolaris(linea) && tieneContextoM3L(consola)) {
+		if (lineaContieneSistemaNoReconocido(linea) && lineaContieneM3L(linea)) {
 			activar(consola, numeroDeLinea);
 		}
 	}
 
-	private boolean lineaContieneSolaris(String linea) {
-		String lineaLower = linea.toLowerCase();
-		return lineaLower.contains(SUNOS) || lineaLower.contains(OS_NAME) && lineaLower.contains("sunos");
+	private boolean lineaContieneSistemaNoReconocido(String linea) {
+		String lineaLower = linea.toLowerCase(Locale.ROOT);
+		boolean esLineaDeSistema = lineaLower.contains(OS_NAME) || lineaLower.contains(OS_ETIQUETA)
+				|| lineaLower.contains(OS_ASIGNACION) || lineaLower.contains(JAVA_RUNTIME)
+				|| lineaLower.contains(JVM_IDENTIFIED_AS) || lineaLower.contains(OPERATING_SYSTEM)
+				|| lineaLower.contains(RUNNING_ON);
+
+		if (!esLineaDeSistema) {
+			return false;
+		}
+
+		for (String sistemaReconocido : SISTEMAS_OPERATIVOS_RECONOCIDOS) {
+			if (lineaLower.contains(sistemaReconocido)) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	private boolean lineaContieneM3L(String linea) {
-		return linea.toLowerCase().contains("m3l");
-	}
-
-	private boolean tieneContextoM3L(Consola consola) {
-		Boolean encontrado = tieneM3L.get(consola);
-		return encontrado != null && encontrado;
+		return linea.toLowerCase(Locale.ROOT).contains(M3L_CLIENT_INSTALLER.toLowerCase(Locale.ROOT));
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -138,6 +154,7 @@ public class AdvertenciaOSNoDetectadoM3L implements Verificaciones {
 
 	@Override
 	public Documento docs() {
-		return Documento.NINGUN;
+		return Documento.builder().doc("es", "minecraft/AdvertenciaOSNoDetectadoM3L.md")
+				.doc("en", "minecraft/M3LUnrecognizedOperatingSystemWarning.md").build();
 	}
 }
