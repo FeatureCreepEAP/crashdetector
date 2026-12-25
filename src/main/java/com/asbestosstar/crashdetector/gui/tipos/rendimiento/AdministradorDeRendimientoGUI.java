@@ -19,6 +19,7 @@ import javax.swing.SwingWorker;
 import com.asbestosstar.crashdetector.CrashDetectorLogger;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.general.VerificacionGPU;
+import com.asbestosstar.crashdetector.gui.PropiedadDeDialogo;
 import com.asbestosstar.crashdetector.gui.elementos.BotonDeBarraLateralDerecha;
 import com.asbestosstar.crashdetector.gui.elementos.ElementoOverlayCarga;
 import com.asbestosstar.crashdetector.gui.tipos.TipoGUI;
@@ -260,7 +261,8 @@ public abstract class AdministradorDeRendimientoGUI extends JFrame implements Bo
 	}
 
 	public void abrirGPUFix() {
-		GPUFixGUI gui = TipoGUI.GPU_FIX.obtenerGUIPredeterminado(GPUFixOptimusPrime.ID, GPUFixOptimusPrime::new);
+		GPUFixGUI gui = PropiedadDeDialogo.construir(this,
+				() -> TipoGUI.GPU_FIX.obtenerGUIPredeterminado(GPUFixOptimusPrime.ID, GPUFixOptimusPrime::new));
 		gui.init();
 	}
 

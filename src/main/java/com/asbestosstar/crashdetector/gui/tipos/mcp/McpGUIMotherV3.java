@@ -15,6 +15,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 
+import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
 import com.asbestosstar.crashdetector.CrashDetectorLogger;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.Statics;
@@ -176,8 +177,7 @@ public class McpGUIMotherV3 extends McpGUI {
 			return;
 		}
 
-		boton.setBackground(colorBoton.obtener());
-		boton.setForeground(colorBotonTexto.obtener());
+		CrashDetectorGUI.estilizarBoton(boton, colorBoton.obtener(), colorBotonTexto.obtener());
 		boton.setFocusPainted(false);
 		boton.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(colorBorde.obtener(), 1),
 				BorderFactory.createEmptyBorder(6, 12, 6, 12)));

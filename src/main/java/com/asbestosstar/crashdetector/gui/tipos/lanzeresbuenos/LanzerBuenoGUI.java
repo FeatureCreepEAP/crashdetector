@@ -13,6 +13,7 @@ import java.util.function.Supplier;
 
 import javax.swing.JDialog;
 
+import com.asbestosstar.crashdetector.gui.PropiedadDeDialogo;
 import com.asbestosstar.crashdetector.analizador.general.LanzerNoAnimado;
 import com.asbestosstar.crashdetector.config.json.Json;
 import com.asbestosstar.crashdetector.config.json.Json.Nodo;
@@ -29,6 +30,11 @@ import com.asbestosstar.crashdetector.gui.tipos.TipoGUI;
  * No hay razones por idioma; solo IDs.
  */
 public abstract class LanzerBuenoGUI extends JDialog implements CrashDetectorGUI, BotonDeBarraLateralDerecha {
+
+	public LanzerBuenoGUI() {
+		super(PropiedadDeDialogo.propietarioActual());
+	}
+
 	public static final long serialVersionUID = 1L;
 
 	public static Map<String, Supplier<LanzerBuenoGUI>> GUIS = new HashMap<String, Supplier<LanzerBuenoGUI>>();

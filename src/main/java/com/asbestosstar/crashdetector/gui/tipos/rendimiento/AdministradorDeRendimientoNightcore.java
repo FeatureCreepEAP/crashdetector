@@ -88,8 +88,7 @@ public class AdministradorDeRendimientoNightcore extends AdministradorDeRendimie
 		}
 
 		boton.setText(texto);
-		boton.setBackground(fondo);
-		boton.setForeground(frente);
+		CrashDetectorGUI.estilizarBoton(boton, fondo, frente);
 		boton.setOpaque(true);
 		boton.setFocusPainted(false);
 	}

@@ -28,6 +28,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 
+import com.asbestosstar.crashdetector.gui.PropiedadDeDialogo;
 import com.asbestosstar.crashdetector.Idioma;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.Statics;
@@ -43,6 +44,11 @@ import com.asbestosstar.crashdetector.gui.tipos.TipoGUI;
  * multilingüe dinámico
  */
 public abstract class GUIModsMalas extends JDialog implements CrashDetectorGUI, BotonDeBarraLateralDerecha {
+
+	public GUIModsMalas() {
+		super(PropiedadDeDialogo.propietarioActual());
+	}
+
 
 	private static final long serialVersionUID = 1L;
 

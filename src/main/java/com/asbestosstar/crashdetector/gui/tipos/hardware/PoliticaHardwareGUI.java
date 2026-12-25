@@ -7,6 +7,7 @@ import java.util.function.Supplier;
 
 import javax.swing.JDialog;
 
+import com.asbestosstar.crashdetector.gui.PropiedadDeDialogo;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.bajo.hw.politica.CatalogoPlataformas;
 import com.asbestosstar.crashdetector.bajo.hw.politica.DetectorHardwareLigero;
@@ -26,6 +27,11 @@ import com.asbestosstar.crashdetector.gui.tipos.TipoGUI;
  * para que puedan existir otras apariencias además de VAllure.
  */
 public abstract class PoliticaHardwareGUI extends JDialog implements CrashDetectorGUI, BotonDeBarraLateralDerecha {
+
+	public PoliticaHardwareGUI() {
+		super(PropiedadDeDialogo.propietarioActual());
+	}
+
 
 	private static final long serialVersionUID = 1L;
 

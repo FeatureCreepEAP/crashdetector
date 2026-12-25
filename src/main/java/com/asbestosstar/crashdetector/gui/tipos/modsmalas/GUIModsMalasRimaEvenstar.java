@@ -155,7 +155,7 @@ public class GUIModsMalasRimaEvenstar extends GUIModsMalas {
 		recargarTabla();
 		recargarApariencia();
 
-		setLocationRelativeTo(null);
+		setLocationRelativeTo(getOwner());
 		setVisible(true);
 	}
 

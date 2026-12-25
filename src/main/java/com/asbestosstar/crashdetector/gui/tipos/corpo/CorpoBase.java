@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.gui.tipos.corpo;
 
+import java.awt.Window;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -12,6 +13,7 @@ import com.asbestosstar.crashdetector.analizador.apps.minecraft.PirataMC;
 import com.asbestosstar.crashdetector.buscar.Buscador;
 import com.asbestosstar.crashdetector.config.ConfigBoolean;
 import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
+import com.asbestosstar.crashdetector.gui.PropiedadDeDialogo;
 import com.asbestosstar.crashdetector.gui.elementos.BotonDeBarraLateralDerecha;
 import com.asbestosstar.crashdetector.gui.tipos.TipoGUI;
 import com.asbestosstar.crashdetector.gui.tipos.antimanipulacion.AntiManipulacionGUIPanko;
@@ -60,48 +62,88 @@ public abstract class CorpoBase extends JDialog implements CrashDetectorGUI, Bot
 	}
 
 	public static void abrirEditorCodice() {
-		TipoGUI.EDITOR_FIRMAS
-				.obtenerGUIPredeterminado(EditorCodiceGUIIronMouse.ID, () -> new EditorCodiceGUIIronMouse()).init();
+		abrirEditorCodice(null);
+	}
+
+	public static void abrirEditorCodice(Window propietario) {
+		PropiedadDeDialogo.construir(propietario, () ->
+				TipoGUI.EDITOR_FIRMAS
+				.obtenerGUIPredeterminado(EditorCodiceGUIIronMouse.ID, () -> new EditorCodiceGUIIronMouse())).init();
 	}
 
 	public static void abrirVerificaciones() {
-		TipoGUI.DESHABLICAR_VERIFICACIONES.obtenerGUIPredeterminado(DeshabilitarVerificacionesAmaneKanata.ID,
-				() -> new DeshabilitarVerificacionesAmaneKanata()).init();
+		abrirVerificaciones(null);
+	}
+
+	public static void abrirVerificaciones(Window propietario) {
+		PropiedadDeDialogo.construir(propietario, () ->
+				TipoGUI.DESHABLICAR_VERIFICACIONES.obtenerGUIPredeterminado(DeshabilitarVerificacionesAmaneKanata.ID,
+				() -> new DeshabilitarVerificacionesAmaneKanata())).init();
 	}
 
 	public static void abrirLanzeresMalos() {
-		TipoGUI.LANZER_MALO.obtenerGUIPredeterminado(LanzerMaloGUISylentBell.ID, () -> new LanzerMaloGUISylentBell())
-				.init();
+		abrirLanzeresMalos(null);
+	}
+
+	public static void abrirLanzeresMalos(Window propietario) {
+		PropiedadDeDialogo.construir(propietario, () ->
+				TipoGUI.LANZER_MALO.obtenerGUIPredeterminado(LanzerMaloGUISylentBell.ID, () -> new LanzerMaloGUISylentBell())).init();
 	}
 
 	public static void abrirLanzeresBuenos() {
-		TipoGUI.LANZER_BUENO.obtenerGUIPredeterminado(LanzerBuenoGUIMaidMint.ID, () -> new LanzerBuenoGUIMaidMint())
-				.init();
+		abrirLanzeresBuenos(null);
+	}
+
+	public static void abrirLanzeresBuenos(Window propietario) {
+		PropiedadDeDialogo.construir(propietario, () ->
+				TipoGUI.LANZER_BUENO.obtenerGUIPredeterminado(LanzerBuenoGUIMaidMint.ID, () -> new LanzerBuenoGUIMaidMint())).init();
 	}
 
 	public static void abrirModsMalas() {
-		TipoGUI.MODS_MALAS.obtenerGUIPredeterminado(GUIModsMalasRimaEvenstar.ID, () -> new GUIModsMalasRimaEvenstar())
-				.init();
+		abrirModsMalas(null);
+	}
+
+	public static void abrirModsMalas(Window propietario) {
+		PropiedadDeDialogo.construir(propietario, () ->
+				TipoGUI.MODS_MALAS.obtenerGUIPredeterminado(GUIModsMalasRimaEvenstar.ID, () -> new GUIModsMalasRimaEvenstar())).init();
 	}
 
 	public static void abrirModsBuenas() {
-		TipoGUI.MODS_BUENAS.obtenerGUIPredeterminado(ModsBuenasGUIReiBubbles.ID, () -> new ModsBuenasGUIReiBubbles())
-				.init();
+		abrirModsBuenas(null);
+	}
+
+	public static void abrirModsBuenas(Window propietario) {
+		PropiedadDeDialogo.construir(propietario, () ->
+				TipoGUI.MODS_BUENAS.obtenerGUIPredeterminado(ModsBuenasGUIReiBubbles.ID, () -> new ModsBuenasGUIReiBubbles())).init();
 	}
 
 	public static void abrirMiranda() {
-		TipoGUI.MIRANDA.obtenerGUIPredeterminado(DerechosPiratasGUIOnePiece.ID, () -> new DerechosPiratasGUIOnePiece())
-				.init();
+		abrirMiranda(null);
+	}
+
+	public static void abrirMiranda(Window propietario) {
+		PropiedadDeDialogo.construir(propietario, () ->
+				TipoGUI.MIRANDA.obtenerGUIPredeterminado(DerechosPiratasGUIOnePiece.ID, () -> new DerechosPiratasGUIOnePiece())).init();
 	}
 
 	public static void abrirAntiManipulacion() {
-		TipoGUI.ANTI_MANIPULACION
-				.obtenerGUIPredeterminado(AntiManipulacionGUIPanko.ID, () -> new AntiManipulacionGUIPanko()).init();
+		abrirAntiManipulacion(null);
+	}
+
+	public static void abrirAntiManipulacion(Window propietario) {
+		PropiedadDeDialogo.construir(propietario, () ->
+				TipoGUI.ANTI_MANIPULACION
+				.obtenerGUIPredeterminado(AntiManipulacionGUIPanko.ID, () -> new AntiManipulacionGUIPanko())).init();
 	}
 
 	public static void abrirPoliticaHardware() {
-		TipoGUI.POLITICA_HARDWARE
-				.obtenerGUIPredeterminado(PoliticaHardwareGUIVallure.ID, PoliticaHardwareGUIVallure::new).init();
+		abrirPoliticaHardware(null);
+	}
+
+	public static void abrirPoliticaHardware(Window propietario) {
+		PropiedadDeDialogo.construir(propietario, () ->
+				TipoGUI.POLITICA_HARDWARE
+				.obtenerGUIPredeterminado(PoliticaHardwareGUIVallure.ID, PoliticaHardwareGUIVallure::new)).init();
 	}
 
 	public static void escribirSuprimirConsolaCD(boolean valor) {

@@ -30,6 +30,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JViewport;
 
+import com.asbestosstar.crashdetector.gui.PropiedadDeDialogo;
 import com.asbestosstar.crashdetector.Idioma;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.Statics;
@@ -40,6 +41,11 @@ import com.asbestosstar.crashdetector.gui.elementos.BotonDeBarraLateralDerecha;
 import com.asbestosstar.crashdetector.gui.tipos.TipoGUI;
 
 public abstract class DerechosPiratasGUI extends JDialog implements CrashDetectorGUI, BotonDeBarraLateralDerecha {
+
+	public DerechosPiratasGUI() {
+		super(PropiedadDeDialogo.propietarioActual());
+	}
+
 
 	private static final long serialVersionUID = 1L;
 

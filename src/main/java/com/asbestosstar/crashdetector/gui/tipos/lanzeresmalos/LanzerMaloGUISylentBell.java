@@ -181,7 +181,7 @@ public class LanzerMaloGUISylentBell extends LanzerMaloGUI {
 		cargarDatosEnTabla();
 		agregarListeners();
 
-		setLocationRelativeTo(null);
+		setLocationRelativeTo(getOwner());
 		recargarApariencia();
 		setVisible(true);
 	}

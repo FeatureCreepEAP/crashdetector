@@ -31,7 +31,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFileChooser;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
@@ -44,6 +44,7 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.SpinnerNumberModel;
 
+import com.asbestosstar.crashdetector.gui.PropiedadDeDialogo;
 import com.asbestosstar.crashdetector.Idioma;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.Statics;
@@ -57,7 +58,7 @@ import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
 import com.asbestosstar.crashdetector.gui.elementos.BotonDeBarraLateralDerecha;
 import com.asbestosstar.crashdetector.gui.tipos.TipoGUI;
 
-public abstract class EditorFirmasGUI extends JFrame implements BotonDeBarraLateralDerecha {
+public abstract class EditorFirmasGUI extends JDialog implements BotonDeBarraLateralDerecha {
 
 	public static Map<String, Supplier<EditorFirmasGUI>> GUIS = new HashMap<String, Supplier<EditorFirmasGUI>>();
 
@@ -98,9 +99,8 @@ public abstract class EditorFirmasGUI extends JFrame implements BotonDeBarraLate
 
 	public VerificacionFirmasV0 verificacionCargadaEnFormulario = null;
 
-	// Constructor: NADA. Solo llamada a super()
 	public EditorFirmasGUI() {
-		super();
+		super(PropiedadDeDialogo.propietarioActual());
 	}
 
 	public TipoGUI<EditorFirmasGUI> tipo() {
@@ -125,7 +125,7 @@ public abstract class EditorFirmasGUI extends JFrame implements BotonDeBarraLate
 
 	public void init() {
 		// Configuración básica de la ventana
-		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+		setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
 		addWindowListener(new java.awt.event.WindowAdapter() {
 			@Override
 			public void windowClosing(java.awt.event.WindowEvent windowEvent) {
@@ -146,7 +146,7 @@ public abstract class EditorFirmasGUI extends JFrame implements BotonDeBarraLate
 		});
 
 		setSize(1120, 740);
-		setLocationRelativeTo(null);
+		setLocationRelativeTo(getOwner());
 	}
 
 	// -------------------- Métodos de UI --------------------

@@ -197,8 +197,7 @@ public class NeoForgeWaifuGUISinMascota extends NeoForgeWaifuGUI {
 		if (boton == null) {
 			return;
 		}
-		boton.setBackground(colorBoton.obtener());
-		boton.setForeground(colorBotonTexto.obtener());
+		CrashDetectorGUI.estilizarBoton(boton, colorBoton.obtener(), colorBotonTexto.obtener());
 		boton.setFocusPainted(false);
 	}
 

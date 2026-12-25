@@ -15,6 +15,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
+import com.asbestosstar.crashdetector.gui.PropiedadDeDialogo;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.Statics;
 import com.asbestosstar.crashdetector.config.json.Json;
@@ -23,6 +24,11 @@ import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
 import com.asbestosstar.crashdetector.gui.tipos.TipoGUI;
 
 public abstract class AntiManipulacionGUI extends JDialog implements CrashDetectorGUI {
+
+	public AntiManipulacionGUI() {
+		super(PropiedadDeDialogo.propietarioActual());
+	}
+
 
 	public static final long serialVersionUID = 1L;
 

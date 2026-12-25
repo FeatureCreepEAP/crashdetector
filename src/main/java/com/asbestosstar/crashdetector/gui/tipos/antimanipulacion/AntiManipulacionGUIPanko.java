@@ -55,7 +55,7 @@ public class AntiManipulacionGUIPanko extends AntiManipulacionGUI {
 		add(crearPanelBotones(), BorderLayout.SOUTH);
 
 		recargarApariencia();
-		setLocationRelativeTo(null);
+		setLocationRelativeTo(getOwner());
 		setVisible(true);
 	}
 

@@ -155,7 +155,7 @@ public class ModsBuenasGUIReiBubbles extends ModsBuenasGUI {
 		recargarTabla();
 		recargarApariencia();
 
-		setLocationRelativeTo(null);
+		setLocationRelativeTo(getOwner());
 		setVisible(true);
 	}
 

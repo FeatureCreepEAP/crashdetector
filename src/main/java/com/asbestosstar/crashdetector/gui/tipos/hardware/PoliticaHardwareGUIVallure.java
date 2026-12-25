@@ -43,6 +43,7 @@ import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableRowSorter;
 
+import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.bajo.hw.politica.CatalogoPlataformas;
 import com.asbestosstar.crashdetector.bajo.hw.politica.ModeloPoliticaHardware;
@@ -112,7 +113,7 @@ public class PoliticaHardwareGUIVallure extends PoliticaHardwareGUI {
 		recargarApariencia();
 
 		pack();
-		setLocationRelativeTo(null);
+		setLocationRelativeTo(getOwner());
 		setVisible(true);
 	}
 
@@ -345,8 +346,7 @@ public class PoliticaHardwareGUIVallure extends PoliticaHardwareGUI {
 		if (boton == null) {
 			return;
 		}
-		boton.setBackground(colorBoton.obtener());
-		boton.setForeground(colorTextoSeleccion.obtener());
+		CrashDetectorGUI.estilizarBoton(boton, colorBoton.obtener(), colorTextoSeleccion.obtener());
 		boton.setFocusPainted(false);
 		boton.setBorder(BorderFactory.createLineBorder(colorBorde.obtener()));
 	}

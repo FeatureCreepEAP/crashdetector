@@ -24,6 +24,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
+import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.Statics;
 import com.asbestosstar.crashdetector.config.ConfigColor;
@@ -223,8 +224,7 @@ public class EditorPlantillaPredeterminado extends EditorPlantilla {
 	}
 
 	private void configurarBoton(JButton boton) {
-		boton.setForeground(coloresEditor.get("texto").obtener());
-		boton.setBackground(coloresEditor.get("boton").obtener());
+		CrashDetectorGUI.estilizarBoton(boton, coloresEditor.get("boton").obtener(), coloresEditor.get("texto").obtener());
 		boton.setFont(new Font("Segoe UI", Font.PLAIN, 12));
 		boton.setBorder(BorderFactory.createEmptyBorder(3, 5, 3, 5));
 		boton.setFocusPainted(false);

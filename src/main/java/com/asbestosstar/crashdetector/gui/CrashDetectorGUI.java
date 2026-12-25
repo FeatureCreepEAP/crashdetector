@@ -20,8 +20,6 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JList;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
@@ -151,6 +149,13 @@ public interface CrashDetectorGUI {
 			}
 		}
 
+		if (componente instanceof JTabbedPane) {
+			JTabbedPane pestanas = (JTabbedPane) componente;
+			if (AspectoTematico.esDelegadoDeSwing(pestanas.getUI())) {
+				pestanas.setUI(new AspectoTematico.Pestanas());
+			}
+		}
+
 		Color fondo = obtenerFondoEfectivo(componente);
 		if (componente instanceof JButton) {
 			JButton boton = (JButton) componente;
@@ -243,22 +248,18 @@ public interface CrashDetectorGUI {
 		return normalizado <= 0.04045 ? normalizado / 12.92 : Math.pow((normalizado + 0.055) / 1.055, 2.4);
 	}
 
-	/**
-	 * Estila un botón con los colores personalizados.
-	 * Si el Look and Feel no acepta colores personalizados (por ejemplo GTK3),
-	 * utiliza los colores nativos para evitar conflictos de contraste.
-	 * 
-	 * @param boton       el botón a estilizar
-	 * @param customBg    el color de fondo personalizado
-	 * @param customFg    el color de texto personalizado
-	 */
-	public static void estilizarBoton(JButton boton, Color customBg, Color customFg) {
-		if (esLookAndFeelSinColoresPersonalizados()) {
-			estilizarBotonNativo(boton);
+	/** Estila un botón con un pintor que respeta los colores del tema. */
+	public static void estilizarBoton(JButton boton, Color fondo, Color texto) {
+		if (boton == null) {
 			return;
 		}
-		boton.setBackground(customBg);
-		boton.setForeground(colorConContraste(customBg, customFg));
+		if (AspectoTematico.esDelegadoDeSwing(boton.getUI())) {
+			boton.setUI(new AspectoTematico.Boton());
+		}
+		if (fondo != null) {
+			boton.setBackground(fondo);
+		}
+		boton.setForeground(colorConContraste(boton.getBackground(), texto != null ? texto : boton.getForeground()));
 	}
 
 	/**
@@ -282,6 +283,9 @@ public interface CrashDetectorGUI {
 	 * @param boton el botón a estilizar
 	 */
 	public static void estilizarBotonNativo(JButton boton) {
+		if (boton.getUI() instanceof AspectoTematico.Boton) {
+			boton.updateUI();
+		}
 		Color nativeBg = UIManager.getColor("Button.background");
 		Color nativeFg = UIManager.getColor("Button.foreground");
 		if (nativeBg != null) {
@@ -378,113 +382,27 @@ public interface CrashDetectorGUI {
 		corregirContraste(header);
 	}
 
-	/**
-	 * Estila una JTabbedPane con los colores personalizados.
-	 * Si el Look and Feel no acepta colores personalizados (por ejemplo GTK3),
-	 * utiliza los colores nativos para evitar conflictos de contraste.
-	 * 
-	 * @param pestanas la pestaña a estilizar
-	 * @param customBg el color de fondo personalizado
-	 * @param customFg el color de texto personalizado
-	 */
-	public static void estilizarPestanas(JTabbedPane pestanas, Color customBg, Color customFg) {
+	/** Estila el encabezado de las pestañas sin cambiar sus componentes personalizados. */
+	public static void estilizarPestanas(JTabbedPane pestanas, Color fondo, Color texto) {
 		if (pestanas == null) {
 			return;
 		}
-		Color fg;
-		Color bg;
-		if (esLookAndFeelSinColoresPersonalizados()) {
-			Color nativeBg = UIManager.getColor("TabbedPane.background");
-			Color nativeFg = UIManager.getColor("TabbedPane.foreground");
-			bg = nativeBg != null ? nativeBg : customBg;
-			fg = nativeFg != null ? nativeFg : customFg;
-		} else {
-			bg = customBg;
-			fg = customFg;
+		if (AspectoTematico.esDelegadoDeSwing(pestanas.getUI())) {
+			pestanas.setUI(new AspectoTematico.Pestanas());
 		}
-		fg = colorConContraste(bg, fg);
-		pestanas.setBackground(bg);
-		pestanas.setForeground(fg);
-		try {
-			if (pestanas.getTabCount() > 0) {
-				pestanas.setBackgroundAt(-1, bg);
-			}
-		} catch (IndexOutOfBoundsException e) {
-			// Some L&Fs (e.g., Motif on Solaris) don't support index -1 for the content area
-		}
-		for (int i = 0; i < pestanas.getTabCount(); i++) {
-			pestanas.setForegroundAt(i, colorConContraste(bg, fg));
-			Component comp = pestanas.getTabComponentAt(i);
-			if (comp != null) {
-				estilizarComponentePestania(comp, fg);
-			} else {
-				try {
-					pestanas.setBackgroundAt(i, bg);
-				} catch (IndexOutOfBoundsException e) {
-					// Some L&Fs don't support per-tab background setting
-				}
-			}
+		fondo = fondo != null ? fondo : pestanas.getBackground();
+		pestanas.setBackground(fondo);
+		pestanas.setForeground(colorConContraste(fondo, texto != null ? texto : pestanas.getForeground()));
+		for (int indice = 0; indice < pestanas.getTabCount(); indice++) {
+			pestanas.setBackgroundAt(indice, fondo);
+			pestanas.setForegroundAt(indice, pestanas.getForeground());
 		}
 		corregirContraste(pestanas);
 	}
 
-	/**
-	 * Fuerza etiquetas de pestaña con fondo y texto de contraste explícitos.
-	 * Algunos Look and Feel nativos ignoran los colores de texto por pestaña.
-	 *
-	 * @param pestanas el contenedor de pestañas
-	 * @param fondo el fondo visible de cada pestaña
-	 * @param texto el color de texto preferido
-	 */
+	/** Aplica contraste sin sustituir los encabezados de las pestañas. */
 	public static void asegurarContrasteEnPestanas(JTabbedPane pestanas, Color fondo, Color texto) {
-		if (pestanas == null) {
-			return;
-		}
-		if (fondo == null) {
-			fondo = UIManager.getColor("TabbedPane.background");
-		}
-		if (fondo == null) {
-			fondo = Color.WHITE;
-		}
-		if (texto == null) {
-			texto = UIManager.getColor("TabbedPane.foreground");
-		}
-		if (texto == null) {
-			texto = Color.BLACK;
-		}
-		Color textoConContraste = colorConContraste(fondo, texto);
-		for (int i = 0; i < pestanas.getTabCount(); i++) {
-			Component componente = pestanas.getTabComponentAt(i);
-			JLabel etiqueta = componente instanceof JLabel ? (JLabel) componente : new JLabel();
-			etiqueta.setText(pestanas.getTitleAt(i));
-			etiqueta.setIcon(pestanas.getIconAt(i));
-			etiqueta.setHorizontalAlignment(JLabel.CENTER);
-			etiqueta.setOpaque(true);
-			etiqueta.setBackground(fondo);
-			etiqueta.setForeground(textoConContraste);
-			etiqueta.setToolTipText(pestanas.getToolTipTextAt(i));
-			etiqueta.setBorder(BorderFactory.createEmptyBorder(4, 8, 4, 8));
-			if (componente != etiqueta) {
-				pestanas.setTabComponentAt(i, etiqueta);
-			}
-		}
-	}
-
-	static void estilizarComponentePestania(Component comp, Color fg) {
-		if (comp instanceof JLabel) {
-			((JLabel) comp).setForeground(fg);
-		} else if (comp instanceof JPanel) {
-			JPanel panel = (JPanel) comp;
-			for (Component child : panel.getComponents()) {
-				if (child instanceof JLabel) {
-					((JLabel) child).setForeground(fg);
-				}
-			}
-		} else if (comp instanceof JButton) {
-			((JButton) comp).setForeground(fg);
-		} else {
-			comp.setForeground(fg);
-		}
+		estilizarPestanas(pestanas, fondo, texto);
 	}
 
 	/**
@@ -536,6 +454,17 @@ public interface CrashDetectorGUI {
 	 * @param customBg el color de fondo personalizado
 	 * @param customFg el color de texto personalizado
 	 */
+	public static void estilizarComboBoxTematico(JComboBox<?> selector, Color fondo, Color texto) {
+		if (AspectoTematico.esDelegadoDeSwing(selector.getUI())) {
+			selector.setUI(new AspectoTematico.Selector());
+		}
+		selector.setBackground(fondo);
+		selector.setForeground(colorConContraste(fondo, texto));
+		if (selector.getUI() instanceof AspectoTematico.Selector) {
+			((AspectoTematico.Selector) selector.getUI()).actualizarColores();
+		}
+	}
+
 	public static void estilizarComboBox(JComboBox<?> combo, Color customBg, Color customFg) {
 		if (combo == null) {
 			return;

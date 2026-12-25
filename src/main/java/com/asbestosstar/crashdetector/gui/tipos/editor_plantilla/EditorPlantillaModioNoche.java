@@ -29,6 +29,7 @@ import javax.swing.text.SimpleAttributeSet;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
 
+import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
 import com.asbestosstar.crashdetector.Config;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.Statics;
@@ -287,8 +288,7 @@ public class EditorPlantillaModioNoche extends EditorPlantilla {
 	 * @param boton El botón a configurar con el estilo oscuro
 	 */
 	private void configurarBoton(JButton boton) {
-		boton.setForeground(coloresEditor.get("texto").obtener());
-		boton.setBackground(coloresEditor.get("boton").obtener());
+		CrashDetectorGUI.estilizarBoton(boton, coloresEditor.get("boton").obtener(), coloresEditor.get("texto").obtener());
 		boton.setFont(new Font("Segoe UI", Font.PLAIN, 12));
 		boton.setBorder(BorderFactory.createEmptyBorder(3, 5, 3, 5));
 		boton.setFocusPainted(false);

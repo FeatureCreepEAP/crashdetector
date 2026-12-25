@@ -170,7 +170,7 @@ public class DerechosPiratasGUIOnePiece extends DerechosPiratasGUI {
 
 		add(panelCentro, BorderLayout.CENTER);
 
-		setLocationRelativeTo(null);
+		setLocationRelativeTo(getOwner());
 		recargarApariencia();
 		setVisible(true);
 	}

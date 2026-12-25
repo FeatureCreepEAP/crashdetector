@@ -128,6 +128,7 @@ public class PrincipalGUIEstiloLanzer extends PrincipalGUI {
 
 	private JPanel panelBotonesDerechaRef;
 	private JButton botonCDLauncherRef;
+	private JComboBox<String> selectorAplicacionRef;
 	private JPanel panelInferiorRef;
 	private JPanel seccionConfiguracionRef;
 	private JPanel barraLateralDerechaRef;
@@ -213,7 +214,7 @@ public class PrincipalGUIEstiloLanzer extends PrincipalGUI {
 		JComboBox<String> comboIdioma = new ComboIdiomasConIcono(idiomas);
 		comboIdioma.setMaximumSize(new Dimension(200, 30));
 		comboIdioma.setPreferredSize(new Dimension(200, 30));
-		CrashDetectorGUI.estilizarComboBox(comboIdioma, colorBoton.obtener(), colorTexto.obtener());
+		CrashDetectorGUI.estilizarComboBoxTematico(comboIdioma, colorBoton.obtener(), colorTexto.obtener());
 
 		String codigoActual = MonitorDePID.idioma.codigo();
 		String nombreIdiomaActual = Idioma.nombreDeIdiomaDesdeCodigo(codigoActual);
@@ -337,9 +338,10 @@ public class PrincipalGUIEstiloLanzer extends PrincipalGUI {
 		}
 
 		JComboBox<String> comboAplicacion = new ComboIdiomasConIcono(etiquetasAIcono);
+		selectorAplicacionRef = comboAplicacion;
 		comboAplicacion.setMaximumSize(new Dimension(200, 30));
 		comboAplicacion.setPreferredSize(new Dimension(200, 30));
-		CrashDetectorGUI.estilizarComboBox(comboAplicacion, colorBoton.obtener(), colorTexto.obtener());
+		CrashDetectorGUI.estilizarComboBoxTematico(comboAplicacion, colorBoton.obtener(), colorTexto.obtener());
 
 		JCheckBox chkDetectarAuto = new JCheckBox(MonitorDePID.idioma.detectarAutomaticamente());
 		chkDetectarAuto.setForeground(colorTexto.obtener());
@@ -766,6 +768,10 @@ public class PrincipalGUIEstiloLanzer extends PrincipalGUI {
 			aplicarColorRecursivo(seccionConfiguracionRef, fondoInferior, texto);
 		}
 
+		if (selectorAplicacionRef != null) {
+			CrashDetectorGUI.estilizarComboBoxTematico(selectorAplicacionRef, boton, texto);
+		}
+
 		// =========================
 		// Botón central CDLauncher
 		// =========================
@@ -843,9 +849,13 @@ public class PrincipalGUIEstiloLanzer extends PrincipalGUI {
 
 	private void aplicarColorRecursivo(Component c, Color fondo, Color texto) {
 
-		// No recolorear manualmente el botón grande CDLauncher aquí.
-		// Ese botón se maneja aparte en recargarApariencia().
-		if (c == botonCDLauncherRef) {
+		// El botón CDLauncher y el selector de aplicación se actualizan por separado.
+		if (c == botonCDLauncherRef || c == selectorAplicacionRef) {
+			return;
+		}
+
+		if (c instanceof ComboIdiomasConIcono) {
+			CrashDetectorGUI.estilizarComboBoxTematico((ComboIdiomasConIcono) c, colorBoton.obtener(), texto);
 			return;
 		}
 

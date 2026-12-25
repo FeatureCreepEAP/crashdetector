@@ -1,15 +1,17 @@
 package com.asbestosstar.crashdetector.gui.tipos.corpo;
 
+import java.awt.AlphaComposite;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.GraphicsEnvironment;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.Image;
 import java.awt.Rectangle;
+import java.awt.RenderingHints;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,10 +23,11 @@ import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTextField;
+import javax.swing.JViewport;
 import javax.swing.border.TitledBorder;
 
-import com.asbestosstar.crashdetector.CrashDetectorLogger;
 import com.asbestosstar.crashdetector.Idioma;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.Statics;
@@ -59,11 +62,9 @@ public class CorpoSAO extends CorpoBase {
 
 	// Componentes de la interfaz
 	private JPanel raizPanel;
-	private JPanel panelIzquierdo;
-	private JPanel panelDerecho;
+	private JScrollPane desplazamiento;
 	private JPanel panelConfiguracion;
 	private JPanel panelBotones;
-	private JLabel imagenSAO;
 	private JComboBox<String> comboIdiomaRespaldo;
 	private JCheckBox checkBuscardor;
 	private JTextField campoNombreHerramienta;
@@ -73,11 +74,11 @@ public class CorpoSAO extends CorpoBase {
 	private JButton botonModsRecomendados;
 	private JButton botonModsDesaconsejados;
 	private JButton botonAntiTamper;
-	private JButton botonFirmas; // New button for signatures
-	private JButton botonDerechosMaranda; // New button for Maranda rights
+	private JButton botonFirmas;
+	private JButton botonDerechosMaranda;
 	private JButton botonVerificaciones;
-	private JButton botonPoliticaHardware; // New button for verifications
-	private JPanel panelDerechos; // Panel to hold the Maranda rights button
+	private JButton botonPoliticaHardware;
+	private JPanel panelDerechos;
 	private JCheckBox checkSuprimirConsolaCD;
 	private JCheckBox checkSuprimirVDST;
 	private JCheckBox checkMostrarSelectorAplicacionPrincipal;
@@ -92,252 +93,72 @@ public class CorpoSAO extends CorpoBase {
 		setTitle(MonitorDePID.idioma.configuracionCorporativa());
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setResizable(true);
-		setMinimumSize(new Dimension(Math.min(800, areaUtil.width), Math.min(700, areaUtil.height)));
-		setPreferredSize(new Dimension(Math.min(850, areaUtil.width), Math.min(700, areaUtil.height)));
-
-		setAlwaysOnTop(false);
+		setMinimumSize(new Dimension(Math.min(380, areaUtil.width), Math.min(280, areaUtil.height)));
+		setPreferredSize(new Dimension(Math.min(620, areaUtil.width), Math.min(510, areaUtil.height)));
 		setModal(false);
 
-		raizPanel = new JPanel(new BorderLayout(10, 10));
-		raizPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-
-		panelIzquierdo = new JPanel(new BorderLayout());
-		panelIzquierdo.setPreferredSize(new Dimension(244, 338));
-		panelIzquierdo.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 10));
-
-		imagenSAO = new JLabel();
-		imagenSAO.setPreferredSize(new Dimension(244, 338));
-		imagenSAO.setHorizontalAlignment(JLabel.CENTER);
-		imagenSAO.setVerticalAlignment(JLabel.CENTER);
-		panelIzquierdo.add(imagenSAO, BorderLayout.CENTER);
-
-		panelDerecho = new JPanel(new BorderLayout(10, 10));
-		panelDerecho.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		raizPanel = new JPanel(new BorderLayout(0, 4));
+		raizPanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
 
 		panelConfiguracion = new JPanel(new GridBagLayout());
 		panelConfiguracion.setBorder(
 				BorderFactory.createTitledBorder(BorderFactory.createLineBorder(colorBordePanel.obtener(), 1),
 						MonitorDePID.idioma.configuracionBasica()));
 
-		GridBagConstraints gbc = new GridBagConstraints();
-		gbc.insets = new java.awt.Insets(8, 8, 8, 8);
-		gbc.fill = GridBagConstraints.HORIZONTAL;
-		gbc.weightx = 1.0;
-		gbc.gridwidth = 1;
-
-		gbc.gridx = 0;
-		gbc.gridy = 0;
-		gbc.weightx = 0.3;
-		JLabel labelIdioma = new JLabel(MonitorDePID.idioma.idiomaRespaldo());
-		labelIdioma.setForeground(colorTexto.obtener());
-		panelConfiguracion.add(labelIdioma, gbc);
-
-		gbc.gridx = 1;
-		gbc.gridy = 0;
-		gbc.weightx = 0.7;
 		comboIdiomaRespaldo = new ComboIdiomasConIcono(getMapaIdiomas());
-		comboIdiomaRespaldo.setPreferredSize(new Dimension(150, 30));
-		panelConfiguracion.add(comboIdiomaRespaldo, gbc);
+		agregarCampo(0, MonitorDePID.idioma.idiomaRespaldo(), comboIdiomaRespaldo);
+		checkBuscardor = agregarOpcion(1, MonitorDePID.idioma.buscardorHabilitado());
+		campoNombreHerramienta = new JTextField(16);
+		agregarCampo(2, MonitorDePID.idioma.nombreHerramienta(), campoNombreHerramienta);
+		checkCondenarPirata = agregarOpcion(3, MonitorDePID.idioma.condenarPirateria());
+		checkSuprimirConsolaCD = agregarOpcion(4, MonitorDePID.idioma.suprimirConsolaCD());
+		checkSuprimirVDST = agregarOpcion(5, MonitorDePID.idioma.suprimirVerificacionDeStacktrazos());
+		checkMostrarSelectorAplicacionPrincipal = agregarOpcion(6,
+				MonitorDePID.idioma.mostrarSelectorAplicacionPrincipal());
+		checkMostrarBotonCDLauncherPrincipal = agregarOpcion(7, MonitorDePID.idioma.mostrarBotonCDLauncherPrincipal());
+		checkMostrarBotonCDModsPrincipal = agregarOpcion(8, MonitorDePID.idioma.mostrarBotonCDModsPrincipal());
+		checkMostrarBotonIAPrincipal = agregarOpcion(9, MonitorDePID.idioma.mostrarBotonIAPrincipal());
 
-		gbc.gridx = 0;
-		gbc.gridy = 1;
-		gbc.weightx = 0.3;
-		JLabel labelBuscardor = new JLabel(MonitorDePID.idioma.buscardorHabilitado());
-		labelBuscardor.setForeground(colorTexto.obtener());
-		panelConfiguracion.add(labelBuscardor, gbc);
-
-		gbc.gridx = 1;
-		gbc.gridy = 1;
-		gbc.weightx = 0.7;
-		checkBuscardor = new JCheckBox();
-		panelConfiguracion.add(checkBuscardor, gbc);
-
-		gbc.gridx = 0;
-		gbc.gridy = 2;
-		gbc.weightx = 0.3;
-		JLabel labelNombre = new JLabel(MonitorDePID.idioma.nombreHerramienta());
-		labelNombre.setForeground(colorTexto.obtener());
-		panelConfiguracion.add(labelNombre, gbc);
-
-		gbc.gridx = 1;
-		gbc.gridy = 2;
-		gbc.weightx = 0.7;
-		campoNombreHerramienta = new JTextField();
-		panelConfiguracion.add(campoNombreHerramienta, gbc);
-
-		gbc.gridx = 0;
-		gbc.gridy = 3;
-		gbc.weightx = 0.3;
-		JLabel labelPirateria = new JLabel(MonitorDePID.idioma.condenarPirateria());
-		labelPirateria.setForeground(colorTexto.obtener());
-		panelConfiguracion.add(labelPirateria, gbc);
-
-		gbc.gridx = 1;
-		gbc.gridy = 3;
-		gbc.weightx = 0.7;
-		checkCondenarPirata = new JCheckBox();
-		panelConfiguracion.add(checkCondenarPirata, gbc);
-
-		gbc.gridx = 0;
-		gbc.gridy = 4;
-		gbc.weightx = 0.3;
-		JLabel labelSuprimirConsolaCD = new JLabel(MonitorDePID.idioma.suprimirConsolaCD());
-		labelSuprimirConsolaCD.setForeground(colorTexto.obtener());
-		panelConfiguracion.add(labelSuprimirConsolaCD, gbc);
-
-		gbc.gridx = 1;
-		gbc.gridy = 4;
-		gbc.weightx = 0.7;
-		checkSuprimirConsolaCD = new JCheckBox();
-		panelConfiguracion.add(checkSuprimirConsolaCD, gbc);
-
-		gbc.gridx = 0;
-		gbc.gridy = 5;
-		gbc.weightx = 0.3;
-		JLabel labelSuprimirVDST = new JLabel(MonitorDePID.idioma.suprimirVerificacionDeStacktrazos());
-		labelSuprimirVDST.setForeground(colorTexto.obtener());
-		panelConfiguracion.add(labelSuprimirVDST, gbc);
-
-		gbc.gridx = 1;
-		gbc.gridy = 5;
-		gbc.weightx = 0.7;
-		checkSuprimirVDST = new JCheckBox();
-		panelConfiguracion.add(checkSuprimirVDST, gbc);
-
-		gbc.gridx = 0;
-		gbc.gridy = 6;
-		gbc.gridwidth = 2;
-		gbc.weightx = 1.0;
-		panelDerechos = new JPanel(new FlowLayout(FlowLayout.LEFT));
+		panelDerechos = new JPanel(new FlowLayout(FlowLayout.LEADING, 0, 0));
 		panelDerechos.setOpaque(false);
 		botonDerechosMaranda = new JButton(MonitorDePID.idioma.derechosMiranda());
 		botonDerechosMaranda.setVisible(false);
 		panelDerechos.add(botonDerechosMaranda);
-		panelConfiguracion.add(panelDerechos, gbc);
-
-		panelDerecho.add(panelConfiguracion, BorderLayout.NORTH);
+		GridBagConstraints restriccionesDerechos = restriccionesFila(10);
+		restriccionesDerechos.gridwidth = 2;
+		panelConfiguracion.add(panelDerechos, restriccionesDerechos);
 
 		panelBotones = new JPanel(new GridBagLayout());
 		panelBotones.setBorder(BorderFactory.createTitledBorder(
 				BorderFactory.createLineBorder(colorBordePanel.obtener(), 1), MonitorDePID.idioma.funcionalidades()));
 
-		gbc = new GridBagConstraints();
-		gbc.insets = new java.awt.Insets(8, 8, 8, 8);
-		gbc.fill = GridBagConstraints.HORIZONTAL;
-		gbc.weightx = 1.0;
+		botonLanzadoresRecomendados = agregarAccion(0, MonitorDePID.idioma.lanzadoresRecomendados());
+		botonLanzadoresDesaconsejados = agregarAccion(1, MonitorDePID.idioma.lanzadoresDesaconsejados());
+		botonModsRecomendados = agregarAccion(2, MonitorDePID.idioma.modsRecomendados());
+		botonModsDesaconsejados = agregarAccion(3, MonitorDePID.idioma.modsDesaconsejados());
+		botonAntiTamper = agregarAccion(4, MonitorDePID.idioma.antiTamper());
+		botonFirmas = agregarAccion(5, TipoGUI.EDITOR_FIRMAS.etiquetaDelBoton());
+		botonVerificaciones = agregarAccion(6, TipoGUI.DESHABLICAR_VERIFICACIONES.etiquetaDelBoton());
+		botonPoliticaHardware = agregarAccion(7, MonitorDePID.idioma.politicaHardwareBotonCorporativo());
 
-		gbc.gridx = 0;
-		gbc.gridy = 0;
-		gbc.weightx = 0.5;
-		botonLanzadoresRecomendados = new JButton(MonitorDePID.idioma.lanzadoresRecomendados());
-		panelBotones.add(botonLanzadoresRecomendados, gbc);
-
-		gbc.gridx = 1;
-		gbc.gridy = 0;
-		gbc.weightx = 0.5;
-		botonLanzadoresDesaconsejados = new JButton(MonitorDePID.idioma.lanzadoresDesaconsejados());
-		panelBotones.add(botonLanzadoresDesaconsejados, gbc);
-
-		gbc.gridx = 0;
-		gbc.gridy = 1;
-		gbc.weightx = 0.5;
-		botonModsRecomendados = new JButton(MonitorDePID.idioma.modsRecomendados());
-		panelBotones.add(botonModsRecomendados, gbc);
-
-		gbc.gridx = 1;
-		gbc.gridy = 1;
-		gbc.weightx = 0.5;
-		botonModsDesaconsejados = new JButton(MonitorDePID.idioma.modsDesaconsejados());
-		panelBotones.add(botonModsDesaconsejados, gbc);
-
-		gbc.gridx = 0;
-		gbc.gridy = 2;
-		gbc.gridwidth = 1;
-		gbc.weightx = 0.5;
-		botonAntiTamper = new JButton(MonitorDePID.idioma.antiTamper());
-		panelBotones.add(botonAntiTamper, gbc);
-
-		gbc.gridx = 1;
-		gbc.gridy = 2;
-		gbc.gridwidth = 1;
-		gbc.weightx = 0.5;
-		botonFirmas = new JButton(TipoGUI.EDITOR_FIRMAS.etiquetaDelBoton());
-		panelBotones.add(botonFirmas, gbc);
-
-		gbc.gridx = 0;
-		gbc.gridy = 3;
-		gbc.gridwidth = 2;
-		gbc.weightx = 1.0;
-		botonVerificaciones = new JButton(TipoGUI.DESHABLICAR_VERIFICACIONES.etiquetaDelBoton());
-		panelBotones.add(botonVerificaciones, gbc);
-
-		gbc.gridx = 0;
-		gbc.gridy = 4;
-		gbc.gridwidth = 2;
-		gbc.weightx = 1.0;
-		botonPoliticaHardware = new JButton(MonitorDePID.idioma.politicaHardwareBotonCorporativo());
-		panelBotones.add(botonPoliticaHardware, gbc);
-
-		gbc.gridx = 0;
-		gbc.gridy = 6;
-		gbc.weightx = 0.3;
-		JLabel labelMostrarSelectorAplicacion = new JLabel(MonitorDePID.idioma.mostrarSelectorAplicacionPrincipal());
-		labelMostrarSelectorAplicacion.setForeground(colorTexto.obtener());
-		panelConfiguracion.add(labelMostrarSelectorAplicacion, gbc);
-
-		gbc.gridx = 1;
-		gbc.gridy = 6;
-		gbc.weightx = 0.7;
-		checkMostrarSelectorAplicacionPrincipal = new JCheckBox();
-		panelConfiguracion.add(checkMostrarSelectorAplicacionPrincipal, gbc);
-
-		gbc.gridx = 0;
-		gbc.gridy = 7;
-		gbc.weightx = 0.3;
-		JLabel labelMostrarCDLauncher = new JLabel(MonitorDePID.idioma.mostrarBotonCDLauncherPrincipal());
-		labelMostrarCDLauncher.setForeground(colorTexto.obtener());
-		panelConfiguracion.add(labelMostrarCDLauncher, gbc);
-
-		gbc.gridx = 1;
-		gbc.gridy = 7;
-		gbc.weightx = 0.7;
-		checkMostrarBotonCDLauncherPrincipal = new JCheckBox();
-		panelConfiguracion.add(checkMostrarBotonCDLauncherPrincipal, gbc);
-
-		gbc.gridx = 0;
-		gbc.gridy = 8;
-		gbc.weightx = 0.3;
-		JLabel labelMostrarCDMods = new JLabel(MonitorDePID.idioma.mostrarBotonCDModsPrincipal());
-		labelMostrarCDMods.setForeground(colorTexto.obtener());
-		panelConfiguracion.add(labelMostrarCDMods, gbc);
-
-		gbc.gridx = 1;
-		gbc.gridy = 8;
-		gbc.weightx = 0.7;
-		checkMostrarBotonCDModsPrincipal = new JCheckBox();
-		panelConfiguracion.add(checkMostrarBotonCDModsPrincipal, gbc);
-
-		gbc.gridx = 0;
-		gbc.gridy = 9;
-		gbc.weightx = 0.3;
-		JLabel labelMostrarIA = new JLabel(MonitorDePID.idioma.mostrarBotonIAPrincipal());
-		labelMostrarIA.setForeground(colorTexto.obtener());
-		panelConfiguracion.add(labelMostrarIA, gbc);
-
-		gbc.gridx = 1;
-		gbc.gridy = 9;
-		gbc.weightx = 0.7;
-		checkMostrarBotonIAPrincipal = new JCheckBox();
-		panelConfiguracion.add(checkMostrarBotonIAPrincipal, gbc);
-
-		panelDerecho.add(panelBotones, BorderLayout.CENTER);
-
-		raizPanel.add(panelIzquierdo, BorderLayout.WEST);
-		raizPanel.add(panelDerecho, BorderLayout.CENTER);
-
+		JPanel contenido = new JPanel(new GridBagLayout());
+		contenido.setOpaque(false);
+		GridBagConstraints seccion = new GridBagConstraints();
+		seccion.gridx = 0;
+		seccion.weightx = 1.0;
+		seccion.fill = GridBagConstraints.HORIZONTAL;
+		seccion.insets = new java.awt.Insets(0, 0, 6, 0);
+		seccion.gridy = 0;
+		contenido.add(panelConfiguracion, seccion);
+		seccion.gridy = 1;
+		contenido.add(panelBotones, seccion);
+		JPanel alineado = new JPanel(new BorderLayout());
+		alineado.setOpaque(false);
+		alineado.add(contenido, BorderLayout.NORTH);
+		desplazamiento = crearDesplazamiento(alineado);
+		raizPanel.add(desplazamiento, BorderLayout.CENTER);
 		getContentPane().add(raizPanel);
 
-		cargarImagenSAO();
 		aplicarApariencia();
 		actualizarValores();
 		agregarListeners();
@@ -349,28 +170,83 @@ public class CorpoSAO extends CorpoBase {
 		this.setVisible(true);
 	}
 
-	private void cargarImagenSAO() {
-		try {
-			// Cargar imagen de SAO desde recursos
-			java.net.URL url = Statics.carpeta.resolve("imagenes/sao.png").toFile().toURL();
-			if (url != null) {
-				ImageIcon icon = new ImageIcon(url);
-				Image img = icon.getImage().getScaledInstance(244, 338, Image.SCALE_SMOOTH);
-				imagenSAO.setIcon(new ImageIcon(img));
-			} else {
-				// Alternativa si no se encuentra la imagen
-				imagenSAO.setText(MonitorDePID.idioma.imagenNoEncontrada());
-				imagenSAO.setHorizontalAlignment(JLabel.CENTER);
-				imagenSAO.setVerticalAlignment(JLabel.CENTER);
-				imagenSAO.setForeground(colorTexto.obtener());
+	private GridBagConstraints restriccionesFila(int fila) {
+		GridBagConstraints restricciones = new GridBagConstraints();
+		restricciones.gridx = 0;
+		restricciones.gridy = fila;
+		restricciones.weightx = 1.0;
+		restricciones.anchor = GridBagConstraints.LINE_START;
+		restricciones.insets = new java.awt.Insets(2, 6, 2, 6);
+		return restricciones;
+	}
+
+	private void agregarCampo(int fila, String texto, javax.swing.JComponent campo) {
+		GridBagConstraints restricciones = restriccionesFila(fila);
+		restricciones.weightx = 0.0;
+		JLabel etiqueta = new JLabel(texto);
+		etiqueta.setLabelFor(campo);
+		etiqueta.setForeground(colorTexto.obtener());
+		panelConfiguracion.add(etiqueta, restricciones);
+		restricciones.gridx = 1;
+		restricciones.weightx = 1.0;
+		panelConfiguracion.add(campo, restricciones);
+	}
+
+	private JCheckBox agregarOpcion(int fila, String texto) {
+		JCheckBox opcion = new JCheckBox(texto);
+		opcion.setOpaque(false);
+		GridBagConstraints restricciones = restriccionesFila(fila);
+		restricciones.gridwidth = 2;
+		panelConfiguracion.add(opcion, restricciones);
+		return opcion;
+	}
+
+	private JButton agregarAccion(int posicion, String texto) {
+		JButton boton = new JButton(texto);
+		GridBagConstraints restricciones = restriccionesFila(posicion / 2);
+		restricciones.gridx = posicion % 2;
+		panelBotones.add(boton, restricciones);
+		return boton;
+	}
+
+	private JScrollPane crearDesplazamiento(JPanel contenido) {
+		ImageIcon icono = new ImageIcon(Statics.carpeta.resolve("imagenes/sao.png").toString());
+		JViewport visor = new JViewport() {
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			protected void paintComponent(Graphics graficos) {
+				graficos.setColor(getBackground());
+				graficos.fillRect(0, 0, getWidth(), getHeight());
+				int anchoOriginal = icono.getIconWidth();
+				int altoOriginal = icono.getIconHeight();
+				if (anchoOriginal <= 0 || altoOriginal <= 0 || getWidth() <= 16 || getHeight() <= 16) {
+					return;
+				}
+				double escala = Math.min(1.0, Math.min(getWidth() * 0.42 / anchoOriginal,
+						getHeight() * 0.78 / altoOriginal));
+				int ancho = (int) (anchoOriginal * escala);
+				int alto = (int) (altoOriginal * escala);
+				Graphics2D dibujo = (Graphics2D) graficos.create();
+				try {
+					dibujo.setComposite(AlphaComposite.SrcOver.derive(0.40f));
+					dibujo.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+							RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+					dibujo.drawImage(icono.getImage(), getWidth() - ancho - 8, getHeight() - alto - 8,
+							ancho, alto, this);
+				} finally {
+					dibujo.dispose();
+				}
 			}
-		} catch (Exception e) {
-			CrashDetectorLogger.logException(e);
-			imagenSAO.setText(MonitorDePID.idioma.errorCargandoImagen());
-			imagenSAO.setHorizontalAlignment(JLabel.CENTER);
-			imagenSAO.setVerticalAlignment(JLabel.CENTER);
-			imagenSAO.setForeground(colorTexto.obtener());
-		}
+		};
+		// No copiar píxeles al desplazar: el fondo queda fijo y solo se mueven los controles.
+		visor.setScrollMode(JViewport.SIMPLE_SCROLL_MODE);
+		visor.setView(contenido);
+		JScrollPane resultado = new JScrollPane();
+		resultado.setViewport(visor);
+		resultado.setBorder(BorderFactory.createEmptyBorder());
+		resultado.getVerticalScrollBar().setUnitIncrement(16);
+		return resultado;
 	}
 
 	@Override
@@ -379,10 +255,10 @@ public class CorpoSAO extends CorpoBase {
 		getContentPane().setBackground(colorFondoVentana.obtener());
 		raizPanel.setBackground(colorFondoVentana.obtener());
 
-		panelIzquierdo.setBackground(colorFondoVentana.obtener());
-		panelDerecho.setBackground(colorFondoVentana.obtener());
-		panelConfiguracion.setBackground(colorFondoVentana.obtener());
-		panelBotones.setBackground(colorFondoVentana.obtener());
+		CrashDetectorGUI.estilizarComboBoxTematico(comboIdiomaRespaldo, colorCajaTexto.obtener(), colorTexto.obtener());
+		desplazamiento.getViewport().setBackground(colorFondoVentana.obtener());
+		panelConfiguracion.setOpaque(false);
+		panelBotones.setOpaque(false);
 		panelDerechos.setBackground(colorFondoVentana.obtener());
 
 		checkMostrarSelectorAplicacionPrincipal.setForeground(colorTexto.obtener());
@@ -515,39 +391,39 @@ public class CorpoSAO extends CorpoBase {
 		});
 
 		botonLanzadoresRecomendados.addActionListener(e -> {
-			abrirLanzeresBuenos();
+			abrirLanzeresBuenos(this);
 		});
 
 		botonLanzadoresDesaconsejados.addActionListener(e -> {
-			abrirLanzeresMalos();
+			abrirLanzeresMalos(this);
 		});
 
 		botonModsRecomendados.addActionListener(e -> {
-			abrirModsBuenas();
+			abrirModsBuenas(this);
 		});
 
 		botonModsDesaconsejados.addActionListener(e -> {
-			abrirModsMalas();
+			abrirModsMalas(this);
 		});
 
 		botonAntiTamper.addActionListener(e -> {
-			abrirAntiManipulacion();
+			abrirAntiManipulacion(this);
 		});
 
 		botonFirmas.addActionListener(e -> {
-			abrirEditorCodice();
+			abrirEditorCodice(this);
 		});
 
 		botonVerificaciones.addActionListener(e -> {
-			abrirVerificaciones();
+			abrirVerificaciones(this);
 		});
 
 		botonPoliticaHardware.addActionListener(e -> {
-			abrirPoliticaHardware();
+			abrirPoliticaHardware(this);
 		});
 
 		botonDerechosMaranda.addActionListener(e -> {
-			abrirMiranda();
+			abrirMiranda(this);
 		});
 
 		// Guardar configuración del selector de aplicación principal
@@ -574,21 +450,19 @@ public class CorpoSAO extends CorpoBase {
 
 	// Métodos auxiliares para estilización
 	private void estilizarBoton(JButton btn) {
-		estilizarBoton(btn, 10);
+		estilizarBoton(btn, 4);
 	}
 
 	private void estilizarBoton(JButton btn, int paddingV) {
-		btn.setFocusPainted(false);
-		btn.setBorder(BorderFactory.createEmptyBorder(paddingV, 18, paddingV, 18));
-		btn.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		btn.setBorder(BorderFactory.createEmptyBorder(paddingV, 8, paddingV, 8));
 		CrashDetectorGUI.estilizarBoton(btn, colorBoton.obtener(), Color.WHITE);
 	}
 
 	private void estilizarCampo(JTextField campo) {
 		campo.setBackground(colorCajaTexto.obtener());
-		campo.setForeground(Color.WHITE);
+		campo.setForeground(CrashDetectorGUI.colorConContraste(colorCajaTexto.obtener(), colorTexto.obtener()));
+		campo.setCaretColor(campo.getForeground());
 		campo.setBorder(BorderFactory.createLineBorder(colorBoton.obtener().darker(), 1));
-		campo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 	}
 
 	private java.util.LinkedHashMap<String, String> getMapaIdiomas() {

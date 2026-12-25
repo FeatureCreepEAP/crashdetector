@@ -194,7 +194,7 @@ public class DeshabilitarVerificacionesAmaneKanata extends DeshablicarVerificaci
 		agregarListeners();
 		recargarApariencia();
 
-		setLocationRelativeTo(null);
+		setLocationRelativeTo(getOwner());
 		setVisible(true);
 	}
 

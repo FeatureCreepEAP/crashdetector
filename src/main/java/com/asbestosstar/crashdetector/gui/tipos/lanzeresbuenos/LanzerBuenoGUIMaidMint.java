@@ -190,7 +190,7 @@ public class LanzerBuenoGUIMaidMint extends LanzerBuenoGUI {
 		// Listeners
 		agregarListeners();
 
-		setLocationRelativeTo(null);
+		setLocationRelativeTo(getOwner());
 		recargarApariencia();
 		setVisible(true);
 	}

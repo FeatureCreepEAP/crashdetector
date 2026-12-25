@@ -9,18 +9,24 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import javax.swing.JButton;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 
+import com.asbestosstar.crashdetector.gui.PropiedadDeDialogo;
 import com.asbestosstar.crashdetector.CrashDetectorLogger;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.gui.elementos.BotonDeBarraLateralDerecha;
 import com.asbestosstar.crashdetector.gui.tipos.TipoGUI;
 
-public abstract class GPUFixGUI extends JFrame implements BotonDeBarraLateralDerecha {
+public abstract class GPUFixGUI extends JDialog implements BotonDeBarraLateralDerecha {
+
+	public GPUFixGUI() {
+		super(PropiedadDeDialogo.propietarioActual());
+	}
+
 
 	public static Map<String, Supplier<GPUFixGUI>> GUIS = new HashMap<>();
 
@@ -46,7 +52,7 @@ public abstract class GPUFixGUI extends JFrame implements BotonDeBarraLateralDer
 
 		setTitle(MonitorDePID.idioma.gpuFixTitulo());
 		setSize(900, 560);
-		setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+		setDefaultCloseOperation(JDialog.HIDE_ON_CLOSE);
 		setLayout(new BorderLayout(10, 10));
 
 		imagenOptimus = new JLabel("", JLabel.CENTER);
@@ -78,6 +84,7 @@ public abstract class GPUFixGUI extends JFrame implements BotonDeBarraLateralDer
 		botonAbrirOptimusLinux.addActionListener(e -> abrirUrl("https://rpmfusion.org/Howto/Optimus"));
 
 		recargarApariencia();
+		setLocationRelativeTo(getOwner());
 		setVisible(true);
 	}
 

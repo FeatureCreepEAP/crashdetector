@@ -9,6 +9,7 @@ import java.util.function.Supplier;
 
 import javax.swing.JDialog;
 
+import com.asbestosstar.crashdetector.gui.PropiedadDeDialogo;
 import com.asbestosstar.crashdetector.analizador.Analizador;
 import com.asbestosstar.crashdetector.analizador.Verificaciones;
 import com.asbestosstar.crashdetector.config.ConfigStringArray;
@@ -19,6 +20,11 @@ import com.asbestosstar.crashdetector.gui.tipos.docs.Documento;
 
 public abstract class DeshablicarVerificaciones extends JDialog
 		implements CrashDetectorGUI, BotonDeBarraLateralDerecha {
+
+	public DeshablicarVerificaciones() {
+		super(PropiedadDeDialogo.propietarioActual());
+	}
+
 	public static Map<String, Supplier<DeshablicarVerificaciones>> GUIS = new HashMap<String, Supplier<DeshablicarVerificaciones>>();
 
 	public static HashSet<Verificaciones> verificaciones() {

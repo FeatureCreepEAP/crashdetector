@@ -223,8 +223,7 @@ public class ProfilerGUIMinaly extends ProfilerGUI {
 
 	private JButton crearBoton(String texto) {
 		JButton boton = new JButton(texto);
-		boton.setBackground(colorBoton.obtener());
-		boton.setForeground(colorTexto.obtener());
+		CrashDetectorGUI.estilizarBoton(boton, colorBoton.obtener(), colorTexto.obtener());
 		boton.setFocusPainted(false);
 		return boton;
 	}
