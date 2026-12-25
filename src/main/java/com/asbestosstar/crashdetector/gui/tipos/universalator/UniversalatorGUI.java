@@ -5,7 +5,6 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -13,20 +12,19 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JList;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JProgressBar;
 import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
 import javax.swing.JTextArea;
 import javax.swing.ListSelectionModel;
-import javax.swing.SwingConstants;
 import javax.swing.SwingWorker;
 import javax.swing.border.EmptyBorder;
 
@@ -47,26 +45,19 @@ public abstract class UniversalatorGUI extends JFrame implements BotonDeBarraLat
 
 	public static final Map<String, Supplier<UniversalatorGUI>> GUIS = new HashMap<String, Supplier<UniversalatorGUI>>();
 
-	protected JLabel imagenJelly;
 	protected JLabel etiquetaTitulo;
-	protected JTextArea areaCita;
 	protected JTextArea areaDescripcion;
 	protected JLabel etiquetaEstado;
 
-	protected JCheckBox checkUniversalator;
-	protected JCheckBox checkMetadataLocales;
-	protected JCheckBox checkMetadataRemotos;
 	protected JButton botonEscanear;
-	protected JButton botonRefrescar;
 	protected JButton botonEliminar;
-
-	protected DefaultListModel<String> modeloResultados;
-	protected JList<String> listaResultados;
+	protected JScrollPane desplazamientoReporte;
+	protected DefaultListModel<ResultadoEscaneoUniversalator> modeloResultados;
+	protected JList<ResultadoEscaneoUniversalator> listaResultados;
 	protected JTextArea areaReporte;
 
 	protected JPanel panelRaiz;
 	protected JPanel panelCabecera;
-	protected JPanel panelOpciones;
 	protected JPanel panelBotones;
 	protected JPanel panelResultados;
 
@@ -74,12 +65,17 @@ public abstract class UniversalatorGUI extends JFrame implements BotonDeBarraLat
 	protected List<ResultadoEscaneoUniversalator> resultados = new ArrayList<ResultadoEscaneoUniversalator>();
 
 	private boolean inicializada;
+	private boolean escaneoCompleto;
+	private boolean errorEscaneo;
+	private boolean moviendo;
+	private JLabel etiquetaResultados;
+	private JLabel etiquetaReporte;
+	private JProgressBar progreso;
 	private SwingWorker<List<ResultadoEscaneoUniversalator>, Void> worker;
 
 	@Override
 	public final void init() {
 		if (inicializada) {
-			actualizarTextos();
 			recargarApariencia();
 			setVisible(true);
 			toFront();
@@ -89,122 +85,104 @@ public abstract class UniversalatorGUI extends JFrame implements BotonDeBarraLat
 
 		inicializada = true;
 		construirInterfaz();
-		actualizarTextos();
 		recargarApariencia();
 		setVisible(true);
 	}
 
-	private void construirInterfaz() {
-		setTitle(MonitorDePID.idioma.universalatorTitulo());
+	void construirInterfaz() {
 		setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-		setMinimumSize(new Dimension(920, 680));
-		setSize(1120, 780);
+		setMinimumSize(new Dimension(680, 440));
+		setSize(880, 580);
 		setLocationRelativeTo(null);
 
-		panelRaiz = new JPanel(new BorderLayout(10, 10));
-		panelRaiz.setBorder(new EmptyBorder(12, 12, 12, 12));
+		panelRaiz = new JPanel(new BorderLayout(0, 12));
+		panelRaiz.setBorder(new EmptyBorder(16, 16, 16, 16));
 		setContentPane(panelRaiz);
-
-		panelCabecera = new JPanel(new BorderLayout(12, 8));
-		imagenJelly = new JLabel();
-		imagenJelly.setPreferredSize(new Dimension(230, 260));
-		imagenJelly.setHorizontalAlignment(SwingConstants.CENTER);
-		imagenJelly.setVerticalAlignment(SwingConstants.CENTER);
-
-		JPanel info = new JPanel();
-		info.setLayout(new javax.swing.BoxLayout(info, javax.swing.BoxLayout.Y_AXIS));
+		panelCabecera = new JPanel(new BorderLayout(0, 6));
 		etiquetaTitulo = new JLabel();
 		etiquetaTitulo.setFont(etiquetaTitulo.getFont().deriveFont(Font.BOLD, 24f));
-		areaCita = crearAreaInfo(3);
 		areaDescripcion = crearAreaInfo(4);
-		etiquetaEstado = new JLabel();
-		etiquetaEstado.setBorder(new EmptyBorder(6, 2, 2, 2));
-		etiquetaEstado.setFont(etiquetaEstado.getFont().deriveFont(Font.BOLD, 13f));
-
-		info.add(etiquetaTitulo);
-		info.add(javax.swing.Box.createVerticalStrut(8));
-		info.add(areaCita);
-		info.add(javax.swing.Box.createVerticalStrut(8));
-		info.add(areaDescripcion);
-		info.add(javax.swing.Box.createVerticalStrut(6));
-		info.add(etiquetaEstado);
-
-		panelCabecera.add(imagenJelly, BorderLayout.WEST);
-		panelCabecera.add(info, BorderLayout.CENTER);
+		panelCabecera.add(etiquetaTitulo, BorderLayout.NORTH);
+		panelCabecera.add(areaDescripcion, BorderLayout.CENTER);
 		panelRaiz.add(panelCabecera, BorderLayout.NORTH);
 
-		panelOpciones = new JPanel();
-		panelOpciones.setLayout(new javax.swing.BoxLayout(panelOpciones, javax.swing.BoxLayout.Y_AXIS));
-		panelOpciones.setBorder(BorderFactory.createTitledBorder(""));
-		checkUniversalator = new JCheckBox();
-		checkUniversalator.setSelected(true);
-		checkMetadataLocales = new JCheckBox();
-		checkMetadataLocales.setEnabled(false);
-		checkMetadataRemotos = new JCheckBox();
-		checkMetadataRemotos.setEnabled(false);
-		panelOpciones.add(checkUniversalator);
-		panelOpciones.add(javax.swing.Box.createVerticalStrut(6));
-		panelOpciones.add(checkMetadataLocales);
-		panelOpciones.add(javax.swing.Box.createVerticalStrut(6));
-		panelOpciones.add(checkMetadataRemotos);
-
-		panelBotones = new JPanel(new java.awt.GridLayout(1, 3, 8, 0));
-		botonEscanear = new JButton();
-		botonRefrescar = new JButton();
-		botonEliminar = new JButton();
-		botonEliminar.setEnabled(false);
-		panelBotones.add(botonEscanear);
-		panelBotones.add(botonRefrescar);
-		panelBotones.add(botonEliminar);
-
-		JPanel centroArriba = new JPanel(new BorderLayout(8, 8));
-		centroArriba.add(panelOpciones, BorderLayout.CENTER);
-		centroArriba.add(panelBotones, BorderLayout.SOUTH);
-
-		modeloResultados = new DefaultListModel<String>();
-		listaResultados = new JList<String>(modeloResultados);
+		modeloResultados = new DefaultListModel<>();
+		listaResultados = new JList<>(modeloResultados);
+		listaResultados.setEnabled(false);
 		listaResultados.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
-		areaReporte = new JTextArea();
-		areaReporte.setEditable(false);
-		areaReporte.setLineWrap(true);
-		areaReporte.setWrapStyleWord(true);
+		listaResultados.setCellRenderer(new DefaultListCellRenderer() {
+			private static final long serialVersionUID = 1L;
 
-		JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,
-				crearPanelConTitulo(MonitorDePID.idioma.universalatorResultadoTitulo(),
-						new JScrollPane(listaResultados)),
-				crearPanelConTitulo(MonitorDePID.idioma.universalatorReporteTitulo(), new JScrollPane(areaReporte)));
-		split.setResizeWeight(0.36);
-		split.setContinuousLayout(true);
-		split.setBorder(BorderFactory.createEmptyBorder());
-
-		panelResultados = new JPanel(new BorderLayout(8, 8));
-		panelResultados.add(centroArriba, BorderLayout.NORTH);
-		panelResultados.add(split, BorderLayout.CENTER);
+			@Override
+			public java.awt.Component getListCellRendererComponent(JList<?> lista, Object valor, int indice,
+					boolean seleccionado, boolean foco) {
+				ResultadoEscaneoUniversalator resultado = (ResultadoEscaneoUniversalator) valor;
+				super.getListCellRendererComponent(lista, resultado.getNombre(), indice, seleccionado, foco);
+				putClientProperty("html.disable", Boolean.TRUE);
+				setText(resultado.getNombre());
+				setToolTipText(resultado.getArchivo() == null ? null : resultado.getArchivo().toString());
+				return this;
+			}
+		});
+		javax.swing.ToolTipManager.sharedInstance().registerComponent(listaResultados);
+		listaResultados.setPrototypeCellValue(new ResultadoEscaneoUniversalator(null, "____________________"));
+		areaReporte = crearAreaInfo(0);
+		areaReporte.setBorder(new EmptyBorder(10, 12, 10, 12));
+		desplazamientoReporte = new JScrollPane(areaReporte);
+		etiquetaResultados = new JLabel();
+		etiquetaResultados.setLabelFor(listaResultados);
+		etiquetaReporte = new JLabel();
+		etiquetaReporte.setLabelFor(areaReporte);
+		JSplitPane division = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,
+				crearPanelConTitulo(etiquetaResultados, new JScrollPane(listaResultados)),
+				crearPanelConTitulo(etiquetaReporte, desplazamientoReporte));
+		division.setResizeWeight(0.35);
+		division.setDividerLocation(255);
+		division.setContinuousLayout(true);
+		division.setBorder(BorderFactory.createEmptyBorder());
+		panelResultados = new JPanel(new BorderLayout());
+		panelResultados.add(division);
 		panelRaiz.add(panelResultados, BorderLayout.CENTER);
 
+		panelBotones = new JPanel(new BorderLayout(10, 6));
+		botonEscanear = new JButton();
+		botonEliminar = new JButton();
+		etiquetaEstado = new JLabel();
+		progreso = new JProgressBar();
+		progreso.setPreferredSize(new Dimension(85, 8));
+		JPanel estado = new JPanel(new BorderLayout(8, 0));
+		estado.add(etiquetaEstado, BorderLayout.CENTER);
+		estado.add(progreso, BorderLayout.LINE_END);
+		panelBotones.add(estado, BorderLayout.NORTH);
+		panelBotones.add(botonEscanear, BorderLayout.LINE_START);
+		panelBotones.add(botonEliminar, BorderLayout.LINE_END);
+		panelRaiz.add(panelBotones, BorderLayout.SOUTH);
 		botonEscanear.addActionListener(e -> iniciarEscaneo());
-		botonRefrescar.addActionListener(e -> refrescarVista());
-		botonEliminar.addActionListener(e -> elegirYEliminar());
+		botonEliminar.addActionListener(e -> confirmarMovimiento());
+		listaResultados.addListSelectionListener(e -> {
+			if (!e.getValueIsAdjusting()) {
+				mostrarDetalle();
+				actualizarAcciones();
+			}
+		});
+		getRootPane().setDefaultButton(botonEscanear);
 	}
 
-	private JPanel crearPanelConTitulo(String titulo, JScrollPane scroll) {
-		JPanel panel = new JPanel(new BorderLayout(4, 4));
-		panel.setBorder(new EmptyBorder(6, 6, 6, 6));
-		JLabel etiqueta = new JLabel(titulo);
+	private JPanel crearPanelConTitulo(JLabel etiqueta, JScrollPane desplazamiento) {
+		JPanel panel = new JPanel(new BorderLayout(0, 6));
 		etiqueta.setFont(etiqueta.getFont().deriveFont(Font.BOLD));
 		panel.add(etiqueta, BorderLayout.NORTH);
-		panel.add(scroll, BorderLayout.CENTER);
+		panel.add(desplazamiento, BorderLayout.CENTER);
 		return panel;
 	}
 
-	private JTextArea crearAreaInfo(int rows) {
-		JTextArea area = new JTextArea();
+	private JTextArea crearAreaInfo(int filas) {
+		JTextArea area = new JTextArea(filas, 0);
 		area.setEditable(false);
 		area.setLineWrap(true);
 		area.setWrapStyleWord(true);
 		area.setOpaque(false);
 		area.setBorder(BorderFactory.createEmptyBorder());
-		area.setRows(rows);
 		return area;
 	}
 
@@ -213,40 +191,43 @@ public abstract class UniversalatorGUI extends JFrame implements BotonDeBarraLat
 		if (etiquetaTitulo == null) {
 			return;
 		}
-		etiquetaTitulo.setText(MonitorDePID.idioma.universalatorTitulo());
-		areaCita.setText(MonitorDePID.idioma.universalatorCita());
-		areaDescripcion.setText(MonitorDePID.idioma.universalatorDescripcion() + System.lineSeparator()
-				+ System.lineSeparator() + MonitorDePID.idioma.universalatorAdvertenciaSoloCliente());
-
-		checkUniversalator.setText(MonitorDePID.idioma.universalatorMetodoUniversalator());
-		checkMetadataLocales.setText(MonitorDePID.idioma.universalatorMetodoMetadatosLocales() + " ("
-				+ MonitorDePID.idioma.universalatorNoImplementado() + ")");
-		checkMetadataRemotos.setText(MonitorDePID.idioma.universalatorMetodoMetadatosRemotos() + " ("
-				+ MonitorDePID.idioma.universalatorNoImplementado() + ")");
-
+		etiquetaTitulo.setText(getTitle());
+		areaDescripcion.setText(MonitorDePID.idioma.universalatorDescripcion());
+		areaDescripcion.setCaretPosition(0);
+		etiquetaResultados.setText(MonitorDePID.idioma.universalatorResultadoTitulo());
+		etiquetaReporte.setText(MonitorDePID.idioma.universalatorReporteTitulo());
 		botonEscanear.setText(MonitorDePID.idioma.universalatorEscanear());
-		botonRefrescar.setText(MonitorDePID.idioma.universalatorActualizar());
 		botonEliminar.setText(MonitorDePID.idioma.universalatorBotonElegirEliminar());
+		mostrarDetalle();
+		actualizarAcciones();
+	}
 
-		if (resultados == null || resultados.isEmpty()) {
+	private void actualizarAcciones() {
+		boolean ocupado = worker != null || moviendo;
+		progreso.setIndeterminate(ocupado);
+		progreso.setVisible(ocupado);
+		botonEscanear.setEnabled(!ocupado);
+		listaResultados.setEnabled(!ocupado && !modeloResultados.isEmpty());
+		botonEliminar.setEnabled(listaResultados.isEnabled() && !listaResultados.isSelectionEmpty());
+		if (worker != null) {
+			etiquetaEstado.setText(MonitorDePID.idioma.universalatorEstadoEscaneando());
+		} else if (moviendo) {
+			etiquetaEstado.setText(botonEliminar.getText());
+		} else if (errorEscaneo) {
+			etiquetaEstado.setText(MonitorDePID.idioma.universalatorErrorEscaneo());
+		} else if (escaneoCompleto) {
+			etiquetaEstado.setText(MonitorDePID.idioma.universalatorResultadoTitulo() + ": " + modeloResultados.size());
+		} else {
 			etiquetaEstado.setText(MonitorDePID.idioma.universalatorEstadoListo());
 		}
 	}
 
 	private void iniciarEscaneo() {
-		if (worker != null) {
+		if (worker != null || moviendo) {
 			return;
 		}
-		if (!checkUniversalator.isSelected()) {
-			checkUniversalator.setSelected(true);
-		}
-
-		etiquetaEstado.setText(MonitorDePID.idioma.universalatorEstadoEscaneando());
-		botonEscanear.setEnabled(false);
-		botonEliminar.setEnabled(false);
-		modeloResultados.clear();
-		areaReporte.setText("");
-
+		errorEscaneo = false;
+		escaneoCompleto = false;
 		worker = new SwingWorker<List<ResultadoEscaneoUniversalator>, Void>() {
 			@Override
 			protected List<ResultadoEscaneoUniversalator> doInBackground() throws Exception {
@@ -257,49 +238,53 @@ public abstract class UniversalatorGUI extends JFrame implements BotonDeBarraLat
 			protected void done() {
 				try {
 					resultados = get();
-					refrescarVista();
-				} catch (Exception e) {
-					resultados = new ArrayList<ResultadoEscaneoUniversalator>();
-					areaReporte.setText(MonitorDePID.idioma.universalatorErrorEscaneo() + System.lineSeparator()
-							+ e.getClass().getSimpleName() + ": " + e.getMessage());
-					etiquetaEstado.setText(MonitorDePID.idioma.universalatorErrorEscaneo());
+					escaneoCompleto = true;
+				} catch (Exception excepcion) {
+					resultados = new ArrayList<>();
+					errorEscaneo = true;
+					JOptionPane.showMessageDialog(UniversalatorGUI.this,
+							MonitorDePID.idioma.universalatorErrorEscaneo() + "\n" + excepcion.getMessage(),
+							getTitle(), JOptionPane.ERROR_MESSAGE);
 				} finally {
-					botonEscanear.setEnabled(true);
-					botonEliminar.setEnabled(resultados != null && !resultados.isEmpty());
 					worker = null;
+					refrescarVista();
 				}
 			}
 		};
+		modeloResultados.clear();
+		mostrarDetalle();
+		actualizarAcciones();
 		worker.execute();
 	}
 
 	protected void refrescarVista() {
 		modeloResultados.clear();
-		StringBuilder reporte = new StringBuilder();
-		reporte.append(MonitorDePID.idioma.universalatorResultadoTitulo()).append(": ");
-		reporte.append(resultados == null ? 0 : resultados.size()).append(System.lineSeparator())
-				.append(System.lineSeparator());
-
-		if (resultados == null || resultados.isEmpty()) {
-			reporte.append(MonitorDePID.idioma.universalatorSinResultados());
-			areaReporte.setText(reporte.toString());
-			etiquetaEstado.setText(MonitorDePID.idioma.universalatorEstadoListo());
-			botonEliminar.setEnabled(false);
-			return;
+		for (ResultadoEscaneoUniversalator resultado : resultados) {
+			modeloResultados.addElement(resultado);
 		}
+		mostrarDetalle();
+		actualizarAcciones();
+	}
 
-		for (ResultadoEscaneoUniversalator r : resultados) {
-			modeloResultados.addElement(r.getNombre());
-			reporte.append("• ").append(r.getNombre()).append(" (").append(MonitorDePID.idioma.universalatorConfianza())
-					.append(": ").append(r.getConfianza()).append("%)").append(System.lineSeparator());
-			reporte.append("  ").append(MonitorDePID.idioma.universalatorRazones()).append(": ")
-					.append(traducirRazones(r)).append(System.lineSeparator()).append(System.lineSeparator());
+	private void mostrarDetalle() {
+		List<ResultadoEscaneoUniversalator> seleccion = listaResultados.getSelectedValuesList();
+		StringBuilder detalle = new StringBuilder();
+		if (worker != null) {
+			detalle.append(MonitorDePID.idioma.universalatorEstadoEscaneando());
+		} else if (errorEscaneo) {
+			detalle.append(MonitorDePID.idioma.universalatorErrorEscaneo());
+		} else if (escaneoCompleto && modeloResultados.isEmpty()) {
+			detalle.append(MonitorDePID.idioma.universalatorSinResultados());
+		} else {
+			detalle.append(MonitorDePID.idioma.universalatorAdvertenciaSoloCliente());
+			for (ResultadoEscaneoUniversalator resultado : seleccion) {
+				detalle.append("\n\n").append(resultado.getNombre()).append('\n').append(resultado.getArchivo())
+						.append('\n').append(MonitorDePID.idioma.universalatorRazones()).append(": ")
+						.append(traducirRazones(resultado));
+			}
 		}
-
-		areaReporte.setText(reporte.toString());
+		areaReporte.setText(detalle.toString());
 		areaReporte.setCaretPosition(0);
-		etiquetaEstado.setText(MonitorDePID.idioma.universalatorEstadoListo());
-		botonEliminar.setEnabled(true);
 	}
 
 	private String traducirRazones(ResultadoEscaneoUniversalator resultado) {
@@ -325,86 +310,72 @@ public abstract class UniversalatorGUI extends JFrame implements BotonDeBarraLat
 		return sb.toString();
 	}
 
-	private void elegirYEliminar() {
-		if (resultados == null || resultados.isEmpty()) {
-			JOptionPane.showMessageDialog(this, MonitorDePID.idioma.universalatorSinResultados(),
-					MonitorDePID.idioma.universalatorTitulo(), JOptionPane.INFORMATION_MESSAGE);
+	private void confirmarMovimiento() {
+		List<ResultadoEscaneoUniversalator> seleccion = listaResultados.getSelectedValuesList();
+		if (seleccion.isEmpty() || worker != null || moviendo) {
 			return;
 		}
-
-		DefaultListModel<String> modelo = new DefaultListModel<String>();
-		for (ResultadoEscaneoUniversalator r : resultados) {
-			modelo.addElement(r.getNombre());
+		Path respaldo = Statics.carpeta.resolve("universalator_eliminados");
+		JTextArea resumen = crearAreaInfo(0);
+		resumen.setText(MonitorDePID.idioma.universalatorConfirmarEliminar() + "\n\n" + respaldo + "\n");
+		for (ResultadoEscaneoUniversalator resultado : seleccion) {
+			resumen.append("\n" + resultado.getArchivo());
 		}
-		JList<String> lista = new JList<String>(modelo);
-		lista.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+		resumen.setCaretPosition(0);
+		JScrollPane desplazamiento = new JScrollPane(resumen);
+		desplazamiento.setPreferredSize(new Dimension(480, 225));
+		Object[] opciones = { MonitorDePID.idioma.cancelar(), botonEliminar.getText() };
+		if (JOptionPane.showOptionDialog(this, desplazamiento, getTitle(), JOptionPane.DEFAULT_OPTION,
+				JOptionPane.WARNING_MESSAGE, null, opciones, opciones[0]) != 1) {
+			return;
+		}
+		moviendo = true;
+		actualizarAcciones();
+		new SwingWorker<Void, Void>() {
+			private final List<ResultadoEscaneoUniversalator> movidos = new ArrayList<>();
 
-		JDialog dialogo = new JDialog(this, MonitorDePID.idioma.universalatorDialogoElegirMods(), true);
-		dialogo.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-		dialogo.setLayout(new BorderLayout(8, 8));
-		dialogo.getRootPane().setBorder(new EmptyBorder(10, 10, 10, 10));
-		dialogo.add(new JScrollPane(lista), BorderLayout.CENTER);
-		JTextArea info = new JTextArea(MonitorDePID.idioma.universalatorConfirmarEliminar());
-		info.setLineWrap(true);
-		info.setWrapStyleWord(true);
-		info.setEditable(false);
-		info.setOpaque(false);
-		dialogo.add(info, BorderLayout.NORTH);
-
-		JPanel abajo = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
-		JButton ok = new JButton(MonitorDePID.idioma.universalatorBotonElegirEliminar());
-		JButton cancelar = new JButton(MonitorDePID.idioma.universalatorActualizar());
-		abajo.add(cancelar);
-		abajo.add(ok);
-		dialogo.add(abajo, BorderLayout.SOUTH);
-
-		cancelar.addActionListener(e -> dialogo.dispose());
-		ok.addActionListener(e -> {
-			List<String> seleccion = lista.getSelectedValuesList();
-			if (seleccion == null || seleccion.isEmpty()) {
-				JOptionPane.showMessageDialog(dialogo, MonitorDePID.idioma.universalatorNadaSeleccionado(),
-						MonitorDePID.idioma.universalatorTitulo(), JOptionPane.WARNING_MESSAGE);
-				return;
+			@Override
+			protected Void doInBackground() throws Exception {
+				for (ResultadoEscaneoUniversalator resultado : seleccion) {
+					moverARespaldo(resultado.getArchivo(), respaldo);
+					movidos.add(resultado);
+				}
+				return null;
 			}
-			try {
-				int movidos = eliminarSeleccionados(seleccion);
-				dialogo.dispose();
-				JOptionPane.showMessageDialog(this, MonitorDePID.idioma.universalatorEliminadosExito() + ": " + movidos,
-						MonitorDePID.idioma.universalatorTitulo(), JOptionPane.INFORMATION_MESSAGE);
-				refrescarVista();
-			} catch (Exception ex) {
-				JOptionPane.showMessageDialog(dialogo,
-						MonitorDePID.idioma.universalatorErrorEliminar() + System.lineSeparator() + ex.getMessage(),
-						MonitorDePID.idioma.universalatorTitulo(), JOptionPane.ERROR_MESSAGE);
-			}
-		});
 
-		dialogo.setSize(560, 420);
-		dialogo.setLocationRelativeTo(this);
-		dialogo.setVisible(true);
+			@Override
+			protected void done() {
+				String mensaje = MonitorDePID.idioma.universalatorEliminadosExito() + ": " + movidos.size();
+				int tipo = JOptionPane.INFORMATION_MESSAGE;
+				try {
+					get();
+				} catch (Exception excepcion) {
+					mensaje += "\n" + MonitorDePID.idioma.universalatorErrorEliminar() + "\n" + excepcion.getMessage();
+					tipo = JOptionPane.ERROR_MESSAGE;
+				} finally {
+					resultados.removeAll(movidos);
+					moviendo = false;
+					refrescarVista();
+				}
+				JOptionPane.showMessageDialog(UniversalatorGUI.this, mensaje, getTitle(), tipo);
+			}
+		}.execute();
 	}
 
-	private int eliminarSeleccionados(List<String> nombresSeleccionados) throws Exception {
-		Path carpetaBackup = Statics.carpeta.resolve("universalator_eliminados");
-		Files.createDirectories(carpetaBackup);
-		int movidos = 0;
-		List<ResultadoEscaneoUniversalator> restantes = new ArrayList<ResultadoEscaneoUniversalator>();
-		for (ResultadoEscaneoUniversalator r : resultados) {
-			if (nombresSeleccionados.contains(r.getNombre())) {
-				Path destino = carpetaBackup.resolve(r.getArchivo().getFileName().toString());
-				int i = 1;
-				while (Files.exists(destino)) {
-					destino = carpetaBackup.resolve(i + "_" + r.getArchivo().getFileName().toString());
-					i++;
-				}
-				Files.move(r.getArchivo(), destino, StandardCopyOption.REPLACE_EXISTING);
-				movidos++;
-			} else {
-				restantes.add(r);
+	static Path moverARespaldo(Path archivo, Path respaldo) throws java.io.IOException {
+		if (!Files.isRegularFile(archivo, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+			throw new java.nio.file.NoSuchFileException(archivo.toString());
+		}
+		Files.createDirectories(respaldo);
+		String nombre = archivo.getFileName().toString();
+		for (int indice = 0; ; indice++) {
+			Path destino = respaldo.resolve(indice == 0 ? nombre : indice + "_" + nombre);
+			try {
+				return Files.move(archivo, destino);
+			} catch (java.nio.file.FileAlreadyExistsException excepcion) {
+				// No sobrescribir un respaldo existente.
 			}
 		}
-		resultados = restantes;
-		return movidos;
 	}
 
 	@Override

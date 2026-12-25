@@ -13629,12 +13629,12 @@ public class Chino implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "此界面用于查找可能仅在客户端使用的模组，以便从服务器整合包中移除。目前只有 Universalator 方法已实现。";
+		return "此界面用于查找可能仅在客户端使用的模组，以便从服务器整合包中移除。";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "扫描结果仅供参考。移除模组前请检查结果。其他两种方法尚未实现。";
+		return "扫描结果仅供参考。移除模组前请检查结果。";
 	}
 
 	@Override

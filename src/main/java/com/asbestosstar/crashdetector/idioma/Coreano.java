@@ -13858,12 +13858,12 @@ public class Coreano implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "이 GUI는 서버 팩에서 제거할 수 있도록 클라이언트 전용일 가능성이 높은 모드를 찾습니다. 현재는 Universalator 방식만 구현되어 있습니다.";
+		return "이 GUI는 서버 팩에서 제거할 수 있도록 클라이언트 전용일 가능성이 높은 모드를 찾습니다.";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "검사 결과는 참고용입니다. 모드를 제거하기 전에 결과를 확인하십시오. 다른 두 방식은 아직 구현되지 않았습니다.";
+		return "검사 결과는 참고용입니다. 모드를 제거하기 전에 결과를 확인하십시오.";
 	}
 
 	@Override

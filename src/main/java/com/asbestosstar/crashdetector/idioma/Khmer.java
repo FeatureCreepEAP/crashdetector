@@ -14449,12 +14449,12 @@ public class Khmer implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "ផ្ទាំងនេះជួយស្វែងរក mod ដែលប្រហែលជាសម្រាប់ client តែប៉ុណ្ណោះ ដើម្បីយកចេញពី server pack។ បច្ចុប្បន្នមានតែវិធី Universalator ប៉ុណ្ណោះដែលបានអនុវត្ត។";
+		return "ផ្ទាំងនេះជួយស្វែងរក mod ដែលប្រហែលជាសម្រាប់ client តែប៉ុណ្ណោះ ដើម្បីយកចេញពី server pack។";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "លទ្ធផលស្កេនគ្រាន់តែជាការណែនាំ។ សូមពិនិត្យមុនយក mod ចេញ។ វិធីពីរផ្សេងទៀតមិនទាន់បានអនុវត្តទេ។";
+		return "លទ្ធផលស្កេនគ្រាន់តែជាការណែនាំ។ សូមពិនិត្យមុនយក mod ចេញ។";
 	}
 
 	@Override

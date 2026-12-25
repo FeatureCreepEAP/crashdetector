@@ -15195,12 +15195,12 @@ public class Espanol implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "Esta GUI ayuda a encontrar mods que probablemente sean solo del cliente para quitarlos de un pack de servidor. Solo el método Universalator está implementado por ahora.";
+		return "Busca mods que podrían ser solo del cliente en las carpetas de mods de la instancia. Escanea, revisa los motivos y mueve al respaldo solo los archivos que elijas.";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "El análisis es orientativo. Revise el resultado antes de quitar un mod. Los otros dos métodos todavía no están implementados.";
+		return "El análisis es orientativo. Revise el resultado antes de quitar un mod.";
 	}
 
 	@Override
@@ -15240,7 +15240,7 @@ public class Espanol implements Idioma {
 
 	@Override
 	public String universalatorEstadoListo() {
-		return "Listo.";
+		return "Inicia un escaneo para buscar candidatos.";
 	}
 
 	@Override
@@ -15255,7 +15255,7 @@ public class Espanol implements Idioma {
 
 	@Override
 	public String universalatorReporteTitulo() {
-		return "Reporte";
+		return "Motivos y ubicación";
 	}
 
 	@Override
@@ -15265,7 +15265,7 @@ public class Espanol implements Idioma {
 
 	@Override
 	public String universalatorBotonElegirEliminar() {
-		return "Elegir mods para quitar...";
+		return "Mover selección al respaldo…";
 	}
 
 	@Override
@@ -15275,12 +15275,12 @@ public class Espanol implements Idioma {
 
 	@Override
 	public String universalatorConfirmarEliminar() {
-		return "Seleccione los mods que quiera quitar del pack del servidor. Por seguridad se moverán a una carpeta de respaldo en vez de borrarse silenciosamente.";
+		return "¿Mover al respaldo los archivos indicados abajo? No se borrarán. Puedes devolverlos a su carpeta original si los necesitas.";
 	}
 
 	@Override
 	public String universalatorEliminadosExito() {
-		return "Mods movidos a la carpeta de respaldo";
+		return "Archivos movidos al respaldo";
 	}
 
 	@Override

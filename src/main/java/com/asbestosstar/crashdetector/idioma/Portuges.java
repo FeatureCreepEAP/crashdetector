@@ -14029,12 +14029,12 @@ public class Portuges implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "Esta interface ajuda a encontrar mods que provavelmente são apenas do cliente para removê-los de um pacote de servidor. No momento, somente o método Universalator está implementado.";
+		return "Esta interface ajuda a encontrar mods que provavelmente são apenas do cliente para removê-los de um pacote de servidor.";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "A análise é apenas orientativa. Revise o resultado antes de remover um mod. Os outros dois métodos ainda não foram implementados.";
+		return "A análise é apenas orientativa. Revise o resultado antes de remover um mod.";
 	}
 
 	@Override

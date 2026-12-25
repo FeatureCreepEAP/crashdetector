@@ -608,6 +608,9 @@ public class MonitorDePID {
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/AbrolDeMods.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/AbrolDeMods.md").toFile());
 
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/Universalator.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/Universalator.md").toFile());
+
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/CDGrepR.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/CDGrepR.md").toFile());
 
@@ -743,6 +746,9 @@ public class MonitorDePID {
 
 		copiarACarpetaDesdeJar("/docs/ingles/minecraft/LauncherLogs.md",
 				Statics.carpeta.resolve("docs/ingles/minecraft/LauncherLogs.md").toFile());
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/Universalator.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/Universalator.md").toFile());
+
 		copiarACarpetaDesdeJar("/docs/ingles/minecraft/CDGrepR.md",
 				Statics.carpeta.resolve("docs/ingles/minecraft/CDGrepR.md").toFile());
 

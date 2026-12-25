@@ -14433,12 +14433,12 @@ public class Lao implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "GUI ນີ້ຊ່ວຍຊອກຫາ mod ທີ່ນ່າຈະເປັນຝັ່ງ client ເທົ່ານັ້ນ ເພື່ອນຳອອກຈາກ server pack. ຕອນນີ້ມີພຽງວິທີ Universalator ທີ່ໃຊ້ໄດ້.";
+		return "GUI ນີ້ຊ່ວຍຊອກຫາ mod ທີ່ນ່າຈະເປັນຝັ່ງ client ເທົ່ານັ້ນ ເພື່ອນຳອອກຈາກ server pack.";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "ຜົນສະແກນເປັນພຽງຄຳແນະນຳ. ກວດສອບກ່ອນນຳ mod ອອກ. ອີກສອງວິທີຍັງບໍ່ໄດ້ພັດທະນາ.";
+		return "ຜົນສະແກນເປັນພຽງຄຳແນະນຳ. ກວດສອບກ່ອນນຳ mod ອອກ.";
 	}
 
 	@Override

@@ -14237,12 +14237,12 @@ public class Vietnamita implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "GUI này giúp tìm các mod có khả năng chỉ dành cho phía máy khách để loại chúng khỏi gói máy chủ. Hiện chỉ phương pháp Universalator được triển khai.";
+		return "GUI này giúp tìm các mod có khả năng chỉ dành cho phía máy khách để loại chúng khỏi gói máy chủ.";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "Kết quả quét chỉ mang tính hướng dẫn. Hãy kiểm tra trước khi loại mod. Hai phương pháp còn lại chưa được triển khai.";
+		return "Kết quả quét chỉ mang tính hướng dẫn. Hãy kiểm tra trước khi loại mod.";
 	}
 
 	@Override

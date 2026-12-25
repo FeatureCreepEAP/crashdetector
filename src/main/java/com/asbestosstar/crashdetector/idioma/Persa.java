@@ -13977,12 +13977,12 @@ public class Persa implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "این رابط کمک می‌کند مودهایی که احتمالاً فقط سمت کلاینت هستند پیدا شوند تا از بستهٔ سرور حذف شوند. فعلاً فقط روش Universalator پیاده‌سازی شده است.";
+		return "این رابط کمک می‌کند مودهایی که احتمالاً فقط سمت کلاینت هستند پیدا شوند تا از بستهٔ سرور حذف شوند.";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "نتیجهٔ اسکن راهنماست. پیش از حذف مود، نتیجه را بررسی کنید. دو روش دیگر هنوز پیاده‌سازی نشده‌اند.";
+		return "نتیجهٔ اسکن راهنماست. پیش از حذف مود، نتیجه را بررسی کنید.";
 	}
 
 	@Override

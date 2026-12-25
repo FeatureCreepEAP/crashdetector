@@ -14301,12 +14301,12 @@ public class Ingles implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "This GUI helps find mods that are probably client-side only so they can be removed from a server pack. Only the Universalator method is currently implemented.";
+		return "Find mods that may be client-side only in this instance’s mod folders. Scan, review the reasons, then move only the files you select to backup.";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "This scan is advisory. Review the result before removing a mod. The other two methods are not implemented yet.";
+		return "This scan is advisory. Review the result before removing a mod.";
 	}
 
 	@Override
@@ -14346,7 +14346,7 @@ public class Ingles implements Idioma {
 
 	@Override
 	public String universalatorEstadoListo() {
-		return "Ready.";
+		return "Start a scan to look for candidates.";
 	}
 
 	@Override
@@ -14361,7 +14361,7 @@ public class Ingles implements Idioma {
 
 	@Override
 	public String universalatorReporteTitulo() {
-		return "Report";
+		return "Reasons and location";
 	}
 
 	@Override
@@ -14371,7 +14371,7 @@ public class Ingles implements Idioma {
 
 	@Override
 	public String universalatorBotonElegirEliminar() {
-		return "Choose mods to remove...";
+		return "Move selected to backup…";
 	}
 
 	@Override
@@ -14381,12 +14381,12 @@ public class Ingles implements Idioma {
 
 	@Override
 	public String universalatorConfirmarEliminar() {
-		return "Select the mods you want to remove from the server pack. For safety they will be moved to a backup folder instead of being silently deleted.";
+		return "Move the files listed below to backup? They will not be deleted. You can move them back to their original folder if needed.";
 	}
 
 	@Override
 	public String universalatorEliminadosExito() {
-		return "Mods moved to the backup folder";
+		return "Files moved to backup";
 	}
 
 	@Override

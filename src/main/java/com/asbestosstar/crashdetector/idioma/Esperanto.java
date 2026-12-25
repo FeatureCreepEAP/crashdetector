@@ -14248,12 +14248,12 @@ public class Esperanto implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "Ĉi tiu interfaco helpas trovi modifaĵojn verŝajne nur klientajn por forigi ilin el servila pakaĵo. Nuntempe nur la metodo Universalator estas efektivigita.";
+		return "Ĉi tiu interfaco helpas trovi modifaĵojn verŝajne nur klientajn por forigi ilin el servila pakaĵo.";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "La skano estas nur konsila. Kontrolu la rezultojn antaŭ ol forigi modifaĵon. La aliaj du metodoj ankoraŭ ne estas efektivigitaj.";
+		return "La skano estas nur konsila. Kontrolu la rezultojn antaŭ ol forigi modifaĵon.";
 	}
 
 	@Override

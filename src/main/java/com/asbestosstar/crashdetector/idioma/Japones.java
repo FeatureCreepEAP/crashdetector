@@ -13862,12 +13862,12 @@ public class Japones implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "この GUI は、サーバーパックから除外するためにクライアント専用と思われる Mod を検出します。現在実装されているのは Universalator 方式だけです。";
+		return "この GUI は、サーバーパックから除外するためにクライアント専用と思われる Mod を検出します。";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "このスキャン結果は参考情報です。Mod を除外する前に確認してください。ほかの 2 つの方式はまだ実装されていません。";
+		return "このスキャン結果は参考情報です。Mod を除外する前に確認してください。";
 	}
 
 	@Override

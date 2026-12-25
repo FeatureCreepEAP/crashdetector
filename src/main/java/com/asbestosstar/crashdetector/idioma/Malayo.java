@@ -1418,12 +1418,12 @@ public class Malayo extends Indonesia {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "GUI ini membantu mencari mod yang berkemungkinan hanya untuk klien supaya boleh dikeluarkan daripada pek pelayan. Buat masa ini hanya kaedah Universalator dilaksanakan.";
+		return "GUI ini membantu mencari mod yang berkemungkinan hanya untuk klien supaya boleh dikeluarkan daripada pek pelayan.";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "Imbasan ini hanyalah panduan. Semak hasil sebelum mengeluarkan mod. Dua kaedah lain belum dilaksanakan.";
+		return "Imbasan ini hanyalah panduan. Semak hasil sebelum mengeluarkan mod.";
 	}
 
 	@Override

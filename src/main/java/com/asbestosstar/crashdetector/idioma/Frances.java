@@ -14821,12 +14821,12 @@ public class Frances implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "Cette interface aide à repérer les mods probablement réservés au client afin de les retirer d’un pack serveur. Seule la méthode Universalator est actuellement implémentée.";
+		return "Cette interface aide à repérer les mods probablement réservés au client afin de les retirer d’un pack serveur.";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "L’analyse est indicative. Vérifiez les résultats avant de retirer un mod. Les deux autres méthodes ne sont pas encore implémentées.";
+		return "L’analyse est indicative. Vérifiez les résultats avant de retirer un mod.";
 	}
 
 	@Override

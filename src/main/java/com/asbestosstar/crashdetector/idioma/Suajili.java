@@ -14465,12 +14465,12 @@ public class Suajili implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "Kiolesura hiki husaidia kupata mod ambazo huenda ni za upande wa mteja pekee ili ziondolewe kwenye kifurushi cha seva. Kwa sasa ni mbinu ya Universalator pekee iliyotekelezwa.";
+		return "Kiolesura hiki husaidia kupata mod ambazo huenda ni za upande wa mteja pekee ili ziondolewe kwenye kifurushi cha seva.";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "Uchanganuzi huu ni wa ushauri. Kagua matokeo kabla ya kuondoa mod. Mbinu nyingine mbili bado hazijatekelezwa.";
+		return "Uchanganuzi huu ni wa ushauri. Kagua matokeo kabla ya kuondoa mod.";
 	}
 
 	@Override

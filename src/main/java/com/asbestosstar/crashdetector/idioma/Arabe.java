@@ -14151,12 +14151,12 @@ public class Arabe implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "تساعد هذه الواجهة في العثور على التعديلات التي يُرجح أنها خاصة بالعميل لإزالتها من حزمة الخادم. طريقة Universalator وحدها مطبقة حاليًا.";
+		return "تساعد هذه الواجهة في العثور على التعديلات التي يُرجح أنها خاصة بالعميل لإزالتها من حزمة الخادم.";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "الفحص إرشادي. راجع النتائج قبل إزالة أي تعديل. الطريقتان الأخريان غير مطبقتين بعد.";
+		return "الفحص إرشادي. راجع النتائج قبل إزالة أي تعديل.";
 	}
 
 	@Override

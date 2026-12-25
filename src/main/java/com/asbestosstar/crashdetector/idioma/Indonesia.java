@@ -14833,12 +14833,12 @@ public class Indonesia implements Idioma {
 
 	@Override
 	public String universalatorDescripcion() {
-		return "GUI ini membantu menemukan mod yang kemungkinan hanya untuk sisi klien agar dapat dihapus dari paket server. Saat ini hanya metode Universalator yang diterapkan.";
+		return "GUI ini membantu menemukan mod yang kemungkinan hanya untuk sisi klien agar dapat dihapus dari paket server.";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "Pemindaian ini bersifat saran. Periksa hasil sebelum menghapus mod. Dua metode lainnya belum diterapkan.";
+		return "Pemindaian ini bersifat saran. Periksa hasil sebelum menghapus mod.";
 	}
 
 	@Override

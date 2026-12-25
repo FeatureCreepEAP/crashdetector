@@ -13348,12 +13348,12 @@ public class Ucraniano implements Idioma // ucraniano de Majnovschina. ¡NO SOMO
 
 	@Override
 	public String universalatorDescripcion() {
-		return "Цей інтерфейс допомагає знайти моди, які, ймовірно, потрібні лише клієнту, щоб прибрати їх із серверної збірки. Наразі реалізовано лише метод Universalator.";
+		return "Цей інтерфейс допомагає знайти моди, які, ймовірно, потрібні лише клієнту, щоб прибрати їх із серверної збірки.";
 	}
 
 	@Override
 	public String universalatorAdvertenciaSoloCliente() {
-		return "Результат сканування має рекомендаційний характер. Перевірте його перед вилученням мода. Два інші методи ще не реалізовані.";
+		return "Результат сканування має рекомендаційний характер. Перевірте його перед вилученням мода.";
 	}
 
 	@Override
