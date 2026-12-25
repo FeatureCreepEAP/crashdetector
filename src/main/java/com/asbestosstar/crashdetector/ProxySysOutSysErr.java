@@ -13,7 +13,8 @@ import com.asbestosstar.crashdetector.config.ConfigBoolean;
 
 public class ProxySysOutSysErr {
 
-	public static OutputStream flujoSincronizadoSeguro;
+	public static volatile OutputStream flujoSincronizadoSeguro;
+	private static boolean iniciado;
 
 	public static final ConfigBoolean ENVIAR_EN_VIVO = ConfigBoolean.de("livestream_analisis", true);
 	public static final ConfigBoolean ENVIAR_A_CONSOLA_DEV = ConfigBoolean.de("livestream_consola_dev", true);
@@ -27,7 +28,10 @@ public class ProxySysOutSysErr {
 	private static final Object cerrojoBuffer = new Object();
 	private static ByteArrayOutputStream bufferParcial = new ByteArrayOutputStream(512);
 
-	public static void init() {
+	public static synchronized void init() {
+		if (iniciado) {
+			return;
+		}
 		try {
 			flujoSincronizadoSeguro = new OutputStream() {
 				@Override
@@ -54,6 +58,7 @@ public class ProxySysOutSysErr {
 				}
 			};
 
+			// Los mods pueden sustituir estos flujos después del arranque. No reinstalarlos.
 			PrintStream salidaOriginal = System.out;
 			PrintStream errorOriginal = System.err;
 
@@ -62,6 +67,7 @@ public class ProxySysOutSysErr {
 
 			System.setOut(new PrintStream(flujoSalidaCombinado, true));
 			System.setErr(new PrintStream(flujoErrorCombinado, true));
+			iniciado = true;
 
 			System.err.println("[ProxySysOutSysErr] Proxy inicializado (solo en memoria).");
 
