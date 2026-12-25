@@ -10,4 +10,4 @@ Forge 1.12 explicitly reported that a mod threw a custom exception and the game 
 2. If the log identifies a mod, class, or JAR, check its compatibility with Minecraft, Forge, and the other mods.
 3. Try removing or updating the identified component; keep the full log if its origin is unclear.
 
-This check recognizes only the explicit custom-mod-exception message. Generic loading-failure or startup-event summaries do not activate this diagnosis.
+This check recognises only the explicit custom-mod-exception message. Generic loading-failure or startup-event summaries do not activate this diagnosis.

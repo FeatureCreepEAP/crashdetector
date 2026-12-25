@@ -7,7 +7,6 @@ import java.util.Locale;
 import java.util.Set;
 
 import com.asbestosstar.crashdetector.Consola;
-import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.QuickFix;
 import com.asbestosstar.crashdetector.analizador.Verificaciones;
 import com.asbestosstar.crashdetector.analizador.rapido.EventoDeCoincidencia;
@@ -173,14 +172,12 @@ public abstract class ErrorFatalFabric implements Verificaciones {
 		return 1800.0f;
 	}
 
-	@Override
-	public String mensaje() {
-		return activado ? MonitorDePID.idioma.mensajeErrorFatalFabric(tipo, detalle) + enlace : "";
+	protected final String detalleDelRegistro() {
+		return detalle;
 	}
 
-	@Override
-	public String nombre() {
-		return MonitorDePID.idioma.nombreErrorFatalFabric(tipo);
+	protected final String enlaceAlRegistro() {
+		return enlace;
 	}
 
 	@Override

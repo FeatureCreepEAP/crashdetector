@@ -26,7 +26,7 @@ The implementation is intentionally modular:
 * `ScriptIntellisenseLocal` provides fallback completion.
 * `ScriptIntellisenseLsp4j` provides LSP client support.
 * Internal language servers implement `ScriptIntellisense`.
-* TextMate grammars provide syntax coloring independently from IntelliSense.
+* TextMate grammars provide syntax colouring independently from IntelliSense.
 
 ---
 
@@ -85,7 +85,7 @@ This system works independently from IntelliSense.
 
 Even without an LSP server the editor still provides:
 
-* syntax coloring
+* syntax colouring
 * comment handling
 * bracket matching
 * automatic bracket insertion
@@ -628,7 +628,7 @@ CWTools provides:
 * completion
 * navigation
 * symbol lookup
-* localization support
+* localisation support
 * script validation
 
 for Clausewitz engine scripting.

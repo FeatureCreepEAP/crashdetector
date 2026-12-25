@@ -14491,47 +14491,183 @@ public class Arabe implements Idioma {
 	}
 
 	@Override
-	public String nombrePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio": return "FeatureCreep: فهرس GAME فارغ";
-		case "entrada_game_invalida": return "FeatureCreep: إدخال GAME غير صالح أو مكرر";
-		case "carga_game_ausente": return "FeatureCreep: ملف GAME مفقود";
-		case "envoltorio_game": return "FeatureCreep: غلاف متداخل في GAME";
-		case "extraccion": return "FeatureCreep: فشل الاستخراج";
-		case "entorno_vanilla": return "FeatureCreep: بيئة vanilla مفقودة";
-		case "metadatos": return "FeatureCreep: بيانات وصفية غير مقروءة";
-		case "id_duplicado": return "FeatureCreep: معرف مكرر";
-		case "descubrimiento": return "FeatureCreep: فشل اكتشاف التعديلات";
-		case "transformacion": return "FeatureCreep: فشل التحويل";
-		case "clase_renombrada": return "FeatureCreep: غير المحول اسم الصنف";
-		case "opciones_instalacion": return "FeatureCreep: خيارات تثبيت متعارضة";
-		case "instalacion": return "FeatureCreep: فشل التثبيت";
-		case "proveedor_mixin": return "FeatureCreep: عدد موفري Mixin غير صحيح";
-		case "integridad": return "FeatureCreep: عدم تطابق SHA256";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String nombreErrorIndiceGameVacioFeatureCreep() {
+		return "FeatureCreep: فهرس GAME فارغ";
 	}
 
 	@Override
-	public String mensajePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio":
-		case "entrada_game_invalida":
-		case "carga_game_ausente":
-		case "envoltorio_game":
-		case "entorno_vanilla": return "أعد تنزيل ملف JAR الشامل لإصدار Minecraft لديك.";
-		case "extraccion": return "تحقق من أذونات المجلد المؤقت والمساحة المتاحة.";
-		case "metadatos": return "راجع module.xml واستبدل التعديل التالف.";
-		case "id_duplicado": return "احتفظ بتعديل واحد بهذا المعرف.";
-		case "descubrimiento": return "تحقق من إمكانية قراءة مجلد mods وملفاته.";
-		case "transformacion": return "حدث المحولات المدرجة لإصدار Minecraft لديك.";
-		case "clase_renombrada": return "أصلح المحول الذي يغير الاسم أو أزله.";
-		case "opciones_instalacion": return "اختر فقط --install-client أو --install-server.";
-		case "instalacion": return "راجع الاستثناء وأذونات مجلد الوجهة.";
-		case "proveedor_mixin": return "استعد Forge 68.0.1 مع موفر Mixin واحد.";
-		case "integridad": return "لا تبدأ التشغيل. استبدل الملف بنسخة موثوقة.";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String mensajeErrorIndiceGameVacioFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>لا يحتوي الفهرس <code>META-INF/featurecreep/game.list</code> على أي ملفات JAR للعبة.</b>"
+				+ "<br><br>نزّل الحزمة الكاملة لإصدار Minecraft الذي تستخدمه. إذا كنت تبني الحزمة، فأدرج ملفات JAR للعبة عند إنشاء الفهرس.";
+	}
+
+	@Override
+	public String nombreErrorEntradaGameInvalidaFeatureCreep() {
+		return "FeatureCreep: إدخال GAME غير صالح أو مكرر";
+	}
+
+	@Override
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>يتضمن فهرس GAME مسارًا غير صالح أو مكررًا.</b>"
+				+ "<br><br>استعد الحزمة الأصلية. إذا أنشأت الفهرس بنفسك، فصحّح الإدخال المذكور في السجل وأعد إنشاءه بمسارات صالحة وفريدة.";
+	}
+
+	@Override
+	public String nombreErrorCargaGameAusenteFeatureCreep() {
+		return "FeatureCreep: ملف GAME مفقود";
+	}
+
+	@Override
+	public String mensajeErrorCargaGameAusenteFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>يشير فهرس GAME إلى ملف JAR غير موجود في الحزمة.</b>"
+				+ "<br><br>نزّل الحزمة الكاملة مجددًا. إذا كنت تبنيها، فأدرج الملف المذكور في المسار المحدد في الفهرس.";
+	}
+
+	@Override
+	public String nombreErrorEnvoltorioGameFeatureCreep() {
+		return "FeatureCreep: غلاف متداخل في GAME";
+	}
+
+	@Override
+	public String mensajeErrorEnvoltorioGameFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>يشير إدخال GAME إلى غلاف تشغيل آخر بدلًا من ملف JAR الداخلي للعبة.</b>"
+				+ "<br><br>استخدم التوزيعة المخصصة للمشغّل أو المحمّل لديك. إذا كنت تعدّ الحزمة، فوجّه الفهرس إلى ملف JAR الداخلي.";
+	}
+
+	@Override
+	public String nombreErrorExtraccionFeatureCreep() {
+		return "FeatureCreep: فشل الاستخراج";
+	}
+
+	@Override
+	public String mensajeErrorExtraccionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>تعذّر عند بدء التشغيل فك حزم ملف يحتاج إليه FeatureCreep.</b>"
+				+ "<br><br>راجع أول سبب في السجل وتحقق من المساحة الحرة وصلاحية الكتابة في مجلد Java المؤقت. استبدل الأرشيف إذا كان تالفًا.";
+	}
+
+	@Override
+	public String nombreErrorEntornoVanillaFeatureCreep() {
+		return "FeatureCreep: بيئة vanilla مفقودة";
+	}
+
+	@Override
+	public String mensajeErrorEntornoVanillaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>لم يجد FeatureCreep بيئة تشغيل Minecraft الأصلية عند البدء.</b>"
+				+ "<br><br>استعد التوزيعة الكاملة لإصدار Minecraft الصحيح. لا تستبدلها بملف JAR داخلي مستخرج.";
+	}
+
+	@Override
+	public String nombreErrorMetadatosFeatureCreep() {
+		return "FeatureCreep: بيانات وصفية غير مقروءة";
+	}
+
+	@Override
+	public String mensajeErrorMetadatosFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>تعذّر على FeatureCreep قراءة البيانات الوصفية لإحدى الوحدات أو التحقق منها.</b>"
+				+ "<br><br>راجع الملف والسبب المذكورين في السجل، ثم أعد تنزيل التعديل. إذا كنت تصونه، فتحقق من توافق <code>module.xml</code> مع صيغة إصدار FeatureCreep لديك.";
+	}
+
+	@Override
+	public String nombreErrorIdDuplicadoFeatureCreep() {
+		return "FeatureCreep: معرف مكرر";
+	}
+
+	@Override
+	public String mensajeErrorIdDuplicadoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>عثر FeatureCreep على أكثر من وحدة أو تعديل بالمعرّف نفسه.</b>"
+				+ "<br><br>ابحث عن المعرّف في السجل، وتحقق أيضًا من النسخ المضمّنة في ملفات JAR أخرى. احتفظ بالنسخة المتوافقة مع نسختك من اللعبة فقط.";
+	}
+
+	@Override
+	public String nombreErrorDescubrimientoFeatureCreep() {
+		return "FeatureCreep: فشل اكتشاف التعديلات";
+	}
+
+	@Override
+	public String mensajeErrorDescubrimientoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>لم يتمكن FeatureCreep من إكمال اكتشاف التعديلات في هذه البيئة.</b>"
+				+ "<br><br>اقرأ الاستثناء الأساسي وتحقق من إمكانية قراءة مجلد التعديلات والملفات المذكورة، واستبدل الأرشيفات التي يشير السجل إلى تلفها.";
+	}
+
+	@Override
+	public String nombreErrorTransformacionFeatureCreep() {
+		return "FeatureCreep: فشل التحويل";
+	}
+
+	@Override
+	public String mensajeErrorTransformacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>لم يتمكن أحد المحوّلات من معالجة الصنف المذكور في السجل.</b>"
+				+ "<br><br>تحقق من توافق المحوّل مع إصداري Minecraft وFeatureCreep لديك. إذا لم يسمّه السجل، فأعد إنتاج العطل في نسخة من مثيل اللعبة قبل إزالة التعديلات.";
+	}
+
+	@Override
+	public String nombreErrorClaseRenombradaFeatureCreep() {
+		return "FeatureCreep: غير المحول اسم الصنف";
+	}
+
+	@Override
+	public String mensajeErrorClaseRenombradaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>تحتوي البايتات المحوّلة على صنف يختلف اسمه الثنائي عن الاسم المتوقع.</b>"
+				+ "<br><br>حدّث المحوّل المذكور أو أزله. إذا كنت تطوّره، فحافظ على الاسم الثنائي الأصلي في البايتات المعادة.";
+	}
+
+	@Override
+	public String nombreErrorOpcionesInstalacionFeatureCreep() {
+		return "FeatureCreep: خيارات تثبيت متعارضة";
+	}
+
+	@Override
+	public String mensajeErrorOpcionesInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>طُلب تثبيت العميل والخادم في تشغيل واحد.</b>"
+				+ "<br><br>شغّل المثبّت مجددًا باستخدام <code>--install-client</code> أو <code>--install-server</code> حسب الوجهة، لا الخيارين معًا.";
+	}
+
+	@Override
+	public String nombreErrorInstalacionFeatureCreep() {
+		return "FeatureCreep: فشل التثبيت";
+	}
+
+	@Override
+	public String mensajeErrorInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>لم يتمكن مثبّت FeatureCreep من إكمال التثبيت.</b>"
+				+ "<br><br>راجع الاستثناء وتحقق من صلاحية الكتابة والمساحة الحرة في الوجهة وافحص أي ملف مذكور قبل المحاولة مجددًا.";
+	}
+
+	@Override
+	public String nombreErrorProveedorMixinFeatureCreep() {
+		return "FeatureCreep: عدد موفري Mixin غير صحيح";
+	}
+
+	@Override
+	public String mensajeErrorProveedorMixinFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>يتطلب بدء FeatureCreep على Forge مزوّد Mixin واحدًا بالضبط، لكن العدد المكتشف مختلف.</b>"
+				+ "<br><br>استعد مكتبات إصدار Forge المطلوب. تحقق من غياب المزوّد أو وجود نسخة أضيفت يدويًا، ولا تحذف المكتبات عشوائيًا.";
+	}
+
+	@Override
+	public String nombreErrorIntegridadFeatureCreep() {
+		return "FeatureCreep: عدم تطابق SHA256";
+	}
+
+	@Override
+	public String mensajeErrorIntegridadFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>لا تطابق قيمة SHA-256 للملف المذكور القيمة التي يتوقّعها FeatureCreep.</b>"
+				+ "<br><br>لا تشغّل اللعبة بهذا الملف. استبدله بنسخة موثوقة وطابقها مع قيمة التحقق المنشورة إن وجدت، ولا تعطّل التحقق.";
 	}
 
 	@Override
@@ -14753,44 +14889,47 @@ public class Arabe implements Idioma {
 	}
 
 	@Override
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
-		String explicacion;
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			explicacion = "اكتشف Fabric فشلاً قاتلاً أثناء تهيئة تعديل وأوقف بدء التشغيل. افحص السبب الأول؛ وإذا ذكر التقرير مزوداً فابدأ بذلك التعديل.";
-			break;
-		case OVERRIDES_DEPENDENCIAS:
-			explicacion = "تعذر على Fabric تحليل إعدادات تجاوز التبعيات، لذلك أوقف تحميل التعديلات. صحح أو احذف الإدخالات غير الصالحة في fabric_loader_dependencies.json.";
-			break;
-		case INICIO_MINECRAFT:
-			explicacion = "تعذر على Fabric استدعاء نقطة بدء Minecraft. تكشف سلسلة الاستثناءات ما إذا كان السبب من المحمل أو تعديل أو البيئة؛ ولا يحدد هذا التنبيه المسؤول وحده.";
-			break;
-		case CRASH_MINECRAFT:
-			explicacion = "يفيد معالج أعطال Fabric بأن Minecraft تعطل أثناء التشغيل. افحص أعمق سبب وأول إطارات اللعبة أو التعديلات لتحديد العطل، وليس كخطأ إعداد للمحمل.";
-			break;
-		default:
-			throw new IllegalArgumentException("نوع خطأ Fabric القاتل غير معروف");
-		}
-		return "<b style='color:#" + config.obtenerColorError() + "'>" + explicacion + "</b>"
+	public String mensajeErrorInicializacionModFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "اكتشف Fabric فشلاً قاتلاً أثناء تهيئة تعديل وأوقف بدء التشغيل. افحص السبب الأول؛ وإذا ذكر التقرير مزوداً فابدأ بذلك التعديل." + "</b>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>الأسطر ذات الصلة: " + detalle + "</p>");
 	}
 
 	@Override
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			return "Fabric: فشل قاتل في تهيئة تعديل";
-		case OVERRIDES_DEPENDENCIAS:
-			return "Fabric: تعذر تحليل تجاوزات التبعيات";
-		case INICIO_MINECRAFT:
-			return "Fabric: فشل بدء Minecraft";
-		case CRASH_MINECRAFT:
-			return "Fabric: تعطل Minecraft أثناء التشغيل";
-		default:
-			throw new IllegalArgumentException("نوع خطأ Fabric القاتل غير معروف");
-		}
+	public String mensajeErrorOverridesDependenciasFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "تعذر على Fabric تحليل إعدادات تجاوز التبعيات، لذلك أوقف تحميل التعديلات. صحح أو احذف الإدخالات غير الصالحة في fabric_loader_dependencies.json." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>الأسطر ذات الصلة: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorInicioMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "تعذر على Fabric استدعاء نقطة بدء Minecraft. تكشف سلسلة الاستثناءات ما إذا كان السبب من المحمل أو تعديل أو البيئة؛ ولا يحدد هذا التنبيه المسؤول وحده." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>الأسطر ذات الصلة: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorCrashMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "يفيد معالج أعطال Fabric بأن Minecraft تعطل أثناء التشغيل. افحص أعمق سبب وأول إطارات اللعبة أو التعديلات لتحديد العطل، وليس كخطأ إعداد للمحمل." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>الأسطر ذات الصلة: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorInicializacionModFabric() {
+		return "Fabric: فشل قاتل في تهيئة تعديل";
+	}
+
+	@Override
+	public String nombreErrorOverridesDependenciasFabric() {
+		return "Fabric: تعذر تحليل تجاوزات التبعيات";
+	}
+
+	@Override
+	public String nombreErrorInicioMinecraftFabric() {
+		return "Fabric: فشل بدء Minecraft";
+	}
+
+	@Override
+	public String nombreErrorCrashMinecraftFabric() {
+		return "Fabric: تعطل Minecraft أثناء التشغيل";
 	}
 
 	@Override

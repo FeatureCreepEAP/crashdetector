@@ -14192,47 +14192,183 @@ public class Coreano implements Idioma {
 	}
 
 	@Override
-	public String nombrePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio": return "FeatureCreep: 빈 GAME 색인";
-		case "entrada_game_invalida": return "FeatureCreep: 잘못되거나 중복된 GAME 항목";
-		case "carga_game_ausente": return "FeatureCreep: GAME JAR 누락";
-		case "envoltorio_game": return "FeatureCreep: GAME 안에 중첩된 래퍼";
-		case "extraccion": return "FeatureCreep: 압축 해제 실패";
-		case "entorno_vanilla": return "FeatureCreep: 바닐라 실행 환경 누락";
-		case "metadatos": return "FeatureCreep: 메타데이터 읽기 실패";
-		case "id_duplicado": return "FeatureCreep: 중복 ID";
-		case "descubrimiento": return "FeatureCreep: 모드 검색 실패";
-		case "transformacion": return "FeatureCreep: 변환 실패";
-		case "clase_renombrada": return "FeatureCreep: 변환기가 클래스 이름을 변경함";
-		case "opciones_instalacion": return "FeatureCreep: 설치 옵션 충돌";
-		case "instalacion": return "FeatureCreep: 설치 실패";
-		case "proveedor_mixin": return "FeatureCreep: Mixin 공급자 수 오류";
-		case "integridad": return "FeatureCreep: SHA256 불일치";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String nombreErrorIndiceGameVacioFeatureCreep() {
+		return "FeatureCreep: 빈 GAME 색인";
 	}
 
 	@Override
-	public String mensajePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio":
-		case "entrada_game_invalida":
-		case "carga_game_ausente":
-		case "envoltorio_game":
-		case "entorno_vanilla": return "Minecraft 버전에 맞는 범용 JAR을 다시 받으세요.";
-		case "extraccion": return "임시 폴더 권한과 여유 공간을 확인하세요.";
-		case "metadatos": return "module.xml을 확인하고 손상된 모드를 교체하세요.";
-		case "id_duplicado": return "같은 ID의 모드는 하나만 남기세요.";
-		case "descubrimiento": return "mods 폴더와 파일의 읽기 권한을 확인하세요.";
-		case "transformacion": return "표시된 변환기를 Minecraft 호환 버전으로 업데이트하세요.";
-		case "clase_renombrada": return "클래스 이름을 변경하는 변환기를 수정하거나 제거하세요.";
-		case "opciones_instalacion": return "--install-client 또는 --install-server 중 하나만 선택하세요.";
-		case "instalacion": return "예외와 대상 폴더 권한을 확인하세요.";
-		case "proveedor_mixin": return "Forge 68.0.1을 복구하고 Mixin 공급자를 하나만 남기세요.";
-		case "integridad": return "실행하지 말고 검증된 파일로 교체하세요.";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String mensajeErrorIndiceGameVacioFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'><code>META-INF/featurecreep/game.list</code> 색인에 게임 JAR 항목이 없습니다.</b>"
+				+ "<br><br>사용 중인 Minecraft 버전용 전체 패키지를 다시 내려받으세요. 직접 빌드한다면 색인을 생성할 때 게임 JAR를 포함하세요.";
+	}
+
+	@Override
+	public String nombreErrorEntradaGameInvalidaFeatureCreep() {
+		return "FeatureCreep: 잘못되거나 중복된 GAME 항목";
+	}
+
+	@Override
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>GAME 색인에 잘못되었거나 중복된 경로가 있습니다.</b>"
+				+ "<br><br>원본 패키지를 복원하세요. 직접 색인을 만들었다면 로그에 나온 항목을 고치고 올바른 고유 경로로 다시 생성하세요.";
+	}
+
+	@Override
+	public String nombreErrorCargaGameAusenteFeatureCreep() {
+		return "FeatureCreep: GAME JAR 누락";
+	}
+
+	@Override
+	public String mensajeErrorCargaGameAusenteFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>GAME 색인이 패키지에 없는 JAR를 가리킵니다.</b>"
+				+ "<br><br>전체 패키지를 다시 내려받으세요. 직접 빌드한다면 지정된 파일을 색인과 같은 경로에 포함하세요.";
+	}
+
+	@Override
+	public String nombreErrorEnvoltorioGameFeatureCreep() {
+		return "FeatureCreep: GAME 안에 중첩된 래퍼";
+	}
+
+	@Override
+	public String mensajeErrorEnvoltorioGameFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>GAME 항목이 게임 내부 JAR가 아닌 다른 시작 래퍼를 가리킵니다.</b>"
+				+ "<br><br>사용 중인 런처 또는 로더에 맞는 배포판을 사용하세요. 직접 패키징한다면 내부 JAR를 가리키도록 색인을 수정하세요.";
+	}
+
+	@Override
+	public String nombreErrorExtraccionFeatureCreep() {
+		return "FeatureCreep: 압축 해제 실패";
+	}
+
+	@Override
+	public String mensajeErrorExtraccionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>시작 중 FeatureCreep에 필요한 파일의 압축을 풀지 못했습니다.</b>"
+				+ "<br><br>로그의 첫 원인과 여유 공간, Java 임시 디렉터리 쓰기 권한을 확인하세요. 아카이브가 손상되었다면 교체하세요.";
+	}
+
+	@Override
+	public String nombreErrorEntornoVanillaFeatureCreep() {
+		return "FeatureCreep: 바닐라 실행 환경 누락";
+	}
+
+	@Override
+	public String mensajeErrorEntornoVanillaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep이 시작할 때 원본 Minecraft 실행 환경을 찾지 못했습니다.</b>"
+				+ "<br><br>올바른 Minecraft 버전의 전체 배포판을 복원하세요. 내부에서 추출한 JAR로 대신하지 마세요.";
+	}
+
+	@Override
+	public String nombreErrorMetadatosFeatureCreep() {
+		return "FeatureCreep: 메타데이터 읽기 실패";
+	}
+
+	@Override
+	public String mensajeErrorMetadatosFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep이 모듈 메타데이터를 읽거나 검증하지 못했습니다.</b>"
+				+ "<br><br>로그에 표시된 파일과 원인을 확인하고 모드를 다시 내려받으세요. 모드를 관리한다면 <code>module.xml</code>이 해당 FeatureCreep 버전의 형식과 일치하는지 확인하세요.";
+	}
+
+	@Override
+	public String nombreErrorIdDuplicadoFeatureCreep() {
+		return "FeatureCreep: 중복 ID";
+	}
+
+	@Override
+	public String mensajeErrorIdDuplicadoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep이 같은 ID를 가진 모듈이나 모드를 여러 개 찾았습니다.</b>"
+				+ "<br><br>로그의 ID를 확인하고 다른 JAR에 포함된 복사본도 찾아보세요. 인스턴스와 호환되는 복사본 하나만 남기세요.";
+	}
+
+	@Override
+	public String nombreErrorDescubrimientoFeatureCreep() {
+		return "FeatureCreep: 모드 검색 실패";
+	}
+
+	@Override
+	public String mensajeErrorDescubrimientoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep이 이 환경에서 모드 검색을 완료하지 못했습니다.</b>"
+				+ "<br><br>원인이 된 예외를 확인하고 모드 폴더와 지정된 파일을 읽을 수 있는지 점검하세요. 로그에 손상된 것으로 표시된 아카이브는 교체하세요.";
+	}
+
+	@Override
+	public String nombreErrorTransformacionFeatureCreep() {
+		return "FeatureCreep: 변환 실패";
+	}
+
+	@Override
+	public String mensajeErrorTransformacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>변환기가 로그에 나온 클래스를 처리하지 못했습니다.</b>"
+				+ "<br><br>해당 변환기가 Minecraft 및 FeatureCreep 버전과 호환되는지 확인하세요. 로그에 변환기가 명시되지 않았다면 모드를 제거하기 전에 인스턴스 복사본에서 재현해 보세요.";
+	}
+
+	@Override
+	public String nombreErrorClaseRenombradaFeatureCreep() {
+		return "FeatureCreep: 변환기가 클래스 이름을 변경함";
+	}
+
+	@Override
+	public String mensajeErrorClaseRenombradaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>변환된 바이트에 예상과 다른 바이너리 이름을 가진 클래스가 들어 있습니다.</b>"
+				+ "<br><br>로그에 나온 변환기를 업데이트하거나 제거하세요. 직접 개발한다면 반환하는 바이트에서 원래 바이너리 이름을 유지하세요.";
+	}
+
+	@Override
+	public String nombreErrorOpcionesInstalacionFeatureCreep() {
+		return "FeatureCreep: 설치 옵션 충돌";
+	}
+
+	@Override
+	public String mensajeErrorOpcionesInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>한 번의 실행에서 클라이언트와 서버 설치가 함께 요청되었습니다.</b>"
+				+ "<br><br>설치 대상에 따라 <code>--install-client</code> 또는 <code>--install-server</code> 중 하나만 지정해 설치 프로그램을 다시 실행하세요.";
+	}
+
+	@Override
+	public String nombreErrorInstalacionFeatureCreep() {
+		return "FeatureCreep: 설치 실패";
+	}
+
+	@Override
+	public String mensajeErrorInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep 설치 프로그램이 설치를 완료하지 못했습니다.</b>"
+				+ "<br><br>로그의 예외를 확인하고 대상 폴더의 쓰기 권한과 여유 공간을 확인하세요. 로그에 파일 이름이 있으면 재시도 전에 해당 파일을 확인하세요.";
+	}
+
+	@Override
+	public String nombreErrorProveedorMixinFeatureCreep() {
+		return "FeatureCreep: Mixin 공급자 수 오류";
+	}
+
+	@Override
+	public String mensajeErrorProveedorMixinFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Forge에서 FeatureCreep을 시작하려면 Mixin 공급자가 정확히 하나 있어야 하지만 발견된 수가 다릅니다.</b>"
+				+ "<br><br>배포판에 필요한 Forge 버전의 라이브러리를 복원하세요. 누락되었거나 수동으로 추가한 중복 공급자가 있는지 확인하고 라이브러리를 무작정 삭제하지 마세요.";
+	}
+
+	@Override
+	public String nombreErrorIntegridadFeatureCreep() {
+		return "FeatureCreep: SHA256 불일치";
+	}
+
+	@Override
+	public String mensajeErrorIntegridadFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>지정된 파일의 SHA-256이 FeatureCreep이 예상한 값과 일치하지 않습니다.</b>"
+				+ "<br><br>해당 파일로 인스턴스를 실행하지 마세요. 신뢰할 수 있는 복사본으로 바꾸고 공개된 체크섬이 있으면 비교하세요. 검증을 끄지 마세요.";
 	}
 
 	@Override
@@ -14454,44 +14590,47 @@ public class Coreano implements Idioma {
 	}
 
 	@Override
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
-		String explicacion;
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			explicacion = "Fabric이 모드 초기화 중 치명적인 오류를 발견해 시작을 중단했습니다. 첫 번째 원인을 확인하고, 보고서에 제공 모드가 표시되면 해당 모드부터 점검하세요.";
-			break;
-		case OVERRIDES_DEPENDENCIAS:
-			explicacion = "Fabric이 의존성 재정의 설정을 해석하지 못해 모드 로딩을 중단했습니다. fabric_loader_dependencies.json의 잘못된 항목을 수정하거나 제거하세요.";
-			break;
-		case INICIO_MINECRAFT:
-			explicacion = "Fabric이 Minecraft 시작 진입점을 호출하지 못했습니다. 예외 체인에서 로더, 모드 또는 환경 중 원인을 확인하세요. 이 메시지만으로 책임 대상을 단정할 수 없습니다.";
-			break;
-		case CRASH_MINECRAFT:
-			explicacion = "Fabric 충돌 처리기가 실행 중 Minecraft 오류를 보고했습니다. 가장 깊은 원인과 게임 또는 모드의 첫 스택 프레임을 확인하세요. 로더 설정 오류와는 구분해야 합니다.";
-			break;
-		default:
-			throw new IllegalArgumentException("알 수 없는 Fabric 치명적 오류 유형");
-		}
-		return "<b style='color:#" + config.obtenerColorError() + "'>" + explicacion + "</b>"
+	public String mensajeErrorInicializacionModFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric이 모드 초기화 중 치명적인 오류를 발견해 시작을 중단했습니다. 첫 번째 원인을 확인하고, 보고서에 제공 모드가 표시되면 해당 모드부터 점검하세요." + "</b>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>관련 로그 행: " + detalle + "</p>");
 	}
 
 	@Override
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			return "Fabric: 치명적인 모드 초기화 오류";
-		case OVERRIDES_DEPENDENCIAS:
-			return "Fabric: 의존성 재정의 분석 오류";
-		case INICIO_MINECRAFT:
-			return "Fabric: Minecraft 시작 실패";
-		case CRASH_MINECRAFT:
-			return "Fabric: Minecraft 실행 중 충돌";
-		default:
-			throw new IllegalArgumentException("알 수 없는 Fabric 치명적 오류 유형");
-		}
+	public String mensajeErrorOverridesDependenciasFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric이 의존성 재정의 설정을 해석하지 못해 모드 로딩을 중단했습니다. fabric_loader_dependencies.json의 잘못된 항목을 수정하거나 제거하세요." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>관련 로그 행: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorInicioMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric이 Minecraft 시작 진입점을 호출하지 못했습니다. 예외 체인에서 로더, 모드 또는 환경 중 원인을 확인하세요. 이 메시지만으로 책임 대상을 단정할 수 없습니다." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>관련 로그 행: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorCrashMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric 충돌 처리기가 실행 중 Minecraft 오류를 보고했습니다. 가장 깊은 원인과 게임 또는 모드의 첫 스택 프레임을 확인하세요. 로더 설정 오류와는 구분해야 합니다." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>관련 로그 행: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorInicializacionModFabric() {
+		return "Fabric: 치명적인 모드 초기화 오류";
+	}
+
+	@Override
+	public String nombreErrorOverridesDependenciasFabric() {
+		return "Fabric: 의존성 재정의 분석 오류";
+	}
+
+	@Override
+	public String nombreErrorInicioMinecraftFabric() {
+		return "Fabric: Minecraft 시작 실패";
+	}
+
+	@Override
+	public String nombreErrorCrashMinecraftFabric() {
+		return "Fabric: Minecraft 실행 중 충돌";
 	}
 
 	@Override

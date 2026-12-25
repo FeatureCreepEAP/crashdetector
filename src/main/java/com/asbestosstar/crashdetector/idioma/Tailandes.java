@@ -14540,47 +14540,183 @@ public class Tailandes implements Idioma {
 	}
 
 	@Override
-	public String nombrePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio": return "FeatureCreep: ดัชนี GAME ว่าง";
-		case "entrada_game_invalida": return "FeatureCreep: รายการ GAME ไม่ถูกต้องหรือซ้ำ";
-		case "carga_game_ausente": return "FeatureCreep: ไม่พบ JAR ของ GAME";
-		case "envoltorio_game": return "FeatureCreep: ตัวห่อซ้อนใน GAME";
-		case "extraccion": return "FeatureCreep: แตกไฟล์ไม่สำเร็จ";
-		case "entorno_vanilla": return "FeatureCreep: ไม่พบรันไทม์ vanilla";
-		case "metadatos": return "FeatureCreep: อ่านข้อมูลเมตาไม่ได้";
-		case "id_duplicado": return "FeatureCreep: ID ซ้ำ";
-		case "descubrimiento": return "FeatureCreep: ค้นหาม็อดไม่สำเร็จ";
-		case "transformacion": return "FeatureCreep: แปลงไม่สำเร็จ";
-		case "clase_renombrada": return "FeatureCreep: ตัวแปลงเปลี่ยนชื่อคลาส";
-		case "opciones_instalacion": return "FeatureCreep: ตัวเลือกติดตั้งขัดแย้งกัน";
-		case "instalacion": return "FeatureCreep: ติดตั้งไม่สำเร็จ";
-		case "proveedor_mixin": return "FeatureCreep: จำนวนผู้ให้บริการ Mixin ไม่ถูกต้อง";
-		case "integridad": return "FeatureCreep: SHA256 ไม่ตรงกัน";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String nombreErrorIndiceGameVacioFeatureCreep() {
+		return "FeatureCreep: ดัชนี GAME ว่าง";
 	}
 
 	@Override
-	public String mensajePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio":
-		case "entrada_game_invalida":
-		case "carga_game_ausente":
-		case "envoltorio_game":
-		case "entorno_vanilla": return "ดาวน์โหลด JAR สากลสำหรับรุ่น Minecraft ของคุณอีกครั้ง";
-		case "extraccion": return "ตรวจสิทธิ์โฟลเดอร์ชั่วคราวและพื้นที่ว่าง";
-		case "metadatos": return "ตรวจ module.xml และเปลี่ยนม็อดที่เสียหาย";
-		case "id_duplicado": return "เก็บม็อดที่ใช้ ID นี้เพียงตัวเดียว";
-		case "descubrimiento": return "ตรวจว่าอ่านโฟลเดอร์ mods และไฟล์ข้างในได้";
-		case "transformacion": return "อัปเดตตัวแปลงที่ระบุให้ตรงกับรุ่น Minecraft";
-		case "clase_renombrada": return "แก้ไขหรือลบตัวแปลงที่เปลี่ยนชื่อ";
-		case "opciones_instalacion": return "เลือกเพียง --install-client หรือ --install-server";
-		case "instalacion": return "ตรวจข้อผิดพลาดและสิทธิ์โฟลเดอร์ปลายทาง";
-		case "proveedor_mixin": return "กู้คืน Forge 68.0.1 ที่มีผู้ให้บริการ Mixin เพียงรายเดียว";
-		case "integridad": return "อย่าเปิดเกม ให้แทนที่ไฟล์ด้วยสำเนาที่ตรวจสอบแล้ว";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String mensajeErrorIndiceGameVacioFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>ดัชนี <code>META-INF/featurecreep/game.list</code> ไม่มีรายการไฟล์ JAR ของเกม</b>"
+				+ "<br><br>ดาวน์โหลดแพ็กเกจฉบับเต็มสำหรับ Minecraft เวอร์ชันของคุณอีกครั้ง หากสร้างแพ็กเกจเอง ให้รวมไฟล์ JAR ของเกมตอนสร้างดัชนี";
+	}
+
+	@Override
+	public String nombreErrorEntradaGameInvalidaFeatureCreep() {
+		return "FeatureCreep: รายการ GAME ไม่ถูกต้องหรือซ้ำ";
+	}
+
+	@Override
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>พาธในดัชนี GAME ไม่ถูกต้องหรือปรากฏซ้ำ</b>"
+				+ "<br><br>กู้คืนแพ็กเกจต้นฉบับ หากสร้างดัชนีเอง ให้แก้รายการที่ระบุในบันทึกและสร้างดัชนีใหม่ด้วยพาธที่ถูกต้องและไม่ซ้ำกัน";
+	}
+
+	@Override
+	public String nombreErrorCargaGameAusenteFeatureCreep() {
+		return "FeatureCreep: ไม่พบ JAR ของ GAME";
+	}
+
+	@Override
+	public String mensajeErrorCargaGameAusenteFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>ดัชนี GAME ชี้ไปยังไฟล์ JAR ที่ไม่มีในแพ็กเกจ</b>"
+				+ "<br><br>ดาวน์โหลดแพ็กเกจฉบับเต็มอีกครั้ง หากสร้างเอง ให้ใส่ไฟล์ที่ระบุไว้ตามพาธในดัชนี";
+	}
+
+	@Override
+	public String nombreErrorEnvoltorioGameFeatureCreep() {
+		return "FeatureCreep: ตัวห่อซ้อนใน GAME";
+	}
+
+	@Override
+	public String mensajeErrorEnvoltorioGameFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>รายการ GAME ชี้ไปยังตัวห่อสำหรับเริ่มระบบอีกตัวแทนไฟล์ JAR ภายในของเกม</b>"
+				+ "<br><br>ใช้แพ็กเกจสำหรับตัวเปิดเกมหรือตัวโหลดของคุณ หากสร้างเอง ให้ดัชนีชี้ไปยังไฟล์ JAR ภายใน";
+	}
+
+	@Override
+	public String nombreErrorExtraccionFeatureCreep() {
+		return "FeatureCreep: แตกไฟล์ไม่สำเร็จ";
+	}
+
+	@Override
+	public String mensajeErrorExtraccionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>ระบบเริ่มต้นไม่สามารถแตกไฟล์ที่ FeatureCreep ต้องใช้</b>"
+				+ "<br><br>ตรวจสอบสาเหตุแรกในบันทึก พื้นที่ว่าง และสิทธิ์เขียนในโฟลเดอร์ชั่วคราวของ Java หากไฟล์เสียหาย ให้เปลี่ยนไฟล์ใหม่";
+	}
+
+	@Override
+	public String nombreErrorEntornoVanillaFeatureCreep() {
+		return "FeatureCreep: ไม่พบรันไทม์ vanilla";
+	}
+
+	@Override
+	public String mensajeErrorEntornoVanillaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep ไม่พบสภาพแวดล้อม Minecraft ดั้งเดิมขณะเริ่มต้น</b>"
+				+ "<br><br>กู้คืนแพ็กเกจฉบับเต็มสำหรับ Minecraft เวอร์ชันที่ถูกต้อง อย่าใช้ไฟล์ JAR ภายในที่แตกออกมาแทน";
+	}
+
+	@Override
+	public String nombreErrorMetadatosFeatureCreep() {
+		return "FeatureCreep: อ่านข้อมูลเมตาไม่ได้";
+	}
+
+	@Override
+	public String mensajeErrorMetadatosFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep ไม่สามารถอ่านหรือตรวจสอบข้อมูลกำกับของโมดูล</b>"
+				+ "<br><br>ตรวจสอบไฟล์และสาเหตุในบันทึก แล้วดาวน์โหลดม็อดใหม่ หากดูแลม็อดนั้น ให้ตรวจรูปแบบของ <code>module.xml</code> ให้ตรงกับเวอร์ชัน FeatureCreep ที่ใช้";
+	}
+
+	@Override
+	public String nombreErrorIdDuplicadoFeatureCreep() {
+		return "FeatureCreep: ID ซ้ำ";
+	}
+
+	@Override
+	public String mensajeErrorIdDuplicadoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep พบโมดูลหรือม็อดหลายตัวที่มีรหัสเดียวกัน</b>"
+				+ "<br><br>ค้นหารหัสในบันทึกและตรวจสำเนาที่รวมอยู่ในไฟล์ JAR อื่นด้วย เก็บเฉพาะสำเนาที่เข้ากันได้กับชุดติดตั้งของคุณ";
+	}
+
+	@Override
+	public String nombreErrorDescubrimientoFeatureCreep() {
+		return "FeatureCreep: ค้นหาม็อดไม่สำเร็จ";
+	}
+
+	@Override
+	public String mensajeErrorDescubrimientoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep ไม่สามารถค้นหาม็อดให้เสร็จในสภาพแวดล้อมนี้</b>"
+				+ "<br><br>อ่านข้อยกเว้นต้นเหตุ ตรวจว่าอ่านโฟลเดอร์ม็อดและไฟล์ที่ระบุได้ แล้วเปลี่ยนไฟล์ที่บันทึกแจ้งว่าเสียหาย";
+	}
+
+	@Override
+	public String nombreErrorTransformacionFeatureCreep() {
+		return "FeatureCreep: แปลงไม่สำเร็จ";
+	}
+
+	@Override
+	public String mensajeErrorTransformacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>ตัวแปลงไม่สามารถประมวลผลคลาสที่ระบุในบันทึก</b>"
+				+ "<br><br>ตรวจว่าตัวแปลงรองรับ Minecraft และ FeatureCreep เวอร์ชันที่ติดตั้ง หากไม่ระบุชื่อ ให้ลองทำให้เกิดปัญหาในสำเนาของชุดติดตั้งก่อนนำม็อดออก";
+	}
+
+	@Override
+	public String nombreErrorClaseRenombradaFeatureCreep() {
+		return "FeatureCreep: ตัวแปลงเปลี่ยนชื่อคลาส";
+	}
+
+	@Override
+	public String mensajeErrorClaseRenombradaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>ไบต์ที่แปลงแล้วมีคลาสที่ใช้ชื่อไบนารีต่างจากชื่อที่คาดไว้</b>"
+				+ "<br><br>อัปเดตหรือนำตัวแปลงที่ระบุออก หากพัฒนาตัวแปลงเอง ให้คงชื่อไบนารีเดิมไว้ในไบต์ที่ส่งกลับ";
+	}
+
+	@Override
+	public String nombreErrorOpcionesInstalacionFeatureCreep() {
+		return "FeatureCreep: ตัวเลือกติดตั้งขัดแย้งกัน";
+	}
+
+	@Override
+	public String mensajeErrorOpcionesInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>มีการสั่งติดตั้งไคลเอนต์และเซิร์ฟเวอร์พร้อมกัน</b>"
+				+ "<br><br>เรียกโปรแกรมติดตั้งใหม่ด้วย <code>--install-client</code> หรือ <code>--install-server</code> ตามปลายทาง โดยไม่ใช้ทั้งสองตัวเลือกพร้อมกัน";
+	}
+
+	@Override
+	public String nombreErrorInstalacionFeatureCreep() {
+		return "FeatureCreep: ติดตั้งไม่สำเร็จ";
+	}
+
+	@Override
+	public String mensajeErrorInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>โปรแกรมติดตั้ง FeatureCreep ติดตั้งไม่สำเร็จ</b>"
+				+ "<br><br>อ่านข้อยกเว้น ตรวจสิทธิ์เขียนและพื้นที่ว่างที่ปลายทาง และตรวจไฟล์ที่ระบุก่อนลองอีกครั้ง";
+	}
+
+	@Override
+	public String nombreErrorProveedorMixinFeatureCreep() {
+		return "FeatureCreep: จำนวนผู้ให้บริการ Mixin ไม่ถูกต้อง";
+	}
+
+	@Override
+	public String mensajeErrorProveedorMixinFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>การเริ่ม FeatureCreep บน Forge ต้องมีผู้ให้บริการ Mixin เพียงรายเดียว แต่จำนวนที่พบไม่ตรง</b>"
+				+ "<br><br>กู้คืนไลบรารีของ Forge เวอร์ชันที่ต้องใช้ ตรวจว่าขาดผู้ให้บริการหรือมีสำเนาที่เพิ่มเข้ามา อย่าลบไลบรารีโดยไม่ทราบสาเหตุ";
+	}
+
+	@Override
+	public String nombreErrorIntegridadFeatureCreep() {
+		return "FeatureCreep: SHA256 ไม่ตรงกัน";
+	}
+
+	@Override
+	public String mensajeErrorIntegridadFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>ค่า SHA-256 ของไฟล์ที่ระบุไม่ตรงกับค่าที่ FeatureCreep คาดไว้</b>"
+				+ "<br><br>อย่าเริ่มเกมด้วยไฟล์นี้ เปลี่ยนเป็นสำเนาจากแหล่งที่เชื่อถือได้และเปรียบเทียบกับค่าที่เผยแพร่หากมี อย่าปิดการตรวจสอบ";
 	}
 
 	@Override
@@ -14802,44 +14938,47 @@ public class Tailandes implements Idioma {
 	}
 
 	@Override
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
-		String khamAtThibai;
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			khamAtThibai = "Fabric พบข้อผิดพลาดร้ายแรงขณะเริ่มต้นม็อดและหยุดการเริ่มเกม ตรวจสอบสาเหตุแรก และเริ่มจากม็อดที่รายงานระบุหากมีชื่อ";
-			break;
-		case OVERRIDES_DEPENDENCIAS:
-			khamAtThibai = "Fabric อ่านการตั้งค่าแทนที่ dependency ไม่ได้ จึงหยุดโหลดม็อด แก้ไขหรือลบรายการที่ไม่ถูกต้องใน fabric_loader_dependencies.json";
-			break;
-		case INICIO_MINECRAFT:
-			khamAtThibai = "Fabric เรียกจุดเริ่มต้นของ Minecraft ไม่ได้ ตรวจสอบสายข้อยกเว้นเพื่อหาสาเหตุจาก loader, mod หรือสภาพแวดล้อม ข้อความนี้เพียงอย่างเดียวไม่ได้ระบุผู้รับผิดชอบ";
-			break;
-		case CRASH_MINECRAFT:
-			khamAtThibai = "ตัวจัดการข้อขัดข้องของ Fabric รายงานว่า Minecraft ล้มเหลวระหว่างทำงาน ตรวจสอบสาเหตุที่ลึกที่สุดและ stack แรกของเกมหรือม็อด ไม่ใช่ข้อผิดพลาดการตั้งค่า loader โดยตรง";
-			break;
-		default:
-			throw new IllegalArgumentException("ไม่รู้จักประเภทข้อผิดพลาดร้ายแรงของ Fabric");
-		}
-		return "<b style='color:#" + config.obtenerColorError() + "'>" + khamAtThibai + "</b>"
+	public String mensajeErrorInicializacionModFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric พบข้อผิดพลาดร้ายแรงขณะเริ่มต้นม็อดและหยุดการเริ่มเกม ตรวจสอบสาเหตุแรก และเริ่มจากม็อดที่รายงานระบุหากมีชื่อ" + "</b>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>บรรทัดบันทึกที่เกี่ยวข้อง: " + detalle + "</p>");
 	}
 
 	@Override
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			return "Fabric: ข้อผิดพลาดร้ายแรงขณะเริ่มม็อด";
-		case OVERRIDES_DEPENDENCIAS:
-			return "Fabric: ข้อผิดพลาดในการอ่านการแทนที่ dependency";
-		case INICIO_MINECRAFT:
-			return "Fabric: เริ่ม Minecraft ไม่สำเร็จ";
-		case CRASH_MINECRAFT:
-			return "Fabric: Minecraft ขัดข้องระหว่างทำงาน";
-		default:
-			throw new IllegalArgumentException("ไม่รู้จักประเภทข้อผิดพลาดร้ายแรงของ Fabric");
-		}
+	public String mensajeErrorOverridesDependenciasFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric อ่านการตั้งค่าแทนที่ dependency ไม่ได้ จึงหยุดโหลดม็อด แก้ไขหรือลบรายการที่ไม่ถูกต้องใน fabric_loader_dependencies.json" + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>บรรทัดบันทึกที่เกี่ยวข้อง: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorInicioMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric เรียกจุดเริ่มต้นของ Minecraft ไม่ได้ ตรวจสอบสายข้อยกเว้นเพื่อหาสาเหตุจาก loader, mod หรือสภาพแวดล้อม ข้อความนี้เพียงอย่างเดียวไม่ได้ระบุผู้รับผิดชอบ" + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>บรรทัดบันทึกที่เกี่ยวข้อง: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorCrashMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "ตัวจัดการข้อขัดข้องของ Fabric รายงานว่า Minecraft ล้มเหลวระหว่างทำงาน ตรวจสอบสาเหตุที่ลึกที่สุดและ stack แรกของเกมหรือม็อด ไม่ใช่ข้อผิดพลาดการตั้งค่า loader โดยตรง" + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>บรรทัดบันทึกที่เกี่ยวข้อง: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorInicializacionModFabric() {
+		return "Fabric: ข้อผิดพลาดร้ายแรงขณะเริ่มม็อด";
+	}
+
+	@Override
+	public String nombreErrorOverridesDependenciasFabric() {
+		return "Fabric: ข้อผิดพลาดในการอ่านการแทนที่ dependency";
+	}
+
+	@Override
+	public String nombreErrorInicioMinecraftFabric() {
+		return "Fabric: เริ่ม Minecraft ไม่สำเร็จ";
+	}
+
+	@Override
+	public String nombreErrorCrashMinecraftFabric() {
+		return "Fabric: Minecraft ขัดข้องระหว่างทำงาน";
 	}
 
 	@Override

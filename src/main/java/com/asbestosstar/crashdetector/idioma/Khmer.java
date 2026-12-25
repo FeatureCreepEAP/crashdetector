@@ -14788,47 +14788,183 @@ public class Khmer implements Idioma {
 	}
 
 	@Override
-	public String nombrePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio": return "FeatureCreep: សន្ទស្សន៍ GAME ទទេ";
-		case "entrada_game_invalida": return "FeatureCreep: ធាតុ GAME មិនត្រឹមត្រូវ ឬស្ទួន";
-		case "carga_game_ausente": return "FeatureCreep: រកមិនឃើញ JAR របស់ GAME";
-		case "envoltorio_game": return "FeatureCreep: សំបកជាន់គ្នាក្នុង GAME";
-		case "extraccion": return "FeatureCreep: ការស្រង់ចេញបរាជ័យ";
-		case "entorno_vanilla": return "FeatureCreep: ខ្វះបរិស្ថាន vanilla";
-		case "metadatos": return "FeatureCreep: មិនអាចអានទិន្នន័យមេតា";
-		case "id_duplicado": return "FeatureCreep: ID ស្ទួន";
-		case "descubrimiento": return "FeatureCreep: ការស្វែងរកម៉ូដបរាជ័យ";
-		case "transformacion": return "FeatureCreep: ការបម្លែងបរាជ័យ";
-		case "clase_renombrada": return "FeatureCreep: កម្មវិធីបម្លែងបានប្តូរឈ្មោះថ្នាក់";
-		case "opciones_instalacion": return "FeatureCreep: ជម្រើសដំឡើងផ្ទុយគ្នា";
-		case "instalacion": return "FeatureCreep: ការដំឡើងបរាជ័យ";
-		case "proveedor_mixin": return "FeatureCreep: ចំនួនអ្នកផ្តល់ Mixin មិនត្រឹមត្រូវ";
-		case "integridad": return "FeatureCreep: SHA256 មិនត្រូវគ្នា";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String nombreErrorIndiceGameVacioFeatureCreep() {
+		return "FeatureCreep: សន្ទស្សន៍ GAME ទទេ";
 	}
 
 	@Override
-	public String mensajePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio":
-		case "entrada_game_invalida":
-		case "carga_game_ausente":
-		case "envoltorio_game":
-		case "entorno_vanilla": return "ទាញយក JAR សកលសម្រាប់កំណែ Minecraft របស់អ្នកម្តងទៀត។";
-		case "extraccion": return "ពិនិត្យសិទ្ធិថតបណ្តោះអាសន្ន និងទំហំទំនេរ។";
-		case "metadatos": return "ពិនិត្យ module.xml ហើយប្តូរម៉ូដខូច។";
-		case "id_duplicado": return "រក្សាទុកម៉ូដតែមួយដែលមាន ID នេះ។";
-		case "descubrimiento": return "ពិនិត្យថាអាចអានថត mods និងឯកសារបាន។";
-		case "transformacion": return "ធ្វើបច្ចុប្បន្នភាពកម្មវិធីបម្លែងសម្រាប់កំណែ Minecraft របស់អ្នក។";
-		case "clase_renombrada": return "ជួសជុល ឬលុបកម្មវិធីដែលប្តូរឈ្មោះ។";
-		case "opciones_instalacion": return "ជ្រើសតែ --install-client ឬ --install-server។";
-		case "instalacion": return "ពិនិត្យកំហុស និងសិទ្ធិថតគោលដៅ។";
-		case "proveedor_mixin": return "ស្តារ Forge 68.0.1 ដោយមានអ្នកផ្តល់ Mixin តែមួយ។";
-		case "integridad": return "កុំបើកហ្គេម។ ជំនួសឯកសារដោយច្បាប់ចម្លងដែលបានផ្ទៀងផ្ទាត់។";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String mensajeErrorIndiceGameVacioFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>លិបិក្រម <code>META-INF/featurecreep/game.list</code> មិនមានធាតុសម្រាប់ឯកសារ JAR របស់ហ្គេមទេ។</b>"
+				+ "<br><br>ទាញយកកញ្ចប់ពេញលេញសម្រាប់កំណែ Minecraft របស់អ្នកម្ដងទៀត។ បើអ្នកបង្កើតកញ្ចប់ដោយខ្លួនឯង សូមបញ្ចូលឯកសារ JAR របស់ហ្គេមពេលបង្កើតលិបិក្រម។";
+	}
+
+	@Override
+	public String nombreErrorEntradaGameInvalidaFeatureCreep() {
+		return "FeatureCreep: ធាតុ GAME មិនត្រឹមត្រូវ ឬស្ទួន";
+	}
+
+	@Override
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>ផ្លូវឯកសារក្នុងលិបិក្រម GAME មិនត្រឹមត្រូវ ឬមានស្ទួន។</b>"
+				+ "<br><br>ស្ដារកញ្ចប់ដើម។ បើអ្នកបង្កើតលិបិក្រម សូមកែធាតុដែលបង្ហាញក្នុងកំណត់ហេតុ ហើយបង្កើតវាឡើងវិញដោយប្រើផ្លូវត្រឹមត្រូវដែលមិនស្ទួន។";
+	}
+
+	@Override
+	public String nombreErrorCargaGameAusenteFeatureCreep() {
+		return "FeatureCreep: រកមិនឃើញ JAR របស់ GAME";
+	}
+
+	@Override
+	public String mensajeErrorCargaGameAusenteFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>លិបិក្រម GAME ចង្អុលទៅឯកសារ JAR ដែលមិនមានក្នុងកញ្ចប់។</b>"
+				+ "<br><br>ទាញយកកញ្ចប់ពេញលេញម្ដងទៀត។ បើអ្នកបង្កើតវា សូមដាក់ឯកសារដែលបានបញ្ជាក់តាមផ្លូវក្នុងលិបិក្រម។";
+	}
+
+	@Override
+	public String nombreErrorEnvoltorioGameFeatureCreep() {
+		return "FeatureCreep: សំបកជាន់គ្នាក្នុង GAME";
+	}
+
+	@Override
+	public String mensajeErrorEnvoltorioGameFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>ធាតុ GAME ចង្អុលទៅស្រទាប់ចាប់ផ្ដើមមួយទៀត ជំនួសឯកសារ JAR ខាងក្នុងរបស់ហ្គេម។</b>"
+				+ "<br><br>ប្រើកញ្ចប់ដែលត្រូវនឹងកម្មវិធីចាប់ផ្ដើម ឬកម្មវិធីផ្ទុករបស់អ្នក។ បើអ្នកបង្កើតកញ្ចប់ សូមឱ្យលិបិក្រមចង្អុលទៅឯកសារ JAR ខាងក្នុង។";
+	}
+
+	@Override
+	public String nombreErrorExtraccionFeatureCreep() {
+		return "FeatureCreep: ការស្រង់ចេញបរាជ័យ";
+	}
+
+	@Override
+	public String mensajeErrorExtraccionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>ពេលចាប់ផ្ដើម មិនអាចស្រង់ឯកសារដែល FeatureCreep ត្រូវការចេញពីបណ្ណសារបានទេ។</b>"
+				+ "<br><br>អានមូលហេតុដំបូងក្នុងកំណត់ហេតុ រួចពិនិត្យទំហំទំនេរ និងសិទ្ធិសរសេរថតបណ្ដោះអាសន្ន Java។ ជំនួសបណ្ណសារបើវាខូច។";
+	}
+
+	@Override
+	public String nombreErrorEntornoVanillaFeatureCreep() {
+		return "FeatureCreep: ខ្វះបរិស្ថាន vanilla";
+	}
+
+	@Override
+	public String mensajeErrorEntornoVanillaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep រកមិនឃើញបរិស្ថាន Minecraft ដើមពេលចាប់ផ្ដើម។</b>"
+				+ "<br><br>ស្ដារកញ្ចប់ពេញលេញសម្រាប់កំណែ Minecraft ដែលត្រឹមត្រូវ។ កុំប្រើឯកសារ JAR ខាងក្នុងដែលបានស្រង់ចេញជំនួសកញ្ចប់នោះ។";
+	}
+
+	@Override
+	public String nombreErrorMetadatosFeatureCreep() {
+		return "FeatureCreep: មិនអាចអានទិន្នន័យមេតា";
+	}
+
+	@Override
+	public String mensajeErrorMetadatosFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep មិនអាចអាន ឬផ្ទៀងផ្ទាត់ទិន្នន័យមេតារបស់ម៉ូឌុល។</b>"
+				+ "<br><br>ពិនិត្យឯកសារ និងមូលហេតុក្នុងកំណត់ហេតុ រួចទាញយកម៉ូដឡើងវិញ។ បើអ្នកថែទាំវា សូមពិនិត្យទម្រង់ <code>module.xml</code> ឱ្យត្រូវនឹងកំណែ FeatureCreep របស់អ្នក។";
+	}
+
+	@Override
+	public String nombreErrorIdDuplicadoFeatureCreep() {
+		return "FeatureCreep: ID ស្ទួន";
+	}
+
+	@Override
+	public String mensajeErrorIdDuplicadoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep រកឃើញម៉ូឌុល ឬម៉ូដច្រើនដែលមានលេខសម្គាល់ដូចគ្នា។</b>"
+				+ "<br><br>រកលេខសម្គាល់ក្នុងកំណត់ហេតុ និងពិនិត្យច្បាប់ចម្លងដែលរួមបញ្ចូលក្នុង JAR ផ្សេងទៀតផង។ រក្សាទុកតែច្បាប់ចម្លងដែលត្រូវគ្នានឹងការដំឡើងរបស់អ្នក។";
+	}
+
+	@Override
+	public String nombreErrorDescubrimientoFeatureCreep() {
+		return "FeatureCreep: ការស្វែងរកម៉ូដបរាជ័យ";
+	}
+
+	@Override
+	public String mensajeErrorDescubrimientoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep មិនអាចបញ្ចប់ការស្វែងរកម៉ូដក្នុងបរិស្ថាននេះ។</b>"
+				+ "<br><br>អានកំហុសដើម និងពិនិត្យថាថតម៉ូដនិងឯកសារដែលបានបញ្ជាក់អាចអានបាន។ ជំនួសបណ្ណសារដែលកំណត់ហេតុរាយការណ៍ថាខូច។";
+	}
+
+	@Override
+	public String nombreErrorTransformacionFeatureCreep() {
+		return "FeatureCreep: ការបម្លែងបរាជ័យ";
+	}
+
+	@Override
+	public String mensajeErrorTransformacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>កម្មវិធីបម្លែងមិនអាចដំណើរការថ្នាក់ដែលកំណត់ហេតុបានបញ្ជាក់។</b>"
+				+ "<br><br>ពិនិត្យថាកម្មវិធីបម្លែងត្រូវគ្នានឹងកំណែ Minecraft និង FeatureCreep របស់អ្នក។ បើមិនមានឈ្មោះ សូមសាកធ្វើឱ្យបញ្ហាកើតឡើងលើច្បាប់ចម្លងនៃការដំឡើង មុននឹងដកម៉ូដចេញ។";
+	}
+
+	@Override
+	public String nombreErrorClaseRenombradaFeatureCreep() {
+		return "FeatureCreep: កម្មវិធីបម្លែងបានប្តូរឈ្មោះថ្នាក់";
+	}
+
+	@Override
+	public String mensajeErrorClaseRenombradaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>បៃដែលបានបម្លែងមានថ្នាក់មួយដែលឈ្មោះគោលពីរខុសពីឈ្មោះដែលរំពឹងទុក។</b>"
+				+ "<br><br>ធ្វើបច្ចុប្បន្នភាព ឬដកកម្មវិធីបម្លែងដែលបានបញ្ជាក់ចេញ។ បើអ្នកអភិវឌ្ឍវា សូមរក្សាឈ្មោះគោលពីរដើមក្នុងបៃដែលបញ្ជូនត្រឡប់។";
+	}
+
+	@Override
+	public String nombreErrorOpcionesInstalacionFeatureCreep() {
+		return "FeatureCreep: ជម្រើសដំឡើងផ្ទុយគ្នា";
+	}
+
+	@Override
+	public String mensajeErrorOpcionesInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>មានការស្នើដំឡើងទាំងកម្មវិធីភ្ញៀវ និងម៉ាស៊ីនមេក្នុងការរត់តែមួយ។</b>"
+				+ "<br><br>រត់កម្មវិធីដំឡើងម្ដងទៀតដោយប្រើ <code>--install-client</code> ឬ <code>--install-server</code> តាមគោលដៅ ប៉ុន្តែកុំប្រើទាំងពីរក្នុងពេលតែមួយ។";
+	}
+
+	@Override
+	public String nombreErrorInstalacionFeatureCreep() {
+		return "FeatureCreep: ការដំឡើងបរាជ័យ";
+	}
+
+	@Override
+	public String mensajeErrorInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>កម្មវិធីដំឡើង FeatureCreep មិនអាចបញ្ចប់ការដំឡើង។</b>"
+				+ "<br><br>អានកំហុស ពិនិត្យសិទ្ធិសរសេរ និងទំហំទំនេរនៅទីតាំងគោលដៅ ហើយពិនិត្យឯកសារដែលបានបញ្ជាក់មុនសាកម្ដងទៀត។";
+	}
+
+	@Override
+	public String nombreErrorProveedorMixinFeatureCreep() {
+		return "FeatureCreep: ចំនួនអ្នកផ្តល់ Mixin មិនត្រឹមត្រូវ";
+	}
+
+	@Override
+	public String mensajeErrorProveedorMixinFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep ត្រូវការអ្នកផ្ដល់ Mixin តែមួយគត់ដើម្បីចាប់ផ្ដើមលើ Forge ប៉ុន្តែរកឃើញចំនួនផ្សេង។</b>"
+				+ "<br><br>ស្ដារបណ្ណាល័យរបស់ Forge កំណែដែលត្រូវការ។ ពិនិត្យថាតើខ្វះអ្នកផ្ដល់ ឬមានច្បាប់ចម្លងបន្ថែម។ កុំលុបបណ្ណាល័យដោយចៃដន្យ។";
+	}
+
+	@Override
+	public String nombreErrorIntegridadFeatureCreep() {
+		return "FeatureCreep: SHA256 មិនត្រូវគ្នា";
+	}
+
+	@Override
+	public String mensajeErrorIntegridadFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>តម្លៃ SHA-256 របស់ឯកសារដែលបានបញ្ជាក់មិនត្រូវនឹងតម្លៃដែល FeatureCreep រំពឹងទុក។</b>"
+				+ "<br><br>កុំបើកហ្គេមដោយប្រើឯកសារនេះ។ ជំនួសវាដោយច្បាប់ចម្លងដែលទុកចិត្តបាន ហើយប្រៀបធៀបជាមួយតម្លៃដែលបានផ្សព្វផ្សាយ បើមាន។ កុំបិទការផ្ទៀងផ្ទាត់។";
 	}
 
 	@Override
@@ -15050,44 +15186,47 @@ public class Khmer implements Idioma {
 	}
 
 	@Override
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
-		String piBanyol;
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			piBanyol = "Fabric បានរកឃើញកំហុសធ្ងន់ធ្ងរពេលចាប់ផ្ដើម mod ហើយបានបញ្ឈប់ការចាប់ផ្ដើម។ សូមពិនិត្យមូលហេតុដំបូង និង mod ដែលរបាយការណ៍បានបញ្ជាក់។";
-			break;
-		case OVERRIDES_DEPENDENCIAS:
-			piBanyol = "Fabric មិនអាចអានការកំណត់ជំនួស dependency បានទេ ដូច្នេះការផ្ទុក mod ត្រូវបានបញ្ឈប់។ សូមកែ ឬលុបធាតុមិនត្រឹមត្រូវក្នុង fabric_loader_dependencies.json។";
-			break;
-		case INICIO_MINECRAFT:
-			piBanyol = "Fabric មិនអាចហៅចំណុចចាប់ផ្ដើម Minecraft បានទេ។ សូមពិនិត្យខ្សែ exception ដើម្បីស្វែងរកមូលហេតុពី loader, mod ឬបរិស្ថាន។";
-			break;
-		case CRASH_MINECRAFT:
-			piBanyol = "កម្មវិធីដោះស្រាយ crash របស់ Fabric រាយការណ៍ថា Minecraft មានបញ្ហាពេលដំណើរការ។ សូមពិនិត្យមូលហេតុជ្រៅបំផុត និង stack ដំបូងរបស់ហ្គេម ឬ mod។";
-			break;
-		default:
-			throw new IllegalArgumentException("ប្រភេទកំហុស Fabric មិនស្គាល់");
-		}
-		return "<b style='color:#" + config.obtenerColorError() + "'>" + piBanyol + "</b>"
+	public String mensajeErrorInicializacionModFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric បានរកឃើញកំហុសធ្ងន់ធ្ងរពេលចាប់ផ្ដើម mod ហើយបានបញ្ឈប់ការចាប់ផ្ដើម។ សូមពិនិត្យមូលហេតុដំបូង និង mod ដែលរបាយការណ៍បានបញ្ជាក់។" + "</b>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>បន្ទាត់កំណត់ហេតុពាក់ព័ន្ធ៖ " + detalle + "</p>");
 	}
 
 	@Override
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			return "Fabric៖ កំហុសធ្ងន់ធ្ងរក្នុងការចាប់ផ្ដើម mod";
-		case OVERRIDES_DEPENDENCIAS:
-			return "Fabric៖ កំហុសក្នុងការអានការជំនួស dependency";
-		case INICIO_MINECRAFT:
-			return "Fabric៖ ចាប់ផ្ដើម Minecraft មិនបាន";
-		case CRASH_MINECRAFT:
-			return "Fabric៖ Minecraft គាំងពេលដំណើរការ";
-		default:
-			throw new IllegalArgumentException("ប្រភេទកំហុស Fabric មិនស្គាល់");
-		}
+	public String mensajeErrorOverridesDependenciasFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric មិនអាចអានការកំណត់ជំនួស dependency បានទេ ដូច្នេះការផ្ទុក mod ត្រូវបានបញ្ឈប់។ សូមកែ ឬលុបធាតុមិនត្រឹមត្រូវក្នុង fabric_loader_dependencies.json។" + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>បន្ទាត់កំណត់ហេតុពាក់ព័ន្ធ៖ " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorInicioMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric មិនអាចហៅចំណុចចាប់ផ្ដើម Minecraft បានទេ។ សូមពិនិត្យខ្សែ exception ដើម្បីស្វែងរកមូលហេតុពី loader, mod ឬបរិស្ថាន។" + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>បន្ទាត់កំណត់ហេតុពាក់ព័ន្ធ៖ " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorCrashMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "កម្មវិធីដោះស្រាយ crash របស់ Fabric រាយការណ៍ថា Minecraft មានបញ្ហាពេលដំណើរការ។ សូមពិនិត្យមូលហេតុជ្រៅបំផុត និង stack ដំបូងរបស់ហ្គេម ឬ mod។" + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>បន្ទាត់កំណត់ហេតុពាក់ព័ន្ធ៖ " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorInicializacionModFabric() {
+		return "Fabric៖ កំហុសធ្ងន់ធ្ងរក្នុងការចាប់ផ្ដើម mod";
+	}
+
+	@Override
+	public String nombreErrorOverridesDependenciasFabric() {
+		return "Fabric៖ កំហុសក្នុងការអានការជំនួស dependency";
+	}
+
+	@Override
+	public String nombreErrorInicioMinecraftFabric() {
+		return "Fabric៖ ចាប់ផ្ដើម Minecraft មិនបាន";
+	}
+
+	@Override
+	public String nombreErrorCrashMinecraftFabric() {
+		return "Fabric៖ Minecraft គាំងពេលដំណើរការ";
 	}
 
 	@Override

@@ -5705,8 +5705,65 @@ public interface Idioma {
 
 	public String mensajeErrorMixinBootstrapFeatureCreep();
 
-	public String nombrePuenteFeatureCreep(String causa);
-	public String mensajePuenteFeatureCreep(String causa);
+	public String nombreErrorIndiceGameVacioFeatureCreep();
+
+	public String mensajeErrorIndiceGameVacioFeatureCreep();
+
+	public String nombreErrorEntradaGameInvalidaFeatureCreep();
+
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep();
+
+	public String nombreErrorCargaGameAusenteFeatureCreep();
+
+	public String mensajeErrorCargaGameAusenteFeatureCreep();
+
+	public String nombreErrorEnvoltorioGameFeatureCreep();
+
+	public String mensajeErrorEnvoltorioGameFeatureCreep();
+
+	public String nombreErrorExtraccionFeatureCreep();
+
+	public String mensajeErrorExtraccionFeatureCreep();
+
+	public String nombreErrorEntornoVanillaFeatureCreep();
+
+	public String mensajeErrorEntornoVanillaFeatureCreep();
+
+	public String nombreErrorMetadatosFeatureCreep();
+
+	public String mensajeErrorMetadatosFeatureCreep();
+
+	public String nombreErrorIdDuplicadoFeatureCreep();
+
+	public String mensajeErrorIdDuplicadoFeatureCreep();
+
+	public String nombreErrorDescubrimientoFeatureCreep();
+
+	public String mensajeErrorDescubrimientoFeatureCreep();
+
+	public String nombreErrorTransformacionFeatureCreep();
+
+	public String mensajeErrorTransformacionFeatureCreep();
+
+	public String nombreErrorClaseRenombradaFeatureCreep();
+
+	public String mensajeErrorClaseRenombradaFeatureCreep();
+
+	public String nombreErrorOpcionesInstalacionFeatureCreep();
+
+	public String mensajeErrorOpcionesInstalacionFeatureCreep();
+
+	public String nombreErrorInstalacionFeatureCreep();
+
+	public String mensajeErrorInstalacionFeatureCreep();
+
+	public String nombreErrorProveedorMixinFeatureCreep();
+
+	public String mensajeErrorProveedorMixinFeatureCreep();
+
+	public String nombreErrorIntegridadFeatureCreep();
+
+	public String mensajeErrorIntegridadFeatureCreep();
 
 	public String nombreErrorMixinBootstrapFeatureCreep();
 
@@ -5806,11 +5863,21 @@ public interface Idioma {
 
 	public String nombreErrorFatalNeoForge();
 
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle);
+	public String mensajeErrorInicializacionModFabric(String detalle);
 
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo);
+	public String mensajeErrorOverridesDependenciasFabric(String detalle);
+
+	public String mensajeErrorInicioMinecraftFabric(String detalle);
+
+	public String mensajeErrorCrashMinecraftFabric(String detalle);
+
+	public String nombreErrorInicializacionModFabric();
+
+	public String nombreErrorOverridesDependenciasFabric();
+
+	public String nombreErrorInicioMinecraftFabric();
+
+	public String nombreErrorCrashMinecraftFabric();
 
 	public String mensajeErrorCongelamientoVisceral(String duracion);
 

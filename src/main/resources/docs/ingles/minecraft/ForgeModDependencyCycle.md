@@ -10,4 +10,4 @@ Forge found a cycle in mod load ordering: a group of mods depends directly or in
 2. Update the involved mods; a newer build may correct their dependency declarations.
 3. If the cycle remains, remove or replace one mod in the group and try again.
 
-This check also recognizes Forge 1.12's sorting exception. Resolving it requires changing the mod set, not just manually reordering JAR files.
+This check also recognises Forge 1.12's sorting exception. Resolving it requires changing the mod set, not just manually reordering JAR files.

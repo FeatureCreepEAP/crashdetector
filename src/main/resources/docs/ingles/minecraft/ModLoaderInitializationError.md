@@ -1,8 +1,8 @@
-# ModLoader initialization error
+# ModLoader initialisation error
 
 ## What it indicates
 
-ModLoader could not initialize, so the game may stop before loading mods. The log may identify a related mod, while the specific cause is usually in the preceding lines.
+ModLoader could not initialise, so the game may stop before loading mods. The log may identify a related mod, while the specific cause is usually in the preceding lines.
 
 ## How to investigate
 

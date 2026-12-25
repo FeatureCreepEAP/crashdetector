@@ -479,27 +479,131 @@ public class MonitorDePID {
 		copiarACarpetaDesdeJar("/imagenes/jelly_stara.png",
 				Statics.carpeta.resolve("imagenes/jelly_stara.png").toFile());
 
-		for (String documento : new String[] {
-				"ErrorIndiceGameVacioFeatureCreep",
-				"ErrorEntradaGameInvalidaFeatureCreep",
-				"ErrorCargaGameAusenteFeatureCreep",
-				"ErrorEnvoltorioGameFeatureCreep",
-				"ErrorExtraccionFeatureCreep",
-				"ErrorEntornoVanillaFeatureCreep",
-				"ErrorMetadatosFeatureCreep",
-				"ErrorIdDuplicadoFeatureCreep",
-				"ErrorDescubrimientoFeatureCreep",
-				"ErrorTransformacionFeatureCreep",
-				"ErrorClaseRenombradaFeatureCreep",
-				"ErrorOpcionesInstalacionFeatureCreep",
-				"ErrorInstalacionFeatureCreep",
-				"ErrorProveedorMixinFeatureCreep",
-				"ErrorIntegridadFeatureCreep" }) {
-			for (String carpeta : new String[] { "espanol", "ingles" }) {
-				String ruta = "docs/" + carpeta + "/minecraft/" + documento + ".md";
-				copiarACarpetaDesdeJar("/" + ruta, Statics.carpeta.resolve(ruta).toFile());
-			}
-		}
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/AdvertenciaHotSpotAttachFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/AdvertenciaHotSpotAttachFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorDependenciaModuloFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorDependenciaModuloFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorVersionModuloFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorVersionModuloFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorMixinBootstrapFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorMixinBootstrapFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepHotSpotAttachWarning.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepHotSpotAttachWarning.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepModuleDependencyError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepModuleDependencyError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepModuleVersionError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepModuleVersionError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepMixinBootstrapError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepMixinBootstrapError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorIndiceGameVacioFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorIndiceGameVacioFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepEmptyGameIndexError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepEmptyGameIndexError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorEntradaGameInvalidaFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorEntradaGameInvalidaFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepInvalidGameEntryError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepInvalidGameEntryError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorCargaGameAusenteFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorCargaGameAusenteFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepMissingGamePayloadError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepMissingGamePayloadError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorEnvoltorioGameFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorEnvoltorioGameFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepNestedGameWrapperError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepNestedGameWrapperError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorExtraccionFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorExtraccionFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepExtractionError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepExtractionError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorEntornoVanillaFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorEntornoVanillaFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepMissingVanillaRuntimeError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepMissingVanillaRuntimeError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorMetadatosFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorMetadatosFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepMetadataError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepMetadataError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorIdDuplicadoFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorIdDuplicadoFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepDuplicateIdError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepDuplicateIdError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorDescubrimientoFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorDescubrimientoFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepDiscoveryError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepDiscoveryError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorTransformacionFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorTransformacionFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepTransformationError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepTransformationError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorClaseRenombradaFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorClaseRenombradaFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepRenamedClassError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepRenamedClassError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorOpcionesInstalacionFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorOpcionesInstalacionFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepInstallationOptionsError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepInstallationOptionsError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorInstalacionFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorInstalacionFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepInstallationError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepInstallationError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorProveedorMixinFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorProveedorMixinFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepMixinProviderError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepMixinProviderError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ErrorIntegridadFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ErrorIntegridadFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepIntegrityError.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepIntegrityError.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/DeteccionFeatureCreep.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/DeteccionFeatureCreep.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/FeatureCreepDetection.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/FeatureCreepDetection.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/CapturaDeConsola.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/CapturaDeConsola.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ConsoleCapture.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/ConsoleCapture.md").toFile());
 
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/AbrolDeMods.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/AbrolDeMods.md").toFile());

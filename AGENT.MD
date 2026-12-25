@@ -303,9 +303,14 @@ Para crear MÁS verificaciones (checks) del analizador:
 - Las verificaciones de fallos distintos deben ser clases separadas cuando cambien
   la causa, el significado o los pasos para resolverlos. Cada una debe tener un
   nombre y una explicación localizada que diga qué ocurrió y qué hacer; los detalles
-  del registro complementan esa explicación, no la sustituyen. Reutiliza una clase
-  base solo para lógica de análisis común y conserva mensajes, documentación y
-  pruebas específicas por error.
+  del registro complementan esa explicación, no la sustituyen. Cada verificación
+  concreta debe llamar desde `nombre()` y `mensaje()` a sus propios métodos en
+  `Idioma` y en las clases de todos los idiomas registrados. No uses un método
+  genérico que elija el texto por enum, código o `switch`, ni un mensaje comodín
+  para fallos distintos. Escribe el mensaje en HTML (sección 3): explica qué falló,
+  qué revisar y qué hacer. Añade el detalle del registro escapado como complemento,
+  no como sustituto del diagnóstico. Comparte solo la lógica común de detección,
+  extracción o presentación; conserva documentación y pruebas específicas por error.
 - No uses regex en verificaciones ni extractores de registros: evita `Pattern`,
   `Matcher` y `String.matches()`. Prefiere `contains`, `indexOf`, comparación de
   prefijos y recorrido explícito de caracteres, con límites y falsos positivos

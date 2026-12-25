@@ -14576,47 +14576,183 @@ public class Vietnamita implements Idioma {
 	}
 
 	@Override
-	public String nombrePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio": return "FeatureCreep: Chỉ mục GAME trống";
-		case "entrada_game_invalida": return "FeatureCreep: Mục GAME không hợp lệ hoặc trùng";
-		case "carga_game_ausente": return "FeatureCreep: Thiếu JAR GAME";
-		case "envoltorio_game": return "FeatureCreep: Vỏ bọc lồng trong GAME";
-		case "extraccion": return "FeatureCreep: Giải nén thất bại";
-		case "entorno_vanilla": return "FeatureCreep: Thiếu môi trường vanilla";
-		case "metadatos": return "FeatureCreep: Không đọc được siêu dữ liệu";
-		case "id_duplicado": return "FeatureCreep: ID trùng";
-		case "descubrimiento": return "FeatureCreep: Không tìm được các mod";
-		case "transformacion": return "FeatureCreep: Chuyển đổi thất bại";
-		case "clase_renombrada": return "FeatureCreep: Bộ chuyển đổi đã đổi tên lớp";
-		case "opciones_instalacion": return "FeatureCreep: Tùy chọn cài đặt xung đột";
-		case "instalacion": return "FeatureCreep: Cài đặt thất bại";
-		case "proveedor_mixin": return "FeatureCreep: Sai số lượng nhà cung cấp Mixin";
-		case "integridad": return "FeatureCreep: SHA256 không khớp";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String nombreErrorIndiceGameVacioFeatureCreep() {
+		return "FeatureCreep: Chỉ mục GAME trống";
 	}
 
 	@Override
-	public String mensajePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio":
-		case "entrada_game_invalida":
-		case "carga_game_ausente":
-		case "envoltorio_game":
-		case "entorno_vanilla": return "Tải lại JAR chung cho phiên bản Minecraft của bạn.";
-		case "extraccion": return "Kiểm tra quyền thư mục tạm và dung lượng trống.";
-		case "metadatos": return "Kiểm tra module.xml và thay mod bị hỏng.";
-		case "id_duplicado": return "Chỉ giữ một mod có ID này.";
-		case "descubrimiento": return "Kiểm tra quyền đọc thư mục mods và các tệp bên trong.";
-		case "transformacion": return "Cập nhật các bộ chuyển đổi đã nêu cho phiên bản Minecraft của bạn.";
-		case "clase_renombrada": return "Sửa hoặc gỡ bộ chuyển đổi đổi tên lớp.";
-		case "opciones_instalacion": return "Chỉ chọn --install-client hoặc --install-server.";
-		case "instalacion": return "Kiểm tra lỗi và quyền thư mục đích.";
-		case "proveedor_mixin": return "Khôi phục Forge 68.0.1 với một nhà cung cấp Mixin.";
-		case "integridad": return "Không khởi chạy. Thay tệp bằng bản sao đã xác minh.";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String mensajeErrorIndiceGameVacioFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Chỉ mục <code>META-INF/featurecreep/game.list</code> không có mục nào cho JAR của trò chơi.</b>"
+				+ "<br><br>Tải lại gói đầy đủ cho phiên bản Minecraft của bạn. Nếu tự dựng gói, hãy đưa các JAR của trò chơi vào khi tạo chỉ mục.";
+	}
+
+	@Override
+	public String nombreErrorEntradaGameInvalidaFeatureCreep() {
+		return "FeatureCreep: Mục GAME không hợp lệ hoặc trùng";
+	}
+
+	@Override
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Một đường dẫn trong chỉ mục GAME không hợp lệ hoặc xuất hiện nhiều lần.</b>"
+				+ "<br><br>Khôi phục gói gốc. Nếu tự tạo chỉ mục, hãy sửa mục được nêu trong nhật ký rồi tạo lại chỉ mục với các đường dẫn hợp lệ, không trùng nhau.";
+	}
+
+	@Override
+	public String nombreErrorCargaGameAusenteFeatureCreep() {
+		return "FeatureCreep: Thiếu JAR GAME";
+	}
+
+	@Override
+	public String mensajeErrorCargaGameAusenteFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Chỉ mục GAME trỏ đến một JAR không có trong gói.</b>"
+				+ "<br><br>Tải lại gói đầy đủ. Nếu tự dựng, hãy thêm tệp được nêu vào đúng đường dẫn trong chỉ mục.";
+	}
+
+	@Override
+	public String nombreErrorEnvoltorioGameFeatureCreep() {
+		return "FeatureCreep: Vỏ bọc lồng trong GAME";
+	}
+
+	@Override
+	public String mensajeErrorEnvoltorioGameFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Một mục GAME trỏ đến một trình bọc khởi động khác thay vì JAR bên trong của trò chơi.</b>"
+				+ "<br><br>Dùng bản phân phối phù hợp với trình khởi chạy hoặc trình nạp của bạn. Nếu tự đóng gói, hãy trỏ chỉ mục đến JAR bên trong.";
+	}
+
+	@Override
+	public String nombreErrorExtraccionFeatureCreep() {
+		return "FeatureCreep: Giải nén thất bại";
+	}
+
+	@Override
+	public String mensajeErrorExtraccionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Quá trình khởi động không thể giải nén một tệp cần cho FeatureCreep.</b>"
+				+ "<br><br>Xem nguyên nhân đầu tiên trong nhật ký; kiểm tra dung lượng trống và quyền ghi thư mục tạm của Java. Thay tệp lưu trữ nếu bị hỏng.";
+	}
+
+	@Override
+	public String nombreErrorEntornoVanillaFeatureCreep() {
+		return "FeatureCreep: Thiếu môi trường vanilla";
+	}
+
+	@Override
+	public String mensajeErrorEntornoVanillaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep không tìm thấy môi trường Minecraft gốc khi khởi động.</b>"
+				+ "<br><br>Khôi phục bản phân phối đầy đủ cho đúng phiên bản Minecraft. Đừng dùng JAR bên trong đã giải nén để thay thế.";
+	}
+
+	@Override
+	public String nombreErrorMetadatosFeatureCreep() {
+		return "FeatureCreep: Không đọc được siêu dữ liệu";
+	}
+
+	@Override
+	public String mensajeErrorMetadatosFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep không thể đọc hoặc xác thực siêu dữ liệu của mô-đun.</b>"
+				+ "<br><br>Kiểm tra tệp và nguyên nhân trong nhật ký rồi tải lại mod. Nếu bạn bảo trì mod, hãy kiểm tra định dạng <code>module.xml</code> theo phiên bản FeatureCreep đang dùng.";
+	}
+
+	@Override
+	public String nombreErrorIdDuplicadoFeatureCreep() {
+		return "FeatureCreep: ID trùng";
+	}
+
+	@Override
+	public String mensajeErrorIdDuplicadoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep tìm thấy nhiều mô-đun hoặc mod có cùng ID.</b>"
+				+ "<br><br>Tra ID trong nhật ký và kiểm tra cả các bản sao nằm trong JAR khác. Chỉ giữ bản tương thích với cấu hình của bạn.";
+	}
+
+	@Override
+	public String nombreErrorDescubrimientoFeatureCreep() {
+		return "FeatureCreep: Không tìm được các mod";
+	}
+
+	@Override
+	public String mensajeErrorDescubrimientoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep không thể hoàn tất việc tìm mod trong môi trường này.</b>"
+				+ "<br><br>Đọc ngoại lệ gốc, kiểm tra quyền đọc thư mục mod và các tệp được nêu, rồi thay các tệp lưu trữ được báo là hỏng.";
+	}
+
+	@Override
+	public String nombreErrorTransformacionFeatureCreep() {
+		return "FeatureCreep: Chuyển đổi thất bại";
+	}
+
+	@Override
+	public String mensajeErrorTransformacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Một bộ biến đổi không thể xử lý lớp được nêu trong nhật ký.</b>"
+				+ "<br><br>Kiểm tra tính tương thích của bộ biến đổi với Minecraft và FeatureCreep. Nếu không có tên, hãy tái hiện sự cố trên bản sao cấu hình trước khi gỡ mod.";
+	}
+
+	@Override
+	public String nombreErrorClaseRenombradaFeatureCreep() {
+		return "FeatureCreep: Bộ chuyển đổi đã đổi tên lớp";
+	}
+
+	@Override
+	public String mensajeErrorClaseRenombradaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Các byte sau khi biến đổi chứa lớp có tên nhị phân khác với tên dự kiến.</b>"
+				+ "<br><br>Cập nhật hoặc gỡ bộ biến đổi được nêu. Nếu bạn phát triển nó, hãy giữ nguyên tên nhị phân trong các byte trả về.";
+	}
+
+	@Override
+	public String nombreErrorOpcionesInstalacionFeatureCreep() {
+		return "FeatureCreep: Tùy chọn cài đặt xung đột";
+	}
+
+	@Override
+	public String mensajeErrorOpcionesInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Đã yêu cầu cài cả máy khách lẫn máy chủ trong cùng một lần chạy.</b>"
+				+ "<br><br>Chạy lại trình cài đặt với <code>--install-client</code> hoặc <code>--install-server</code> tùy mục đích, không dùng cả hai.";
+	}
+
+	@Override
+	public String nombreErrorInstalacionFeatureCreep() {
+		return "FeatureCreep: Cài đặt thất bại";
+	}
+
+	@Override
+	public String mensajeErrorInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Trình cài đặt FeatureCreep không thể hoàn tất cài đặt.</b>"
+				+ "<br><br>Đọc ngoại lệ, kiểm tra quyền ghi và dung lượng trống tại đích, đồng thời kiểm tra tệp được nêu trước khi thử lại.";
+	}
+
+	@Override
+	public String nombreErrorProveedorMixinFeatureCreep() {
+		return "FeatureCreep: Sai số lượng nhà cung cấp Mixin";
+	}
+
+	@Override
+	public String mensajeErrorProveedorMixinFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep trên Forge cần đúng một nhà cung cấp Mixin khi khởi động, nhưng tìm thấy số lượng khác.</b>"
+				+ "<br><br>Khôi phục thư viện thuộc phiên bản Forge yêu cầu. Kiểm tra xem nhà cung cấp bị thiếu hay có bản sao thêm vào; đừng tùy tiện xóa thư viện.";
+	}
+
+	@Override
+	public String nombreErrorIntegridadFeatureCreep() {
+		return "FeatureCreep: SHA256 không khớp";
+	}
+
+	@Override
+	public String mensajeErrorIntegridadFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>SHA-256 của tệp được nêu không khớp với giá trị FeatureCreep mong đợi.</b>"
+				+ "<br><br>Không khởi chạy với tệp đó. Thay bằng bản sao đáng tin cậy và đối chiếu với mã kiểm tra công bố nếu có; không tắt xác minh.";
 	}
 
 	@Override
@@ -14838,44 +14974,47 @@ public class Vietnamita implements Idioma {
 	}
 
 	@Override
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
-		String giaiThich;
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			giaiThich = "Fabric phát hiện lỗi nghiêm trọng khi khởi tạo mod và đã dừng khởi động. Hãy xem nguyên nhân đầu tiên; nếu báo cáo nêu mod cung cấp lỗi, hãy bắt đầu từ mod đó.";
-			break;
-		case OVERRIDES_DEPENDENCIAS:
-			giaiThich = "Fabric không thể phân tích cấu hình ghi đè dependency nên đã dừng tải mod. Hãy sửa hoặc xóa các mục không hợp lệ trong fabric_loader_dependencies.json.";
-			break;
-		case INICIO_MINECRAFT:
-			giaiThich = "Fabric không thể gọi điểm khởi động Minecraft. Chuỗi ngoại lệ cho biết nguyên nhân có thể nằm ở loader, mod hoặc môi trường; riêng thông báo này không xác định bên chịu trách nhiệm.";
-			break;
-		case CRASH_MINECRAFT:
-			giaiThich = "Trình xử lý lỗi của Fabric báo Minecraft gặp sự cố khi đang chạy. Hãy kiểm tra nguyên nhân sâu nhất và các khung đầu tiên của game hoặc mod; đây không nhất thiết là lỗi cấu hình loader.";
-			break;
-		default:
-			throw new IllegalArgumentException("Không rõ loại lỗi nghiêm trọng của Fabric");
-		}
-		return "<b style='color:#" + config.obtenerColorError() + "'>" + giaiThich + "</b>"
+	public String mensajeErrorInicializacionModFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric phát hiện lỗi nghiêm trọng khi khởi tạo mod và đã dừng khởi động. Hãy xem nguyên nhân đầu tiên; nếu báo cáo nêu mod cung cấp lỗi, hãy bắt đầu từ mod đó." + "</b>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Các dòng nhật ký liên quan: " + detalle + "</p>");
 	}
 
 	@Override
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			return "Fabric: lỗi nghiêm trọng khi khởi tạo mod";
-		case OVERRIDES_DEPENDENCIAS:
-			return "Fabric: lỗi phân tích ghi đè dependency";
-		case INICIO_MINECRAFT:
-			return "Fabric: không thể khởi động Minecraft";
-		case CRASH_MINECRAFT:
-			return "Fabric: Minecraft gặp sự cố khi chạy";
-		default:
-			throw new IllegalArgumentException("Không rõ loại lỗi nghiêm trọng của Fabric");
-		}
+	public String mensajeErrorOverridesDependenciasFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric không thể phân tích cấu hình ghi đè dependency nên đã dừng tải mod. Hãy sửa hoặc xóa các mục không hợp lệ trong fabric_loader_dependencies.json." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Các dòng nhật ký liên quan: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorInicioMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric không thể gọi điểm khởi động Minecraft. Chuỗi ngoại lệ cho biết nguyên nhân có thể nằm ở loader, mod hoặc môi trường; riêng thông báo này không xác định bên chịu trách nhiệm." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Các dòng nhật ký liên quan: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorCrashMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Trình xử lý lỗi của Fabric báo Minecraft gặp sự cố khi đang chạy. Hãy kiểm tra nguyên nhân sâu nhất và các khung đầu tiên của game hoặc mod; đây không nhất thiết là lỗi cấu hình loader." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Các dòng nhật ký liên quan: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorInicializacionModFabric() {
+		return "Fabric: lỗi nghiêm trọng khi khởi tạo mod";
+	}
+
+	@Override
+	public String nombreErrorOverridesDependenciasFabric() {
+		return "Fabric: lỗi phân tích ghi đè dependency";
+	}
+
+	@Override
+	public String nombreErrorInicioMinecraftFabric() {
+		return "Fabric: không thể khởi động Minecraft";
+	}
+
+	@Override
+	public String nombreErrorCrashMinecraftFabric() {
+		return "Fabric: Minecraft gặp sự cố khi chạy";
 	}
 
 	@Override

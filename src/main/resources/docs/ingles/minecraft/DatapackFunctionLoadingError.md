@@ -2,7 +2,7 @@
 
 ## What it indicates
 
-This generic check recognizes `Failed to load function` when Minecraft cannot parse or register a function during resource loading. The named function may be unusable even if the server continues starting; the resource name alone does not establish which mod or data pack is responsible.
+This generic check recognises `Failed to load function` when Minecraft cannot parse or register a function during resource loading. The named function may be unusable even if the server continues starting; the resource name alone does not establish which mod or data pack is responsible.
 
 In a test log, a function failed because it referenced the predicate `ss_lib:is/descending`, which was not registered. This is an example of a missing reference, not a rule specific to that data pack.
 

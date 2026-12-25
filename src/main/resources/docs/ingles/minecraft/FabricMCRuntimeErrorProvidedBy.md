@@ -1,8 +1,8 @@
-# Fabric entrypoint initialization error
+# Fabric entrypoint initialisation error
 
 ## What it indicates
 
-This check recognizes Fabric's `Could not execute entrypoint stage ... provided by 'mod_id'` message and reports the mod ID Fabric associates with the failed initialization. It applies to any mod; it does not create a special diagnosis for a particular mod.
+This check recognises Fabric's `Could not execute entrypoint stage ... provided by 'mod_id'` message and reports the mod ID Fabric associates with the failed initialisation. It applies to any mod; it does not create a special diagnosis for a particular mod.
 
 The ID is a starting clue, not proof that the mod is the sole cause. An incompatibility with the Minecraft, Fabric Loader, Fabric API, or another dependency version can also make its entrypoint fail.
 

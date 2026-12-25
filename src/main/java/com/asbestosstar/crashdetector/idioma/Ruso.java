@@ -14362,47 +14362,183 @@ public class Ruso implements Idioma {
 	}
 
 	@Override
-	public String nombrePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio": return "FeatureCreep: Пустой индекс GAME";
-		case "entrada_game_invalida": return "FeatureCreep: Недопустимая или повторная запись GAME";
-		case "carga_game_ausente": return "FeatureCreep: Нет JAR в GAME";
-		case "envoltorio_game": return "FeatureCreep: Вложенная оболочка в GAME";
-		case "extraccion": return "FeatureCreep: Ошибка распаковки";
-		case "entorno_vanilla": return "FeatureCreep: Нет среды vanilla";
-		case "metadatos": return "FeatureCreep: Не читаются метаданные";
-		case "id_duplicado": return "FeatureCreep: Повтор идентификатора";
-		case "descubrimiento": return "FeatureCreep: Ошибка поиска модов";
-		case "transformacion": return "FeatureCreep: Сбой преобразования";
-		case "clase_renombrada": return "FeatureCreep: Преобразователь переименовал класс";
-		case "opciones_instalacion": return "FeatureCreep: Конфликт параметров установки";
-		case "instalacion": return "FeatureCreep: Ошибка установки";
-		case "proveedor_mixin": return "FeatureCreep: Неверное число поставщиков Mixin";
-		case "integridad": return "FeatureCreep: SHA256 не совпадает";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String nombreErrorIndiceGameVacioFeatureCreep() {
+		return "FeatureCreep: Пустой индекс GAME";
 	}
 
 	@Override
-	public String mensajePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio":
-		case "entrada_game_invalida":
-		case "carga_game_ausente":
-		case "envoltorio_game":
-		case "entorno_vanilla": return "Заново скачайте универсальный JAR для своей версии Minecraft.";
-		case "extraccion": return "Проверьте права на временную папку и свободное место.";
-		case "metadatos": return "Проверьте module.xml и замените повреждённый мод.";
-		case "id_duplicado": return "Оставьте один мод с этим идентификатором.";
-		case "descubrimiento": return "Проверьте доступ на чтение папки mods и файлов.";
-		case "transformacion": return "Обновите указанные преобразователи для своей версии Minecraft.";
-		case "clase_renombrada": return "Исправьте или удалите преобразователь, меняющий имя класса.";
-		case "opciones_instalacion": return "Выберите только --install-client или --install-server.";
-		case "instalacion": return "Проверьте исключение и права на целевую папку.";
-		case "proveedor_mixin": return "Восстановите Forge 68.0.1 с одним поставщиком Mixin.";
-		case "integridad": return "Не запускайте игру. Замените файл проверенной копией.";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String mensajeErrorIndiceGameVacioFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>В индексе <code>META-INF/featurecreep/game.list</code> нет записей об игровых JAR.</b>"
+				+ "<br><br>Скачайте полный пакет для вашей версии Minecraft. Если вы собираете пакет, включите игровые JAR в индекс при его создании.";
+	}
+
+	@Override
+	public String nombreErrorEntradaGameInvalidaFeatureCreep() {
+		return "FeatureCreep: Недопустимая или повторная запись GAME";
+	}
+
+	@Override
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Путь в индексе GAME недопустим или указан несколько раз.</b>"
+				+ "<br><br>Восстановите исходный пакет. Если вы создали индекс, исправьте запись из журнала и создайте индекс с допустимыми уникальными путями.";
+	}
+
+	@Override
+	public String nombreErrorCargaGameAusenteFeatureCreep() {
+		return "FeatureCreep: Нет JAR в GAME";
+	}
+
+	@Override
+	public String mensajeErrorCargaGameAusenteFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>В индексе GAME указан JAR, которого нет в пакете.</b>"
+				+ "<br><br>Загрузите полный пакет заново. При собственной сборке включите указанный файл по пути из индекса.";
+	}
+
+	@Override
+	public String nombreErrorEnvoltorioGameFeatureCreep() {
+		return "FeatureCreep: Вложенная оболочка в GAME";
+	}
+
+	@Override
+	public String mensajeErrorEnvoltorioGameFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Запись GAME указывает на другую оболочку запуска, а не на внутренний JAR игры.</b>"
+				+ "<br><br>Используйте дистрибутив для вашего лаунчера или загрузчика. При сборке направьте запись на внутренний JAR.";
+	}
+
+	@Override
+	public String nombreErrorExtraccionFeatureCreep() {
+		return "FeatureCreep: Ошибка распаковки";
+	}
+
+	@Override
+	public String mensajeErrorExtraccionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>При запуске не удалось распаковать файл, необходимый FeatureCreep.</b>"
+				+ "<br><br>Проверьте первую причину в журнале, свободное место и права записи во временную папку Java. Замените повреждённый архив.";
+	}
+
+	@Override
+	public String nombreErrorEntornoVanillaFeatureCreep() {
+		return "FeatureCreep: Нет среды vanilla";
+	}
+
+	@Override
+	public String mensajeErrorEntornoVanillaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>При запуске FeatureCreep не нашёл исходную среду Minecraft.</b>"
+				+ "<br><br>Восстановите полный дистрибутив для нужной версии Minecraft. Не заменяйте его извлечённым внутренним JAR.";
+	}
+
+	@Override
+	public String nombreErrorMetadatosFeatureCreep() {
+		return "FeatureCreep: Не читаются метаданные";
+	}
+
+	@Override
+	public String mensajeErrorMetadatosFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep не смог прочитать или проверить метаданные модуля.</b>"
+				+ "<br><br>Проверьте файл и причину из журнала, затем скачайте мод заново. Если вы его сопровождаете, проверьте формат <code>module.xml</code> для вашей версии FeatureCreep.";
+	}
+
+	@Override
+	public String nombreErrorIdDuplicadoFeatureCreep() {
+		return "FeatureCreep: Повтор идентификатора";
+	}
+
+	@Override
+	public String mensajeErrorIdDuplicadoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep нашёл несколько модов или модулей с одинаковым идентификатором.</b>"
+				+ "<br><br>Найдите ID в журнале и проверьте дубликаты, в том числе внутри других JAR. Оставьте только совместимую копию.";
+	}
+
+	@Override
+	public String nombreErrorDescubrimientoFeatureCreep() {
+		return "FeatureCreep: Ошибка поиска модов";
+	}
+
+	@Override
+	public String mensajeErrorDescubrimientoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep не смог завершить поиск модов в этой среде.</b>"
+				+ "<br><br>Прочтите исходное исключение, проверьте доступ на чтение к папке модов и указанным файлам и замените архивы, отмеченные как повреждённые.";
+	}
+
+	@Override
+	public String nombreErrorTransformacionFeatureCreep() {
+		return "FeatureCreep: Сбой преобразования";
+	}
+
+	@Override
+	public String mensajeErrorTransformacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Трансформатор не смог обработать класс из журнала.</b>"
+				+ "<br><br>Проверьте его совместимость с вашими версиями Minecraft и FeatureCreep. Если он не назван, воспроизведите ошибку на копии экземпляра, прежде чем удалять моды.";
+	}
+
+	@Override
+	public String nombreErrorClaseRenombradaFeatureCreep() {
+		return "FeatureCreep: Преобразователь переименовал класс";
+	}
+
+	@Override
+	public String mensajeErrorClaseRenombradaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Двоичное имя класса в преобразованных байтах отличается от ожидаемого.</b>"
+				+ "<br><br>Обновите или удалите указанный трансформатор. Если вы его разрабатываете, сохраняйте исходное двоичное имя в возвращаемых байтах.";
+	}
+
+	@Override
+	public String nombreErrorOpcionesInstalacionFeatureCreep() {
+		return "FeatureCreep: Конфликт параметров установки";
+	}
+
+	@Override
+	public String mensajeErrorOpcionesInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Установка клиента и сервера запрошена за один запуск.</b>"
+				+ "<br><br>Запустите установщик с <code>--install-client</code> или <code>--install-server</code> по назначению, но не с обоими параметрами.";
+	}
+
+	@Override
+	public String nombreErrorInstalacionFeatureCreep() {
+		return "FeatureCreep: Ошибка установки";
+	}
+
+	@Override
+	public String mensajeErrorInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Установщик FeatureCreep не завершил установку.</b>"
+				+ "<br><br>Прочтите исключение, проверьте свободное место и права записи в папку назначения, а перед повтором проверьте указанный файл.";
+	}
+
+	@Override
+	public String nombreErrorProveedorMixinFeatureCreep() {
+		return "FeatureCreep: Неверное число поставщиков Mixin";
+	}
+
+	@Override
+	public String mensajeErrorProveedorMixinFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Для запуска FeatureCreep на Forge нужен ровно один поставщик Mixin, но найдено другое количество.</b>"
+				+ "<br><br>Восстановите библиотеки требуемой версии Forge. Проверьте, не отсутствует ли поставщик и не добавлена ли лишняя копия; не удаляйте библиотеки наугад.";
+	}
+
+	@Override
+	public String nombreErrorIntegridadFeatureCreep() {
+		return "FeatureCreep: SHA256 не совпадает";
+	}
+
+	@Override
+	public String mensajeErrorIntegridadFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>SHA-256 указанного файла не совпадает со значением, ожидаемым FeatureCreep.</b>"
+				+ "<br><br>Не запускайте экземпляр с этим файлом. Замените файл доверенной копией и сверьте с опубликованной суммой, если она доступна; не отключайте проверку.";
 	}
 
 	@Override
@@ -14624,44 +14760,47 @@ public class Ruso implements Idioma {
 	}
 
 	@Override
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
-		String opisanie;
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			opisanie = "Fabric обнаружил критическую ошибку при инициализации мода и остановил запуск. Проверьте первую причину; если в отчёте указан мод-поставщик, начните с него.";
-			break;
-		case OVERRIDES_DEPENDENCIAS:
-			opisanie = "Fabric не смог разобрать настройки переопределения зависимостей и остановил загрузку модов. Исправьте или удалите некорректные записи в fabric_loader_dependencies.json.";
-			break;
-		case INICIO_MINECRAFT:
-			opisanie = "Fabric не смог вызвать точку входа Minecraft. Цепочка исключений указывает на загрузчик, мод или окружение; само сообщение не устанавливает виновника.";
-			break;
-		case CRASH_MINECRAFT:
-			opisanie = "Обработчик сбоев Fabric сообщает об ошибке Minecraft во время работы. Проверьте самую глубокую причину и первые кадры игры или модов; это не обязательно ошибка конфигурации загрузчика.";
-			break;
-		default:
-			throw new IllegalArgumentException("Неизвестный тип критической ошибки Fabric");
-		}
-		return "<b style='color:#" + config.obtenerColorError() + "'>" + opisanie + "</b>"
+	public String mensajeErrorInicializacionModFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric обнаружил критическую ошибку при инициализации мода и остановил запуск. Проверьте первую причину; если в отчёте указан мод-поставщик, начните с него." + "</b>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Связанные строки журнала: " + detalle + "</p>");
 	}
 
 	@Override
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			return "Fabric: критическая ошибка инициализации мода";
-		case OVERRIDES_DEPENDENCIAS:
-			return "Fabric: ошибка разбора переопределений зависимостей";
-		case INICIO_MINECRAFT:
-			return "Fabric: не удалось запустить Minecraft";
-		case CRASH_MINECRAFT:
-			return "Fabric: сбой Minecraft во время работы";
-		default:
-			throw new IllegalArgumentException("Неизвестный тип критической ошибки Fabric");
-		}
+	public String mensajeErrorOverridesDependenciasFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric не смог разобрать настройки переопределения зависимостей и остановил загрузку модов. Исправьте или удалите некорректные записи в fabric_loader_dependencies.json." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Связанные строки журнала: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorInicioMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric не смог вызвать точку входа Minecraft. Цепочка исключений указывает на загрузчик, мод или окружение; само сообщение не устанавливает виновника." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Связанные строки журнала: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorCrashMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Обработчик сбоев Fabric сообщает об ошибке Minecraft во время работы. Проверьте самую глубокую причину и первые кадры игры или модов; это не обязательно ошибка конфигурации загрузчика." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Связанные строки журнала: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorInicializacionModFabric() {
+		return "Fabric: критическая ошибка инициализации мода";
+	}
+
+	@Override
+	public String nombreErrorOverridesDependenciasFabric() {
+		return "Fabric: ошибка разбора переопределений зависимостей";
+	}
+
+	@Override
+	public String nombreErrorInicioMinecraftFabric() {
+		return "Fabric: не удалось запустить Minecraft";
+	}
+
+	@Override
+	public String nombreErrorCrashMinecraftFabric() {
+		return "Fabric: сбой Minecraft во время работы";
 	}
 
 	@Override

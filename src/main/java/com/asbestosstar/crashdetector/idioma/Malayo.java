@@ -1735,47 +1735,183 @@ public class Malayo extends Indonesia {
 	}
 
 	@Override
-	public String nombrePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio": return "FeatureCreep: Indeks GAME kosong";
-		case "entrada_game_invalida": return "FeatureCreep: Entri GAME tidak sah atau berulang";
-		case "carga_game_ausente": return "FeatureCreep: JAR GAME tiada";
-		case "envoltorio_game": return "FeatureCreep: Pembalut bersarang dalam GAME";
-		case "extraccion": return "FeatureCreep: Pengekstrakan gagal";
-		case "entorno_vanilla": return "FeatureCreep: Masa jalan vanilla tiada";
-		case "metadatos": return "FeatureCreep: Metadata tidak dapat dibaca";
-		case "id_duplicado": return "FeatureCreep: ID pendua";
-		case "descubrimiento": return "FeatureCreep: Pencarian mod gagal";
-		case "transformacion": return "FeatureCreep: Transformasi gagal";
-		case "clase_renombrada": return "FeatureCreep: Pengubah menamakan semula kelas";
-		case "opciones_instalacion": return "FeatureCreep: Pilihan pemasangan bercanggah";
-		case "instalacion": return "FeatureCreep: Pemasangan gagal";
-		case "proveedor_mixin": return "FeatureCreep: Bilangan penyedia Mixin salah";
-		case "integridad": return "FeatureCreep: SHA256 tidak sepadan";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String nombreErrorIndiceGameVacioFeatureCreep() {
+		return "FeatureCreep: Indeks GAME kosong";
 	}
 
 	@Override
-	public String mensajePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio":
-		case "entrada_game_invalida":
-		case "carga_game_ausente":
-		case "envoltorio_game":
-		case "entorno_vanilla": return "Muat turun semula JAR universal untuk versi Minecraft anda.";
-		case "extraccion": return "Semak kebenaran folder sementara dan ruang kosong.";
-		case "metadatos": return "Semak module.xml dan gantikan mod rosak.";
-		case "id_duplicado": return "Simpan hanya satu mod dengan ID ini.";
-		case "descubrimiento": return "Pastikan folder mods dan failnya boleh dibaca.";
-		case "transformacion": return "Kemas kini pengubah yang disenaraikan untuk versi Minecraft anda.";
-		case "clase_renombrada": return "Baiki atau alih keluar pengubah nama.";
-		case "opciones_instalacion": return "Pilih hanya --install-client atau --install-server.";
-		case "instalacion": return "Semak ralat dan kebenaran folder destinasi.";
-		case "proveedor_mixin": return "Pulihkan Forge 68.0.1 dengan satu penyedia Mixin.";
-		case "integridad": return "Jangan lancarkan. Gantikan fail dengan salinan yang disahkan.";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String mensajeErrorIndiceGameVacioFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Indeks <code>META-INF/featurecreep/game.list</code> tidak mengandungi entri JAR permainan.</b>"
+				+ "<br><br>Muat turun semula pakej lengkap untuk versi Minecraft anda. Jika anda membina pakej, sertakan JAR permainan semasa menjana indeks.";
+	}
+
+	@Override
+	public String nombreErrorEntradaGameInvalidaFeatureCreep() {
+		return "FeatureCreep: Entri GAME tidak sah atau berulang";
+	}
+
+	@Override
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Laluan dalam indeks GAME tidak sah atau disenaraikan berulang kali.</b>"
+				+ "<br><br>Pulihkan pakej asal. Jika anda menjana indeks, betulkan entri dalam log dan jana semula indeks dengan laluan yang sah dan unik.";
+	}
+
+	@Override
+	public String nombreErrorCargaGameAusenteFeatureCreep() {
+		return "FeatureCreep: JAR GAME tiada";
+	}
+
+	@Override
+	public String mensajeErrorCargaGameAusenteFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Indeks GAME merujuk kepada JAR yang tiada dalam pakej.</b>"
+				+ "<br><br>Muat turun semula pakej lengkap. Jika anda membinanya, sertakan fail yang dinyatakan pada laluan yang sepadan dengan indeks.";
+	}
+
+	@Override
+	public String nombreErrorEnvoltorioGameFeatureCreep() {
+		return "FeatureCreep: Pembalut bersarang dalam GAME";
+	}
+
+	@Override
+	public String mensajeErrorEnvoltorioGameFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Entri GAME merujuk kepada pembalut pelancaran lain dan bukannya JAR dalaman permainan.</b>"
+				+ "<br><br>Gunakan edaran yang sesuai dengan pelancar atau pemuat anda. Jika anda membina pakej, halakan indeks kepada JAR dalaman.";
+	}
+
+	@Override
+	public String nombreErrorExtraccionFeatureCreep() {
+		return "FeatureCreep: Pengekstrakan gagal";
+	}
+
+	@Override
+	public String mensajeErrorExtraccionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Proses permulaan gagal mengekstrak fail yang diperlukan oleh FeatureCreep.</b>"
+				+ "<br><br>Semak punca pertama dalam log, ruang kosong dan kebenaran menulis ke direktori sementara Java. Gantikan arkib jika rosak.";
+	}
+
+	@Override
+	public String nombreErrorEntornoVanillaFeatureCreep() {
+		return "FeatureCreep: Masa jalan vanilla tiada";
+	}
+
+	@Override
+	public String mensajeErrorEntornoVanillaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep tidak menemui persekitaran asal Minecraft ketika bermula.</b>"
+				+ "<br><br>Pulihkan edaran lengkap untuk versi Minecraft yang betul. Jangan gunakan JAR dalaman yang diekstrak sebagai ganti.";
+	}
+
+	@Override
+	public String nombreErrorMetadatosFeatureCreep() {
+		return "FeatureCreep: Metadata tidak dapat dibaca";
+	}
+
+	@Override
+	public String mensajeErrorMetadatosFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep gagal membaca atau mengesahkan metadata modul.</b>"
+				+ "<br><br>Semak fail dan punca dalam log, kemudian muat turun semula mod. Jika anda menyelenggarakannya, pastikan <code>module.xml</code> mematuhi format versi FeatureCreep anda.";
+	}
+
+	@Override
+	public String nombreErrorIdDuplicadoFeatureCreep() {
+		return "FeatureCreep: ID pendua";
+	}
+
+	@Override
+	public String mensajeErrorIdDuplicadoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep menemui lebih daripada satu modul atau mod dengan ID yang sama.</b>"
+				+ "<br><br>Cari ID dalam log dan semak salinan yang terkandung dalam JAR lain. Simpan hanya salinan yang serasi dengan pemasangan anda.";
+	}
+
+	@Override
+	public String nombreErrorDescubrimientoFeatureCreep() {
+		return "FeatureCreep: Pencarian mod gagal";
+	}
+
+	@Override
+	public String mensajeErrorDescubrimientoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep gagal menyelesaikan pencarian mod dalam persekitaran ini.</b>"
+				+ "<br><br>Baca pengecualian punca, pastikan direktori mod dan fail yang dinyatakan boleh dibaca, dan gantikan arkib yang dilaporkan rosak.";
+	}
+
+	@Override
+	public String nombreErrorTransformacionFeatureCreep() {
+		return "FeatureCreep: Transformasi gagal";
+	}
+
+	@Override
+	public String mensajeErrorTransformacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Pengubah gagal memproses kelas yang dinyatakan dalam log.</b>"
+				+ "<br><br>Semak keserasian pengubah itu dengan versi Minecraft dan FeatureCreep anda. Jika tiada nama, ulangi masalah pada salinan pemasangan sebelum membuang mod.";
+	}
+
+	@Override
+	public String nombreErrorClaseRenombradaFeatureCreep() {
+		return "FeatureCreep: Pengubah menamakan semula kelas";
+	}
+
+	@Override
+	public String mensajeErrorClaseRenombradaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Bait hasil pengubahan mengandungi kelas dengan nama binari yang tidak sepadan dengan yang dijangka.</b>"
+				+ "<br><br>Kemas kini atau keluarkan pengubah yang dinyatakan. Jika anda membangunkannya, kekalkan nama binari asal dalam bait yang dikembalikan.";
+	}
+
+	@Override
+	public String nombreErrorOpcionesInstalacionFeatureCreep() {
+		return "FeatureCreep: Pilihan pemasangan bercanggah";
+	}
+
+	@Override
+	public String mensajeErrorOpcionesInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Pemasangan klien dan pelayan diminta dalam pelaksanaan yang sama.</b>"
+				+ "<br><br>Jalankan pemasang semula dengan <code>--install-client</code> atau <code>--install-server</code> mengikut sasaran, tetapi bukan kedua-duanya.";
+	}
+
+	@Override
+	public String nombreErrorInstalacionFeatureCreep() {
+		return "FeatureCreep: Pemasangan gagal";
+	}
+
+	@Override
+	public String mensajeErrorInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Pemasang FeatureCreep tidak dapat menyelesaikan pemasangan.</b>"
+				+ "<br><br>Baca pengecualian, semak kebenaran menulis dan ruang kosong di destinasi serta periksa fail yang dinyatakan sebelum mencuba lagi.";
+	}
+
+	@Override
+	public String nombreErrorProveedorMixinFeatureCreep() {
+		return "FeatureCreep: Bilangan penyedia Mixin salah";
+	}
+
+	@Override
+	public String mensajeErrorProveedorMixinFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Permulaan FeatureCreep pada Forge memerlukan tepat satu penyedia Mixin, tetapi bilangan yang ditemui berbeza.</b>"
+				+ "<br><br>Pulihkan pustaka versi Forge yang diperlukan. Semak sama ada penyedia tiada atau ada salinan tambahan; jangan buang pustaka secara rambang.";
+	}
+
+	@Override
+	public String nombreErrorIntegridadFeatureCreep() {
+		return "FeatureCreep: SHA256 tidak sepadan";
+	}
+
+	@Override
+	public String mensajeErrorIntegridadFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>SHA-256 fail yang dinyatakan tidak sepadan dengan nilai yang dijangka oleh FeatureCreep.</b>"
+				+ "<br><br>Jangan lancarkan permainan dengan fail itu. Gunakan salinan dipercayai dan bandingkan dengan jumlah semak yang diterbitkan jika tersedia; jangan nyahdayakan pengesahan.";
 	}
 
 	@Override
@@ -1997,44 +2133,47 @@ public class Malayo extends Indonesia {
 	}
 
 	@Override
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
-		String penerangan;
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			penerangan = "Fabric menemui kegagalan maut semasa memulakan mod lalu menghentikan permulaan. Semak punca pertama; jika laporan menamakan penyedia, periksa mod tersebut dahulu.";
-			break;
-		case OVERRIDES_DEPENDENCIAS:
-			penerangan = "Fabric tidak dapat membaca konfigurasi penggantian kebergantungan lalu menghentikan pemuatan mod. Betulkan atau buang entri tidak sah dalam fabric_loader_dependencies.json.";
-			break;
-		case INICIO_MINECRAFT:
-			penerangan = "Fabric tidak dapat memanggil titik mula Minecraft. Rantaian pengecualian menunjukkan sama ada puncanya pemuat, mod atau persekitaran; mesej ini sahaja tidak menentukan pihak yang bersalah.";
-			break;
-		case CRASH_MINECRAFT:
-			penerangan = "Pengendali ranap Fabric melaporkan Minecraft gagal semasa permainan berjalan. Semak punca terdalam dan bingkai tindanan awal permainan atau mod; ini bukan ralat konfigurasi pemuat.";
-			break;
-		default:
-			throw new IllegalArgumentException("Jenis ralat maut Fabric tidak diketahui");
-		}
-		return "<b style='color:#" + config.obtenerColorError() + "'>" + penerangan + "</b>"
+	public String mensajeErrorInicializacionModFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric menemui kegagalan maut semasa memulakan mod lalu menghentikan permulaan. Semak punca pertama; jika laporan menamakan penyedia, periksa mod tersebut dahulu." + "</b>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Baris log berkaitan: " + detalle + "</p>");
 	}
 
 	@Override
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			return "Fabric: kegagalan maut semasa memulakan mod";
-		case OVERRIDES_DEPENDENCIAS:
-			return "Fabric: ralat membaca penggantian kebergantungan";
-		case INICIO_MINECRAFT:
-			return "Fabric: Minecraft gagal dimulakan";
-		case CRASH_MINECRAFT:
-			return "Fabric: Minecraft ranap semasa permainan";
-		default:
-			throw new IllegalArgumentException("Jenis ralat maut Fabric tidak diketahui");
-		}
+	public String mensajeErrorOverridesDependenciasFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric tidak dapat membaca konfigurasi penggantian kebergantungan lalu menghentikan pemuatan mod. Betulkan atau buang entri tidak sah dalam fabric_loader_dependencies.json." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Baris log berkaitan: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorInicioMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric tidak dapat memanggil titik mula Minecraft. Rantaian pengecualian menunjukkan sama ada puncanya pemuat, mod atau persekitaran; mesej ini sahaja tidak menentukan pihak yang bersalah." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Baris log berkaitan: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorCrashMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Pengendali ranap Fabric melaporkan Minecraft gagal semasa permainan berjalan. Semak punca terdalam dan bingkai tindanan awal permainan atau mod; ini bukan ralat konfigurasi pemuat." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Baris log berkaitan: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorInicializacionModFabric() {
+		return "Fabric: kegagalan maut semasa memulakan mod";
+	}
+
+	@Override
+	public String nombreErrorOverridesDependenciasFabric() {
+		return "Fabric: ralat membaca penggantian kebergantungan";
+	}
+
+	@Override
+	public String nombreErrorInicioMinecraftFabric() {
+		return "Fabric: Minecraft gagal dimulakan";
+	}
+
+	@Override
+	public String nombreErrorCrashMinecraftFabric() {
+		return "Fabric: Minecraft ranap semasa permainan";
 	}
 
 	@Override

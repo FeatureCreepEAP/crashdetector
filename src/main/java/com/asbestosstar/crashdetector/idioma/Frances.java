@@ -15162,47 +15162,183 @@ public class Frances implements Idioma {
 	}
 
 	@Override
-	public String nombrePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio": return "FeatureCreep: Index GAME vide";
-		case "entrada_game_invalida": return "FeatureCreep: Entrée GAME incorrecte ou répétée";
-		case "carga_game_ausente": return "FeatureCreep: JAR GAME absent";
-		case "envoltorio_game": return "FeatureCreep: Enveloppe imbriquée dans GAME";
-		case "extraccion": return "FeatureCreep: Échec de l’extraction";
-		case "entorno_vanilla": return "FeatureCreep: Environnement vanilla absent";
-		case "metadatos": return "FeatureCreep: Métadonnées illisibles";
-		case "id_duplicado": return "FeatureCreep: Identifiant en double";
-		case "descubrimiento": return "FeatureCreep: Échec de la recherche des mods";
-		case "transformacion": return "FeatureCreep: Échec de la transformation";
-		case "clase_renombrada": return "FeatureCreep: Classe renommée par le transformateur";
-		case "opciones_instalacion": return "FeatureCreep: Options incompatibles";
-		case "instalacion": return "FeatureCreep: Échec de l’installation";
-		case "proveedor_mixin": return "FeatureCreep: Nombre incorrect de fournisseurs Mixin";
-		case "integridad": return "FeatureCreep: SHA256 incorrect";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String nombreErrorIndiceGameVacioFeatureCreep() {
+		return "FeatureCreep: Index GAME vide";
 	}
 
 	@Override
-	public String mensajePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio":
-		case "entrada_game_invalida":
-		case "carga_game_ausente":
-		case "envoltorio_game":
-		case "entorno_vanilla": return "Retéléchargez le JAR universel adapté à votre version de Minecraft.";
-		case "extraccion": return "Vérifiez les droits du dossier temporaire et l’espace libre.";
-		case "metadatos": return "Vérifiez module.xml et remplacez le mod endommagé.";
-		case "id_duplicado": return "Gardez un seul mod avec cet identifiant.";
-		case "descubrimiento": return "Vérifiez les droits de lecture du dossier mods et des fichiers.";
-		case "transformacion": return "Mettez les transformateurs indiqués à jour pour votre version de Minecraft.";
-		case "clase_renombrada": return "Corrigez ou retirez le transformateur qui renomme la classe.";
-		case "opciones_instalacion": return "Choisissez seulement --install-client ou --install-server.";
-		case "instalacion": return "Consultez l’exception et vérifiez les droits du dossier cible.";
-		case "proveedor_mixin": return "Restaurez Forge 68.0.1 avec un seul fournisseur Mixin.";
-		case "integridad": return "Ne lancez pas le jeu. Remplacez le fichier par une copie vérifiée.";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String mensajeErrorIndiceGameVacioFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>L’index <code>META-INF/featurecreep/game.list</code> ne contient aucun JAR du jeu.</b>"
+				+ "<br><br>Retéléchargez le paquet complet pour votre version de Minecraft. Si vous le compilez, incluez les JAR du jeu lors de la génération de l’index.";
+	}
+
+	@Override
+	public String nombreErrorEntradaGameInvalidaFeatureCreep() {
+		return "FeatureCreep: Entrée GAME incorrecte ou répétée";
+	}
+
+	@Override
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Un chemin de l’index GAME est incorrect ou figure plusieurs fois.</b>"
+				+ "<br><br>Restaurez le paquet d’origine. Si vous générez l’index, corrigez l’entrée indiquée dans le journal et utilisez des chemins valides et uniques.";
+	}
+
+	@Override
+	public String nombreErrorCargaGameAusenteFeatureCreep() {
+		return "FeatureCreep: JAR GAME absent";
+	}
+
+	@Override
+	public String mensajeErrorCargaGameAusenteFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>L’index GAME pointe vers un JAR absent du paquet.</b>"
+				+ "<br><br>Retéléchargez le paquet complet. Si vous le compilez, incluez le fichier indiqué au chemin exact figurant dans l’index.";
+	}
+
+	@Override
+	public String nombreErrorEnvoltorioGameFeatureCreep() {
+		return "FeatureCreep: Enveloppe imbriquée dans GAME";
+	}
+
+	@Override
+	public String mensajeErrorEnvoltorioGameFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Une entrée GAME pointe vers une autre enveloppe de démarrage au lieu du JAR interne du jeu.</b>"
+				+ "<br><br>Utilisez la distribution adaptée à votre lanceur ou chargeur. Si vous créez le paquet, faites pointer l’index vers le JAR interne.";
+	}
+
+	@Override
+	public String nombreErrorExtraccionFeatureCreep() {
+		return "FeatureCreep: Échec de l’extraction";
+	}
+
+	@Override
+	public String mensajeErrorExtraccionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Le démarrage n’a pas pu extraire un fichier requis par FeatureCreep.</b>"
+				+ "<br><br>Consultez la première cause dans le journal. Vérifiez l’espace libre et les droits d’écriture dans le dossier temporaire de Java. Remplacez l’archive si elle est endommagée.";
+	}
+
+	@Override
+	public String nombreErrorEntornoVanillaFeatureCreep() {
+		return "FeatureCreep: Environnement vanilla absent";
+	}
+
+	@Override
+	public String mensajeErrorEntornoVanillaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep n’a pas trouvé l’environnement Minecraft d’origine au démarrage.</b>"
+				+ "<br><br>Restaurez la distribution complète correspondant à votre version de Minecraft. Ne la remplacez pas par un JAR interne extrait.";
+	}
+
+	@Override
+	public String nombreErrorMetadatosFeatureCreep() {
+		return "FeatureCreep: Métadonnées illisibles";
+	}
+
+	@Override
+	public String mensajeErrorMetadatosFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep n’a pas pu lire ou valider les métadonnées d’un module.</b>"
+				+ "<br><br>Vérifiez le fichier et la cause indiqués, puis retéléchargez le mod. Si vous le maintenez, vérifiez que <code>module.xml</code> respecte le format attendu par votre version de FeatureCreep.";
+	}
+
+	@Override
+	public String nombreErrorIdDuplicadoFeatureCreep() {
+		return "FeatureCreep: Identifiant en double";
+	}
+
+	@Override
+	public String mensajeErrorIdDuplicadoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep a trouvé plusieurs modules ou mods portant le même identifiant.</b>"
+				+ "<br><br>Recherchez cet identifiant dans le journal, y compris dans les copies intégrées à d’autres JAR. Ne gardez que la copie compatible avec votre instance.";
+	}
+
+	@Override
+	public String nombreErrorDescubrimientoFeatureCreep() {
+		return "FeatureCreep: Échec de la recherche des mods";
+	}
+
+	@Override
+	public String mensajeErrorDescubrimientoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep n’a pas pu terminer la recherche de mods dans cet environnement.</b>"
+				+ "<br><br>Consultez l’exception, vérifiez que le dossier des mods et les fichiers indiqués sont lisibles, puis remplacez toute archive signalée comme endommagée.";
+	}
+
+	@Override
+	public String nombreErrorTransformacionFeatureCreep() {
+		return "FeatureCreep: Échec de la transformation";
+	}
+
+	@Override
+	public String mensajeErrorTransformacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Un transformateur n’a pas pu traiter la classe indiquée dans le journal.</b>"
+				+ "<br><br>Vérifiez sa compatibilité avec vos versions de Minecraft et de FeatureCreep. Si aucun transformateur n’est nommé, reproduisez le problème sur une copie de l’instance avant de retirer des mods.";
+	}
+
+	@Override
+	public String nombreErrorClaseRenombradaFeatureCreep() {
+		return "FeatureCreep: Classe renommée par le transformateur";
+	}
+
+	@Override
+	public String mensajeErrorClaseRenombradaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Les octets transformés contiennent une classe dont le nom binaire diffère du nom attendu.</b>"
+				+ "<br><br>Mettez à jour ou retirez le transformateur indiqué. Si vous le développez, conservez le nom binaire d’origine dans les octets renvoyés.";
+	}
+
+	@Override
+	public String nombreErrorOpcionesInstalacionFeatureCreep() {
+		return "FeatureCreep: Options incompatibles";
+	}
+
+	@Override
+	public String mensajeErrorOpcionesInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Les installations client et serveur ont été demandées en même temps.</b>"
+				+ "<br><br>Relancez l’installateur avec <code>--install-client</code> ou <code>--install-server</code> selon la destination, mais pas les deux.";
+	}
+
+	@Override
+	public String nombreErrorInstalacionFeatureCreep() {
+		return "FeatureCreep: Échec de l’installation";
+	}
+
+	@Override
+	public String mensajeErrorInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>L’installateur de FeatureCreep n’a pas pu terminer l’installation.</b>"
+				+ "<br><br>Consultez l’exception, vérifiez les droits d’écriture et l’espace libre à destination et examinez tout fichier indiqué avant de réessayer.";
+	}
+
+	@Override
+	public String nombreErrorProveedorMixinFeatureCreep() {
+		return "FeatureCreep: Nombre incorrect de fournisseurs Mixin";
+	}
+
+	@Override
+	public String mensajeErrorProveedorMixinFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Le démarrage de FeatureCreep pour Forge exige exactement un fournisseur Mixin, mais en a trouvé un nombre différent.</b>"
+				+ "<br><br>Restaurez les bibliothèques de la version de Forge requise. Recherchez un fournisseur manquant ou un doublon ajouté manuellement ; ne supprimez pas de bibliothèques au hasard.";
+	}
+
+	@Override
+	public String nombreErrorIntegridadFeatureCreep() {
+		return "FeatureCreep: SHA256 incorrect";
+	}
+
+	@Override
+	public String mensajeErrorIntegridadFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Le SHA-256 du fichier indiqué diffère de la valeur attendue par FeatureCreep.</b>"
+				+ "<br><br>Ne lancez pas l’instance avec ce fichier. Remplacez-le par une copie fiable et comparez-la à la somme publiée si elle existe ; ne désactivez pas la vérification.";
 	}
 
 	@Override
@@ -15424,44 +15560,47 @@ public class Frances implements Idioma {
 	}
 
 	@Override
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
-		String explication;
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			explication = "Fabric a rencontré une erreur fatale pendant l'initialisation d'un mod et a arrêté le démarrage. Examinez la première cause ; si un fournisseur est nommé, commencez par ce mod.";
-			break;
-		case OVERRIDES_DEPENDENCIAS:
-			explication = "Fabric n'a pas pu analyser la configuration des remplacements de dépendances et a interrompu le chargement des mods. Corrigez ou supprimez les entrées invalides de fabric_loader_dependencies.json.";
-			break;
-		case INICIO_MINECRAFT:
-			explication = "Fabric n'a pas pu appeler le point d'entrée de Minecraft. La chaîne d'exceptions indique si la cause vient du chargeur, d'un mod ou de l'environnement ; ce message seul ne désigne pas le responsable.";
-			break;
-		case CRASH_MINECRAFT:
-			explication = "Le gestionnaire d'erreurs de Fabric signale un échec de Minecraft pendant l'exécution. Examinez la cause la plus profonde et les premières frames du jeu ou des mods ; ce n'est pas une erreur de configuration du chargeur.";
-			break;
-		default:
-			throw new IllegalArgumentException("Type d'erreur fatale Fabric inconnu");
-		}
-		return "<b style='color:#" + config.obtenerColorError() + "'>" + explication + "</b>"
+	public String mensajeErrorInicializacionModFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric a rencontré une erreur fatale pendant l'initialisation d'un mod et a arrêté le démarrage. Examinez la première cause ; si un fournisseur est nommé, commencez par ce mod." + "</b>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Lignes pertinentes du journal : " + detalle + "</p>");
 	}
 
 	@Override
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			return "Fabric : erreur fatale d'initialisation d'un mod";
-		case OVERRIDES_DEPENDENCIAS:
-			return "Fabric : erreur d'analyse des remplacements de dépendances";
-		case INICIO_MINECRAFT:
-			return "Fabric : échec du démarrage de Minecraft";
-		case CRASH_MINECRAFT:
-			return "Fabric : plantage de Minecraft en cours d'exécution";
-		default:
-			throw new IllegalArgumentException("Type d'erreur fatale Fabric inconnu");
-		}
+	public String mensajeErrorOverridesDependenciasFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric n'a pas pu analyser la configuration des remplacements de dépendances et a interrompu le chargement des mods. Corrigez ou supprimez les entrées invalides de fabric_loader_dependencies.json." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Lignes pertinentes du journal : " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorInicioMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric n'a pas pu appeler le point d'entrée de Minecraft. La chaîne d'exceptions indique si la cause vient du chargeur, d'un mod ou de l'environnement ; ce message seul ne désigne pas le responsable." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Lignes pertinentes du journal : " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorCrashMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Le gestionnaire d'erreurs de Fabric signale un échec de Minecraft pendant l'exécution. Examinez la cause la plus profonde et les premières frames du jeu ou des mods ; ce n'est pas une erreur de configuration du chargeur." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Lignes pertinentes du journal : " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorInicializacionModFabric() {
+		return "Fabric : erreur fatale d'initialisation d'un mod";
+	}
+
+	@Override
+	public String nombreErrorOverridesDependenciasFabric() {
+		return "Fabric : erreur d'analyse des remplacements de dépendances";
+	}
+
+	@Override
+	public String nombreErrorInicioMinecraftFabric() {
+		return "Fabric : échec du démarrage de Minecraft";
+	}
+
+	@Override
+	public String nombreErrorCrashMinecraftFabric() {
+		return "Fabric : plantage de Minecraft en cours d'exécution";
 	}
 
 	@Override

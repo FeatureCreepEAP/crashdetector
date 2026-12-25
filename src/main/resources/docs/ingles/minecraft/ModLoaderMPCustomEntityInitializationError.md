@@ -1,4 +1,4 @@
-# ModLoaderMP custom entity initialization error
+# ModLoaderMP custom entity initialisation error
 
 ## What it indicates
 

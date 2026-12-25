@@ -18,7 +18,7 @@ mvn -version
 
 ## Unit tests
 
-JUnit tests are under `src/test/java`. They cover detector behavior, reciprocal annotation links, Markdown-link extraction, CLI exit-state handling, and test examples.
+JUnit tests are under `src/test/java`. They cover detector behaviour, reciprocal annotation links, Markdown-link extraction, CLI exit-state handling, and test examples.
 
 Run the complete suite with:
 

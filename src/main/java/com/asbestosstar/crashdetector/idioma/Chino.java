@@ -13961,47 +13961,183 @@ public class Chino implements Idioma {
 	}
 
 	@Override
-	public String nombrePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio": return "FeatureCreep: GAME 索引为空";
-		case "entrada_game_invalida": return "FeatureCreep: GAME 条目无效或重复";
-		case "carga_game_ausente": return "FeatureCreep: 缺少 GAME JAR";
-		case "envoltorio_game": return "FeatureCreep: GAME 中嵌套了外层包";
-		case "extraccion": return "FeatureCreep: 解压失败";
-		case "entorno_vanilla": return "FeatureCreep: 缺少原版运行环境";
-		case "metadatos": return "FeatureCreep: 无法读取元数据";
-		case "id_duplicado": return "FeatureCreep: 标识符重复";
-		case "descubrimiento": return "FeatureCreep: 模组扫描失败";
-		case "transformacion": return "FeatureCreep: 转换失败";
-		case "clase_renombrada": return "FeatureCreep: 转换器更改了类名";
-		case "opciones_instalacion": return "FeatureCreep: 安装选项冲突";
-		case "instalacion": return "FeatureCreep: 安装失败";
-		case "proveedor_mixin": return "FeatureCreep: Mixin 提供程序数量不正确";
-		case "integridad": return "FeatureCreep: SHA256 不匹配";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String nombreErrorIndiceGameVacioFeatureCreep() {
+		return "FeatureCreep: GAME 索引为空";
 	}
 
 	@Override
-	public String mensajePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio":
-		case "entrada_game_invalida":
-		case "carga_game_ausente":
-		case "envoltorio_game":
-		case "entorno_vanilla": return "重新下载适用于当前 Minecraft 版本的通用 JAR。";
-		case "extraccion": return "检查临时目录权限和可用空间。";
-		case "metadatos": return "检查 module.xml 并替换损坏的模组。";
-		case "id_duplicado": return "只保留一个使用此标识符的模组。";
-		case "descubrimiento": return "确认 mods 目录及文件可读。";
-		case "transformacion": return "将列出的转换器更新到与 Minecraft 版本兼容的版本。";
-		case "clase_renombrada": return "修复或移除更改类名的转换器。";
-		case "opciones_instalacion": return "只选 --install-client 或 --install-server。";
-		case "instalacion": return "检查异常信息和目标目录权限。";
-		case "proveedor_mixin": return "恢复 Forge 68.0.1，仅保留一个 Mixin 提供程序。";
-		case "integridad": return "请勿启动游戏。请用已验证的副本替换该文件。";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String mensajeErrorIndiceGameVacioFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'><code>META-INF/featurecreep/game.list</code> 索引不包含任何游戏 JAR 条目。</b>"
+				+ "<br><br>重新下载适用于你的 Minecraft 版本的完整软件包。自行构建时，请在生成索引时纳入游戏 JAR。";
+	}
+
+	@Override
+	public String nombreErrorEntradaGameInvalidaFeatureCreep() {
+		return "FeatureCreep: GAME 条目无效或重复";
+	}
+
+	@Override
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>GAME 索引中有无效路径或重复路径。</b>"
+				+ "<br><br>恢复原始软件包。自行生成索引时，请修正日志指明的条目，并使用有效且唯一的路径重新生成索引。";
+	}
+
+	@Override
+	public String nombreErrorCargaGameAusenteFeatureCreep() {
+		return "FeatureCreep: 缺少 GAME JAR";
+	}
+
+	@Override
+	public String mensajeErrorCargaGameAusenteFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>GAME 索引指向软件包中缺少的 JAR。</b>"
+				+ "<br><br>重新下载完整软件包。自行构建时，请加入日志指明的文件，并确保其路径与索引一致。";
+	}
+
+	@Override
+	public String nombreErrorEnvoltorioGameFeatureCreep() {
+		return "FeatureCreep: GAME 中嵌套了外层包";
+	}
+
+	@Override
+	public String mensajeErrorEnvoltorioGameFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>GAME 条目指向另一个启动包装程序，而不是游戏的内部 JAR。</b>"
+				+ "<br><br>使用适合当前启动器或加载器的发行包。自行打包时，请让索引指向内部 JAR，而不是包装程序。";
+	}
+
+	@Override
+	public String nombreErrorExtraccionFeatureCreep() {
+		return "FeatureCreep: 解压失败";
+	}
+
+	@Override
+	public String mensajeErrorExtraccionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>启动时无法解包 FeatureCreep 所需的文件。</b>"
+				+ "<br><br>查看日志中的首个底层异常，检查磁盘剩余空间及 Java 临时目录的写权限。如果归档文件损坏，请更换它。";
+	}
+
+	@Override
+	public String nombreErrorEntornoVanillaFeatureCreep() {
+		return "FeatureCreep: 缺少原版运行环境";
+	}
+
+	@Override
+	public String mensajeErrorEntornoVanillaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep 启动时找不到原版 Minecraft 运行环境。</b>"
+				+ "<br><br>恢复适用于正确 Minecraft 版本的完整发行包，不要用提取出的内部 JAR 替代它。";
+	}
+
+	@Override
+	public String nombreErrorMetadatosFeatureCreep() {
+		return "FeatureCreep: 无法读取元数据";
+	}
+
+	@Override
+	public String mensajeErrorMetadatosFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep 无法读取或验证某个模块的元数据。</b>"
+				+ "<br><br>查看日志中的文件和原因，然后重新下载模组。如果你维护该模组，请检查 <code>module.xml</code> 是否符合当前 FeatureCreep 版本要求。";
+	}
+
+	@Override
+	public String nombreErrorIdDuplicadoFeatureCreep() {
+		return "FeatureCreep: 标识符重复";
+	}
+
+	@Override
+	public String mensajeErrorIdDuplicadoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep 发现多个模块或模组具有相同的标识符。</b>"
+				+ "<br><br>在日志中查找该 ID，并检查其他 JAR 内嵌的副本。只保留与你的实例兼容的一份。";
+	}
+
+	@Override
+	public String nombreErrorDescubrimientoFeatureCreep() {
+		return "FeatureCreep: 模组扫描失败";
+	}
+
+	@Override
+	public String mensajeErrorDescubrimientoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep 无法完成当前环境中的模组发现。</b>"
+				+ "<br><br>阅读底层异常，检查模组目录和指定文件是否可读，并替换日志标记为损坏的归档文件。";
+	}
+
+	@Override
+	public String nombreErrorTransformacionFeatureCreep() {
+		return "FeatureCreep: 转换失败";
+	}
+
+	@Override
+	public String mensajeErrorTransformacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>转换器无法处理日志所指的类。</b>"
+				+ "<br><br>确认日志指明的转换器支持当前 Minecraft 和 FeatureCreep 版本。如果日志未指出转换器，请先在实例副本中重现故障，再移除模组。";
+	}
+
+	@Override
+	public String nombreErrorClaseRenombradaFeatureCreep() {
+		return "FeatureCreep: 转换器更改了类名";
+	}
+
+	@Override
+	public String mensajeErrorClaseRenombradaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>转换后的字节中，类的二进制名称与预期不符。</b>"
+				+ "<br><br>更新或移除日志中指明的转换器。自行开发时，请在返回的字节中保留类的原始二进制名称。";
+	}
+
+	@Override
+	public String nombreErrorOpcionesInstalacionFeatureCreep() {
+		return "FeatureCreep: 安装选项冲突";
+	}
+
+	@Override
+	public String mensajeErrorOpcionesInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>同一次运行请求了客户端和服务器安装。</b>"
+				+ "<br><br>按安装目标选择 <code>--install-client</code> 或 <code>--install-server</code> 重新运行安装程序，不要同时使用两者。";
+	}
+
+	@Override
+	public String nombreErrorInstalacionFeatureCreep() {
+		return "FeatureCreep: 安装失败";
+	}
+
+	@Override
+	public String mensajeErrorInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep 安装程序未能完成安装。</b>"
+				+ "<br><br>查看日志异常，检查目标目录的写权限和剩余空间，重试前检查日志点名的文件。";
+	}
+
+	@Override
+	public String nombreErrorProveedorMixinFeatureCreep() {
+		return "FeatureCreep: Mixin 提供程序数量不正确";
+	}
+
+	@Override
+	public String mensajeErrorProveedorMixinFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>用于 Forge 的 FeatureCreep 必须找到且仅找到一个 Mixin 提供程序，但实际数量不符。</b>"
+				+ "<br><br>恢复发行包所要求的 Forge 版本的库。检查提供程序是否缺失或有人手动加入了重复副本，不要随意删除库。";
+	}
+
+	@Override
+	public String nombreErrorIntegridadFeatureCreep() {
+		return "FeatureCreep: SHA256 不匹配";
+	}
+
+	@Override
+	public String mensajeErrorIntegridadFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>指定文件的 SHA-256 与 FeatureCreep 预期值不一致。</b>"
+				+ "<br><br>不要使用该文件启动实例。请换成可信副本，并在有公开校验值时进行比较；不要关闭校验。";
 	}
 
 	@Override
@@ -14223,44 +14359,47 @@ public class Chino implements Idioma {
 	}
 
 	@Override
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
-		String explicacion;
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			explicacion = "Fabric 在初始化模组时遇到致命故障并中止启动。请检查首个异常原因；如果报告指出提供者模组，请从该模组开始排查。";
-			break;
-		case OVERRIDES_DEPENDENCIAS:
-			explicacion = "Fabric 无法解析依赖覆盖配置，因此停止加载模组。请修正或删除 fabric_loader_dependencies.json 中格式错误的条目。";
-			break;
-		case INICIO_MINECRAFT:
-			explicacion = "Fabric 无法调用 Minecraft 的启动入口。异常链可以指出问题来自加载器、模组或运行环境；仅凭此消息不能确定责任方。";
-			break;
-		case CRASH_MINECRAFT:
-			explicacion = "Fabric 的崩溃处理器报告 Minecraft 在运行期间发生故障。请检查最深层原因及最早的游戏或模组堆栈帧，而不是将其视为加载器配置错误。";
-			break;
-		default:
-			throw new IllegalArgumentException("未知的 Fabric 致命错误类型");
-		}
-		return "<b style='color:#" + config.obtenerColorError() + "'>" + explicacion + "</b>"
+	public String mensajeErrorInicializacionModFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric 在初始化模组时遇到致命故障并中止启动。请检查首个异常原因；如果报告指出提供者模组，请从该模组开始排查。" + "</b>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>相关日志行：" + detalle + "</p>");
 	}
 
 	@Override
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			return "Fabric：模组初始化致命错误";
-		case OVERRIDES_DEPENDENCIAS:
-			return "Fabric：依赖覆盖解析错误";
-		case INICIO_MINECRAFT:
-			return "Fabric：Minecraft 启动失败";
-		case CRASH_MINECRAFT:
-			return "Fabric：Minecraft 运行时崩溃";
-		default:
-			throw new IllegalArgumentException("未知的 Fabric 致命错误类型");
-		}
+	public String mensajeErrorOverridesDependenciasFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric 无法解析依赖覆盖配置，因此停止加载模组。请修正或删除 fabric_loader_dependencies.json 中格式错误的条目。" + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>相关日志行：" + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorInicioMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric 无法调用 Minecraft 的启动入口。异常链可以指出问题来自加载器、模组或运行环境；仅凭此消息不能确定责任方。" + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>相关日志行：" + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorCrashMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric 的崩溃处理器报告 Minecraft 在运行期间发生故障。请检查最深层原因及最早的游戏或模组堆栈帧，而不是将其视为加载器配置错误。" + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>相关日志行：" + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorInicializacionModFabric() {
+		return "Fabric：模组初始化致命错误";
+	}
+
+	@Override
+	public String nombreErrorOverridesDependenciasFabric() {
+		return "Fabric：依赖覆盖解析错误";
+	}
+
+	@Override
+	public String nombreErrorInicioMinecraftFabric() {
+		return "Fabric：Minecraft 启动失败";
+	}
+
+	@Override
+	public String nombreErrorCrashMinecraftFabric() {
+		return "Fabric：Minecraft 运行时崩溃";
 	}
 
 	@Override

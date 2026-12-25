@@ -22,7 +22,7 @@ The normal workflow is:
 
 ## Local Repository Setup
 
-Use **Create Local Repository** first. This initializes Git in the current folder.
+Use **Create Local Repository** first. This initialises Git in the current folder.
 
 After this step, the tool can:
 
@@ -75,14 +75,14 @@ The shared config fields are:
 ```text
 forgeUrl          The base forge URL.
 token             API token or authentication string.
-namespace         Forge-specific namespace, organization, group, workspace, or project key.
-propietario       Owner or organization fallback.
+namespace         Forge-specific namespace, organisation, group, workspace, or project key.
+propietario       Owner or organisation fallback.
 nombreRepositorio Repository name.
 descripcion       Repository description.
 urlProyecto       Optional project website.
 defaultBranch     Usually main.
 privado           Whether the remote should be private.
-crearReadme       Whether to initialize the repository with a README.
+crearReadme       Whether to initialise the repository with a README.
 ```
 
 Not every forge supports every field. CrashDetector sends the fields that make sense for that forge.
@@ -103,7 +103,7 @@ For CrashDetector and FeatureCreep, the preferred ecosystem is:
 
 Pagure is the forge closest to the FeatureCreep and CrashDetector ecosystem.
 
-It is lightweight, open-source, Git-centered, and historically very connected to Fedora and Red Hat infrastructure. Pagure is especially attractive for projects that feel culturally closer to Fedora, CentOS, Enterprise Linux, Red Hat events, open-source packaging, and smaller practical infrastructure instead of giant commercial platforms.
+It is lightweight, open-source, Git-centred, and historically very connected to Fedora and Red Hat infrastructure. Pagure is especially attractive for projects that feel culturally closer to Fedora, CentOS, Enterprise Linux, Red Hat events, open-source packaging, and smaller practical infrastructure instead of giant commercial platforms.
 
 Pagure is not as polished as GitHub, GitLab, Gitea, or Forgejo. It can be rougher around the edges, and in some areas it is less complete. That is also part of its charm: it is simpler, lighter, and closer to the traditional open-source infrastructure style.
 
@@ -202,7 +202,7 @@ crearReadme:       true
 
 Gitea and Forgejo are excellent open-source forge options.
 
-They are more feature-rich in the web GUI than Pagure and are usually friendlier for casual users. They are also much more complete for modern Git hosting workflows, with richer project settings, organizations, issue tools, pull requests, releases, packages, and actions depending on the instance.
+They are more feature-rich in the web GUI than Pagure and are usually friendlier for casual users. They are also much more complete for modern Git hosting workflows, with richer project settings, organisations, issue tools, pull requests, releases, packages, and actions depending on the instance.
 
 Forgejo is a fork of Gitea. For CrashDetector’s API purposes, they are similar enough to share one implementation.
 
@@ -253,8 +253,8 @@ website
 CrashDetector mapping:
 
 ```text
-namespace         Organization name, if creating under an organization.
-propietario       Fallback organization owner.
+namespace         Organisation name, if creating under an organisation.
+propietario       Fallback organisation owner.
 nombreRepositorio Repository name.
 descripcion       Repository description.
 urlProyecto       Website field.
@@ -313,7 +313,7 @@ Personal repository endpoint:
 POST https://api.github.com/user/repos
 ```
 
-Organization repository endpoint:
+Organisation repository endpoint:
 
 ```text
 POST https://api.github.com/orgs/{org}/repos
@@ -335,8 +335,8 @@ X-GitHub-Api-Version: 2026-03-10
 CrashDetector mapping:
 
 ```text
-namespace         Organization fallback.
-propietario       Organization name.
+namespace         Organisation fallback.
+propietario       Organisation name.
 nombreRepositorio Repository name.
 descripcion       Repository description.
 urlProyecto       GitHub homepage field.
@@ -347,7 +347,7 @@ crearReadme       auto_init.
 
 For a personal GitHub repository, leave `namespace` and `propietario` blank.
 
-For an organization repository, set `namespace` or `propietario` to the organization name.
+For an organisation repository, set `namespace` or `propietario` to the organisation name.
 
 Use GitHub when:
 
@@ -435,7 +435,7 @@ Use GitLab when:
 * you want serious CI/CD;
 * you want self-hosting with a polished enterprise feature set;
 * you want a custom domain;
-* your project or organization already uses GitLab.
+* your project or organisation already uses GitLab.
 
 ## Bitbucket Cloud
 
@@ -572,7 +572,7 @@ privado           public = false.
 Use Bitbucket Server / Data Center when:
 
 * a company already has a self-hosted Atlassian environment;
-* repositories are organized under project keys;
+* repositories are organised under project keys;
 * the team uses Jira and enterprise Atlassian workflows;
 * the code is internal or corporate.
 
@@ -769,7 +769,7 @@ Check the forge-specific token format.
 
 The token is valid but does not have permission to create repositories.
 
-For organizations, groups, workspaces, and projects, the account must have permission to create repositories there.
+For organisations, groups, workspaces, and projects, the account must have permission to create repositories there.
 
 ### The API returns 404
 
@@ -778,7 +778,7 @@ Usually one of these is wrong:
 * forge URL;
 * API path;
 * namespace;
-* organization;
+* organisation;
 * workspace;
 * project key;
 * account subdomain.
@@ -808,7 +808,7 @@ Some APIs return clone URLs in different fields. CrashDetector tries to prefer S
 Useful future improvements:
 
 * a token type dropdown instead of overloading the `token` field;
-* separate labels for namespace, owner, workspace, project key, and organization;
+* separate labels for namespace, owner, workspace, project key, and organisation;
 * better JSON parsing using an optional JSON library when available;
 * a “test token” button;
 * a “check repository exists” button for every forge;

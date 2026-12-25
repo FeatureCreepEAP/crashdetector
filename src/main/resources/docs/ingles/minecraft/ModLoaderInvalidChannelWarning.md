@@ -2,7 +2,7 @@
 
 ## What it indicates
 
-A mod is registering a packet channel whose name exceeds the supported limit (fewer than 16 characters). This is a localized warning: it usually affects that mod's communication, not the entire installation.
+A mod is registering a packet channel whose name exceeds the supported limit (fewer than 16 characters). This is a localised warning: it usually affects that mod's communication, not the entire installation.
 
 ## How to investigate
 

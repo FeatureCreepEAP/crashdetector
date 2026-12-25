@@ -1123,7 +1123,7 @@ public class Ingles implements Idioma {
 
 	@Override
 	public String optimizarCodigo() {
-		return "Optimize code to reduce memory usage and improve performance.";
+		return "Optimise code to reduce memory usage and improve performance.";
 	}
 
 	@Override
@@ -2883,12 +2883,12 @@ public class Ingles implements Idioma {
 	@Override
 	public String errorSistemaSonido() {
 		return "<b style='color:#" + config.obtenerColorAdvertencia()
-				+ "'>Warning: Failed to initialize sound system. Sounds and music have been disabled. This error is commonly associated with SoundPhysicsMod and may be caused by conflicts with other sound libraries.</b>";
+				+ "'>Warning: Failed to initialise sound system. Sounds and music have been disabled. This error is commonly associated with SoundPhysicsMod and may be caused by conflicts with other sound libraries.</b>";
 	}
 
 	@Override
 	public String nombre_de_error_sistema_sonido() {
-		return "Sound System Initialization Error";
+		return "Sound System Initialisation Error";
 	}
 
 	@Override
@@ -3052,11 +3052,11 @@ public class Ingles implements Idioma {
 		StringBuilder mensaje = new StringBuilder("<b style='color:#" + config.obtenerColorError() + "'>");
 
 		if (azureLibError && geckoLibError) {
-			mensaje.append("Critical error: AzureLib and GeckoLib initialized too early! ");
+			mensaje.append("Critical error: AzureLib and GeckoLib initialised too early! ");
 		} else if (azureLibError) {
-			mensaje.append("Critical error: AzureLib initialized too early! ");
+			mensaje.append("Critical error: AzureLib initialised too early! ");
 		} else if (geckoLibError) {
-			mensaje.append("Critical error: GeckoLib initialized too early! ");
+			mensaje.append("Critical error: GeckoLib initialised too early! ");
 		}
 
 		mensaje.append(
@@ -3071,7 +3071,7 @@ public class Ingles implements Idioma {
 
 		mensaje.append(
 				"AzureLib and GeckoLib are essential for animation mods, but must match the correct platform (Fabric or Forge). ");
-		mensaje.append("The game cannot properly load animation mods due to this initialization conflict.");
+		mensaje.append("The game cannot properly load animation mods due to this initialisation conflict.");
 
 		mensaje.append("</b>");
 		return mensaje.toString();
@@ -3079,7 +3079,7 @@ public class Ingles implements Idioma {
 
 	@Override
 	public String nombre_de_error_azure_geckolib_inicializo_pronto() {
-		return "Library Initialized Too Early";
+		return "Library Initialised Too Early";
 	}
 
 	@Override
@@ -3127,7 +3127,7 @@ public class Ingles implements Idioma {
 		return "<b style='color:#" + config.obtenerColorError()
 				+ "'>Critical Error: Failed to load JEI plugin for mod '" + modId + "'. The class '" + nombreClase
 				+ "' (plugin ID: '" + pluginId + "') threw an error causing the game to crash during startup. "
-				+ "This issue occurs when a mod has an incompatible or broken JEI integration that interrupts game initialization.</b>";
+				+ "This issue occurs when a mod has an incompatible or broken JEI integration that interrupts game initialisation.</b>";
 	}
 
 	@Override
@@ -4189,7 +4189,7 @@ public class Ingles implements Idioma {
 		return "<b style='color:#" + config.obtenerColorError() + ";'>" + "The BlockItem <code>" + nombreBlockItem
 				+ "</code> has a null block.<br>"
 				+ "This error usually occurs in <b>Create addons</b> (such as <code>dndecor</code>, <code>createdeco</code>) "
-				+ "when there are conflicts with <code>Amendments</code>, <code>Moonshine</code>, or incorrect block initialization.<br>"
+				+ "when there are conflicts with <code>Amendments</code>, <code>Moonshine</code>, or incorrect block initialisation.<br>"
 				+ "<b>Note:</b> This is not a direct error from Amendments, but a symptom of a deeper issue in registry loading.</b>";
 	}
 
@@ -4990,12 +4990,12 @@ public class Ingles implements Idioma {
 	@Override
 	public String errorConflictoChunkyDistantHorizons() {
 		return "<b style='color:#" + config.obtenerColorError() + "'>"
-				+ "A Chunky and Distant Horizons initialization conflict was detected: Distant Horizons tried to use Chunky before it finished loading." + "</b>";
+				+ "A Chunky and Distant Horizons initialisation conflict was detected: Distant Horizons tried to use Chunky before it finished loading." + "</b>";
 	}
 
 	@Override
 	public String nombreDeConflictoChunkyDistantHorizons() {
-		return "Chunky and Distant Horizons Initialization Conflict";
+		return "Chunky and Distant Horizons Initialisation Conflict";
 	}
 
 	@Override
@@ -5166,8 +5166,8 @@ public class Ingles implements Idioma {
 	public String noticiaLegalCFR() {
 		return "This graphical user interface (GUI) for decompiling mods is designed to help users identify the causes of software failures. "
 				+ "However, decompilation may sometimes be necessary, and users must take care not to use the generated code to infringe copyright law. "
-				+ "It is recommended to review the license of the relevant mod before using any obtained code. Moreover, many mods officially provide their source code, "
-				+ "which is generally cleaner and easier to understand than decompiled output. Remember that respect for intellectual property and usage licenses is fundamental to "
+				+ "It is recommended to review the licence of the relevant mod before using any obtained code. Moreover, many mods officially provide their source code, "
+				+ "which is generally cleaner and easier to understand than decompiled output. Remember that respect for intellectual property and usage licences is fundamental to "
 				+ "the mod development community. You may consult Mexico’s Federal Copyright Law here: "
 				+ "<a href=\"https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf\" target=\"_blank\">Ley Federal de Derechos de Autor (Spanish)</a> "
 				+ "and the English version here: <a href=\"https://www.indautor.gob.mx/documentos/marco-juridico/L_Fed_Derecho_de_Autor_(English).pdf\" target=\"_blank\">Copyright Law (English)</a>. "
@@ -7131,7 +7131,7 @@ public class Ingles implements Idioma {
 		return "<b style='color:#" + Config.obtenerInstancia().obtenerColorError() + "'>"
 				+ "A conflict was detected between the Paranoia and C2ME mods.</b>"
 				+ "<p>The error indicates that <code>ThreadLocalRandom</code> was accessed from an incorrect thread.</p>"
-				+ "<p>This usually occurs when the <b>Paranoia</b> mod executes code that is not thread-safe while <b>C2ME</b> is performing multithreading optimizations.</p>"
+				+ "<p>This usually occurs when the <b>Paranoia</b> mod executes code that is not thread-safe while <b>C2ME</b> is performing multithreading optimisations.</p>"
 				+ "<p>This type of conflict is common with mods created using MCreator.</p>"
 				+ "<p>If the issue persists, try launching the game without Paranoia or disable C2ME.</p>";
 	}
@@ -14580,7 +14580,7 @@ public class Ingles implements Idioma {
 				+ "<p><b>Recommended solution:</b></p>"
 				+ "<ul>"
 				+ "<li>If you use uncommon hardware (SPARC, ARM with llvmpipe), Sodium may not be compatible. "
-				+ "Try without Sodium or use a compatible optimization mod.</li>"
+				+ "Try without Sodium or use a compatible optimisation mod.</li>"
 				+ "<li>Verify there are no conflicts with other rendering mods.</li>"
 				+ "<li>Update Sodium and NeoForge/Fabric to the latest versions.</li>"
 				+ "<li>As an alternative, try an older version of Sodium.</li>"
@@ -14689,9 +14689,9 @@ public class Ingles implements Idioma {
 	@Override
 	public String mensajeErrorMixinBootstrapFeatureCreep() {
 		return "<b style='color:#" + config.obtenerColorError()
-				+ "'>FeatureCreep could not initialize the Mixin runtime.</b>"
+				+ "'>FeatureCreep could not initialise the Mixin runtime.</b>"
 				+ "<p>The Mixin transformation system failed during FeatureCreep startup.</p>"
-				+ "<p>When Mixin cannot initialize, mods depending on Mixin injection cannot load.</p>"
+				+ "<p>When Mixin cannot initialise, mods depending on Mixin injection cannot load.</p>"
 				+ "<p><b>Recommended solution:</b></p>"
 				+ "<ul>"
 				+ "<li>Verify that the FeatureCreep installer ran correctly.</li>"
@@ -14702,52 +14702,188 @@ public class Ingles implements Idioma {
 	}
 
 	@Override
-	public String nombrePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio": return "FeatureCreep: Empty GAME index";
-		case "entrada_game_invalida": return "FeatureCreep: Invalid or duplicate GAME entry";
-		case "carga_game_ausente": return "FeatureCreep: Missing GAME JAR";
-		case "envoltorio_game": return "FeatureCreep: Nested wrapper in GAME";
-		case "extraccion": return "FeatureCreep: Extraction failed";
-		case "entorno_vanilla": return "FeatureCreep: Missing vanilla runtime";
-		case "metadatos": return "FeatureCreep: Unreadable metadata";
-		case "id_duplicado": return "FeatureCreep: Duplicate ID";
-		case "descubrimiento": return "FeatureCreep: Mod discovery failed";
-		case "transformacion": return "FeatureCreep: Transformation failed";
-		case "clase_renombrada": return "FeatureCreep: Transformer renamed a class";
-		case "opciones_instalacion": return "FeatureCreep: Conflicting installation options";
-		case "instalacion": return "FeatureCreep: Installation failed";
-		case "proveedor_mixin": return "FeatureCreep: Wrong Mixin provider count";
-		case "integridad": return "FeatureCreep: SHA256 mismatch";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String nombreErrorIndiceGameVacioFeatureCreep() {
+		return "FeatureCreep: Empty GAME index";
 	}
 
 	@Override
-	public String mensajePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio":
-		case "entrada_game_invalida":
-		case "carga_game_ausente":
-		case "envoltorio_game":
-		case "entorno_vanilla": return "Download the universal JAR for your Minecraft version again.";
-		case "extraccion": return "Check temporary directory permissions and free space.";
-		case "metadatos": return "Check module.xml and replace the damaged mod.";
-		case "id_duplicado": return "Keep only one mod with this ID.";
-		case "descubrimiento": return "Check that the mods directory and its files are readable.";
-		case "transformacion": return "Update the listed transformers for your Minecraft version.";
-		case "clase_renombrada": return "Fix or remove the transformer that renames the class.";
-		case "opciones_instalacion": return "Choose only one option: --install-client or --install-server.";
-		case "instalacion": return "Check the exception and destination folder permissions.";
-		case "proveedor_mixin": return "Restore Forge 68.0.1 with exactly one Mixin provider.";
-		case "integridad": return "Do not launch. Replace the file with a verified copy.";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String mensajeErrorIndiceGameVacioFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>The <code>META-INF/featurecreep/game.list</code> index contains no game JAR entries.</b>"
+				+ "<br><br>Download the complete package for your Minecraft version again. If you build the package, make sure the index generator includes the game JARs.";
+	}
+
+	@Override
+	public String nombreErrorEntradaGameInvalidaFeatureCreep() {
+		return "FeatureCreep: Invalid or duplicate GAME entry";
+	}
+
+	@Override
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>A path in the GAME index is invalid or appears more than once.</b>"
+				+ "<br><br>Restore the original package. If you generated the index, fix the entry named in the log and regenerate it with valid, unique paths.";
+	}
+
+	@Override
+	public String nombreErrorCargaGameAusenteFeatureCreep() {
+		return "FeatureCreep: Missing GAME JAR";
+	}
+
+	@Override
+	public String mensajeErrorCargaGameAusenteFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>The GAME index points to a JAR that is missing from the package.</b>"
+				+ "<br><br>Download the complete package again. For a custom build, include the named file and make sure its path matches the index.";
+	}
+
+	@Override
+	public String nombreErrorEnvoltorioGameFeatureCreep() {
+		return "FeatureCreep: Nested wrapper in GAME";
+	}
+
+	@Override
+	public String mensajeErrorEnvoltorioGameFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>A GAME entry points to another startup wrapper instead of the inner game JAR.</b>"
+				+ "<br><br>Use the distribution intended for your launcher or loader. If you build it, point the index to the inner JAR, not another wrapper.";
+	}
+
+	@Override
+	public String nombreErrorExtraccionFeatureCreep() {
+		return "FeatureCreep: Extraction failed";
+	}
+
+	@Override
+	public String mensajeErrorExtraccionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Startup could not unpack a file required by FeatureCreep.</b>"
+				+ "<br><br>Check the first underlying exception, free space, and write access to the Java temporary directory. Replace the archive if it is damaged.";
+	}
+
+	@Override
+	public String nombreErrorEntornoVanillaFeatureCreep() {
+		return "FeatureCreep: Missing vanilla runtime";
+	}
+
+	@Override
+	public String mensajeErrorEntornoVanillaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep could not find the original Minecraft runtime at startup.</b>"
+				+ "<br><br>Restore the complete distribution for the correct Minecraft version. Do not substitute an extracted inner JAR for that distribution.";
+	}
+
+	@Override
+	public String nombreErrorMetadatosFeatureCreep() {
+		return "FeatureCreep: Unreadable metadata";
+	}
+
+	@Override
+	public String mensajeErrorMetadatosFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep could not read or validate a module’s metadata.</b>"
+				+ "<br><br>Check the file and underlying cause, then download the mod again. If you maintain it, verify that <code>module.xml</code> matches the format expected by your FeatureCreep version.";
+	}
+
+	@Override
+	public String nombreErrorIdDuplicadoFeatureCreep() {
+		return "FeatureCreep: Duplicate ID";
+	}
+
+	@Override
+	public String mensajeErrorIdDuplicadoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep found more than one module or mod with the same ID.</b>"
+				+ "<br><br>Look up the ID in the log and check for duplicate versions, including copies bundled in other JARs. Keep only the copy compatible with your instance.";
+	}
+
+	@Override
+	public String nombreErrorDescubrimientoFeatureCreep() {
+		return "FeatureCreep: Mod discovery failed";
+	}
+
+	@Override
+	public String mensajeErrorDescubrimientoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep could not complete mod discovery in this environment.</b>"
+				+ "<br><br>Read the underlying exception, check that the mods directory and named files are readable, and replace any archive the log identifies as damaged.";
+	}
+
+	@Override
+	public String nombreErrorTransformacionFeatureCreep() {
+		return "FeatureCreep: Transformation failed";
+	}
+
+	@Override
+	public String mensajeErrorTransformacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>A transformer could not process the class named in the log.</b>"
+				+ "<br><br>Check that the identified transformer supports your Minecraft and FeatureCreep versions. If none is named, reproduce the problem in a copy of the instance before removing mods.";
+	}
+
+	@Override
+	public String nombreErrorClaseRenombradaFeatureCreep() {
+		return "FeatureCreep: Transformer renamed a class";
+	}
+
+	@Override
+	public String mensajeErrorClaseRenombradaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>The transformed bytes contain a class whose binary name differs from the expected name.</b>"
+				+ "<br><br>Update or remove the transformer named in the log. If you develop it, preserve the original binary name in the returned bytes.";
+	}
+
+	@Override
+	public String nombreErrorOpcionesInstalacionFeatureCreep() {
+		return "FeatureCreep: Conflicting installation options";
+	}
+
+	@Override
+	public String mensajeErrorOpcionesInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>The same installer invocation requested both client and server installation.</b>"
+				+ "<br><br>Run the installer again with <code>--install-client</code> or <code>--install-server</code>, depending on the destination, but not both.";
+	}
+
+	@Override
+	public String nombreErrorInstalacionFeatureCreep() {
+		return "FeatureCreep: Installation failed";
+	}
+
+	@Override
+	public String mensajeErrorInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>The FeatureCreep installer could not finish installation.</b>"
+				+ "<br><br>Read the underlying exception, check write access and free space at the destination, and inspect any named file before retrying.";
+	}
+
+	@Override
+	public String nombreErrorProveedorMixinFeatureCreep() {
+		return "FeatureCreep: Wrong Mixin provider count";
+	}
+
+	@Override
+	public String mensajeErrorProveedorMixinFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep startup for Forge requires exactly one Mixin provider, but found a different number.</b>"
+				+ "<br><br>Restore the Forge libraries for the version required by the distribution. Look for a missing provider or a manually added duplicate; do not remove libraries at random.";
+	}
+
+	@Override
+	public String nombreErrorIntegridadFeatureCreep() {
+		return "FeatureCreep: SHA256 mismatch";
+	}
+
+	@Override
+	public String mensajeErrorIntegridadFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>The named file’s SHA-256 does not match the value FeatureCreep expected.</b>"
+				+ "<br><br>Do not launch the instance with that file. Replace it with a trusted copy and compare it with the published checksum if available; do not disable verification.";
 	}
 
 	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
-		return "FeatureCreep: Mixin initialization failure";
+		return "FeatureCreep: Mixin initialisation failure";
 	}
 
 	@Override
@@ -14796,7 +14932,7 @@ public class Ingles implements Idioma {
 				+ "'>Rift could not load a listener class from a mod.</b>"
 				+ "<p>A class referenced in riftmod.json does not exist:</p>"
 				+ "<code>Failed to find listener class &lt;class_name&gt;</code>"
-				+ "<p>When a listener class is not found, the mod cannot initialize.</p>"
+				+ "<p>When a listener class is not found, the mod cannot initialise.</p>"
 				+ "<p><b>Recommended solution:</b></p>"
 				+ "<ul>"
 				+ "<li>Verify the mod is compatible with your version of Rift.</li>"
@@ -14813,7 +14949,7 @@ public class Ingles implements Idioma {
 	@Override
 	public String mensajeErrorTransformadorAccesoRift() {
 		return "<b style='color:#" + config.obtenerColorError()
-				+ "'>Rift could not initialize access transformers.</b>"
+				+ "'>Rift could not initialise access transformers.</b>"
 				+ "<p>The access transformation system failed during startup:</p>"
 				+ "<code>Failed to initialize access transformers</code>"
 				+ "<p>When access transformers don't work, classes needing modified access cannot be loaded.</p>"
@@ -14984,8 +15120,8 @@ public class Ingles implements Idioma {
 	@Override
 	public String mensajeErrorInicializacionModLoader() {
 		return "<b style='color:#" + config.obtenerColorError()
-				+ "'>ModLoader cannot initialize.</b>"
-				+ "<p>ModLoader failed during initialization, so the game cannot load mods. "
+				+ "'>ModLoader cannot initialise.</b>"
+				+ "<p>ModLoader failed during initialisation, so the game cannot load mods. "
 				+ "This can be caused by reflection errors, version incompatibility, or corrupted mods.</p>"
 				+ "<p><b>Recommended solution:</b></p>"
 				+ "<ul>"
@@ -14997,7 +15133,7 @@ public class Ingles implements Idioma {
 
 	@Override
 	public String nombreErrorInicializacionModLoader() {
-		return "ModLoader: initialization failed";
+		return "ModLoader: initialisation failed";
 	}
 
 	@Override
@@ -15041,7 +15177,7 @@ public class Ingles implements Idioma {
 	@Override
 	public String mensajeErrorCargaModMeddle() {
 		return "<b style='color:#" + config.obtenerColorError() + "'>Meddle could not load one of its mods.</b>"
-				+ "<p>The log reports that a tweak or transformer class could not be loaded or initialized, "
+				+ "<p>The log reports that a tweak or transformer class could not be loaded or initialised, "
 				+ "or that the mod requires missing dependencies.</p>";
 	}
 
@@ -15053,7 +15189,7 @@ public class Ingles implements Idioma {
 	@Override
 	public String mensajeErrorCargaModSnapLoader() {
 		return "<b style='color:#" + config.obtenerColorError() + "'>SnapLoader could not load one of its mods.</b>"
-				+ "<p>The log reports that a tweak class could not be loaded or initialized, "
+				+ "<p>The log reports that a tweak class could not be loaded or initialised, "
 				+ "or that the mod requires missing dependencies.</p>";
 	}
 
@@ -15065,7 +15201,7 @@ public class Ingles implements Idioma {
 	@Override
 	public String mensajeErrorFatalLaunchWrapper(String detalle) {
 		return "<b style='color:#" + config.obtenerColorError() + "'>LaunchWrapper could not start the game.</b>"
-				+ "<p>LaunchWrapper logged the explicit \"Unable to launch\" failure message, so its startup flow stopped before Minecraft initialization, the menu, or the server completed. Check the deepest cause and any named mod or dependency; this message alone does not prove LaunchWrapper is the root cause.</p>"
+				+ "<p>LaunchWrapper logged the explicit \"Unable to launch\" failure message, so its startup flow stopped before Minecraft initialisation, the menu, or the server completed. Check the deepest cause and any named mod or dependency; this message alone does not prove LaunchWrapper is the root cause.</p>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Exception: " + detalle + "</p>");
 	}
 
@@ -15088,50 +15224,53 @@ public class Ingles implements Idioma {
 
 	@Override
 	public String mensajeErrorFatalNeoForge(String detalle) {
-		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForge stopped startup after a fatal failure while discovering mods, checking dependencies, or initializing a mod.</b>"
+		return "<b style='color:#" + config.obtenerColorError() + "'>NeoForge stopped startup after a fatal failure while discovering mods, checking dependencies, or initialising a mod.</b>"
 				+ "<p>Loading did not complete, so the client or server could not start. Check the mod, dependency, or metadata named in the report; this message does not by itself prove NeoForge is at fault.</p>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Log detail: " + detalle + "</p>");
 	}
 
 	@Override
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
-		String explicacion;
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			explicacion = "Fabric found a fatal failure while initializing a mod and aborted startup. Inspect the first cause; if the report names a provider, begin with that mod.";
-			break;
-		case OVERRIDES_DEPENDENCIAS:
-			explicacion = "Fabric could not parse its dependency overrides, so mod loading stopped. Check or remove malformed entries in config/fabric_loader_dependencies.json.";
-			break;
-		case INICIO_MINECRAFT:
-			explicacion = "Fabric could not invoke Minecraft's startup entry point. The exception chain identifies the underlying loader, mod, or environment failure; this message alone does not assign blame.";
-			break;
-		case CRASH_MINECRAFT:
-			explicacion = "Fabric's crash handler reports that Minecraft failed during runtime. Inspect the deepest cause and the first game or mod frames to find the failure, rather than treating this as a loader configuration error.";
-			break;
-		default:
-			throw new IllegalArgumentException("Unknown Fabric fatal error type");
-		}
-		return "<b style='color:#" + config.obtenerColorError() + "'>" + explicacion + "</b>"
+	public String mensajeErrorInicializacionModFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric found a fatal failure while initialising a mod and aborted startup. Inspect the first cause; if the report names a provider, begin with that mod." + "</b>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Relevant log lines: " + detalle + "</p>");
 	}
 
 	@Override
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			return "Fabric: fatal mod initialization error";
-		case OVERRIDES_DEPENDENCIAS:
-			return "Fabric: dependency override parse error";
-		case INICIO_MINECRAFT:
-			return "Fabric: Minecraft startup failure";
-		case CRASH_MINECRAFT:
-			return "Fabric: Minecraft runtime crash";
-		default:
-			throw new IllegalArgumentException("Unknown Fabric fatal error type");
-		}
+	public String mensajeErrorOverridesDependenciasFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric could not parse its dependency overrides, so mod loading stopped. Check or remove malformed entries in config/fabric_loader_dependencies.json." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Relevant log lines: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorInicioMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric could not invoke Minecraft's startup entry point. The exception chain identifies the underlying loader, mod, or environment failure; this message alone does not assign blame." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Relevant log lines: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorCrashMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric's crash handler reports that Minecraft failed during runtime. Inspect the deepest cause and the first game or mod frames to find the failure, rather than treating this as a loader configuration error." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Relevant log lines: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorInicializacionModFabric() {
+		return "Fabric: fatal mod initialisation error";
+	}
+
+	@Override
+	public String nombreErrorOverridesDependenciasFabric() {
+		return "Fabric: dependency override parse error";
+	}
+
+	@Override
+	public String nombreErrorInicioMinecraftFabric() {
+		return "Fabric: Minecraft startup failure";
+	}
+
+	@Override
+	public String nombreErrorCrashMinecraftFabric() {
+		return "Fabric: Minecraft runtime crash";
 	}
 
 	@Override
@@ -15201,7 +15340,7 @@ public class Ingles implements Idioma {
 	@Override
 	public String mensajeErrorEntidadPersonalizadaModLoaderMP() {
 		return "<b style='color:#FF4444;'>ModLoaderMP custom entity error</b>"
-				+ "<p>ModLoaderMP failed to initialize a custom entity during multiplayer spawn. "
+				+ "<p>ModLoaderMP failed to initialise a custom entity during multiplayer spawn. "
 				+ "This can be caused by a missing constructor, a class not found, "
 				+ "or a reflection error when creating the entity.</p>"
 				+ "<p><b>Solution:</b> Verify that the mod defining the entity is installed and compatible.</p>";
@@ -15209,7 +15348,7 @@ public class Ingles implements Idioma {
 
 	@Override
 	public String nombreErrorEntidadPersonalizadaModLoaderMP() {
-		return "ModLoaderMP: custom entity initialization failed";
+		return "ModLoaderMP: custom entity initialisation failed";
 	}
 
 	@Override

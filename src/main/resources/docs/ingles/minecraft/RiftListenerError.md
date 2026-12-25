@@ -2,7 +2,7 @@
 
 ## What it indicates
 
-Rift could not find the listener class declared by a mod. If the class is absent from the mod or the manifest names it incorrectly, Rift cannot initialize that mod.
+Rift could not find the listener class declared by a mod. If the class is absent from the mod or the manifest names it incorrectly, Rift cannot initialise that mod.
 
 ## How to investigate
 

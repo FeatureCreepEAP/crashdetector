@@ -10,4 +10,4 @@ Modern Forge reported that it could not find a required system mod. This is a co
 2. Review the report and nearby exceptions to identify the missing system mod.
 3. Repair the installation before changing user mods; keep the full log if the missing component is unclear.
 
-This check recognizes `Failed to find system mod:`. It does not treat pre-loading, container-construction, or lifecycle-event summaries as concrete causes.
+This check recognises `Failed to find system mod:`. It does not treat pre-loading, container-construction, or lifecycle-event summaries as concrete causes.

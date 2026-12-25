@@ -1,6 +1,6 @@
 # Headless CLI
 
-CrashDetector can analyze logs without opening a window:
+CrashDetector can analyse logs without opening a window:
 
 ```text
 java -jar CrashDetectorApp.jar analizar path/to/log.log

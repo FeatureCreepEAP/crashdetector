@@ -409,7 +409,7 @@ com/example/Class.class
 Lcom/example/Class;
 ```
 
-All are normalized automatically.
+All are normalised automatically.
 
 ---
 
@@ -463,7 +463,7 @@ When ASM is available, ModsTree can inspect:
 
 without loading classes into a JVM ClassLoader.
 
-This prevents class initialization side effects.
+This prevents class initialisation side effects.
 
 ---
 

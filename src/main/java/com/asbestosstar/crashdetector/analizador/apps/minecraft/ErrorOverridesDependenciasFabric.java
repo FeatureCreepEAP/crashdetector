@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
+import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Verificaciones;
 import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 
@@ -19,5 +20,16 @@ public class ErrorOverridesDependenciasFabric extends ErrorFatalFabric {
 	@Override
 	public Verificaciones nueva() {
 		return new ErrorOverridesDependenciasFabric();
+	}
+
+	@Override
+	public String nombre() {
+		return MonitorDePID.idioma.nombreErrorOverridesDependenciasFabric();
+	}
+
+	@Override
+	public String mensaje() {
+		return activado() ? MonitorDePID.idioma.mensajeErrorOverridesDependenciasFabric(detalleDelRegistro())
+				+ enlaceAlRegistro() : "";
 	}
 }

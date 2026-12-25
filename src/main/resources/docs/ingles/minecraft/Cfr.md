@@ -31,7 +31,7 @@ CrashDetector uses CFR to:
 
 * Inspect mod internals
 * Investigate crashes
-* Analyze mixins
+* Analyse mixins
 * Explore unknown classes
 * Examine embedded dependencies
 * Aid dependency conflict debugging
@@ -174,16 +174,16 @@ This is a graphical decompilation browser.
 Features include:
 
 * Syntax highlighting
-* Theme customization
+* Theme customisation
 * Class navigation
 * Scrollable source view
 * Sakura portrait panel
 
 ---
 
-# Theme Customization
+# Theme Customisation
 
-The CFR browser uses ConfigColor rather than hardcoded colors.
+The CFR browser uses ConfigColor rather than hardcoded colours.
 
 Available categories include:
 
@@ -209,7 +209,7 @@ tema.sakura.cfr.codigo.tipo
 tema.sakura.cfr.codigo.metodo
 ```
 
-These colors are applied through LectadorDeCodigo.
+These colours are applied through LectadorDeCodigo.
 
 ---
 
@@ -241,7 +241,7 @@ The user does not need to know where the class physically exists.
 
 ---
 
-# Class Name Normalization
+# Class Name Normalisation
 
 Several formats are accepted.
 
@@ -275,7 +275,7 @@ JVM descriptor:
 Lcom/example/MyClass;
 ```
 
-All formats are normalized automatically.
+All formats are normalised automatically.
 
 ---
 

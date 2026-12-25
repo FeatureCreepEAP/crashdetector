@@ -14196,47 +14196,183 @@ public class Japones implements Idioma {
 	}
 
 	@Override
-	public String nombrePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio": return "FeatureCreep: GAME 索引が空です";
-		case "entrada_game_invalida": return "FeatureCreep: GAME 項目が無効または重複";
-		case "carga_game_ausente": return "FeatureCreep: GAME JAR がありません";
-		case "envoltorio_game": return "FeatureCreep: GAME 内に外装 JAR がネストされています";
-		case "extraccion": return "FeatureCreep: 展開に失敗";
-		case "entorno_vanilla": return "FeatureCreep: バニラ実行環境がありません";
-		case "metadatos": return "FeatureCreep: メタデータの読み取り失敗";
-		case "id_duplicado": return "FeatureCreep: ID の重複";
-		case "descubrimiento": return "FeatureCreep: Mod 検出失敗";
-		case "transformacion": return "FeatureCreep: 変換失敗";
-		case "clase_renombrada": return "FeatureCreep: 変換器がクラス名を変更しました";
-		case "opciones_instalacion": return "FeatureCreep: インストール設定の競合";
-		case "instalacion": return "FeatureCreep: インストール失敗";
-		case "proveedor_mixin": return "FeatureCreep: Mixin プロバイダー数が不正";
-		case "integridad": return "FeatureCreep: SHA256 不一致";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String nombreErrorIndiceGameVacioFeatureCreep() {
+		return "FeatureCreep: GAME 索引が空です";
 	}
 
 	@Override
-	public String mensajePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio":
-		case "entrada_game_invalida":
-		case "carga_game_ausente":
-		case "envoltorio_game":
-		case "entorno_vanilla": return "Minecraft のバージョンに合う汎用 JAR を再取得してください。";
-		case "extraccion": return "一時フォルダーの権限と空き容量を確認してください。";
-		case "metadatos": return "module.xml を確認し破損した Mod を交換してください。";
-		case "id_duplicado": return "同じ ID の Mod は一つだけ残してください。";
-		case "descubrimiento": return "mods フォルダーとファイルの読み取り権限を確認してください。";
-		case "transformacion": return "表示された変換器を Minecraft 対応版に更新してください。";
-		case "clase_renombrada": return "クラス名を変える変換器を修正または削除してください。";
-		case "opciones_instalacion": return "--install-client または --install-server の一方だけを指定してください。";
-		case "instalacion": return "例外とインストール先の権限を確認してください。";
-		case "proveedor_mixin": return "Forge 68.0.1 を復元し Mixin プロバイダーを一つにしてください。";
-		case "integridad": return "起動せず、検証済みファイルに交換してください。";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String mensajeErrorIndiceGameVacioFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'><code>META-INF/featurecreep/game.list</code> の索引にゲームの JAR が一件も登録されていません。</b>"
+				+ "<br><br>お使いの Minecraft バージョン向けの完全なパッケージを再取得してください。自分でビルドする場合は、索引を生成するときにゲームの JAR を含めてください。";
+	}
+
+	@Override
+	public String nombreErrorEntradaGameInvalidaFeatureCreep() {
+		return "FeatureCreep: GAME 項目が無効または重複";
+	}
+
+	@Override
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>GAME 索引に無効または重複したパスがあります。</b>"
+				+ "<br><br>元のパッケージに戻してください。自分で索引を作成した場合は、ログで示された項目を修正し、有効で重複のないパスで再生成してください。";
+	}
+
+	@Override
+	public String nombreErrorCargaGameAusenteFeatureCreep() {
+		return "FeatureCreep: GAME JAR がありません";
+	}
+
+	@Override
+	public String mensajeErrorCargaGameAusenteFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>GAME 索引が、パッケージに存在しない JAR を参照しています。</b>"
+				+ "<br><br>完全なパッケージを再取得してください。自分でビルドする場合は、指定されたファイルを索引と同じパスに含めてください。";
+	}
+
+	@Override
+	public String nombreErrorEnvoltorioGameFeatureCreep() {
+		return "FeatureCreep: GAME 内に外装 JAR がネストされています";
+	}
+
+	@Override
+	public String mensajeErrorEnvoltorioGameFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>GAME の項目が、ゲーム本体の JAR ではなく別の起動ラッパーを参照しています。</b>"
+				+ "<br><br>お使いのランチャーやローダー向けの配布物を使ってください。自分でパッケージを作る場合は、内側の JAR を指定してください。";
+	}
+
+	@Override
+	public String nombreErrorExtraccionFeatureCreep() {
+		return "FeatureCreep: 展開に失敗";
+	}
+
+	@Override
+	public String mensajeErrorExtraccionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>起動時に FeatureCreep が必要とするファイルを展開できませんでした。</b>"
+				+ "<br><br>ログにある最初の原因を確認し、空き容量と Java の一時ディレクトリへの書き込み権限を調べてください。破損しているアーカイブは交換してください。";
+	}
+
+	@Override
+	public String nombreErrorEntornoVanillaFeatureCreep() {
+		return "FeatureCreep: バニラ実行環境がありません";
+	}
+
+	@Override
+	public String mensajeErrorEntornoVanillaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>起動時に FeatureCreep が Minecraft 本来の実行環境を見つけられませんでした。</b>"
+				+ "<br><br>正しい Minecraft バージョンの完全な配布物を復元してください。展開した内側の JAR で代用しないでください。";
+	}
+
+	@Override
+	public String nombreErrorMetadatosFeatureCreep() {
+		return "FeatureCreep: メタデータの読み取り失敗";
+	}
+
+	@Override
+	public String mensajeErrorMetadatosFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep がモジュールのメタデータを読み取れないか、検証できませんでした。</b>"
+				+ "<br><br>ログに示されたファイルと原因を確認し、Mod を再取得してください。開発元の場合は、ご使用の FeatureCreep が要求する <code>module.xml</code> の形式を確認してください。";
+	}
+
+	@Override
+	public String nombreErrorIdDuplicadoFeatureCreep() {
+		return "FeatureCreep: ID の重複";
+	}
+
+	@Override
+	public String mensajeErrorIdDuplicadoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep が同じ ID を持つモジュールまたは Mod を複数検出しました。</b>"
+				+ "<br><br>ログで ID を調べ、他の JAR に同梱されたコピーも確認してください。インスタンスと互換性のあるコピーだけを残してください。";
+	}
+
+	@Override
+	public String nombreErrorDescubrimientoFeatureCreep() {
+		return "FeatureCreep: Mod 検出失敗";
+	}
+
+	@Override
+	public String mensajeErrorDescubrimientoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep はこの環境で Mod の検索を完了できませんでした。</b>"
+				+ "<br><br>原因となった例外を確認し、Mod フォルダーと指定されたファイルが読み取り可能か調べてください。破損と報告されたアーカイブは交換してください。";
+	}
+
+	@Override
+	public String nombreErrorTransformacionFeatureCreep() {
+		return "FeatureCreep: 変換失敗";
+	}
+
+	@Override
+	public String mensajeErrorTransformacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>変換器がログに示されたクラスを処理できませんでした。</b>"
+				+ "<br><br>該当する変換器が Minecraft と FeatureCreep の各バージョンに対応しているか確認してください。変換器が特定されていない場合は、Mod を削除する前にインスタンスのコピーで再現してください。";
+	}
+
+	@Override
+	public String nombreErrorClaseRenombradaFeatureCreep() {
+		return "FeatureCreep: 変換器がクラス名を変更しました";
+	}
+
+	@Override
+	public String mensajeErrorClaseRenombradaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>変換後のバイト列に、期待したバイナリ名と異なる名前のクラスが含まれています。</b>"
+				+ "<br><br>ログに示された変換器を更新するか取り除いてください。開発者は、返すバイト列で元のバイナリ名を維持してください。";
+	}
+
+	@Override
+	public String nombreErrorOpcionesInstalacionFeatureCreep() {
+		return "FeatureCreep: インストール設定の競合";
+	}
+
+	@Override
+	public String mensajeErrorOpcionesInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>クライアント用とサーバー用のインストールが同時に指定されました。</b>"
+				+ "<br><br>対象に合わせて <code>--install-client</code> か <code>--install-server</code> のどちらか一方のみを指定して、インストーラーを再実行してください。";
+	}
+
+	@Override
+	public String nombreErrorInstalacionFeatureCreep() {
+		return "FeatureCreep: インストール失敗";
+	}
+
+	@Override
+	public String mensajeErrorInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep のインストーラーはインストールを完了できませんでした。</b>"
+				+ "<br><br>ログの例外を読み、インストール先の空き容量と書き込み権限、および指定されたファイルを確認してから再試行してください。";
+	}
+
+	@Override
+	public String nombreErrorProveedorMixinFeatureCreep() {
+		return "FeatureCreep: Mixin プロバイダー数が不正";
+	}
+
+	@Override
+	public String mensajeErrorProveedorMixinFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Forge で FeatureCreep を起動するには Mixin プロバイダーが一つだけ必要ですが、検出された数が一致しません。</b>"
+				+ "<br><br>配布物が要求する Forge バージョンのライブラリを復元してください。不足や手動追加による重複がないか調べ、むやみにライブラリを削除しないでください。";
+	}
+
+	@Override
+	public String nombreErrorIntegridadFeatureCreep() {
+		return "FeatureCreep: SHA256 不一致";
+	}
+
+	@Override
+	public String mensajeErrorIntegridadFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>指定されたファイルの SHA-256 が FeatureCreep の期待値と一致しません。</b>"
+				+ "<br><br>そのファイルで起動しないでください。信頼できるコピーに置き換え、公開されたチェックサムがあれば照合してください。検証は無効にしないでください。";
 	}
 
 	@Override
@@ -14458,44 +14594,47 @@ public class Japones implements Idioma {
 	}
 
 	@Override
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
-		String setsumei;
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			setsumei = "FabricはMODの初期化中に致命的な問題を検出し、起動を中止しました。最初の原因を確認し、提供元が記録されている場合はそのMODから調査してください。";
-			break;
-		case OVERRIDES_DEPENDENCIAS:
-			setsumei = "Fabricは依存関係の上書き設定を解析できず、MODの読み込みを停止しました。fabric_loader_dependencies.jsonの不正な項目を修正または削除してください。";
-			break;
-		case INICIO_MINECRAFT:
-			setsumei = "FabricはMinecraftの起動エントリーポイントを呼び出せませんでした。例外チェーンからローダー、MOD、環境のどれが原因か確認してください。この通知だけでは責任を特定できません。";
-			break;
-		case CRASH_MINECRAFT:
-			setsumei = "Fabricのクラッシュ処理が実行中のMinecraftエラーを報告しました。最深部の原因とゲームまたはMODの最初のスタックを確認してください。ローダー設定のエラーとは限りません。";
-			break;
-		default:
-			throw new IllegalArgumentException("不明なFabric致命的エラー種別");
-		}
-		return "<b style='color:#" + config.obtenerColorError() + "'>" + setsumei + "</b>"
+	public String mensajeErrorInicializacionModFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "FabricはMODの初期化中に致命的な問題を検出し、起動を中止しました。最初の原因を確認し、提供元が記録されている場合はそのMODから調査してください。" + "</b>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>関連するログ行: " + detalle + "</p>");
 	}
 
 	@Override
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			return "Fabric: MOD初期化の致命的エラー";
-		case OVERRIDES_DEPENDENCIAS:
-			return "Fabric: 依存関係上書きの解析エラー";
-		case INICIO_MINECRAFT:
-			return "Fabric: Minecraftの起動失敗";
-		case CRASH_MINECRAFT:
-			return "Fabric: Minecraft実行中のクラッシュ";
-		default:
-			throw new IllegalArgumentException("不明なFabric致命的エラー種別");
-		}
+	public String mensajeErrorOverridesDependenciasFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabricは依存関係の上書き設定を解析できず、MODの読み込みを停止しました。fabric_loader_dependencies.jsonの不正な項目を修正または削除してください。" + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>関連するログ行: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorInicioMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "FabricはMinecraftの起動エントリーポイントを呼び出せませんでした。例外チェーンからローダー、MOD、環境のどれが原因か確認してください。この通知だけでは責任を特定できません。" + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>関連するログ行: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorCrashMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabricのクラッシュ処理が実行中のMinecraftエラーを報告しました。最深部の原因とゲームまたはMODの最初のスタックを確認してください。ローダー設定のエラーとは限りません。" + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>関連するログ行: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorInicializacionModFabric() {
+		return "Fabric: MOD初期化の致命的エラー";
+	}
+
+	@Override
+	public String nombreErrorOverridesDependenciasFabric() {
+		return "Fabric: 依存関係上書きの解析エラー";
+	}
+
+	@Override
+	public String nombreErrorInicioMinecraftFabric() {
+		return "Fabric: Minecraftの起動失敗";
+	}
+
+	@Override
+	public String nombreErrorCrashMinecraftFabric() {
+		return "Fabric: Minecraft実行中のクラッシュ";
 	}
 
 	@Override

@@ -14804,47 +14804,183 @@ public class Suajili implements Idioma {
 	}
 
 	@Override
-	public String nombrePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio": return "FeatureCreep: Faharasa ya GAME ni tupu";
-		case "entrada_game_invalida": return "FeatureCreep: Ingizo batili au rudufu la GAME";
-		case "carga_game_ausente": return "FeatureCreep: JAR ya GAME haipo";
-		case "envoltorio_game": return "FeatureCreep: Kifungashio ndani ya GAME";
-		case "extraccion": return "FeatureCreep: Utoaji umeshindwa";
-		case "entorno_vanilla": return "FeatureCreep: Mazingira ya vanilla hayapo";
-		case "metadatos": return "FeatureCreep: Metadata haisomeki";
-		case "id_duplicado": return "FeatureCreep: Kitambulisho rudufu";
-		case "descubrimiento": return "FeatureCreep: Utafutaji wa mod umeshindwa";
-		case "transformacion": return "FeatureCreep: Ubadilishaji umeshindwa";
-		case "clase_renombrada": return "FeatureCreep: Kibadilishaji kilibadili jina la darasa";
-		case "opciones_instalacion": return "FeatureCreep: Chaguo za usakinishaji zinakinzana";
-		case "instalacion": return "FeatureCreep: Usakinishaji umeshindwa";
-		case "proveedor_mixin": return "FeatureCreep: Idadi isiyo sahihi ya watoa Mixin";
-		case "integridad": return "FeatureCreep: SHA256 hailingani";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String nombreErrorIndiceGameVacioFeatureCreep() {
+		return "FeatureCreep: Faharasa ya GAME ni tupu";
 	}
 
 	@Override
-	public String mensajePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio":
-		case "entrada_game_invalida":
-		case "carga_game_ausente":
-		case "envoltorio_game":
-		case "entorno_vanilla": return "Pakua tena JAR ya jumla ya toleo lako la Minecraft.";
-		case "extraccion": return "Angalia ruhusa za folda ya muda na nafasi wazi.";
-		case "metadatos": return "Kagua module.xml na ubadilishe mod iliyoharibika.";
-		case "id_duplicado": return "Weka mod moja tu yenye kitambulisho hiki.";
-		case "descubrimiento": return "Hakikisha folda ya mods na faili zake zinasomeka.";
-		case "transformacion": return "Sasisha vibadilishaji vilivyoorodheshwa kwa toleo lako la Minecraft.";
-		case "clase_renombrada": return "Rekebisha au ondoa kibadilishaji cha jina.";
-		case "opciones_instalacion": return "Chagua tu --install-client au --install-server.";
-		case "instalacion": return "Angalia hitilafu na ruhusa za folda lengwa.";
-		case "proveedor_mixin": return "Rejesha Forge 68.0.1 yenye mtoa Mixin mmoja.";
-		case "integridad": return "Usianzishe. Badilisha faili kwa nakala iliyothibitishwa.";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String mensajeErrorIndiceGameVacioFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Faharasa ya <code>META-INF/featurecreep/game.list</code> haina ingizo lolote la faili la JAR la mchezo.</b>"
+				+ "<br><br>Pakua tena kifurushi kamili cha toleo lako la Minecraft. Ukitengeneza kifurushi, jumuisha faili za JAR za mchezo unapozalisha faharasa.";
+	}
+
+	@Override
+	public String nombreErrorEntradaGameInvalidaFeatureCreep() {
+		return "FeatureCreep: Ingizo batili au rudufu la GAME";
+	}
+
+	@Override
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Njia katika faharasa ya GAME si halali au imeorodheshwa zaidi ya mara moja.</b>"
+				+ "<br><br>Rejesha kifurushi cha asili. Ikiwa uliunda faharasa, sahihisha ingizo lililotajwa kwenye kumbukumbu na uunde faharasa yenye njia halali zisizojirudia.";
+	}
+
+	@Override
+	public String nombreErrorCargaGameAusenteFeatureCreep() {
+		return "FeatureCreep: JAR ya GAME haipo";
+	}
+
+	@Override
+	public String mensajeErrorCargaGameAusenteFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Faharasa ya GAME inaelekeza kwenye faili la JAR ambalo halimo kwenye kifurushi.</b>"
+				+ "<br><br>Pakua tena kifurushi kamili. Ukitengeneza kifurushi, jumuisha faili lililotajwa kwenye njia iliyo kwenye faharasa.";
+	}
+
+	@Override
+	public String nombreErrorEnvoltorioGameFeatureCreep() {
+		return "FeatureCreep: Kifungashio ndani ya GAME";
+	}
+
+	@Override
+	public String mensajeErrorEnvoltorioGameFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Ingizo la GAME linaelekeza kwenye kizindua kingine badala ya JAR ya ndani ya mchezo.</b>"
+				+ "<br><br>Tumia kifurushi kinachofaa kizindua au kipakiaji chako. Ukitengeneza kifurushi, elekeza faharasa kwenye JAR ya ndani.";
+	}
+
+	@Override
+	public String nombreErrorExtraccionFeatureCreep() {
+		return "FeatureCreep: Utoaji umeshindwa";
+	}
+
+	@Override
+	public String mensajeErrorExtraccionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Wakati wa kuanza, faili linalohitajika na FeatureCreep halikuweza kutolewa kwenye jalada.</b>"
+				+ "<br><br>Soma chanzo cha kwanza kwenye kumbukumbu. Angalia nafasi iliyo wazi na ruhusa ya kuandika kwenye saraka ya muda ya Java. Badilisha jalada likiwa limeharibika.";
+	}
+
+	@Override
+	public String nombreErrorEntornoVanillaFeatureCreep() {
+		return "FeatureCreep: Mazingira ya vanilla hayapo";
+	}
+
+	@Override
+	public String mensajeErrorEntornoVanillaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep haikupata mazingira asili ya Minecraft wakati wa kuanza.</b>"
+				+ "<br><br>Rejesha kifurushi kamili cha toleo sahihi la Minecraft. Usikibadilishe na JAR ya ndani iliyotolewa kwenye kifurushi.";
+	}
+
+	@Override
+	public String nombreErrorMetadatosFeatureCreep() {
+		return "FeatureCreep: Metadata haisomeki";
+	}
+
+	@Override
+	public String mensajeErrorMetadatosFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep haikuweza kusoma au kuthibitisha metadata ya moduli.</b>"
+				+ "<br><br>Angalia faili na chanzo vilivyotajwa kwenye kumbukumbu kisha pakua mod hiyo tena. Ukiitunza, hakikisha <code>module.xml</code> inatumia muundo unaotarajiwa na toleo lako la FeatureCreep.";
+	}
+
+	@Override
+	public String nombreErrorIdDuplicadoFeatureCreep() {
+		return "FeatureCreep: Kitambulisho rudufu";
+	}
+
+	@Override
+	public String mensajeErrorIdDuplicadoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep ilipata moduli au mod zaidi ya moja zenye kitambulisho sawa.</b>"
+				+ "<br><br>Tafuta kitambulisho kwenye kumbukumbu, pamoja na nakala zilizojumuishwa katika faili nyingine za JAR. Bakiza nakala moja inayolingana na usakinishaji wako.";
+	}
+
+	@Override
+	public String nombreErrorDescubrimientoFeatureCreep() {
+		return "FeatureCreep: Utafutaji wa mod umeshindwa";
+	}
+
+	@Override
+	public String mensajeErrorDescubrimientoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep haikuweza kukamilisha utafutaji wa mod katika mazingira haya.</b>"
+				+ "<br><br>Soma hitilafu ya msingi, hakikisha saraka ya mod na faili zilizotajwa zinaweza kusomwa, kisha badilisha jalada lolote lililoripotiwa kuharibika.";
+	}
+
+	@Override
+	public String nombreErrorTransformacionFeatureCreep() {
+		return "FeatureCreep: Ubadilishaji umeshindwa";
+	}
+
+	@Override
+	public String mensajeErrorTransformacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Kibadilishaji hakikuweza kuchakata darasa lililotajwa kwenye kumbukumbu.</b>"
+				+ "<br><br>Hakikisha kibadilishaji kinaoana na matoleo yako ya Minecraft na FeatureCreep. Kisipotajwa, rudia hitilafu katika nakala ya usakinishaji kabla ya kuondoa mod.";
+	}
+
+	@Override
+	public String nombreErrorClaseRenombradaFeatureCreep() {
+		return "FeatureCreep: Kibadilishaji kilibadili jina la darasa";
+	}
+
+	@Override
+	public String mensajeErrorClaseRenombradaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Baiti zilizobadilishwa zina darasa lenye jina la kibinari tofauti na lililotarajiwa.</b>"
+				+ "<br><br>Sasisha au ondoa kibadilishaji kilichotajwa. Ukiunda kibadilishaji, hifadhi jina la awali la kibinari katika baiti zinazorejeshwa.";
+	}
+
+	@Override
+	public String nombreErrorOpcionesInstalacionFeatureCreep() {
+		return "FeatureCreep: Chaguo za usakinishaji zinakinzana";
+	}
+
+	@Override
+	public String mensajeErrorOpcionesInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Usakinishaji wa kiteja na seva uliombwa kwa amri ileile.</b>"
+				+ "<br><br>Endesha kisakinishaji tena kwa <code>--install-client</code> au <code>--install-server</code> kulingana na lengo, lakini si zote mbili.";
+	}
+
+	@Override
+	public String nombreErrorInstalacionFeatureCreep() {
+		return "FeatureCreep: Usakinishaji umeshindwa";
+	}
+
+	@Override
+	public String mensajeErrorInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Kisakinishaji cha FeatureCreep hakikuweza kukamilisha usakinishaji.</b>"
+				+ "<br><br>Soma hitilafu, hakikisha kuna nafasi ya kutosha na ruhusa ya kuandika katika eneo lengwa, na angalia faili lililotajwa kabla ya kujaribu tena.";
+	}
+
+	@Override
+	public String nombreErrorProveedorMixinFeatureCreep() {
+		return "FeatureCreep: Idadi isiyo sahihi ya watoa Mixin";
+	}
+
+	@Override
+	public String mensajeErrorProveedorMixinFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep inahitaji mtoa huduma mmoja tu wa Mixin ili kuanza kwenye Forge, lakini idadi iliyopatikana ni tofauti.</b>"
+				+ "<br><br>Rejesha maktaba za toleo linalohitajika la Forge. Angalia kama mtoa huduma anakosekana au kuna nakala iliyoongezwa; usifute maktaba kwa kubahatisha.";
+	}
+
+	@Override
+	public String nombreErrorIntegridadFeatureCreep() {
+		return "FeatureCreep: SHA256 hailingani";
+	}
+
+	@Override
+	public String mensajeErrorIntegridadFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>SHA-256 ya faili lililotajwa hailingani na thamani inayotarajiwa na FeatureCreep.</b>"
+				+ "<br><br>Usianzishe mchezo kwa faili hilo. Libadilishe kwa nakala inayoaminika na ulinganishe na jumla hakiki iliyochapishwa ikipatikana; usizime uthibitishaji.";
 	}
 
 	@Override
@@ -15066,44 +15202,47 @@ public class Suajili implements Idioma {
 	}
 
 	@Override
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
-		String maelezo;
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			maelezo = "Fabric imepata hitilafu kubwa wakati wa kuanzisha mod na imesimamisha uanzishaji. Kagua chanzo cha kwanza; ikiwa ripoti inataja mod iliyotoa hitilafu, anza nayo.";
-			break;
-		case OVERRIDES_DEPENDENCIAS:
-			maelezo = "Fabric haikuweza kuchanganua mipangilio ya ubadilishaji wa utegemezi na imesimamisha upakiaji wa mod. Rekebisha au ondoa vipengee visivyo sahihi kwenye fabric_loader_dependencies.json.";
-			break;
-		case INICIO_MINECRAFT:
-			maelezo = "Fabric haikuweza kuita sehemu ya kuanzisha Minecraft. Mfuatano wa hitilafu unaweza kuonyesha chanzo kuwa loader, mod au mazingira; ujumbe huu pekee hautaji mhusika.";
-			break;
-		case CRASH_MINECRAFT:
-			maelezo = "Kidhibiti cha hitilafu cha Fabric kinaripoti kuwa Minecraft imeshindwa wakati wa kucheza. Kagua chanzo cha ndani kabisa na fremu za kwanza za mchezo au mod; si lazima iwe hitilafu ya usanidi wa loader.";
-			break;
-		default:
-			throw new IllegalArgumentException("Aina ya hitilafu kubwa ya Fabric haijulikani");
-		}
-		return "<b style='color:#" + config.obtenerColorError() + "'>" + maelezo + "</b>"
+	public String mensajeErrorInicializacionModFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric imepata hitilafu kubwa wakati wa kuanzisha mod na imesimamisha uanzishaji. Kagua chanzo cha kwanza; ikiwa ripoti inataja mod iliyotoa hitilafu, anza nayo." + "</b>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Maandishi husika ya kumbukumbu: " + detalle + "</p>");
 	}
 
 	@Override
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			return "Fabric: hitilafu kubwa ya kuanzisha mod";
-		case OVERRIDES_DEPENDENCIAS:
-			return "Fabric: hitilafu ya kuchanganua ubadilishaji wa utegemezi";
-		case INICIO_MINECRAFT:
-			return "Fabric: Minecraft imeshindwa kuanza";
-		case CRASH_MINECRAFT:
-			return "Fabric: Minecraft imeanguka wakati wa kucheza";
-		default:
-			throw new IllegalArgumentException("Aina ya hitilafu kubwa ya Fabric haijulikani");
-		}
+	public String mensajeErrorOverridesDependenciasFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric haikuweza kuchanganua mipangilio ya ubadilishaji wa utegemezi na imesimamisha upakiaji wa mod. Rekebisha au ondoa vipengee visivyo sahihi kwenye fabric_loader_dependencies.json." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Maandishi husika ya kumbukumbu: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorInicioMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric haikuweza kuita sehemu ya kuanzisha Minecraft. Mfuatano wa hitilafu unaweza kuonyesha chanzo kuwa loader, mod au mazingira; ujumbe huu pekee hautaji mhusika." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Maandishi husika ya kumbukumbu: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorCrashMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Kidhibiti cha hitilafu cha Fabric kinaripoti kuwa Minecraft imeshindwa wakati wa kucheza. Kagua chanzo cha ndani kabisa na fremu za kwanza za mchezo au mod; si lazima iwe hitilafu ya usanidi wa loader." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Maandishi husika ya kumbukumbu: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorInicializacionModFabric() {
+		return "Fabric: hitilafu kubwa ya kuanzisha mod";
+	}
+
+	@Override
+	public String nombreErrorOverridesDependenciasFabric() {
+		return "Fabric: hitilafu ya kuchanganua ubadilishaji wa utegemezi";
+	}
+
+	@Override
+	public String nombreErrorInicioMinecraftFabric() {
+		return "Fabric: Minecraft imeshindwa kuanza";
+	}
+
+	@Override
+	public String nombreErrorCrashMinecraftFabric() {
+		return "Fabric: Minecraft imeanguka wakati wa kucheza";
 	}
 
 	@Override

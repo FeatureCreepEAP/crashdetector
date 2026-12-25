@@ -2,7 +2,7 @@
 
 ## What it indicates
 
-This generic check recognizes chunk-generation failures, including `Exception generating new chunk`, `Requested chunk unavailable during world generation`, and `Feature order cycle found`. It does not attribute the failure to a specific mod.
+This generic check recognises chunk-generation failures, including `Exception generating new chunk`, `Requested chunk unavailable during world generation`, and `Feature order cycle found`. It does not attribute the failure to a specific mod.
 
 The investigated logs show Minecraft throwing `IllegalStateException` during world generation, both when requesting an unavailable chunk and when detecting a biome feature-order cycle. These messages do not prove that an existing world is corrupt or identify which structure, biome, or mod initiated the problem.
 

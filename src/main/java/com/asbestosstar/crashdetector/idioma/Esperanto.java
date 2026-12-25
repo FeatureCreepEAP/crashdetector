@@ -14586,47 +14586,183 @@ public class Esperanto implements Idioma {
 	}
 
 	@Override
-	public String nombrePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio": return "FeatureCreep: Malplena GAME-indekso";
-		case "entrada_game_invalida": return "FeatureCreep: Nevalida aŭ duobla GAME-ero";
-		case "carga_game_ausente": return "FeatureCreep: Mankas GAME-JAR";
-		case "envoltorio_game": return "FeatureCreep: Inkluzivita envolvaĵo en GAME";
-		case "extraccion": return "FeatureCreep: Elpaka eraro";
-		case "entorno_vanilla": return "FeatureCreep: Mankas vanilla-medio";
-		case "metadatos": return "FeatureCreep: Nelegeblaj metadatumoj";
-		case "id_duplicado": return "FeatureCreep: Duobla identigilo";
-		case "descubrimiento": return "FeatureCreep: Serĉo de modifoj malsukcesis";
-		case "transformacion": return "FeatureCreep: Transformo malsukcesis";
-		case "clase_renombrada": return "FeatureCreep: Transformilo renomis klason";
-		case "opciones_instalacion": return "FeatureCreep: Nekongruaj instalopcioj";
-		case "instalacion": return "FeatureCreep: Instalo malsukcesis";
-		case "proveedor_mixin": return "FeatureCreep: Malĝusta nombro de Mixin-provizantoj";
-		case "integridad": return "FeatureCreep: Malĝusta SHA256";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String nombreErrorIndiceGameVacioFeatureCreep() {
+		return "FeatureCreep: Malplena GAME-indekso";
 	}
 
 	@Override
-	public String mensajePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio":
-		case "entrada_game_invalida":
-		case "carga_game_ausente":
-		case "envoltorio_game":
-		case "entorno_vanilla": return "Reelŝutu la universalan JAR por via Minecraft-versio.";
-		case "extraccion": return "Kontrolu la liberan spacon kaj permesojn de la provizora dosierujo.";
-		case "metadatos": return "Kontrolu module.xml kaj anstataŭigu la difektitan modifon.";
-		case "id_duplicado": return "Konservu nur unu modifon kun tiu identigilo.";
-		case "descubrimiento": return "Kontrolu legeblon de la dosierujo mods kaj ĝiaj dosieroj.";
-		case "transformacion": return "Ĝisdatigu la indikitajn transformilojn por via Minecraft-versio.";
-		case "clase_renombrada": return "Riparu aŭ forigu la transformilon kiu renomas la klason.";
-		case "opciones_instalacion": return "Elektu nur --install-client aŭ --install-server.";
-		case "instalacion": return "Kontrolu la escepton kaj permesojn de la cela dosierujo.";
-		case "proveedor_mixin": return "Restarigu Forge 68.0.1 kun unu sola Mixin-provizanto.";
-		case "integridad": return "Ne lanĉu. Anstataŭigu la dosieron per kontrolita kopio.";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String mensajeErrorIndiceGameVacioFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>La indekso <code>META-INF/featurecreep/game.list</code> ne enhavas erojn por ludaj JAR-dosieroj.</b>"
+				+ "<br><br>Reelŝutu la kompletan pakaĵon por via versio de Minecraft. Se vi konstruas la pakaĵon, enmetu la ludajn JAR-dosierojn dum generado de la indekso.";
+	}
+
+	@Override
+	public String nombreErrorEntradaGameInvalidaFeatureCreep() {
+		return "FeatureCreep: Nevalida aŭ duobla GAME-ero";
+	}
+
+	@Override
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Dosierindiko en la indekso GAME estas nevalida aŭ ripetiĝas.</b>"
+				+ "<br><br>Restarigu la originalan pakaĵon. Se vi generis la indekson, korektu la protokolitan eron kaj regeneru ĝin kun validaj, unikaj dosierindikoj.";
+	}
+
+	@Override
+	public String nombreErrorCargaGameAusenteFeatureCreep() {
+		return "FeatureCreep: Mankas GAME-JAR";
+	}
+
+	@Override
+	public String mensajeErrorCargaGameAusenteFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>La indekso GAME referencas al JAR-dosiero mankanta en la pakaĵo.</b>"
+				+ "<br><br>Reelŝutu la kompletan pakaĵon. Se vi konstruas ĝin, enmetu la nomitan dosieron ĉe la loko indikita en la indekso.";
+	}
+
+	@Override
+	public String nombreErrorEnvoltorioGameFeatureCreep() {
+		return "FeatureCreep: Inkluzivita envolvaĵo en GAME";
+	}
+
+	@Override
+	public String mensajeErrorEnvoltorioGameFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Ero en GAME referencas al alia starta envolvaĵo anstataŭ la interna JAR-dosiero de la ludo.</b>"
+				+ "<br><br>Uzu la distribuon por via lanĉilo aŭ ŝargilo. Se vi kreas la pakaĵon, direktu la indekson al la interna JAR-dosiero.";
+	}
+
+	@Override
+	public String nombreErrorExtraccionFeatureCreep() {
+		return "FeatureCreep: Elpaka eraro";
+	}
+
+	@Override
+	public String mensajeErrorExtraccionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Dum starto ne eblis malpaki dosieron bezonatan de FeatureCreep.</b>"
+				+ "<br><br>Legu la unuan kaŭzon en la protokolo kaj kontrolu la liberan spacon kaj skribpermeson en la provizora dosierujo de Java. Anstataŭigu difektitan arkivon.";
+	}
+
+	@Override
+	public String nombreErrorEntornoVanillaFeatureCreep() {
+		return "FeatureCreep: Mankas vanilla-medio";
+	}
+
+	@Override
+	public String mensajeErrorEntornoVanillaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep ne trovis la originalan rultempon de Minecraft dum starto.</b>"
+				+ "<br><br>Restarigu la kompletan distribuon por la ĝusta versio de Minecraft. Ne anstataŭigu ĝin per eltirita interna JAR-dosiero.";
+	}
+
+	@Override
+	public String nombreErrorMetadatosFeatureCreep() {
+		return "FeatureCreep: Nelegeblaj metadatumoj";
+	}
+
+	@Override
+	public String mensajeErrorMetadatosFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep ne povis legi aŭ validigi metadatumojn de modulo.</b>"
+				+ "<br><br>Kontrolu la dosieron kaj kaŭzon en la protokolo kaj reelŝutu la modifon. Se vi prizorgas ĝin, kontrolu la formaton de <code>module.xml</code> atendatan de via versio de FeatureCreep.";
+	}
+
+	@Override
+	public String nombreErrorIdDuplicadoFeatureCreep() {
+		return "FeatureCreep: Duobla identigilo";
+	}
+
+	@Override
+	public String mensajeErrorIdDuplicadoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep trovis plurajn modulojn aŭ modifojn kun la sama identigilo.</b>"
+				+ "<br><br>Serĉu la identigilon en la protokolo kaj kontrolu kopiojn enhavitajn en aliaj JAR-dosieroj. Konservu nur la kopion kongruan kun via ludinstanco.";
+	}
+
+	@Override
+	public String nombreErrorDescubrimientoFeatureCreep() {
+		return "FeatureCreep: Serĉo de modifoj malsukcesis";
+	}
+
+	@Override
+	public String mensajeErrorDescubrimientoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep ne povis fini la serĉadon de modifoj en ĉi tiu medio.</b>"
+				+ "<br><br>Legu la kaŭzan escepton, kontrolu ĉu la modifa dosierujo kaj la nomitaj dosieroj legeblas, kaj anstataŭigu arkivojn raportitajn kiel difektitajn.";
+	}
+
+	@Override
+	public String nombreErrorTransformacionFeatureCreep() {
+		return "FeatureCreep: Transformo malsukcesis";
+	}
+
+	@Override
+	public String mensajeErrorTransformacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Transformilo ne povis prilabori la klason nomitan en la protokolo.</b>"
+				+ "<br><br>Kontrolu ĉu la transformilo kongruas kun viaj versioj de Minecraft kaj FeatureCreep. Se ĝi ne estas nomita, reproduktu la problemon en kopio de la ludinstanco antaŭ ol forigi modifojn.";
+	}
+
+	@Override
+	public String nombreErrorClaseRenombradaFeatureCreep() {
+		return "FeatureCreep: Transformilo renomis klason";
+	}
+
+	@Override
+	public String mensajeErrorClaseRenombradaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>La transformitaj bajtoj enhavas klason kun alia duuma nomo ol atendite.</b>"
+				+ "<br><br>Ĝisdatigu aŭ forigu la indikitan transformilon. Se vi verkas ĝin, konservu la originalan duuman nomon en la redonitaj bajtoj.";
+	}
+
+	@Override
+	public String nombreErrorOpcionesInstalacionFeatureCreep() {
+		return "FeatureCreep: Nekongruaj instalopcioj";
+	}
+
+	@Override
+	public String mensajeErrorOpcionesInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Instalado de kliento kaj servilo estis petita per la sama rulo.</b>"
+				+ "<br><br>Rulu la instalilon kun <code>--install-client</code> aŭ <code>--install-server</code> laŭ la celo, sed ne kun ambaŭ.";
+	}
+
+	@Override
+	public String nombreErrorInstalacionFeatureCreep() {
+		return "FeatureCreep: Instalo malsukcesis";
+	}
+
+	@Override
+	public String mensajeErrorInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>La instalilo de FeatureCreep ne povis fini la instaladon.</b>"
+				+ "<br><br>Legu la escepton, kontrolu la skribpermeson kaj liberan spacon ĉe la celo kaj esploru ajnan nomitan dosieron antaŭ reprovo.";
+	}
+
+	@Override
+	public String nombreErrorProveedorMixinFeatureCreep() {
+		return "FeatureCreep: Malĝusta nombro de Mixin-provizantoj";
+	}
+
+	@Override
+	public String mensajeErrorProveedorMixinFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>Por starti sur Forge, FeatureCreep bezonas ĝuste unu provizanton de Mixin, sed trovis alian nombron.</b>"
+				+ "<br><br>Restarigu la bibliotekojn de la postulata Forge-versio. Serĉu mankantan provizanton aŭ mane aldonitan kopion; ne forigu bibliotekojn hazarde.";
+	}
+
+	@Override
+	public String nombreErrorIntegridadFeatureCreep() {
+		return "FeatureCreep: Malĝusta SHA256";
+	}
+
+	@Override
+	public String mensajeErrorIntegridadFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>La SHA-256 de la nomita dosiero ne kongruas kun la valoro atendata de FeatureCreep.</b>"
+				+ "<br><br>Ne lanĉu la ludinstancon kun tiu dosiero. Anstataŭigu ĝin per fidinda kopio kaj komparu kun la publikigita kontrolsumo, se disponebla; ne malŝaltu la kontrolon.";
 	}
 
 	@Override
@@ -14848,44 +14984,47 @@ public class Esperanto implements Idioma {
 	}
 
 	@Override
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
-		String klarigo;
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			klarigo = "Fabric trovis fatalan eraron dum modula inicialigo kaj haltigis la lanĉon. Kontrolu la unuan kaŭzon; se raporto nomas provizanton, komencu per tiu modo.";
-			break;
-		case OVERRIDES_DEPENDENCIAS:
-			klarigo = "Fabric ne povis analizi la agordon de dependecaj anstataŭigoj kaj haltigis modulan ŝargadon. Korektu aŭ forigu malvalidajn erojn en fabric_loader_dependencies.json.";
-			break;
-		case INICIO_MINECRAFT:
-			klarigo = "Fabric ne povis voki la lanĉan enirejon de Minecraft. La escepta ĉeno montras ĉu la kaŭzo estas ŝargilo, modo aŭ medio; ĉi tiu mesaĝo sola ne atribuas kulpon.";
-			break;
-		case CRASH_MINECRAFT:
-			klarigo = "La erartraktilo de Fabric raportas fiaskon de Minecraft dum rulado. Kontrolu la plej profundan kaŭzon kaj la unuajn ludajn aŭ modajn kadrojn; tio ne estas eraro de ŝargila agordo.";
-			break;
-		default:
-			throw new IllegalArgumentException("Nekonata fatalerara tipo de Fabric");
-		}
-		return "<b style='color:#" + config.obtenerColorError() + "'>" + klarigo + "</b>"
+	public String mensajeErrorInicializacionModFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric trovis fatalan eraron dum modula inicialigo kaj haltigis la lanĉon. Kontrolu la unuan kaŭzon; se raporto nomas provizanton, komencu per tiu modo." + "</b>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Rilataj protokolaj linioj: " + detalle + "</p>");
 	}
 
 	@Override
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			return "Fabric: fatala eraro dum modula inicialigo";
-		case OVERRIDES_DEPENDENCIAS:
-			return "Fabric: eraro dum analizo de dependecaj anstataŭigoj";
-		case INICIO_MINECRAFT:
-			return "Fabric: malsukcesa starto de Minecraft";
-		case CRASH_MINECRAFT:
-			return "Fabric: Minecraft paneis dum rulado";
-		default:
-			throw new IllegalArgumentException("Nekonata fatalerara tipo de Fabric");
-		}
+	public String mensajeErrorOverridesDependenciasFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric ne povis analizi la agordon de dependecaj anstataŭigoj kaj haltigis modulan ŝargadon. Korektu aŭ forigu malvalidajn erojn en fabric_loader_dependencies.json." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Rilataj protokolaj linioj: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorInicioMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric ne povis voki la lanĉan enirejon de Minecraft. La escepta ĉeno montras ĉu la kaŭzo estas ŝargilo, modo aŭ medio; ĉi tiu mesaĝo sola ne atribuas kulpon." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Rilataj protokolaj linioj: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorCrashMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "La erartraktilo de Fabric raportas fiaskon de Minecraft dum rulado. Kontrolu la plej profundan kaŭzon kaj la unuajn ludajn aŭ modajn kadrojn; tio ne estas eraro de ŝargila agordo." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>Rilataj protokolaj linioj: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorInicializacionModFabric() {
+		return "Fabric: fatala eraro dum modula inicialigo";
+	}
+
+	@Override
+	public String nombreErrorOverridesDependenciasFabric() {
+		return "Fabric: eraro dum analizo de dependecaj anstataŭigoj";
+	}
+
+	@Override
+	public String nombreErrorInicioMinecraftFabric() {
+		return "Fabric: malsukcesa starto de Minecraft";
+	}
+
+	@Override
+	public String nombreErrorCrashMinecraftFabric() {
+		return "Fabric: Minecraft paneis dum rulado";
 	}
 
 	@Override

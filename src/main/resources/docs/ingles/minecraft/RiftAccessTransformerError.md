@@ -2,7 +2,7 @@
 
 ## What it indicates
 
-Rift could not initialize its access transformers. Mods that rely on those transformations may fail during startup or class loading.
+Rift could not initialise its access transformers. Mods that rely on those transformations may fail during startup or class loading.
 
 ## How to investigate
 

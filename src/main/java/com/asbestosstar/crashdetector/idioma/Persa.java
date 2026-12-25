@@ -14315,47 +14315,183 @@ public class Persa implements Idioma {
 	}
 
 	@Override
-	public String nombrePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio": return "FeatureCreep: فهرست GAME خالی است";
-		case "entrada_game_invalida": return "FeatureCreep: ورودی نامعتبر یا تکراری GAME";
-		case "carga_game_ausente": return "FeatureCreep: فایل GAME یافت نشد";
-		case "envoltorio_game": return "FeatureCreep: پوشش تودرتو در GAME";
-		case "extraccion": return "FeatureCreep: استخراج ناموفق بود";
-		case "entorno_vanilla": return "FeatureCreep: محیط vanilla یافت نشد";
-		case "metadatos": return "FeatureCreep: فراداده ناخوانا";
-		case "id_duplicado": return "FeatureCreep: شناسه تکراری";
-		case "descubrimiento": return "FeatureCreep: کشف مادها ناموفق بود";
-		case "transformacion": return "FeatureCreep: تبدیل ناموفق بود";
-		case "clase_renombrada": return "FeatureCreep: مبدل نام کلاس را تغییر داد";
-		case "opciones_instalacion": return "FeatureCreep: گزینه‌های ناسازگار نصب";
-		case "instalacion": return "FeatureCreep: نصب ناموفق بود";
-		case "proveedor_mixin": return "FeatureCreep: تعداد نادرست ارائه‌دهندگان Mixin";
-		case "integridad": return "FeatureCreep: عدم تطابق SHA256";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String nombreErrorIndiceGameVacioFeatureCreep() {
+		return "FeatureCreep: فهرست GAME خالی است";
 	}
 
 	@Override
-	public String mensajePuenteFeatureCreep(String causa) {
-		switch (causa) {
-		case "indice_game_vacio":
-		case "entrada_game_invalida":
-		case "carga_game_ausente":
-		case "envoltorio_game":
-		case "entorno_vanilla": return "فایل JAR جامع نسخه Minecraft خود را دوباره بگیرید.";
-		case "extraccion": return "مجوزهای پوشه موقت و فضای آزاد را بررسی کنید.";
-		case "metadatos": return "module.xml را بررسی و ماد خراب را جایگزین کنید.";
-		case "id_duplicado": return "فقط یک ماد با این شناسه نگه دارید.";
-		case "descubrimiento": return "خوانایی پوشه mods و فایل‌های آن را بررسی کنید.";
-		case "transformacion": return "مبدل‌های فهرست‌شده را برای نسخه Minecraft خود به‌روز کنید.";
-		case "clase_renombrada": return "مبدل تغییر نام را اصلاح یا حذف کنید.";
-		case "opciones_instalacion": return "فقط --install-client یا --install-server را انتخاب کنید.";
-		case "instalacion": return "خطا و مجوزهای پوشه مقصد را بررسی کنید.";
-		case "proveedor_mixin": return "Forge 68.0.1 را با یک ارائه‌دهنده Mixin بازیابی کنید.";
-		case "integridad": return "اجرا نکنید. فایل را با نسخه تأییدشده جایگزین کنید.";
-		default: throw new IllegalArgumentException(causa);
-		}
+	public String mensajeErrorIndiceGameVacioFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>نمایهٔ <code>META-INF/featurecreep/game.list</code> هیچ ورودی JAR برای بازی ندارد.</b>"
+				+ "<br><br>بستهٔ کامل سازگار با نسخهٔ Minecraft خود را دوباره بگیرید. اگر بسته را می‌سازید، JARهای بازی را هنگام تولید نمایه اضافه کنید.";
+	}
+
+	@Override
+	public String nombreErrorEntradaGameInvalidaFeatureCreep() {
+		return "FeatureCreep: ورودی نامعتبر یا تکراری GAME";
+	}
+
+	@Override
+	public String mensajeErrorEntradaGameInvalidaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>مسیری در نمایهٔ GAME نامعتبر یا تکراری است.</b>"
+				+ "<br><br>بستهٔ اصلی را بازیابی کنید. اگر نمایه را ساخته‌اید، ورودی مشخص‌شده در گزارش را اصلاح کنید و نمایه را با مسیرهای معتبر و یکتا بسازید.";
+	}
+
+	@Override
+	public String nombreErrorCargaGameAusenteFeatureCreep() {
+		return "FeatureCreep: فایل GAME یافت نشد";
+	}
+
+	@Override
+	public String mensajeErrorCargaGameAusenteFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>نمایهٔ GAME به فایلی از نوع JAR اشاره می‌کند که در بسته نیست.</b>"
+				+ "<br><br>بستهٔ کامل را دوباره بگیرید. برای ساخت سفارشی، فایل یادشده را در مسیر درج‌شده در نمایه بگذارید.";
+	}
+
+	@Override
+	public String nombreErrorEnvoltorioGameFeatureCreep() {
+		return "FeatureCreep: پوشش تودرتو در GAME";
+	}
+
+	@Override
+	public String mensajeErrorEnvoltorioGameFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>یکی از ورودی‌های GAME به یک پوشش راه‌اندازی دیگر اشاره می‌کند، نه به JAR داخلی بازی.</b>"
+				+ "<br><br>از توزیع مناسب راه‌انداز یا بارگذار خود استفاده کنید. اگر بسته را می‌سازید، نمایه را به JAR داخلی ارجاع دهید.";
+	}
+
+	@Override
+	public String nombreErrorExtraccionFeatureCreep() {
+		return "FeatureCreep: استخراج ناموفق بود";
+	}
+
+	@Override
+	public String mensajeErrorExtraccionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>در آغاز اجرا، باز کردن بستهٔ یکی از فایل‌های لازم FeatureCreep ممکن نبود.</b>"
+				+ "<br><br>نخستین علت را در گزارش ببینید و فضای آزاد و مجوز نوشتن در پوشهٔ موقت Java را بررسی کنید. آرشیو خراب را جایگزین کنید.";
+	}
+
+	@Override
+	public String nombreErrorEntornoVanillaFeatureCreep() {
+		return "FeatureCreep: محیط vanilla یافت نشد";
+	}
+
+	@Override
+	public String mensajeErrorEntornoVanillaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep هنگام راه‌اندازی محیط اجرای اصلی Minecraft را پیدا نکرد.</b>"
+				+ "<br><br>توزیع کامل نسخهٔ درست Minecraft را بازیابی کنید. از JAR داخلی استخراج‌شده به جای آن استفاده نکنید.";
+	}
+
+	@Override
+	public String nombreErrorMetadatosFeatureCreep() {
+		return "FeatureCreep: فراداده ناخوانا";
+	}
+
+	@Override
+	public String mensajeErrorMetadatosFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep نتوانست فرادادهٔ یک ماژول را بخواند یا اعتبارسنجی کند.</b>"
+				+ "<br><br>فایل و علت مشخص‌شده در گزارش را بررسی و ماد را دوباره دریافت کنید. اگر نگهدارندهٔ آن هستید، قالب <code>module.xml</code> را با قالب مورد انتظار نسخهٔ FeatureCreep خود تطبیق دهید.";
+	}
+
+	@Override
+	public String nombreErrorIdDuplicadoFeatureCreep() {
+		return "FeatureCreep: شناسه تکراری";
+	}
+
+	@Override
+	public String mensajeErrorIdDuplicadoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep چند ماژول یا ماد با یک شناسهٔ یکسان پیدا کرد.</b>"
+				+ "<br><br>شناسه را در گزارش پیدا کنید و نسخه‌های موجود در JARهای دیگر را هم بررسی کنید. فقط نسخهٔ سازگار با نمونهٔ بازی خود را نگه دارید.";
+	}
+
+	@Override
+	public String nombreErrorDescubrimientoFeatureCreep() {
+		return "FeatureCreep: کشف مادها ناموفق بود";
+	}
+
+	@Override
+	public String mensajeErrorDescubrimientoFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep نتوانست جست‌وجوی مادها را در این محیط کامل کند.</b>"
+				+ "<br><br>استثنای اصلی را بخوانید، دسترسی خواندن به پوشهٔ مادها و فایل‌های مشخص‌شده را بررسی کنید و آرشیوهای خراب را جایگزین کنید.";
+	}
+
+	@Override
+	public String nombreErrorTransformacionFeatureCreep() {
+		return "FeatureCreep: تبدیل ناموفق بود";
+	}
+
+	@Override
+	public String mensajeErrorTransformacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>یک تبدیل‌کننده نتوانست کلاس مشخص‌شده در گزارش را پردازش کند.</b>"
+				+ "<br><br>سازگاری تبدیل‌کننده با نسخه‌های Minecraft و FeatureCreep را بررسی کنید. اگر نامی ذکر نشده، پیش از حذف مادها خطا را روی یک کپی از نمونه تکرار کنید.";
+	}
+
+	@Override
+	public String nombreErrorClaseRenombradaFeatureCreep() {
+		return "FeatureCreep: مبدل نام کلاس را تغییر داد";
+	}
+
+	@Override
+	public String mensajeErrorClaseRenombradaFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>بایت‌های تبدیل‌شده حاوی کلاسی هستند که نام دودویی آن با نام مورد انتظار فرق دارد.</b>"
+				+ "<br><br>تبدیل‌کنندهٔ نام‌برده را به‌روزرسانی یا حذف کنید. اگر آن را توسعه می‌دهید، نام دودویی اصلی را در بایت‌های بازگشتی حفظ کنید.";
+	}
+
+	@Override
+	public String nombreErrorOpcionesInstalacionFeatureCreep() {
+		return "FeatureCreep: گزینه‌های ناسازگار نصب";
+	}
+
+	@Override
+	public String mensajeErrorOpcionesInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>نصب کارخواه و کارساز در یک اجرا درخواست شده‌اند.</b>"
+				+ "<br><br>نصاب را با <code>--install-client</code> یا <code>--install-server</code> متناسب با مقصد اجرا کنید، نه با هر دو گزینه.";
+	}
+
+	@Override
+	public String nombreErrorInstalacionFeatureCreep() {
+		return "FeatureCreep: نصب ناموفق بود";
+	}
+
+	@Override
+	public String mensajeErrorInstalacionFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>نصاب FeatureCreep نتوانست نصب را کامل کند.</b>"
+				+ "<br><br>استثنا را بررسی کنید؛ پیش از تلاش دوباره، دسترسی نوشتن و فضای آزاد مقصد و هر فایل نام‌برده را بررسی کنید.";
+	}
+
+	@Override
+	public String nombreErrorProveedorMixinFeatureCreep() {
+		return "FeatureCreep: تعداد نادرست ارائه‌دهندگان Mixin";
+	}
+
+	@Override
+	public String mensajeErrorProveedorMixinFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>FeatureCreep برای راه‌اندازی روی Forge دقیقاً یک ارائه‌دهندهٔ Mixin می‌خواهد، اما شمار دیگری پیدا شد.</b>"
+				+ "<br><br>کتابخانه‌های نسخهٔ لازم Forge را بازیابی کنید. کمبود ارائه‌دهنده یا وجود یک کپی اضافه را بررسی کنید و کتابخانه‌ها را تصادفی حذف نکنید.";
+	}
+
+	@Override
+	public String nombreErrorIntegridadFeatureCreep() {
+		return "FeatureCreep: عدم تطابق SHA256";
+	}
+
+	@Override
+	public String mensajeErrorIntegridadFeatureCreep() {
+		return "<b style='color:#" + config.obtenerColorError()
+				+ "'>مقدار SHA-256 فایل مشخص‌شده با مقدار مورد انتظار FeatureCreep یکسان نیست.</b>"
+				+ "<br><br>با این فایل بازی را اجرا نکنید. آن را با یک کپی معتبر جایگزین کنید و در صورت وجود، با مقدار منتشرشده مقایسه کنید؛ اعتبارسنجی را خاموش نکنید.";
 	}
 
 	@Override
@@ -14577,44 +14713,47 @@ public class Persa implements Idioma {
 	}
 
 	@Override
-	public String mensajeErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo, String detalle) {
-		String sharh;
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			sharh = "Fabric هنگام راه‌اندازی یک ماد با خطای مهلک روبه‌رو شد و شروع را متوقف کرد. نخستین علت را بررسی کنید و اگر گزارش نام ماد ارائه‌دهنده را نشان می‌دهد، از همان ماد شروع کنید.";
-			break;
-		case OVERRIDES_DEPENDENCIAS:
-			sharh = "Fabric نتوانست پیکربندی بازنویسی وابستگی‌ها را تجزیه کند و بارگذاری مادها را متوقف کرد. ورودی‌های نامعتبر fabric_loader_dependencies.json را اصلاح یا حذف کنید.";
-			break;
-		case INICIO_MINECRAFT:
-			sharh = "Fabric نتوانست نقطه ورود راه‌اندازی Minecraft را فراخوانی کند. زنجیره استثناها مشخص می‌کند علت از بارگذار، ماد یا محیط است؛ این پیام به‌تنهایی مقصر را مشخص نمی‌کند.";
-			break;
-		case CRASH_MINECRAFT:
-			sharh = "مدیر خطای Fabric گزارش می‌دهد Minecraft هنگام اجرا از کار افتاده است. عمیق‌ترین علت و نخستین فریم‌های بازی یا ماد را بررسی کنید؛ این لزوماً خطای پیکربندی بارگذار نیست.";
-			break;
-		default:
-			throw new IllegalArgumentException("نوع خطای مهلک Fabric ناشناخته است");
-		}
-		return "<b style='color:#" + config.obtenerColorError() + "'>" + sharh + "</b>"
+	public String mensajeErrorInicializacionModFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric هنگام راه‌اندازی یک ماد با خطای مهلک روبه‌رو شد و شروع را متوقف کرد. نخستین علت را بررسی کنید و اگر گزارش نام ماد ارائه‌دهنده را نشان می‌دهد، از همان ماد شروع کنید." + "</b>"
 				+ (detalle == null || detalle.isEmpty() ? "" : "<p>خطوط مرتبط گزارش: " + detalle + "</p>");
 	}
 
 	@Override
-	public String nombreErrorFatalFabric(
-			com.asbestosstar.crashdetector.analizador.apps.minecraft.ErrorFatalFabric.TipoError tipo) {
-		switch (tipo) {
-		case INICIALIZACION_MOD:
-			return "Fabric: خطای مهلک راه‌اندازی ماد";
-	case OVERRIDES_DEPENDENCIAS:
-			return "Fabric: خطای تجزیه بازنویسی وابستگی‌ها";
-		case INICIO_MINECRAFT:
-			return "Fabric: شکست در راه‌اندازی Minecraft";
-		case CRASH_MINECRAFT:
-			return "Fabric: ازکارافتادن Minecraft هنگام اجرا";
-		default:
-			throw new IllegalArgumentException("نوع خطای مهلک Fabric ناشناخته است");
-		}
+	public String mensajeErrorOverridesDependenciasFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric نتوانست پیکربندی بازنویسی وابستگی‌ها را تجزیه کند و بارگذاری مادها را متوقف کرد. ورودی‌های نامعتبر fabric_loader_dependencies.json را اصلاح یا حذف کنید." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>خطوط مرتبط گزارش: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorInicioMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "Fabric نتوانست نقطه ورود راه‌اندازی Minecraft را فراخوانی کند. زنجیره استثناها مشخص می‌کند علت از بارگذار، ماد یا محیط است؛ این پیام به‌تنهایی مقصر را مشخص نمی‌کند." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>خطوط مرتبط گزارش: " + detalle + "</p>");
+	}
+
+	@Override
+	public String mensajeErrorCrashMinecraftFabric(String detalle) {
+		return "<b style='color:#" + config.obtenerColorError() + "'>" + "مدیر خطای Fabric گزارش می‌دهد Minecraft هنگام اجرا از کار افتاده است. عمیق‌ترین علت و نخستین فریم‌های بازی یا ماد را بررسی کنید؛ این لزوماً خطای پیکربندی بارگذار نیست." + "</b>"
+				+ (detalle == null || detalle.isEmpty() ? "" : "<p>خطوط مرتبط گزارش: " + detalle + "</p>");
+	}
+
+	@Override
+	public String nombreErrorInicializacionModFabric() {
+		return "Fabric: خطای مهلک راه‌اندازی ماد";
+	}
+
+	@Override
+	public String nombreErrorOverridesDependenciasFabric() {
+		return "Fabric: خطای تجزیه بازنویسی وابستگی‌ها";
+	}
+
+	@Override
+	public String nombreErrorInicioMinecraftFabric() {
+		return "Fabric: شکست در راه‌اندازی Minecraft";
+	}
+
+	@Override
+	public String nombreErrorCrashMinecraftFabric() {
+		return "Fabric: ازکارافتادن Minecraft هنگام اجرا";
 	}
 
 	@Override

@@ -1,6 +1,6 @@
-# Fabric mod entrypoint initialization failure
+# Fabric mod entrypoint initialisation failure
 
-Fabric could not run a mod entrypoint during initialization. The ID after `provided by` is the provider Fabric associated with the failure; the nested exception explains which component failed. This can prevent the game from completing startup.
+Fabric could not run a mod entrypoint during initialisation. The ID after `provided by` is the provider Fabric associated with the failure; the nested exception explains which component failed. This can prevent the game from completing startup.
 
 ## What to do
 
