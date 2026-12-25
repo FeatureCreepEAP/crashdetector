@@ -14586,6 +14586,50 @@ public class Esperanto implements Idioma {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: Malplena GAME-indekso";
+		case "entrada_game_invalida": return "FeatureCreep: Nevalida aŭ duobla GAME-ero";
+		case "carga_game_ausente": return "FeatureCreep: Mankas GAME-JAR";
+		case "envoltorio_game": return "FeatureCreep: Inkluzivita envolvaĵo en GAME";
+		case "extraccion": return "FeatureCreep: Elpaka eraro";
+		case "entorno_vanilla": return "FeatureCreep: Mankas vanilla-medio";
+		case "metadatos": return "FeatureCreep: Nelegeblaj metadatumoj";
+		case "id_duplicado": return "FeatureCreep: Duobla identigilo";
+		case "descubrimiento": return "FeatureCreep: Serĉo de modifoj malsukcesis";
+		case "transformacion": return "FeatureCreep: Transformo malsukcesis";
+		case "clase_renombrada": return "FeatureCreep: Transformilo renomis klason";
+		case "opciones_instalacion": return "FeatureCreep: Nekongruaj instalopcioj";
+		case "instalacion": return "FeatureCreep: Instalo malsukcesis";
+		case "proveedor_mixin": return "FeatureCreep: Malĝusta nombro de Mixin-provizantoj";
+		case "integridad": return "FeatureCreep: Malĝusta SHA256";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "Reelŝutu la universalan JAR por via Minecraft-versio.";
+		case "extraccion": return "Kontrolu la liberan spacon kaj permesojn de la provizora dosierujo.";
+		case "metadatos": return "Kontrolu module.xml kaj anstataŭigu la difektitan modifon.";
+		case "id_duplicado": return "Konservu nur unu modifon kun tiu identigilo.";
+		case "descubrimiento": return "Kontrolu legeblon de la dosierujo mods kaj ĝiaj dosieroj.";
+		case "transformacion": return "Ĝisdatigu la indikitajn transformilojn por via Minecraft-versio.";
+		case "clase_renombrada": return "Riparu aŭ forigu la transformilon kiu renomas la klason.";
+		case "opciones_instalacion": return "Elektu nur --install-client aŭ --install-server.";
+		case "instalacion": return "Kontrolu la escepton kaj permesojn de la cela dosierujo.";
+		case "proveedor_mixin": return "Restarigu Forge 68.0.1 kun unu sola Mixin-provizanto.";
+		case "integridad": return "Ne lanĉu. Anstataŭigu la dosieron per kontrolita kopio.";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: malsukceso de Mixin-inicialigo";
 	}

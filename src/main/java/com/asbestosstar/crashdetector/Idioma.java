@@ -5705,6 +5705,9 @@ public interface Idioma {
 
 	public String mensajeErrorMixinBootstrapFeatureCreep();
 
+	public String nombrePuenteFeatureCreep(String causa);
+	public String mensajePuenteFeatureCreep(String causa);
+
 	public String nombreErrorMixinBootstrapFeatureCreep();
 
 	// Rift verificaciones

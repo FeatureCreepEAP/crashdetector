@@ -14804,6 +14804,50 @@ public class Suajili implements Idioma {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: Faharasa ya GAME ni tupu";
+		case "entrada_game_invalida": return "FeatureCreep: Ingizo batili au rudufu la GAME";
+		case "carga_game_ausente": return "FeatureCreep: JAR ya GAME haipo";
+		case "envoltorio_game": return "FeatureCreep: Kifungashio ndani ya GAME";
+		case "extraccion": return "FeatureCreep: Utoaji umeshindwa";
+		case "entorno_vanilla": return "FeatureCreep: Mazingira ya vanilla hayapo";
+		case "metadatos": return "FeatureCreep: Metadata haisomeki";
+		case "id_duplicado": return "FeatureCreep: Kitambulisho rudufu";
+		case "descubrimiento": return "FeatureCreep: Utafutaji wa mod umeshindwa";
+		case "transformacion": return "FeatureCreep: Ubadilishaji umeshindwa";
+		case "clase_renombrada": return "FeatureCreep: Kibadilishaji kilibadili jina la darasa";
+		case "opciones_instalacion": return "FeatureCreep: Chaguo za usakinishaji zinakinzana";
+		case "instalacion": return "FeatureCreep: Usakinishaji umeshindwa";
+		case "proveedor_mixin": return "FeatureCreep: Idadi isiyo sahihi ya watoa Mixin";
+		case "integridad": return "FeatureCreep: SHA256 hailingani";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "Pakua tena JAR ya jumla ya toleo lako la Minecraft.";
+		case "extraccion": return "Angalia ruhusa za folda ya muda na nafasi wazi.";
+		case "metadatos": return "Kagua module.xml na ubadilishe mod iliyoharibika.";
+		case "id_duplicado": return "Weka mod moja tu yenye kitambulisho hiki.";
+		case "descubrimiento": return "Hakikisha folda ya mods na faili zake zinasomeka.";
+		case "transformacion": return "Sasisha vibadilishaji vilivyoorodheshwa kwa toleo lako la Minecraft.";
+		case "clase_renombrada": return "Rekebisha au ondoa kibadilishaji cha jina.";
+		case "opciones_instalacion": return "Chagua tu --install-client au --install-server.";
+		case "instalacion": return "Angalia hitilafu na ruhusa za folda lengwa.";
+		case "proveedor_mixin": return "Rejesha Forge 68.0.1 yenye mtoa Mixin mmoja.";
+		case "integridad": return "Usianzishe. Badilisha faili kwa nakala iliyothibitishwa.";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: kuanzisha Mixin kushindwa";
 	}

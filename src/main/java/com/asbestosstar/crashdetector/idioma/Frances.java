@@ -15162,6 +15162,50 @@ public class Frances implements Idioma {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: Index GAME vide";
+		case "entrada_game_invalida": return "FeatureCreep: Entrée GAME incorrecte ou répétée";
+		case "carga_game_ausente": return "FeatureCreep: JAR GAME absent";
+		case "envoltorio_game": return "FeatureCreep: Enveloppe imbriquée dans GAME";
+		case "extraccion": return "FeatureCreep: Échec de l’extraction";
+		case "entorno_vanilla": return "FeatureCreep: Environnement vanilla absent";
+		case "metadatos": return "FeatureCreep: Métadonnées illisibles";
+		case "id_duplicado": return "FeatureCreep: Identifiant en double";
+		case "descubrimiento": return "FeatureCreep: Échec de la recherche des mods";
+		case "transformacion": return "FeatureCreep: Échec de la transformation";
+		case "clase_renombrada": return "FeatureCreep: Classe renommée par le transformateur";
+		case "opciones_instalacion": return "FeatureCreep: Options incompatibles";
+		case "instalacion": return "FeatureCreep: Échec de l’installation";
+		case "proveedor_mixin": return "FeatureCreep: Nombre incorrect de fournisseurs Mixin";
+		case "integridad": return "FeatureCreep: SHA256 incorrect";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "Retéléchargez le JAR universel adapté à votre version de Minecraft.";
+		case "extraccion": return "Vérifiez les droits du dossier temporaire et l’espace libre.";
+		case "metadatos": return "Vérifiez module.xml et remplacez le mod endommagé.";
+		case "id_duplicado": return "Gardez un seul mod avec cet identifiant.";
+		case "descubrimiento": return "Vérifiez les droits de lecture du dossier mods et des fichiers.";
+		case "transformacion": return "Mettez les transformateurs indiqués à jour pour votre version de Minecraft.";
+		case "clase_renombrada": return "Corrigez ou retirez le transformateur qui renomme la classe.";
+		case "opciones_instalacion": return "Choisissez seulement --install-client ou --install-server.";
+		case "instalacion": return "Consultez l’exception et vérifiez les droits du dossier cible.";
+		case "proveedor_mixin": return "Restaurez Forge 68.0.1 avec un seul fournisseur Mixin.";
+		case "integridad": return "Ne lancez pas le jeu. Remplacez le fichier par une copie vérifiée.";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: échec d'initialisation Mixin";
 	}

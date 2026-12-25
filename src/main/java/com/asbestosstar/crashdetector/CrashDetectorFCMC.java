@@ -89,7 +89,7 @@ public class CrashDetectorFCMC {
 		/* ========== FeatureCreep + JBoss (estricto) ========== */
 
 		if (existeFeatureCreep() && existeJBossModules()) {
-			inicializarFeatureCreepJBoss();
+			inicializarFeatureCreep();
 		}
 
 		instrument.addTransformer(new Transformaciones());
@@ -105,11 +105,11 @@ public class CrashDetectorFCMC {
 	 * a traves del puente, que se invoca por reflexion para que su ausencia nunca
 	 * rompa el arranque.
 	 */
-	private static void inicializarFeatureCreepJBoss() {
+	private static void inicializarFeatureCreep() {
 
 		try {
 
-			List<Path> paths = obtenerPathsDelPuente();
+			List<Path> paths = rutasFeatureCreep();
 
 			Transformaciones.init();
 
@@ -118,6 +118,18 @@ public class CrashDetectorFCMC {
 		} catch (Throwable t) {
 			// Fallo silencioso: nunca romper el arranque
 		}
+	}
+
+	/** El puente histórico es opcional con Forge, NeoForge y los lanzadores vanilla. */
+	static List<Path> rutasFeatureCreep() {
+		if (claseExiste(FC_CLASS) && existeJBossModules()) {
+			try {
+				return obtenerPathsDelPuente();
+			} catch (ReflectiveOperationException | LinkageError ignorada) {
+				// Las dependencias pueden pertenecer a otra capa.
+			}
+		}
+		return java.util.Collections.singletonList(Statics.CARPETA_DE_APP.toPath().resolve("mods"));
 	}
 
 	private static List<Path> obtenerPathsDelPuente() throws ReflectiveOperationException {
@@ -135,7 +147,7 @@ public class CrashDetectorFCMC {
 	/* ===================================================== */
 
 	public static boolean existeFeatureCreep() {
-		return claseExiste(FC_CLASS);
+		return com.asbestosstar.crashdetector.cargador.CargadorFeatureCreep.estaPresente();
 	}
 
 	public static boolean existeJBossModules() {

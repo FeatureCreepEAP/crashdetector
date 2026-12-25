@@ -18,45 +18,41 @@ import com.asbestosstar.crashdetector.buscar.ArchivoDeMod;
  */
 public class CargadorFeatureCreep implements Cargador {
 
+	private static final String[] RECURSOS = {
+			"featurecreep/loader/FCLoaderBasic.class", "featurecreep/loader/flat/FCLoaderFlat.class",
+			"asbestosstar/bootstrap/FeatureCreepMain.class", "asbestosstar/fc/bridge/Payload.class",
+			"fc/bridge/Payload.class" };
+
 	@Override
 	public boolean modEsDeCargador(ArchivoDeMod mod) {
+		if (mod instanceof com.asbestosstar.crashdetector.buscar.ModPKZip
+				&& ((com.asbestosstar.crashdetector.buscar.ModPKZip) mod).declaraFeatureCreep()) return true;
+		for (String archivo : mod.archivos()) {
+			if (archivo.equals("fcflat.properties") || LectorModuleXmlFC12.esRutaDescriptor(archivo)
+					|| archivo.endsWith("modules.xml") || archivo.endsWith(".mod")
+					|| archivo.equals("META-INF/featurecreep/game.list")) return true;
+		}
+		for (String recurso : RECURSOS) {
+			if (mod.archivos().contains(recurso)) return true;
+		}
+		return false;
+	}
 
-		// FeatureCreep historicamente puede consumir muchos formatos,
-		// pero ahora tambien detectamos de forma explicita FlatMods.
-//		for (String archivo : mod.archivos()) {
-//
-//
-//			// FlatMods de FeatureCreep
-//			if (archivo.equals("fcflat.properties")) {
-//				return true;
-//			}
-//
-//			// JBoss modules
-//			if (archivo.endsWith("modules.xml")) {
-//				return true;
-//			}
-//
-//			// Mods tipo HOI4
-//			if (archivo.endsWith(".mod")) {
-//				return true;
-//			}
-//		}
-
-		// Mantener compatibilidad anterior:
-		// FeatureCreep puede leer casi cualquier mod/archivo por ahora.
-		return true;
+	/** Comprueba las dos capas sin inicializar clases del juego ni del puente. */
+	public static boolean estaPresente() {
+		for (ClassLoader cargador : new ClassLoader[] { CargadorFeatureCreep.class.getClassLoader(),
+				Thread.currentThread().getContextClassLoader() }) {
+			if (cargador == null) continue;
+			for (String recurso : RECURSOS) {
+				if (cargador.getResource(recurso) != null) return true;
+			}
+		}
+		return false;
 	}
 
 	@Override
 	public boolean cargadorEsActivado() {
-
-		// Loader clasico
-		boolean loaderClasico = Cargador.claseExiste("featurecreep.loader.FCLoaderBasic");
-
-		// FlatLoader
-		boolean flatLoader = Cargador.claseExiste("featurecreep.loader.flat.FCLoaderFlat");
-
-		return loaderClasico || flatLoader;
+		return estaPresente();
 	}
 
 	@Override
@@ -196,7 +192,7 @@ public class CargadorFeatureCreep implements Cargador {
 			props.load(in);
 		}
 
-		String modid = props.getProperty("modid", "").trim();
+		String modid = props.getProperty("FeatureCreep-Mod-Id", props.getProperty("modid", "")).trim();
 
 		if (modid.isEmpty()) {
 			return java.util.Collections.emptyList();

@@ -14540,6 +14540,50 @@ public class Tailandes implements Idioma {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: ดัชนี GAME ว่าง";
+		case "entrada_game_invalida": return "FeatureCreep: รายการ GAME ไม่ถูกต้องหรือซ้ำ";
+		case "carga_game_ausente": return "FeatureCreep: ไม่พบ JAR ของ GAME";
+		case "envoltorio_game": return "FeatureCreep: ตัวห่อซ้อนใน GAME";
+		case "extraccion": return "FeatureCreep: แตกไฟล์ไม่สำเร็จ";
+		case "entorno_vanilla": return "FeatureCreep: ไม่พบรันไทม์ vanilla";
+		case "metadatos": return "FeatureCreep: อ่านข้อมูลเมตาไม่ได้";
+		case "id_duplicado": return "FeatureCreep: ID ซ้ำ";
+		case "descubrimiento": return "FeatureCreep: ค้นหาม็อดไม่สำเร็จ";
+		case "transformacion": return "FeatureCreep: แปลงไม่สำเร็จ";
+		case "clase_renombrada": return "FeatureCreep: ตัวแปลงเปลี่ยนชื่อคลาส";
+		case "opciones_instalacion": return "FeatureCreep: ตัวเลือกติดตั้งขัดแย้งกัน";
+		case "instalacion": return "FeatureCreep: ติดตั้งไม่สำเร็จ";
+		case "proveedor_mixin": return "FeatureCreep: จำนวนผู้ให้บริการ Mixin ไม่ถูกต้อง";
+		case "integridad": return "FeatureCreep: SHA256 ไม่ตรงกัน";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "ดาวน์โหลด JAR สากลสำหรับรุ่น Minecraft ของคุณอีกครั้ง";
+		case "extraccion": return "ตรวจสิทธิ์โฟลเดอร์ชั่วคราวและพื้นที่ว่าง";
+		case "metadatos": return "ตรวจ module.xml และเปลี่ยนม็อดที่เสียหาย";
+		case "id_duplicado": return "เก็บม็อดที่ใช้ ID นี้เพียงตัวเดียว";
+		case "descubrimiento": return "ตรวจว่าอ่านโฟลเดอร์ mods และไฟล์ข้างในได้";
+		case "transformacion": return "อัปเดตตัวแปลงที่ระบุให้ตรงกับรุ่น Minecraft";
+		case "clase_renombrada": return "แก้ไขหรือลบตัวแปลงที่เปลี่ยนชื่อ";
+		case "opciones_instalacion": return "เลือกเพียง --install-client หรือ --install-server";
+		case "instalacion": return "ตรวจข้อผิดพลาดและสิทธิ์โฟลเดอร์ปลายทาง";
+		case "proveedor_mixin": return "กู้คืน Forge 68.0.1 ที่มีผู้ให้บริการ Mixin เพียงรายเดียว";
+		case "integridad": return "อย่าเปิดเกม ให้แทนที่ไฟล์ด้วยสำเนาที่ตรวจสอบแล้ว";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: เริ่มต้น Mixin ล้มเหลว";
 	}

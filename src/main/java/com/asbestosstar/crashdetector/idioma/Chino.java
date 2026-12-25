@@ -13961,6 +13961,50 @@ public class Chino implements Idioma {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: GAME 索引为空";
+		case "entrada_game_invalida": return "FeatureCreep: GAME 条目无效或重复";
+		case "carga_game_ausente": return "FeatureCreep: 缺少 GAME JAR";
+		case "envoltorio_game": return "FeatureCreep: GAME 中嵌套了外层包";
+		case "extraccion": return "FeatureCreep: 解压失败";
+		case "entorno_vanilla": return "FeatureCreep: 缺少原版运行环境";
+		case "metadatos": return "FeatureCreep: 无法读取元数据";
+		case "id_duplicado": return "FeatureCreep: 标识符重复";
+		case "descubrimiento": return "FeatureCreep: 模组扫描失败";
+		case "transformacion": return "FeatureCreep: 转换失败";
+		case "clase_renombrada": return "FeatureCreep: 转换器更改了类名";
+		case "opciones_instalacion": return "FeatureCreep: 安装选项冲突";
+		case "instalacion": return "FeatureCreep: 安装失败";
+		case "proveedor_mixin": return "FeatureCreep: Mixin 提供程序数量不正确";
+		case "integridad": return "FeatureCreep: SHA256 不匹配";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "重新下载适用于当前 Minecraft 版本的通用 JAR。";
+		case "extraccion": return "检查临时目录权限和可用空间。";
+		case "metadatos": return "检查 module.xml 并替换损坏的模组。";
+		case "id_duplicado": return "只保留一个使用此标识符的模组。";
+		case "descubrimiento": return "确认 mods 目录及文件可读。";
+		case "transformacion": return "将列出的转换器更新到与 Minecraft 版本兼容的版本。";
+		case "clase_renombrada": return "修复或移除更改类名的转换器。";
+		case "opciones_instalacion": return "只选 --install-client 或 --install-server。";
+		case "instalacion": return "检查异常信息和目标目录权限。";
+		case "proveedor_mixin": return "恢复 Forge 68.0.1，仅保留一个 Mixin 提供程序。";
+		case "integridad": return "请勿启动游戏。请用已验证的副本替换该文件。";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: Mixin初始化失败";
 	}

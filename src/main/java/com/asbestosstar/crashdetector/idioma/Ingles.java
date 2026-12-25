@@ -14702,6 +14702,50 @@ public class Ingles implements Idioma {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: Empty GAME index";
+		case "entrada_game_invalida": return "FeatureCreep: Invalid or duplicate GAME entry";
+		case "carga_game_ausente": return "FeatureCreep: Missing GAME JAR";
+		case "envoltorio_game": return "FeatureCreep: Nested wrapper in GAME";
+		case "extraccion": return "FeatureCreep: Extraction failed";
+		case "entorno_vanilla": return "FeatureCreep: Missing vanilla runtime";
+		case "metadatos": return "FeatureCreep: Unreadable metadata";
+		case "id_duplicado": return "FeatureCreep: Duplicate ID";
+		case "descubrimiento": return "FeatureCreep: Mod discovery failed";
+		case "transformacion": return "FeatureCreep: Transformation failed";
+		case "clase_renombrada": return "FeatureCreep: Transformer renamed a class";
+		case "opciones_instalacion": return "FeatureCreep: Conflicting installation options";
+		case "instalacion": return "FeatureCreep: Installation failed";
+		case "proveedor_mixin": return "FeatureCreep: Wrong Mixin provider count";
+		case "integridad": return "FeatureCreep: SHA256 mismatch";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "Download the universal JAR for your Minecraft version again.";
+		case "extraccion": return "Check temporary directory permissions and free space.";
+		case "metadatos": return "Check module.xml and replace the damaged mod.";
+		case "id_duplicado": return "Keep only one mod with this ID.";
+		case "descubrimiento": return "Check that the mods directory and its files are readable.";
+		case "transformacion": return "Update the listed transformers for your Minecraft version.";
+		case "clase_renombrada": return "Fix or remove the transformer that renames the class.";
+		case "opciones_instalacion": return "Choose only one option: --install-client or --install-server.";
+		case "instalacion": return "Check the exception and destination folder permissions.";
+		case "proveedor_mixin": return "Restore Forge 68.0.1 with exactly one Mixin provider.";
+		case "integridad": return "Do not launch. Replace the file with a verified copy.";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: Mixin initialization failure";
 	}

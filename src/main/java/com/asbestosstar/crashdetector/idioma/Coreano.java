@@ -14192,6 +14192,50 @@ public class Coreano implements Idioma {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: 빈 GAME 색인";
+		case "entrada_game_invalida": return "FeatureCreep: 잘못되거나 중복된 GAME 항목";
+		case "carga_game_ausente": return "FeatureCreep: GAME JAR 누락";
+		case "envoltorio_game": return "FeatureCreep: GAME 안에 중첩된 래퍼";
+		case "extraccion": return "FeatureCreep: 압축 해제 실패";
+		case "entorno_vanilla": return "FeatureCreep: 바닐라 실행 환경 누락";
+		case "metadatos": return "FeatureCreep: 메타데이터 읽기 실패";
+		case "id_duplicado": return "FeatureCreep: 중복 ID";
+		case "descubrimiento": return "FeatureCreep: 모드 검색 실패";
+		case "transformacion": return "FeatureCreep: 변환 실패";
+		case "clase_renombrada": return "FeatureCreep: 변환기가 클래스 이름을 변경함";
+		case "opciones_instalacion": return "FeatureCreep: 설치 옵션 충돌";
+		case "instalacion": return "FeatureCreep: 설치 실패";
+		case "proveedor_mixin": return "FeatureCreep: Mixin 공급자 수 오류";
+		case "integridad": return "FeatureCreep: SHA256 불일치";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "Minecraft 버전에 맞는 범용 JAR을 다시 받으세요.";
+		case "extraccion": return "임시 폴더 권한과 여유 공간을 확인하세요.";
+		case "metadatos": return "module.xml을 확인하고 손상된 모드를 교체하세요.";
+		case "id_duplicado": return "같은 ID의 모드는 하나만 남기세요.";
+		case "descubrimiento": return "mods 폴더와 파일의 읽기 권한을 확인하세요.";
+		case "transformacion": return "표시된 변환기를 Minecraft 호환 버전으로 업데이트하세요.";
+		case "clase_renombrada": return "클래스 이름을 변경하는 변환기를 수정하거나 제거하세요.";
+		case "opciones_instalacion": return "--install-client 또는 --install-server 중 하나만 선택하세요.";
+		case "instalacion": return "예외와 대상 폴더 권한을 확인하세요.";
+		case "proveedor_mixin": return "Forge 68.0.1을 복구하고 Mixin 공급자를 하나만 남기세요.";
+		case "integridad": return "실행하지 말고 검증된 파일로 교체하세요.";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: Mixin 초기화 실패";
 	}

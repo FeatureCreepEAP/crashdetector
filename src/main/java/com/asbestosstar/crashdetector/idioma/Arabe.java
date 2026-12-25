@@ -14491,6 +14491,50 @@ public class Arabe implements Idioma {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: فهرس GAME فارغ";
+		case "entrada_game_invalida": return "FeatureCreep: إدخال GAME غير صالح أو مكرر";
+		case "carga_game_ausente": return "FeatureCreep: ملف GAME مفقود";
+		case "envoltorio_game": return "FeatureCreep: غلاف متداخل في GAME";
+		case "extraccion": return "FeatureCreep: فشل الاستخراج";
+		case "entorno_vanilla": return "FeatureCreep: بيئة vanilla مفقودة";
+		case "metadatos": return "FeatureCreep: بيانات وصفية غير مقروءة";
+		case "id_duplicado": return "FeatureCreep: معرف مكرر";
+		case "descubrimiento": return "FeatureCreep: فشل اكتشاف التعديلات";
+		case "transformacion": return "FeatureCreep: فشل التحويل";
+		case "clase_renombrada": return "FeatureCreep: غير المحول اسم الصنف";
+		case "opciones_instalacion": return "FeatureCreep: خيارات تثبيت متعارضة";
+		case "instalacion": return "FeatureCreep: فشل التثبيت";
+		case "proveedor_mixin": return "FeatureCreep: عدد موفري Mixin غير صحيح";
+		case "integridad": return "FeatureCreep: عدم تطابق SHA256";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "أعد تنزيل ملف JAR الشامل لإصدار Minecraft لديك.";
+		case "extraccion": return "تحقق من أذونات المجلد المؤقت والمساحة المتاحة.";
+		case "metadatos": return "راجع module.xml واستبدل التعديل التالف.";
+		case "id_duplicado": return "احتفظ بتعديل واحد بهذا المعرف.";
+		case "descubrimiento": return "تحقق من إمكانية قراءة مجلد mods وملفاته.";
+		case "transformacion": return "حدث المحولات المدرجة لإصدار Minecraft لديك.";
+		case "clase_renombrada": return "أصلح المحول الذي يغير الاسم أو أزله.";
+		case "opciones_instalacion": return "اختر فقط --install-client أو --install-server.";
+		case "instalacion": return "راجع الاستثناء وأذونات مجلد الوجهة.";
+		case "proveedor_mixin": return "استعد Forge 68.0.1 مع موفر Mixin واحد.";
+		case "integridad": return "لا تبدأ التشغيل. استبدل الملف بنسخة موثوقة.";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: فشل تهيئة Mixin";
 	}

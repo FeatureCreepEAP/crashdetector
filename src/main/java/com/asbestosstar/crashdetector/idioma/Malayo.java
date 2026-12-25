@@ -1735,6 +1735,50 @@ public class Malayo extends Indonesia {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: Indeks GAME kosong";
+		case "entrada_game_invalida": return "FeatureCreep: Entri GAME tidak sah atau berulang";
+		case "carga_game_ausente": return "FeatureCreep: JAR GAME tiada";
+		case "envoltorio_game": return "FeatureCreep: Pembalut bersarang dalam GAME";
+		case "extraccion": return "FeatureCreep: Pengekstrakan gagal";
+		case "entorno_vanilla": return "FeatureCreep: Masa jalan vanilla tiada";
+		case "metadatos": return "FeatureCreep: Metadata tidak dapat dibaca";
+		case "id_duplicado": return "FeatureCreep: ID pendua";
+		case "descubrimiento": return "FeatureCreep: Pencarian mod gagal";
+		case "transformacion": return "FeatureCreep: Transformasi gagal";
+		case "clase_renombrada": return "FeatureCreep: Pengubah menamakan semula kelas";
+		case "opciones_instalacion": return "FeatureCreep: Pilihan pemasangan bercanggah";
+		case "instalacion": return "FeatureCreep: Pemasangan gagal";
+		case "proveedor_mixin": return "FeatureCreep: Bilangan penyedia Mixin salah";
+		case "integridad": return "FeatureCreep: SHA256 tidak sepadan";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "Muat turun semula JAR universal untuk versi Minecraft anda.";
+		case "extraccion": return "Semak kebenaran folder sementara dan ruang kosong.";
+		case "metadatos": return "Semak module.xml dan gantikan mod rosak.";
+		case "id_duplicado": return "Simpan hanya satu mod dengan ID ini.";
+		case "descubrimiento": return "Pastikan folder mods dan failnya boleh dibaca.";
+		case "transformacion": return "Kemas kini pengubah yang disenaraikan untuk versi Minecraft anda.";
+		case "clase_renombrada": return "Baiki atau alih keluar pengubah nama.";
+		case "opciones_instalacion": return "Pilih hanya --install-client atau --install-server.";
+		case "instalacion": return "Semak ralat dan kebenaran folder destinasi.";
+		case "proveedor_mixin": return "Pulihkan Forge 68.0.1 dengan satu penyedia Mixin.";
+		case "integridad": return "Jangan lancarkan. Gantikan fail dengan salinan yang disahkan.";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: kegagalan permulaan Mixin";
 	}

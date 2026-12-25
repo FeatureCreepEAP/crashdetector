@@ -14315,6 +14315,50 @@ public class Persa implements Idioma {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: فهرست GAME خالی است";
+		case "entrada_game_invalida": return "FeatureCreep: ورودی نامعتبر یا تکراری GAME";
+		case "carga_game_ausente": return "FeatureCreep: فایل GAME یافت نشد";
+		case "envoltorio_game": return "FeatureCreep: پوشش تودرتو در GAME";
+		case "extraccion": return "FeatureCreep: استخراج ناموفق بود";
+		case "entorno_vanilla": return "FeatureCreep: محیط vanilla یافت نشد";
+		case "metadatos": return "FeatureCreep: فراداده ناخوانا";
+		case "id_duplicado": return "FeatureCreep: شناسه تکراری";
+		case "descubrimiento": return "FeatureCreep: کشف مادها ناموفق بود";
+		case "transformacion": return "FeatureCreep: تبدیل ناموفق بود";
+		case "clase_renombrada": return "FeatureCreep: مبدل نام کلاس را تغییر داد";
+		case "opciones_instalacion": return "FeatureCreep: گزینه‌های ناسازگار نصب";
+		case "instalacion": return "FeatureCreep: نصب ناموفق بود";
+		case "proveedor_mixin": return "FeatureCreep: تعداد نادرست ارائه‌دهندگان Mixin";
+		case "integridad": return "FeatureCreep: عدم تطابق SHA256";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "فایل JAR جامع نسخه Minecraft خود را دوباره بگیرید.";
+		case "extraccion": return "مجوزهای پوشه موقت و فضای آزاد را بررسی کنید.";
+		case "metadatos": return "module.xml را بررسی و ماد خراب را جایگزین کنید.";
+		case "id_duplicado": return "فقط یک ماد با این شناسه نگه دارید.";
+		case "descubrimiento": return "خوانایی پوشه mods و فایل‌های آن را بررسی کنید.";
+		case "transformacion": return "مبدل‌های فهرست‌شده را برای نسخه Minecraft خود به‌روز کنید.";
+		case "clase_renombrada": return "مبدل تغییر نام را اصلاح یا حذف کنید.";
+		case "opciones_instalacion": return "فقط --install-client یا --install-server را انتخاب کنید.";
+		case "instalacion": return "خطا و مجوزهای پوشه مقصد را بررسی کنید.";
+		case "proveedor_mixin": return "Forge 68.0.1 را با یک ارائه‌دهنده Mixin بازیابی کنید.";
+		case "integridad": return "اجرا نکنید. فایل را با نسخه تأییدشده جایگزین کنید.";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: راه‌اندازی Mixin ناموفق";
 	}

@@ -13685,6 +13685,50 @@ public class Ucraniano implements Idioma // ucraniano de Majnovschina. ¡NO SOMO
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: Порожній індекс GAME";
+		case "entrada_game_invalida": return "FeatureCreep: Хибний або повторний запис GAME";
+		case "carga_game_ausente": return "FeatureCreep: Відсутній JAR у GAME";
+		case "envoltorio_game": return "FeatureCreep: Вкладена оболонка в GAME";
+		case "extraccion": return "FeatureCreep: Помилка розпакування";
+		case "entorno_vanilla": return "FeatureCreep: Немає середовища vanilla";
+		case "metadatos": return "FeatureCreep: Не вдалося прочитати метадані";
+		case "id_duplicado": return "FeatureCreep: Дублікат ідентифікатора";
+		case "descubrimiento": return "FeatureCreep: Помилка пошуку модів";
+		case "transformacion": return "FeatureCreep: Збій перетворення";
+		case "clase_renombrada": return "FeatureCreep: Перетворювач перейменував клас";
+		case "opciones_instalacion": return "FeatureCreep: Конфлікт параметрів встановлення";
+		case "instalacion": return "FeatureCreep: Помилка встановлення";
+		case "proveedor_mixin": return "FeatureCreep: Хибна кількість постачальників Mixin";
+		case "integridad": return "FeatureCreep: SHA256 не збігається";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "Завантажте універсальний JAR для своєї версії Minecraft ще раз.";
+		case "extraccion": return "Перевірте права на тимчасову теку та вільне місце.";
+		case "metadatos": return "Перевірте module.xml і замініть пошкоджений мод.";
+		case "id_duplicado": return "Залиште один мод із цим ідентифікатором.";
+		case "descubrimiento": return "Перевірте доступ до читання теки mods і файлів.";
+		case "transformacion": return "Оновіть зазначені перетворювачі для своєї версії Minecraft.";
+		case "clase_renombrada": return "Виправте або видаліть перетворювач, що змінює назву класу.";
+		case "opciones_instalacion": return "Виберіть лише --install-client або --install-server.";
+		case "instalacion": return "Перевірте виняток і права на цільову теку.";
+		case "proveedor_mixin": return "Відновіть Forge 68.0.1 з одним постачальником Mixin.";
+		case "integridad": return "Не запускайте гру. Замініть файл перевіреною копією.";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: помилка ініціалізації Mixin";
 	}

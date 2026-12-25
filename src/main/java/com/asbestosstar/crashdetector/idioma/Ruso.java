@@ -14362,6 +14362,50 @@ public class Ruso implements Idioma {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: Пустой индекс GAME";
+		case "entrada_game_invalida": return "FeatureCreep: Недопустимая или повторная запись GAME";
+		case "carga_game_ausente": return "FeatureCreep: Нет JAR в GAME";
+		case "envoltorio_game": return "FeatureCreep: Вложенная оболочка в GAME";
+		case "extraccion": return "FeatureCreep: Ошибка распаковки";
+		case "entorno_vanilla": return "FeatureCreep: Нет среды vanilla";
+		case "metadatos": return "FeatureCreep: Не читаются метаданные";
+		case "id_duplicado": return "FeatureCreep: Повтор идентификатора";
+		case "descubrimiento": return "FeatureCreep: Ошибка поиска модов";
+		case "transformacion": return "FeatureCreep: Сбой преобразования";
+		case "clase_renombrada": return "FeatureCreep: Преобразователь переименовал класс";
+		case "opciones_instalacion": return "FeatureCreep: Конфликт параметров установки";
+		case "instalacion": return "FeatureCreep: Ошибка установки";
+		case "proveedor_mixin": return "FeatureCreep: Неверное число поставщиков Mixin";
+		case "integridad": return "FeatureCreep: SHA256 не совпадает";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "Заново скачайте универсальный JAR для своей версии Minecraft.";
+		case "extraccion": return "Проверьте права на временную папку и свободное место.";
+		case "metadatos": return "Проверьте module.xml и замените повреждённый мод.";
+		case "id_duplicado": return "Оставьте один мод с этим идентификатором.";
+		case "descubrimiento": return "Проверьте доступ на чтение папки mods и файлов.";
+		case "transformacion": return "Обновите указанные преобразователи для своей версии Minecraft.";
+		case "clase_renombrada": return "Исправьте или удалите преобразователь, меняющий имя класса.";
+		case "opciones_instalacion": return "Выберите только --install-client или --install-server.";
+		case "instalacion": return "Проверьте исключение и права на целевую папку.";
+		case "proveedor_mixin": return "Восстановите Forge 68.0.1 с одним поставщиком Mixin.";
+		case "integridad": return "Не запускайте игру. Замените файл проверенной копией.";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: ошибка инициализации Mixin";
 	}

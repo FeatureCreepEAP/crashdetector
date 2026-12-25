@@ -14576,6 +14576,50 @@ public class Vietnamita implements Idioma {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: Chỉ mục GAME trống";
+		case "entrada_game_invalida": return "FeatureCreep: Mục GAME không hợp lệ hoặc trùng";
+		case "carga_game_ausente": return "FeatureCreep: Thiếu JAR GAME";
+		case "envoltorio_game": return "FeatureCreep: Vỏ bọc lồng trong GAME";
+		case "extraccion": return "FeatureCreep: Giải nén thất bại";
+		case "entorno_vanilla": return "FeatureCreep: Thiếu môi trường vanilla";
+		case "metadatos": return "FeatureCreep: Không đọc được siêu dữ liệu";
+		case "id_duplicado": return "FeatureCreep: ID trùng";
+		case "descubrimiento": return "FeatureCreep: Không tìm được các mod";
+		case "transformacion": return "FeatureCreep: Chuyển đổi thất bại";
+		case "clase_renombrada": return "FeatureCreep: Bộ chuyển đổi đã đổi tên lớp";
+		case "opciones_instalacion": return "FeatureCreep: Tùy chọn cài đặt xung đột";
+		case "instalacion": return "FeatureCreep: Cài đặt thất bại";
+		case "proveedor_mixin": return "FeatureCreep: Sai số lượng nhà cung cấp Mixin";
+		case "integridad": return "FeatureCreep: SHA256 không khớp";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "Tải lại JAR chung cho phiên bản Minecraft của bạn.";
+		case "extraccion": return "Kiểm tra quyền thư mục tạm và dung lượng trống.";
+		case "metadatos": return "Kiểm tra module.xml và thay mod bị hỏng.";
+		case "id_duplicado": return "Chỉ giữ một mod có ID này.";
+		case "descubrimiento": return "Kiểm tra quyền đọc thư mục mods và các tệp bên trong.";
+		case "transformacion": return "Cập nhật các bộ chuyển đổi đã nêu cho phiên bản Minecraft của bạn.";
+		case "clase_renombrada": return "Sửa hoặc gỡ bộ chuyển đổi đổi tên lớp.";
+		case "opciones_instalacion": return "Chỉ chọn --install-client hoặc --install-server.";
+		case "instalacion": return "Kiểm tra lỗi và quyền thư mục đích.";
+		case "proveedor_mixin": return "Khôi phục Forge 68.0.1 với một nhà cung cấp Mixin.";
+		case "integridad": return "Không khởi chạy. Thay tệp bằng bản sao đã xác minh.";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: khởi tạo Mixin thất bại";
 	}

@@ -23,3 +23,5 @@ build.log
 src/test/resources/modpacks/*.zip
 src/test/resources/modpacks/*.mrpack
 **/.DS_Store
+.claude/settings.local.json
+.vibesolaris/sessions/2026-12-24.md

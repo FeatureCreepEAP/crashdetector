@@ -10,45 +10,17 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.io.InputStream;
+import java.util.Locale;
+import java.util.Properties;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 
-import com.asbestosstar.crashdetector.cargador.Cargador;
-
+/** Distingue la versión del cargador de la versión del juego y del clasificador. */
 public class ObtenerVersionFeatureCreep {
-
-	/*
-	 * Loader id: featurecreep
-	 */
 	public static final String ID_CARGADOR = "featurecreep";
-
-	/*
-	 * Ejemplos soportados:
-	 *
-	 * featurecreepmc-26.1-6.jar -> 6 featurecreepdz-2.8-6.jar -> 6
-	 * featurecreeptc-2412-6.jar -> 6 featurecreepnxopen-2412-6.jar -> 6
-	 * featurecreepl2dcubism-3-6.jar -> 6 featurecreepmc-1.21.10-5am0.jar -> 5am0
-	 * featurecreep-4.0AM18-1.20.5.el9fc4.noarch.fpm.jar -> 4.0AM18
-	 * featurecreep-4.0AM18-1.20.5FabricMC.el9fc4.noarch.fpm.jar -> 4.0AM18
-	 * featurecreep-loader-5.0.jar -> 5.0
-	 */
-	private static final Pattern PATRON_FEATURECREEP_LOADER = Pattern
-			.compile("(?:^|[/\\\\])featurecreep-loader-([a-zA-Z0-9_.+-]+)\\.jar(?:$|[;:])?", Pattern.CASE_INSENSITIVE);
-
-	private static final Pattern PATRON_FEATURECREEP_FPM = Pattern.compile(
-			"(?:^|[/\\\\])featurecreep-([a-zA-Z0-9_.+-]+)-[^/\\\\]*\\.fpm\\.jar(?:$|[;:])?", Pattern.CASE_INSENSITIVE);
-
-	private static final Pattern PATRON_FEATURECREEP_MODULO = Pattern.compile(
-			"(?:^|[/\\\\])featurecreep(?:mc|dz|tc|nxopen|l2dcubism)-[^/\\\\]+-([a-zA-Z0-9_.+-]+)\\.jar(?:$|[;:])?",
-			Pattern.CASE_INSENSITIVE);
-
-	static {
-		for (Cargador carg : Cargador.cargadores_activados) {
-			if (carg.id().equals(ID_CARGADOR)) {
-				// Tiene FeatureCreep.
-			}
-		}
-	}
+	public static final String INDICE = "META-INF/featurecreep/game.list";
+	public static final String PROPIEDADES = "META-INF/maven/com.asbestosstar/featurecreep-loader/pom.properties";
 
 	public static class ResultadoFeatureCreep {
 		public String versionFeatureCreep;
@@ -131,9 +103,16 @@ public class ObtenerVersionFeatureCreep {
 		Files.walkFileTree(carpeta, new SimpleFileVisitor<Path>() {
 			@Override
 			public FileVisitResult visitFile(Path archivo, BasicFileAttributes attrs) {
-				String texto = archivo.toString().replace('\\', '/');
+				String texto = archivo.getFileName().toString();
 
 				ResultadoFeatureCreep r = detectarDesdeTexto(texto, fuente);
+				if (texto.toLowerCase(Locale.ROOT).endsWith(".jar") && (r.encontrado() || "mods".equals(fuente))) {
+					try {
+						r = detectarDesdeArchivoSiExiste(archivo, fuente);
+					} catch (IOException ignorada) {
+						// Un archivo dañado no impide revisar los demás.
+					}
+				}
 				if (r.encontrado()) {
 					encontrado[0] = r;
 					return FileVisitResult.TERMINATE;
@@ -151,77 +130,90 @@ public class ObtenerVersionFeatureCreep {
 			return nuevoVacio(fuente);
 		}
 
-		return detectarDesdeTexto(leerArchivo(archivo), fuente);
+		String nombre = archivo.getFileName().toString();
+		if (!nombre.toLowerCase(Locale.ROOT).endsWith(".jar")) {
+			return detectarDesdeTexto(leerArchivo(archivo), fuente);
+		}
+		try (ZipFile paquete = new ZipFile(archivo.toFile())) {
+			for (String ruta : new String[] { INDICE, PROPIEDADES }) {
+				ZipEntry entrada = paquete.getEntry(ruta);
+				if (entrada != null && entrada.getSize() <= 65536) {
+					try (InputStream datos = paquete.getInputStream(entrada)) {
+						String version = versionDeMetadatos(ruta, datos);
+						if (!version.isEmpty()) {
+							return resultado(nombre, version, fuente);
+						}
+					}
+				}
+			}
+		}
+		return detectarDesdeTexto(nombre, fuente);
 	}
 
+	/** El índice del puente enumera los JAR del juego, no el instalador vanilla.bin. */
+	public static String versionDeMetadatos(String ruta, InputStream datos) throws IOException {
+		if (INDICE.equals(ruta)) {
+			BufferedReader lector = new BufferedReader(new java.io.InputStreamReader(datos, StandardCharsets.UTF_8));
+			String linea;
+			while ((linea = lector.readLine()) != null) {
+				ResultadoFeatureCreep r = detectarDesdeTexto(linea, ruta);
+				if (r.encontrado()) {
+					return r.versionFeatureCreep;
+				}
+			}
+		} else if (PROPIEDADES.equals(ruta)) {
+			Properties propiedades = new Properties();
+			try {
+				propiedades.load(datos);
+				return propiedades.getProperty("version", "").trim();
+			} catch (IllegalArgumentException ignorada) {
+				// Secuencia de escape inválida.
+			}
+		}
+		return "";
+	}
+
+	/** Prioriza el cargador explícito frente a los módulos y el nombre FPM. */
 	public static ResultadoFeatureCreep detectarDesdeTexto(String texto, String fuente) {
-		if (texto == null || texto.trim().isEmpty()) {
-			return nuevoVacio(fuente);
+		ResultadoFeatureCreep mejor = nuevoVacio(fuente);
+		if (texto == null) return mejor;
+		int inicio = 0;
+		for (int i = 0; i <= texto.length(); i++) {
+			if (i < texto.length() && !Character.isWhitespace(texto.charAt(i))
+					&& "/\\;:\"'!=,[]".indexOf(texto.charAt(i)) < 0) continue;
+			String nombre = texto.substring(inicio, i);
+			inicio = i + 1;
+			String clave = nombre.toLowerCase(Locale.ROOT);
+			if (!clave.startsWith("featurecreep") || !clave.endsWith(".jar")) continue;
+			int fin = nombre.length() - 4;
+			int desde;
+			boolean cargador = clave.startsWith("featurecreep-loader-");
+			if (cargador || clave.startsWith("featurecreep-bootstrap-")) {
+				desde = clave.indexOf('-', 13) + 1;
+			} else if (clave.startsWith("featurecreep-") && clave.endsWith(".fpm.jar")) {
+				desde = "featurecreep-".length();
+				fin = clave.indexOf('-', desde);
+			} else if (clave.startsWith("featurecreepmc-") || clave.startsWith("featurecreepdz-")
+					|| clave.startsWith("featurecreeptc-") || clave.startsWith("featurecreepnxopen-")
+					|| clave.startsWith("featurecreepl2dcubism-")) {
+				for (String sufijo : new String[] { "-forge", "-neoforge", "-jar-with-dependencies" }) {
+					if (clave.endsWith(sufijo + ".jar")) fin -= sufijo.length();
+				}
+				desde = clave.lastIndexOf('-', fin - 1) + 1;
+				if (desde <= clave.indexOf('-') + 1) continue;
+			} else continue;
+			if (desde >= fin || !Character.isDigit(nombre.charAt(desde))) continue;
+			if (cargador) return resultado(nombre, nombre.substring(desde, fin), fuente);
+			if (!mejor.encontrado()) mejor = resultado(nombre, nombre.substring(desde, fin), fuente);
 		}
-
-		ResultadoFeatureCreep r;
-
-		/*
-		 * Primero loader explícito: featurecreep-loader-5.0.jar -> 5.0
-		 */
-		r = detectarConPatron(texto, PATRON_FEATURECREEP_LOADER, fuente);
-		if (r.encontrado()) {
-			return r;
-		}
-
-		/*
-		 * Luego formato FPM: featurecreep-4.0AM18-1.20.5.el9fc4.noarch.fpm.jar ->
-		 * 4.0AM18
-		 */
-		r = detectarConPatron(texto, PATRON_FEATURECREEP_FPM, fuente);
-		if (r.encontrado()) {
-			return r;
-		}
-
-		/*
-		 * Luego módulos: featurecreepmc-26.1-6.jar -> 6 featurecreepmc-1.21.10-5am0.jar
-		 * -> 5am0
-		 */
-		r = detectarConPatron(texto, PATRON_FEATURECREEP_MODULO, fuente);
-		if (r.encontrado()) {
-			return r;
-		}
-
-		return nuevoVacio(fuente);
+		return mejor;
 	}
 
-	private static ResultadoFeatureCreep detectarConPatron(String texto, Pattern patron, String fuente) {
-		Matcher m = patron.matcher(texto);
-
-		if (!m.find()) {
-			return nuevoVacio(fuente);
-		}
-
-		ResultadoFeatureCreep r = new ResultadoFeatureCreep();
-		r.versionFeatureCreep = m.group(1);
-		r.archivo = extraerArchivo(m.group(0));
-		r.fuente = fuente;
+	private static ResultadoFeatureCreep resultado(String nombre, String version, String fuente) {
+		ResultadoFeatureCreep r = nuevoVacio(fuente);
+		r.archivo = nombre;
+		r.versionFeatureCreep = version;
 		return r;
-	}
-
-	private static String extraerArchivo(String texto) {
-		if (texto == null) {
-			return "";
-		}
-
-		String limpio = texto.replace('\\', '/');
-
-		int separadorClasspath = Math.max(limpio.lastIndexOf(';'), limpio.lastIndexOf(':'));
-		if (separadorClasspath >= 0 && separadorClasspath + 1 < limpio.length()) {
-			limpio = limpio.substring(separadorClasspath + 1);
-		}
-
-		int slash = limpio.lastIndexOf('/');
-		if (slash >= 0 && slash + 1 < limpio.length()) {
-			return limpio.substring(slash + 1);
-		}
-
-		return limpio;
 	}
 
 	private static ResultadoFeatureCreep nuevoVacio(String fuente) {

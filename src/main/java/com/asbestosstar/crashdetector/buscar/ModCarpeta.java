@@ -101,7 +101,14 @@ public class ModCarpeta implements ArchivoDeMod {
 					}
 				} else {
 					// Procesar archivo
-					if (nombre.equals(LectorModuleXmlFC12.NOMBRE_ARCHIVO)) {
+					if (nombre.equals("fcflat.properties")) {
+						contieneDefinicionMod = true;
+						if (esRaiz) {
+							byte[] datos = Files.readAllBytes(entrada);
+							agregarNombresSinDuplicados(CargadorFeatureCreep.parsearIdModFlat(datos));
+							if (version.isEmpty()) version = CargadorFeatureCreep.parsearVersionModFlat(datos);
+						}
+					} else if (nombre.equals(LectorModuleXmlFC12.NOMBRE_ARCHIVO)) {
 						// El descriptor de la raiz o de modules/ pertenece a este mod; uno dentro de
 						// una subcarpeta define un mod independiente.
 						if (!LectorModuleXmlFC12.esRutaDescriptor(rutaRelativa(entrada))) {
@@ -125,7 +132,7 @@ public class ModCarpeta implements ArchivoDeMod {
 							byte[] archivomodbytes = Files.readAllBytes(entrada);
 							nombres.addAll(CargadorFeatureCreep.parsearNombreModHOI4(archivomodbytes));
 							if (this.version.isEmpty()) {
-								this.version = CargadorFeatureCreep.parsearVersionModuloJBoss(archivomodbytes);
+								this.version = CargadorFeatureCreep.parsearVersionModHOI4(archivomodbytes);
 							}
 						}
 					} else if (nombre.endsWith(".class")) {

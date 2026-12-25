@@ -44,7 +44,7 @@ public class CargadoresComun {
 				}
 			}
 			if (!origin.equals(CDOrigin.FEATURECREEP) && CrashDetectorFCMC.existeFeatureCreep()) {
-				Statics.carpetas_de_mods.addAll(CrashDetectorFeatureCreepJBoss.obtenerPathsDeMods());
+				Statics.carpetas_de_mods.addAll(CrashDetectorFCMC.rutasFeatureCreep());
 			}
 
 			if (!Statics.app_en_cdlauncher) {

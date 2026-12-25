@@ -14196,6 +14196,50 @@ public class Japones implements Idioma {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: GAME 索引が空です";
+		case "entrada_game_invalida": return "FeatureCreep: GAME 項目が無効または重複";
+		case "carga_game_ausente": return "FeatureCreep: GAME JAR がありません";
+		case "envoltorio_game": return "FeatureCreep: GAME 内に外装 JAR がネストされています";
+		case "extraccion": return "FeatureCreep: 展開に失敗";
+		case "entorno_vanilla": return "FeatureCreep: バニラ実行環境がありません";
+		case "metadatos": return "FeatureCreep: メタデータの読み取り失敗";
+		case "id_duplicado": return "FeatureCreep: ID の重複";
+		case "descubrimiento": return "FeatureCreep: Mod 検出失敗";
+		case "transformacion": return "FeatureCreep: 変換失敗";
+		case "clase_renombrada": return "FeatureCreep: 変換器がクラス名を変更しました";
+		case "opciones_instalacion": return "FeatureCreep: インストール設定の競合";
+		case "instalacion": return "FeatureCreep: インストール失敗";
+		case "proveedor_mixin": return "FeatureCreep: Mixin プロバイダー数が不正";
+		case "integridad": return "FeatureCreep: SHA256 不一致";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "Minecraft のバージョンに合う汎用 JAR を再取得してください。";
+		case "extraccion": return "一時フォルダーの権限と空き容量を確認してください。";
+		case "metadatos": return "module.xml を確認し破損した Mod を交換してください。";
+		case "id_duplicado": return "同じ ID の Mod は一つだけ残してください。";
+		case "descubrimiento": return "mods フォルダーとファイルの読み取り権限を確認してください。";
+		case "transformacion": return "表示された変換器を Minecraft 対応版に更新してください。";
+		case "clase_renombrada": return "クラス名を変える変換器を修正または削除してください。";
+		case "opciones_instalacion": return "--install-client または --install-server の一方だけを指定してください。";
+		case "instalacion": return "例外とインストール先の権限を確認してください。";
+		case "proveedor_mixin": return "Forge 68.0.1 を復元し Mixin プロバイダーを一つにしてください。";
+		case "integridad": return "起動せず、検証済みファイルに交換してください。";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: Mixin初期化失敗";
 	}

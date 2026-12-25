@@ -479,6 +479,28 @@ public class MonitorDePID {
 		copiarACarpetaDesdeJar("/imagenes/jelly_stara.png",
 				Statics.carpeta.resolve("imagenes/jelly_stara.png").toFile());
 
+		for (String documento : new String[] {
+				"ErrorIndiceGameVacioFeatureCreep",
+				"ErrorEntradaGameInvalidaFeatureCreep",
+				"ErrorCargaGameAusenteFeatureCreep",
+				"ErrorEnvoltorioGameFeatureCreep",
+				"ErrorExtraccionFeatureCreep",
+				"ErrorEntornoVanillaFeatureCreep",
+				"ErrorMetadatosFeatureCreep",
+				"ErrorIdDuplicadoFeatureCreep",
+				"ErrorDescubrimientoFeatureCreep",
+				"ErrorTransformacionFeatureCreep",
+				"ErrorClaseRenombradaFeatureCreep",
+				"ErrorOpcionesInstalacionFeatureCreep",
+				"ErrorInstalacionFeatureCreep",
+				"ErrorProveedorMixinFeatureCreep",
+				"ErrorIntegridadFeatureCreep" }) {
+			for (String carpeta : new String[] { "espanol", "ingles" }) {
+				String ruta = "docs/" + carpeta + "/minecraft/" + documento + ".md";
+				copiarACarpetaDesdeJar("/" + ruta, Statics.carpeta.resolve(ruta).toFile());
+			}
+		}
+
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/AbrolDeMods.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/AbrolDeMods.md").toFile());
 

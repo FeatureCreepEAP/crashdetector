@@ -14768,6 +14768,50 @@ public class Lao implements Idioma {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: ດັດຊະນີ GAME ຫວ່າງ";
+		case "entrada_game_invalida": return "FeatureCreep: ລາຍການ GAME ຜິດ ຫຼື ຊ້ຳ";
+		case "carga_game_ausente": return "FeatureCreep: ບໍ່ພົບ JAR ຂອງ GAME";
+		case "envoltorio_game": return "FeatureCreep: ຕົວຫໍ່ຊ້ອນໃນ GAME";
+		case "extraccion": return "FeatureCreep: ແຕກໄຟລ໌ບໍ່ສຳເລັດ";
+		case "entorno_vanilla": return "FeatureCreep: ບໍ່ພົບລະບົບ vanilla";
+		case "metadatos": return "FeatureCreep: ອ່ານຂໍ້ມູນກຳກັບບໍ່ໄດ້";
+		case "id_duplicado": return "FeatureCreep: ID ຊ້ຳ";
+		case "descubrimiento": return "FeatureCreep: ຄົ້ນຫາມອດບໍ່ສຳເລັດ";
+		case "transformacion": return "FeatureCreep: ແປງບໍ່ສຳເລັດ";
+		case "clase_renombrada": return "FeatureCreep: ຕົວແປງປ່ຽນຊື່ຄລາສ";
+		case "opciones_instalacion": return "FeatureCreep: ຕົວເລືອກຕິດຕັ້ງຂັດກັນ";
+		case "instalacion": return "FeatureCreep: ຕິດຕັ້ງບໍ່ສຳເລັດ";
+		case "proveedor_mixin": return "FeatureCreep: ຈຳນວນຜູ້ໃຫ້ບໍລິການ Mixin ຜິດ";
+		case "integridad": return "FeatureCreep: SHA256 ບໍ່ກົງກັນ";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "ດາວໂຫຼດ JAR ສາກົນສຳລັບລຸ້ນ Minecraft ຂອງທ່ານອີກຄັ້ງ";
+		case "extraccion": return "ກວດສິດໂຟນເດີຊົ່ວຄາວ ແລະ ພື້ນທີ່ຫວ່າງ";
+		case "metadatos": return "ກວດ module.xml ແລະ ປ່ຽນມອດທີ່ເສຍ";
+		case "id_duplicado": return "ເກັບມອດທີ່ມີ ID ນີ້ພຽງອັນດຽວ";
+		case "descubrimiento": return "ກວດວ່າອ່ານໂຟນເດີ mods ແລະ ໄຟລ໌ໄດ້";
+		case "transformacion": return "ອັບເດດຕົວແປງໃຫ້ກົງກັບລຸ້ນ Minecraft";
+		case "clase_renombrada": return "ແກ້ ຫຼື ລຶບຕົວແປງທີ່ປ່ຽນຊື່";
+		case "opciones_instalacion": return "ເລືອກພຽງ --install-client ຫຼື --install-server";
+		case "instalacion": return "ກວດຂໍ້ຜິດພາດ ແລະ ສິດໂຟນເດີປາຍທາງ";
+		case "proveedor_mixin": return "ກູ້ຄືນ Forge 68.0.1 ທີ່ມີ Mixin ພຽງໜຶ່ງຜູ້ໃຫ້ບໍລິການ";
+		case "integridad": return "ຢ່າເປີດເກມ ໃຫ້ໃຊ້ສຳເນົາທີ່ກວດແລ້ວ";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: ການເລີ່ມຕົ້ນ Mixin ບໍ່ສຳເລັດ";
 	}

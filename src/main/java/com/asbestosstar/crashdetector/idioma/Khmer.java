@@ -14788,6 +14788,50 @@ public class Khmer implements Idioma {
 	}
 
 	@Override
+	public String nombrePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio": return "FeatureCreep: សន្ទស្សន៍ GAME ទទេ";
+		case "entrada_game_invalida": return "FeatureCreep: ធាតុ GAME មិនត្រឹមត្រូវ ឬស្ទួន";
+		case "carga_game_ausente": return "FeatureCreep: រកមិនឃើញ JAR របស់ GAME";
+		case "envoltorio_game": return "FeatureCreep: សំបកជាន់គ្នាក្នុង GAME";
+		case "extraccion": return "FeatureCreep: ការស្រង់ចេញបរាជ័យ";
+		case "entorno_vanilla": return "FeatureCreep: ខ្វះបរិស្ថាន vanilla";
+		case "metadatos": return "FeatureCreep: មិនអាចអានទិន្នន័យមេតា";
+		case "id_duplicado": return "FeatureCreep: ID ស្ទួន";
+		case "descubrimiento": return "FeatureCreep: ការស្វែងរកម៉ូដបរាជ័យ";
+		case "transformacion": return "FeatureCreep: ការបម្លែងបរាជ័យ";
+		case "clase_renombrada": return "FeatureCreep: កម្មវិធីបម្លែងបានប្តូរឈ្មោះថ្នាក់";
+		case "opciones_instalacion": return "FeatureCreep: ជម្រើសដំឡើងផ្ទុយគ្នា";
+		case "instalacion": return "FeatureCreep: ការដំឡើងបរាជ័យ";
+		case "proveedor_mixin": return "FeatureCreep: ចំនួនអ្នកផ្តល់ Mixin មិនត្រឹមត្រូវ";
+		case "integridad": return "FeatureCreep: SHA256 មិនត្រូវគ្នា";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
+	public String mensajePuenteFeatureCreep(String causa) {
+		switch (causa) {
+		case "indice_game_vacio":
+		case "entrada_game_invalida":
+		case "carga_game_ausente":
+		case "envoltorio_game":
+		case "entorno_vanilla": return "ទាញយក JAR សកលសម្រាប់កំណែ Minecraft របស់អ្នកម្តងទៀត។";
+		case "extraccion": return "ពិនិត្យសិទ្ធិថតបណ្តោះអាសន្ន និងទំហំទំនេរ។";
+		case "metadatos": return "ពិនិត្យ module.xml ហើយប្តូរម៉ូដខូច។";
+		case "id_duplicado": return "រក្សាទុកម៉ូដតែមួយដែលមាន ID នេះ។";
+		case "descubrimiento": return "ពិនិត្យថាអាចអានថត mods និងឯកសារបាន។";
+		case "transformacion": return "ធ្វើបច្ចុប្បន្នភាពកម្មវិធីបម្លែងសម្រាប់កំណែ Minecraft របស់អ្នក។";
+		case "clase_renombrada": return "ជួសជុល ឬលុបកម្មវិធីដែលប្តូរឈ្មោះ។";
+		case "opciones_instalacion": return "ជ្រើសតែ --install-client ឬ --install-server។";
+		case "instalacion": return "ពិនិត្យកំហុស និងសិទ្ធិថតគោលដៅ។";
+		case "proveedor_mixin": return "ស្តារ Forge 68.0.1 ដោយមានអ្នកផ្តល់ Mixin តែមួយ។";
+		case "integridad": return "កុំបើកហ្គេម។ ជំនួសឯកសារដោយច្បាប់ចម្លងដែលបានផ្ទៀងផ្ទាត់។";
+		default: throw new IllegalArgumentException(causa);
+		}
+	}
+
+	@Override
 	public String nombreErrorMixinBootstrapFeatureCreep() {
 		return "FeatureCreep: ការចាប់ផ្តើម Mixin បរាជ័យ";
 	}

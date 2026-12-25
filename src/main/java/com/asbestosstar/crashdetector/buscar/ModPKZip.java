@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.jar.JarInputStream;
 import java.util.jar.Manifest;
+import com.asbestosstar.crashdetector.cargador.obtener.ObtenerVersionFeatureCreep;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
@@ -106,7 +107,14 @@ public class ModPKZip implements ArchivoDeMod {
 				final String nombreArchivo = e.getName();
 				archivos.add(nombreArchivo);
 
-				if (esArchivoAnidado(nombreArchivo)) {
+				if (ObtenerVersionFeatureCreep.INDICE.equals(nombreArchivo)
+						|| ObtenerVersionFeatureCreep.PROPIEDADES.equals(nombreArchivo)) {
+					String detectada = ObtenerVersionFeatureCreep.versionDeMetadatos(nombreArchivo, zip);
+					if (!detectada.isEmpty()) {
+						version = detectada;
+						agregarNombresSinDuplicados(java.util.Collections.singletonList("featurecreep"));
+					}
+				} else if (esArchivoAnidado(nombreArchivo)) {
 					// EXTRAER HIJO INMEDIATAMENTE Y RECURSAR
 					byte[] bytesHijo = leer(zip);
 					if (bytesHijo != null) {
@@ -242,7 +250,19 @@ public class ModPKZip implements ArchivoDeMod {
 		}
 	}
 
+	private boolean manifiestoFeatureCreep;
+
+	/** Permite reconocer mods declarados únicamente por el manifiesto. */
+	public boolean declaraFeatureCreep() {
+		return manifiestoFeatureCreep;
+	}
+
 	private void procesarManifest(Manifest man) {
+		String identificador = man.getMainAttributes().getValue("FeatureCreep-Mod-Id");
+		if (identificador != null && !identificador.trim().isEmpty()) {
+			manifiestoFeatureCreep = true;
+			agregarNombresSinDuplicados(java.util.Collections.singletonList(identificador.trim()));
+		}
 		if (man == null)
 			return;
 		try {
