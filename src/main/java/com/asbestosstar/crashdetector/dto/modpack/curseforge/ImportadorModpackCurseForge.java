@@ -321,7 +321,7 @@ public class ImportadorModpackCurseForge implements ImportadorModpack {
 		return ImportadorParalelo.ejecutar(trabajos);
 	}
 
-	private static Json.Nodo solicitarModCurseForge(long projectId) throws IOException {
+	public static Json.Nodo solicitarModCurseForge(long projectId) throws IOException {
 		String endpoint = ProveedorModsCurseForge.ENDPOINT;
 		if (!endpoint.endsWith("/")) {
 			endpoint += "/";

@@ -87,10 +87,10 @@ public class TomlElectronWill implements Toml.Motor {
 		}
 
 		Config cfg = (Config) actual.interno;
-		Object valor = cfg.get(nombre);
+		Object valor = cfg.get(java.util.Collections.singletonList(nombre));
 		if (valor == null) {
 			valor = CommentedConfig.inMemory();
-			cfg.add(nombre, valor);
+			cfg.add(java.util.Collections.singletonList(nombre), valor);
 		}
 		return new Toml.Nodo(valor, this, cfg, nombre, null);
 	}
@@ -102,8 +102,8 @@ public class TomlElectronWill implements Toml.Motor {
 		}
 
 		Config cfg = (Config) actual.interno;
-		boolean existia = cfg.contains(nombre);
-		cfg.remove(nombre);
+		boolean existia = cfg.contains(java.util.Collections.singletonList(nombre));
+		cfg.remove(java.util.Collections.singletonList(nombre));
 		return existia;
 	}
 
@@ -173,7 +173,7 @@ public class TomlElectronWill implements Toml.Motor {
 
 	private void actualizarPadre(Toml.Nodo nodo, Object valor) {
 		if (nodo.padre instanceof Config && nodo.claveEnPadre != null) {
-			((Config) nodo.padre).set(nodo.claveEnPadre, valor);
+			((Config) nodo.padre).set(java.util.Collections.singletonList(nodo.claveEnPadre), valor);
 		} else if (nodo.padre instanceof List && nodo.indiceEnPadre != null) {
 			((List<Object>) nodo.padre).set(nodo.indiceEnPadre, valor);
 		}

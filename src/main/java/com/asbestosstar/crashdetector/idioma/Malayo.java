@@ -189,6 +189,26 @@ public class Malayo extends Indonesia {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "Anda boleh berkongsi laporan sokongan, memuat naik log satu demi satu atau berkongsi tika permainan. Kami rindukan Momose Nina.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "Log individu";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "Privasi dan tetapan";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "Hasil terkini";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "Simpan Konfigurasi Perkongsian";
 	}
@@ -1658,6 +1678,31 @@ public class Malayo extends Indonesia {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "Versi ini tidak lagi dikemas kini";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "Semua versi";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "Pilih versi dan pemuat";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU tidak dapat menyelesaikan pertanyaan dalam had masa. Cuba gunakan penapis yang lebih khusus.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU hanya membenarkan satu permintaan setiap minit (HTTP 429). Tunggu sekurang-kurangnya satu minit sebelum mencuba lagi.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "NeoForge Waifu dalam CrashDetector hanya membenarkan kueri GraphQL baca sahaja.";
 	}
@@ -2325,4 +2370,49 @@ public class Malayo extends Indonesia {
 	public String nombreErrorComandoCanary() {
 		return "Canary/Neptune: ralat arahan";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "Contoh";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "Tunjukkan contoh konfigurasi dalam bar sisi";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "Semua";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "Boolean";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "Integer";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "Integer panjang";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "Perpuluhan";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "Teks";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "Masukkan kekunci baharu yang tidak kosong.";
+	}
+
 }

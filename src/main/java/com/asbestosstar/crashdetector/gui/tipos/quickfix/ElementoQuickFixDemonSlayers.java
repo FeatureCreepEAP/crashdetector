@@ -1,5 +1,6 @@
 package com.asbestosstar.crashdetector.gui.tipos.quickfix;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.util.ArrayList;
@@ -7,6 +8,7 @@ import java.util.List;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -17,13 +19,7 @@ import com.asbestosstar.crashdetector.analizador.QuickFix;
 import com.asbestosstar.crashdetector.config.ConfigColor;
 import com.asbestosstar.crashdetector.config.ElementoConfig;
 
-/**
- * Implementación "DemonSlayers" como ventana independiente (JFrame).
- * 
- * Estilo visual coherente con PanelQuickFixDemonSlayers: - Fondo negro
- * (#000000) - Texto blanco - Separador rojo - Imagen centrada al final (como en
- * el "pie")
- */
+/** Ventana independiente con una ilustración fija detrás de la solución. */
 public class ElementoQuickFixDemonSlayers extends QuickFixGUI {
 
 	private static final long serialVersionUID = 1L;
@@ -35,29 +31,28 @@ public class ElementoQuickFixDemonSlayers extends QuickFixGUI {
 	public ConfigColor colorResaltadoDemon = ConfigColor.de("quickfix_demonslayers_resaltado", new Color(0xFFFF00));
 	public ConfigColor colorImagenFondo = ConfigColor.de("quickfix_demonslayers_imagen_fondo", new Color(0x1A1A1A));
 
-	private JLabel etiquetaImagenDecorativa;
-
 	public ElementoQuickFixDemonSlayers() {
 		super();
-		this.setTitle("DemonSlayers - QuickFix");
+		this.setTitle("DemonSlayers");
+		instalarVisor(new PanelQuickFixDemonSlayers.FondoSoluciones(
+				new ImageIcon(rutaImagenDecorativa()).getImage()));
 	}
 
 	@Override
 	public Component crearContenido(QuickFix fix) {
 		if (fix == null) {
-			return crearEtiquetaFallback("(QuickFix nulo)");
+			return crearEtiquetaSinSolucion();
 		}
 
-		final int WRAP_WIDTH = 350;
+		final int anchoTexto = 540;
 
 		JPanel panel = new JPanel();
 		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-		panel.setOpaque(true);
-		panel.setBackground(colorFondoDemon.obtener());
+		panel.setOpaque(false);
 		panel.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
 
 		// === Etiqueta (título) ===
-		JLabel titulo = new JLabel(wrapHtml(fix.etiqueta, WRAP_WIDTH));
+		JLabel titulo = new JLabel(formatearHtml(fix.etiqueta, anchoTexto));
 		titulo.setAlignmentX(Component.LEFT_ALIGNMENT);
 		titulo.setForeground(colorTextoDemon.obtener());
 		titulo.setFont(titulo.getFont().deriveFont(14f).deriveFont(java.awt.Font.BOLD));
@@ -79,57 +74,42 @@ public class ElementoQuickFixDemonSlayers extends QuickFixGUI {
 			if (jcomp instanceof JLabel) {
 				JLabel lbl = (JLabel) jcomp;
 				lbl.setForeground(colorTextoDemon.obtener());
-				lbl.setText(wrapHtml(lbl.getText(), WRAP_WIDTH));
+				lbl.setText(formatearHtml(lbl.getText(), anchoTexto));
 			}
 
 			panel.add(jcomp);
 		}
 
-		// === Imagen decorativa ===
-		int[] dims = dimensionesImagenDecorativa();
-		etiquetaImagenDecorativa = crearEtiquetaImagenEscalada(rutaImagenDecorativa(), dims[0], dims[1]);
-		if (etiquetaImagenDecorativa != null) {
-			JPanel panelImagen = new JPanel();
-			panelImagen.setLayout(new BoxLayout(panelImagen, BoxLayout.Y_AXIS));
-			panelImagen.setOpaque(true);
-			panelImagen.setBackground(colorImagenFondo.obtener());
-			panelImagen.setBorder(BorderFactory.createEmptyBorder(12, 0, 0, 0));
-
-			etiquetaImagenDecorativa.setAlignmentX(Component.CENTER_ALIGNMENT);
-			panelImagen.add(etiquetaImagenDecorativa);
-			panel.add(panelImagen);
-		}
-
 		return panel;
 	}
 
-	private static String wrapHtml(String text, int widthPx) {
-		if (text == null)
+	private static String formatearHtml(String texto, int ancho) {
+		if (texto == null) {
 			return "";
-		return "<html><body style='width:" + widthPx + "px'>" + text + "</body></html>";
+		}
+		return "<html><body style='width:" + ancho + "px'>" + texto + "</body></html>";
 	}
 
-	private JLabel crearEtiquetaFallback(String texto) {
-		JLabel lbl = new JLabel(wrapHtml(texto, 350));
-		lbl.setForeground(Color.WHITE);
-		lbl.setOpaque(true);
-		lbl.setBackground(Color.BLACK);
-		lbl.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
-		return lbl;
+	private JLabel crearEtiquetaSinSolucion() {
+		JLabel etiqueta = new JLabel(MonitorDePID.idioma.noHaySolucionDisponible());
+		etiqueta.setForeground(colorTextoDemon.obtener());
+		return etiqueta;
 	}
 
 	@Override
 	public void aplicarApariencia() {
-		// El fondo lo maneja el panel interno; no se necesita más
-		this.revalidate();
-		this.repaint();
+		Color fondo = colorFondoDemon.obtener();
+		getContentPane().setBackground(fondo);
+		obtenerVisor().setBackground(fondo);
+		revalidate();
+		repaint();
 	}
 
 	@Override
 	public void aplicarAparienciaBase() {
 		super.aplicarAparienciaBase();
-		this.panelContenido.setOpaque(true);
-		this.panelContenido.setBackground(colorFondoDemon.obtener());
+		panelContenido.setLayout(new BorderLayout());
+		panelContenido.setOpaque(false);
 	}
 
 	@Override
@@ -139,7 +119,7 @@ public class ElementoQuickFixDemonSlayers extends QuickFixGUI {
 
 	@Override
 	public int[] dimensionesImagenDecorativa() {
-		return new int[] { 128, 128 }; // igual que en el scrollable para coherencia
+		return new int[] { 280, 320 };
 	}
 
 	// ====== CrashDetectorGUI ======

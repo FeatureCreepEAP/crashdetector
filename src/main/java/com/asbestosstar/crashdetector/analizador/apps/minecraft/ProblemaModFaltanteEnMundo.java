@@ -268,11 +268,14 @@ public class ProblemaModFaltanteEnMundo implements Verificaciones {
 	public QuickFix solucion() {
 		Builder builder = new Builder(nombre());
 
+		BusquedaDependenciasWaifu busqueda = new BusquedaDependenciasWaifu();
 		// Agregar solucion para cada mod faltante
 		for (String mod : nombresMods) {
 			builder.agregarEtiqueta(MonitorDePID.idioma.solucionInstalarMod(mod));
+			busqueda.agregarIdLegado(mod);
 		}
 
+		busqueda.agregarBoton(builder);
 		return builder.construir();
 	}
 

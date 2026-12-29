@@ -474,6 +474,26 @@ public class Persa implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "می‌توانید گزارش پشتیبانی را هم‌رسانی کنید، گزارش‌های ثبت وقایع را جداگانه بارگذاری کنید یا یک نمونهٔ بازی را هم‌رسانی کنید. دلمان برای Momose Nina تنگ شده است.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "گزارش‌های ثبت وقایع جداگانه";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "حریم خصوصی و تنظیمات";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "آخرین نتیجه";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "ذخیره تنظیمات اشتراک‌گذاری";
 	}
@@ -14238,6 +14258,31 @@ public class Persa implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "این نسخه دیگر به‌روزرسانی نمی‌شود";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "همهٔ نسخه‌ها";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "نسخه و بارگذار را انتخاب کنید";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU نتوانست پرس‌وجو را در زمان مقرر کامل کند. فیلترهای دقیق‌تری را امتحان کنید.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU در هر دقیقه فقط یک درخواست می‌پذیرد (HTTP 429). پیش از تلاش دوباره، دست‌کم یک دقیقه صبر کنید.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "NeoForge Waifu در CrashDetector فقط پرس‌وجوهای فقط‌خواندنی GraphQL را مجاز می‌داند.";
 	}
@@ -14920,4 +14965,49 @@ public class Persa implements Idioma {
 				+ "<br><br>"
 				+ "<b>راه حل:</b> نسخه ای از جاوا را نصب کنید که نیاز را برآورده کند یا ماد را به روزرسانی یا حذف کنید.";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "نمونه";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "نمایش نمونه‌های پیکربندی در نوار کناری";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "همه";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "بولی";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "عدد صحیح";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "عدد صحیح بلند";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "عدد اعشاری";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "متن";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "یک کلید جدید و غیرخالی وارد کنید.";
+	}
+
 }

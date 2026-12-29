@@ -509,6 +509,26 @@ public class Vietnamita implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "Bạn có thể chia sẻ báo cáo hỗ trợ, tải lên từng nhật ký hoặc chia sẻ một phiên bản cài đặt trò chơi. Chúng tôi nhớ Momose Nina.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "Nhật ký riêng lẻ";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "Quyền riêng tư và cài đặt";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "Kết quả mới nhất";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "Lưu cấu hình chia sẻ";
 	}
@@ -14499,6 +14519,31 @@ public class Vietnamita implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "Phiên bản này không còn được cập nhật";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "Tất cả phiên bản";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "Chọn phiên bản và trình tải";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU không thể hoàn tất truy vấn đúng hạn. Hãy thử dùng bộ lọc cụ thể hơn.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU chỉ cho phép một yêu cầu mỗi phút (HTTP 429). Hãy đợi ít nhất một phút trước khi thử lại.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "NeoForge Waifu trong CrashDetector chỉ cho phép các truy vấn GraphQL chỉ đọc.";
 	}
@@ -15181,4 +15226,49 @@ public class Vietnamita implements Idioma {
 				+ "<br><br>"
 				+ "<b>Cách khắc phục:</b> cài đặt phiên bản Java đáp ứng yêu cầu hoặc cập nhật/xóa mod.";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "Ví dụ";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "Hiển thị ví dụ cấu hình trong thanh bên";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "Tất cả";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "Giá trị lôgic";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "Số nguyên";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "Số nguyên dài";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "Số thập phân";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "Văn bản";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "Nhập một khóa mới không để trống.";
+	}
+
 }

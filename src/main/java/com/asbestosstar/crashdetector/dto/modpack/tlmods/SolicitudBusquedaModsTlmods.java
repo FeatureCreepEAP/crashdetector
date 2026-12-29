@@ -11,6 +11,10 @@ public class SolicitudBusquedaModsTlmods {
 	private static final String AGENTE_USUARIO = "TLauncher/2.9365";
 
 	public static PaginaMods buscarMods(String idioma, int pagina, String termino) throws IOException {
+		return new RespuestaPaginadaModsTlmods(buscarDatos(idioma, pagina, termino));
+	}
+
+	public static Json.Nodo buscarDatos(String idioma, int pagina, String termino) throws IOException {
 		StringBuilder constructorUrl = new StringBuilder(URL_BASE);
 		constructorUrl.append("?type=MOD").append("&lang=").append(idioma).append("&page=").append(pagina)
 				.append("&sort=POPULAR").append("&lv=2.9365");
@@ -23,7 +27,6 @@ public class SolicitudBusquedaModsTlmods {
 		String urlCompleta = constructorUrl.toString();
 		java.util.Map<String, String> headers = new java.util.HashMap<String, String>();
 		headers.put("User-Agent", AGENTE_USUARIO);
-		Json.Nodo raiz = com.asbestosstar.crashdetector.dto.modpack.ClienteHTTP.getJsonSinCache(urlCompleta, headers);
-		return new RespuestaPaginadaModsTlmods(raiz);
+		return com.asbestosstar.crashdetector.dto.modpack.ClienteHTTP.getJsonSinCache(urlCompleta, headers);
 	}
 }

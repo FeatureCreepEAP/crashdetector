@@ -29,6 +29,35 @@ final class DetalleModuloFeatureCreep {
 		return detalle.toString();
 	}
 
+	/** Extrae el requisito, no el identificador del módulo que lo solicita. */
+	static String extraerRequisitoAusente(String linea) {
+		String cabecera = "Unmet dependency: module ";
+		String separador = " requires module ";
+		int inicio = buscarPalabra(linea, "Unmet", 0);
+		if (inicio < 0 || !linea.regionMatches(true, inicio, cabecera, 0, cabecera.length())) {
+			return null;
+		}
+		inicio += cabecera.length();
+		int medio = linea.indexOf(separador, inicio);
+		if (medio < 0 || leerIdentificadorCompleto(linea.substring(inicio, medio)) == null) {
+			return null;
+		}
+		return leerIdentificadorCompleto(linea.substring(medio + separador.length()));
+	}
+
+	private static String leerIdentificadorCompleto(String texto) {
+		String valor = texto.trim();
+		int inicio = saltarComilla(valor, 0);
+		int fin = valor.length();
+		if (inicio > 0) {
+			if (fin < 2 || valor.charAt(fin - 1) != valor.charAt(0)) {
+				return null;
+			}
+			fin--;
+		}
+		return fin > inicio && finIdentificador(valor, inicio) == fin ? valor.substring(inicio, fin) : null;
+	}
+
 	private static void extraerModulos(String linea, Set<String> modulos) {
 		int posicion = 0;
 		while ((posicion = buscarPalabra(linea, "module", posicion)) >= 0) {

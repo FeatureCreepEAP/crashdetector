@@ -1,6 +1,8 @@
 
 # Minecraft Launcher Recommendations
 
+For a side-by-side comparison, see [9Minecraft’s Launcher Comparison tool](https://launcher.9minecraft.net/compare/?l=9minecraft%2Cprism%2Cmodrinth%2Clunar#tool).
+
 ## Recommended Launchers
 
 ### TLauncher
@@ -13,6 +15,7 @@
   - Easy to fix issues in JSONs or the launcher itself
   - Easy to decompile
   - Easy to make mods for the launcher itself
+  - Launcher-level mods from [TLauncherModding](https://github.com/TLauncherModding) extend support to a wide range of mod loaders and modpack formats.
   - Jar format makes it easy to run on a wide rangle of computers and if there is some issue with something like JavaFX (Like on MacOS Mojave) it is not too hard to bypass
   - Writes the console contents to a file (Useful for some older crash analysers)
   - Multilingual community
@@ -72,6 +75,13 @@
 - **Image**: ![Prism Launcher](https://prismlauncher.org/_astro/linux_light.jDSJ-320_Z2wzXS8.png) 
 
 ## Mid Launchers
+
+### 9MinecraftLauncher
+
+**Description:** A very good launcher with solid performance. It sits in this tier because it is still in beta, has numerous bugs, and lacks account authentication.
+
+- **Pros:** Many built-in mod loaders, interoperability with a wide range of formats, and support for installing mods from CurseForge, Modrinth, and 9Minecraft.
+- **Cons:** Closed source, no Microsoft account authentication, and limited to macOS (Apple Silicon and Intel), Linux (ARM and Intel), and Windows (ARM and x86).
 
 ### Official Minecraft Launcher
 - **Description**: The official launcher provided by Mojang for Minecraft.

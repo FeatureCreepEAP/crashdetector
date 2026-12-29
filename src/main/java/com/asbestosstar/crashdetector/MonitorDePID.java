@@ -605,6 +605,12 @@ public class MonitorDePID {
 		copiarACarpetaDesdeJar("/docs/ingles/minecraft/ConsoleCapture.md",
 				Statics.carpeta.resolve("docs/ingles/minecraft/ConsoleCapture.md").toFile());
 
+		copiarACarpetaDesdeJar("/docs/espanol/minecraft/ConsultasWaifu.md",
+				Statics.carpeta.resolve("docs/espanol/minecraft/ConsultasWaifu.md").toFile());
+
+		copiarACarpetaDesdeJar("/docs/ingles/minecraft/WaifuQueries.md",
+				Statics.carpeta.resolve("docs/ingles/minecraft/WaifuQueries.md").toFile());
+
 		copiarACarpetaDesdeJar("/docs/espanol/minecraft/AbrolDeMods.md",
 				Statics.carpeta.resolve("docs/espanol/minecraft/AbrolDeMods.md").toFile());
 

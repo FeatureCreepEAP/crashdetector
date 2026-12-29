@@ -36,6 +36,16 @@ import com.asbestosstar.crashdetector.waifu.WaifuAPI;
 		nota = "Cubre esConsultaGraphQLSoloLectura, catalogo ConsultasWaifu, y clases de datos")
 class PruebaWaifuAPI {
 
+	@Test
+	void reconoceElTiempoAgotadoSoloEnErroresGraphQL() {
+		assertTrue(WaifuAPI.respuestaConTiempoAgotado("{\"errors\":[{\"message\":\"Execution timed out\"}]}"));
+		assertTrue(WaifuAPI.respuestaConTiempoAgotado("{\"data\":{},\"errors\":[null,{\"message\":false},{\"message\":\"Execution timed out\"}]}"));
+		assertFalse(WaifuAPI.respuestaConTiempoAgotado("{\"data\":{\"message\":\"Execution timed out\"}}"));
+		assertFalse(WaifuAPI.respuestaConTiempoAgotado("{\"errors\":[{\"message\":\"Otro error\"}]}"));
+		assertFalse(WaifuAPI.respuestaConTiempoAgotado("{\"errors\":{\"message\":\"Execution timed out\"}}"));
+		assertFalse(WaifuAPI.respuestaConTiempoAgotado(null));
+	}
+
 	// ==================== esConsultaGraphQLSoloLectura ====================
 
 	@Test
@@ -465,26 +475,26 @@ class PruebaWaifuAPI {
 	// ==================== WaifuAPI obtanerModDesdeClase (sin red) ====================
 
 	@Test
-	void obtanerModDesdeClaseNulaRetornaVacio() {
+	void obtanerModDesdeClaseNulaRetornaVacio() throws WaifuAPI.LimiteDeSolicitudes {
 		// Con clase nula, debe retornar lista vacia sin lanzar excepcion
 		List<RespuestaWaifu.Mod> resultado = WaifuAPI.obtanerModDesdeClase(null);
 		assertTrue(resultado.isEmpty(), "Clase nula debe retornar lista vacia.");
 	}
 
 	@Test
-	void obtanerModDesdeClaseVaciaRetornaVacio() {
+	void obtanerModDesdeClaseVaciaRetornaVacio() throws WaifuAPI.LimiteDeSolicitudes {
 		List<RespuestaWaifu.Mod> resultado = WaifuAPI.obtanerModDesdeClase("");
 		assertTrue(resultado.isEmpty(), "Clase vacia debe retornar lista vacia.");
 	}
 
 	@Test
-	void obtanerModDesdeClaseSoloEspaciosRetornaVacio() {
+	void obtanerModDesdeClaseSoloEspaciosRetornaVacio() throws WaifuAPI.LimiteDeSolicitudes {
 		List<RespuestaWaifu.Mod> resultado = WaifuAPI.obtanerModDesdeClase("   ");
 		assertTrue(resultado.isEmpty(), "Clase con solo espacios debe retornar lista vacia.");
 	}
 
 	@Test
-	void obtanerModDesdeClaseConPuntosRetornaVacio() {
+	void obtanerModDesdeClaseConPuntosRetornaVacio() throws WaifuAPI.LimiteDeSolicitudes {
 		// Sin usar regex, los puntos se rechazan (debe usar formato JVM)
 		List<RespuestaWaifu.Mod> resultado = WaifuAPI.obtanerModDesdeClase("com.example.Class");
 		assertTrue(resultado.isEmpty(),

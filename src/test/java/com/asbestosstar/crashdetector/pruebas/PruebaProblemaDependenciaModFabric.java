@@ -38,6 +38,25 @@ class PruebaProblemaDependenciaModFabric {
 	}
 
 	@Test
+	void ofreceBusquedaWaifuCuandoFaltaUnaDependencia() throws IOException {
+		String linea = " - Mod 'Ejemplo' (ejemplo) 1.0.0 requires version 2.0.0 or later of emi, which is missing!";
+		ProblemaDependenciaModFabric verificacion = new ProblemaDependenciaModFabric();
+
+		verificacion.verificarPorLinea(ConsolaPrueba.crearConLineas(linea), linea, 0);
+
+		assertTrue(verificacion.activado());
+		assertTrue(tieneBusquedaWaifu(verificacion));
+	}
+
+	private boolean tieneBusquedaWaifu(ProblemaDependenciaModFabric verificacion) {
+		String etiqueta = MonitorDePID.idioma.neoforgeWaifuBuscarDependencias();
+		return verificacion.solucion().componentes.stream()
+				.map(componente -> componente.crearComponente(() -> false))
+				.anyMatch(componente -> componente instanceof javax.swing.JButton
+						&& etiqueta.equals(((javax.swing.JButton) componente).getText()));
+	}
+
+	@Test
 	void ignoraLineasDeVersionesSinConflicto() throws IOException {
 		String linea = "[main/INFO]: Loading mod example for Minecraft 26.4";
 		ProblemaDependenciaModFabric verificacion = new ProblemaDependenciaModFabric();

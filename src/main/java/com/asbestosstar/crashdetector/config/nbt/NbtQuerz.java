@@ -256,8 +256,10 @@ public class NbtQuerz implements Nbt.Motor {
 
 	@Override
 	public Nbt.Nodo agregar(Nbt.Nodo actual, Object valor) {
-		ListTag<?> listaBase = asegurarLista(actual);
 		Tag<?> nuevo = convertirValor(valor);
+		Tag<?> anterior = tag(actual);
+		ListTag<?> listaBase = anterior instanceof ListTag && ((ListTag<?>) anterior).size() > 0
+				? (ListTag<?>) anterior : ListTag.createUnchecked(EndTag.class);
 
 		@SuppressWarnings("unchecked")
 		ListTag<Tag<?>> lista = (ListTag<Tag<?>>) listaBase;
@@ -269,6 +271,9 @@ public class NbtQuerz implements Nbt.Motor {
 					"No se puede agregar " + nuevo.getClass().getSimpleName() + " a esta lista NBT", e);
 		}
 
+		if (listaBase != anterior) {
+			reemplazarActual(actual, listaBase);
+		}
 		return new Nbt.Nodo(nuevo, this, lista, null, lista.size() - 1);
 	}
 
@@ -312,6 +317,19 @@ public class NbtQuerz implements Nbt.Motor {
 		Tag<?> hijo = lista.get(indice);
 
 		return new Nbt.Nodo(hijo, this, lista, null, indice);
+	}
+
+	@Override
+	public Object valorOriginal(Nbt.Nodo nodo) {
+		Tag<?> etiqueta = tag(nodo);
+		if (etiqueta instanceof StringTag) return ((StringTag) etiqueta).getValue();
+		if (etiqueta instanceof ByteTag) return ((ByteTag) etiqueta).asByte();
+		if (etiqueta instanceof ShortTag) return ((ShortTag) etiqueta).asShort();
+		if (etiqueta instanceof IntTag) return ((IntTag) etiqueta).asInt();
+		if (etiqueta instanceof LongTag) return ((LongTag) etiqueta).asLong();
+		if (etiqueta instanceof FloatTag) return ((FloatTag) etiqueta).asFloat();
+		if (etiqueta instanceof DoubleTag) return ((DoubleTag) etiqueta).asDouble();
+		return null;
 	}
 
 	@Override
@@ -527,5 +545,9 @@ public class NbtQuerz implements Nbt.Motor {
 			return new GZIPInputStream(pb);
 
 		return pb;
+	}
+	@Override
+	public void quitarElemento(Nbt.Nodo nodo, int indice) {
+		((ListTag<?>) tag(nodo)).remove(indice);
 	}
 }

@@ -455,12 +455,23 @@ public interface CrashDetectorGUI {
 	 * @param customFg el color de texto personalizado
 	 */
 	public static void estilizarComboBoxTematico(JComboBox<?> selector, Color fondo, Color texto) {
+		estilizarComboBoxTematico(selector, fondo, texto, false);
+	}
+
+	/** Permite ver el fondo del panel a través del valor cerrado, sin afectar al menú. */
+	public static void estilizarComboBoxTematico(JComboBox<?> selector, Color fondo, Color texto,
+			boolean fondoTransparente) {
 		if (AspectoTematico.esDelegadoDeSwing(selector.getUI())) {
 			selector.setUI(new AspectoTematico.Selector());
 		}
 		selector.setBackground(fondo);
 		selector.setForeground(colorConContraste(fondo, texto));
 		if (selector.getUI() instanceof AspectoTematico.Selector) {
+			boolean eraTransparente = Boolean.TRUE.equals(selector.getClientProperty("selector_fondo_transparente"));
+			selector.putClientProperty("selector_fondo_transparente", fondoTransparente ? Boolean.TRUE : null);
+			if (fondoTransparente || eraTransparente) {
+				selector.setOpaque(!fondoTransparente);
+			}
 			((AspectoTematico.Selector) selector.getUI()).actualizarColores();
 		}
 	}

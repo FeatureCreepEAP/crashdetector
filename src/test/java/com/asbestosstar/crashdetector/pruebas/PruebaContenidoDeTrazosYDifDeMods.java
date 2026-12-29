@@ -13,9 +13,11 @@ import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
+import com.asbestosstar.crashdetector.Statics;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
 import com.asbestosstar.crashdetector.analizador.VerificacionDeStackTrace;
 import com.asbestosstar.crashdetector.analizador.general.ContenidoDeTrazos;
@@ -113,11 +115,29 @@ class PruebaContenidoDeTrazosYDifDeMods {
 	}
 
 	@Test
-	void difDeModsNoSeActivaSinHistoria() {
-		DifDeMods v = new DifDeMods();
-		// Sin archivos de historia_mods, no se activa
-		v.verificar();
-		assertFalse(v.activado());
+	void difDeModsIniciaSinHistorialYComparaConSoloUnaInstantanea(@TempDir Path carpetaTemporal) throws Exception {
+		Path carpetaAnterior = Statics.carpeta;
+		Path modsAnteriores = MonitorDePID.ultimo_mods;
+		try {
+			Statics.carpeta = carpetaTemporal;
+			MonitorDePID.ultimo_mods = Files.write(carpetaTemporal.resolve("ultima_mods"),
+					Collections.singletonList("nuevo.jar"));
+
+			DifDeMods sinHistorial = new DifDeMods();
+			assertEquals(0, sinHistorial.patronesRapidos().length);
+			assertFalse(sinHistorial.activado());
+
+			Path historial = Files.createDirectory(carpetaTemporal.resolve("historia_mods"));
+			Files.write(historial.resolve("000001.instantanea"), Collections.singletonList("anterior.jar"));
+			DifDeMods conInstantanea = new DifDeMods();
+			assertEquals(0, conInstantanea.patronesRapidos().length);
+			assertTrue(conInstantanea.activado());
+			assertTrue(conInstantanea.mensaje().contains("+ nuevo.jar"));
+			assertTrue(conInstantanea.mensaje().contains("- anterior.jar"));
+		} finally {
+			Statics.carpeta = carpetaAnterior;
+			MonitorDePID.ultimo_mods = modsAnteriores;
+		}
 	}
 
 	@Test

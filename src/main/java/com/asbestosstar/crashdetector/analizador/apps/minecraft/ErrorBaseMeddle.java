@@ -17,6 +17,7 @@ abstract class ErrorBaseMeddle implements Verificaciones {
 	private static final String INICIALIZACION_TWEAK_FALLIDA = "couldn't initialize tweakclass";
 
 	private final String contexto;
+	private final BusquedaDependenciasWaifu busqueda = new BusquedaDependenciasWaifu();
 	private boolean activado;
 	private String enlace = "";
 	private String detalle = "";
@@ -40,7 +41,7 @@ abstract class ErrorBaseMeddle implements Verificaciones {
 
 	@Override
 	public final void verificarPorLinea(Consola consola, String linea, int numeroDeLinea) {
-		if (activado || consola == null || linea == null) {
+		if (consola == null || linea == null) {
 			return;
 		}
 
@@ -54,6 +55,24 @@ abstract class ErrorBaseMeddle implements Verificaciones {
 			return;
 		}
 
+		if (DEPENDENCIAS_FALTANTES.equals(marcador)) {
+			int inicio = minusc.indexOf(marcador) + marcador.length();
+			String dependencias = linea.substring(inicio).trim();
+			if (dependencias.startsWith("[") && dependencias.endsWith("]")) {
+				dependencias = dependencias.substring(1, dependencias.length() - 1);
+			}
+			int separador;
+			for (int desde = 0; desde < dependencias.length(); desde = separador + 1) {
+				separador = dependencias.indexOf(',', desde);
+				if (separador < 0) {
+					separador = dependencias.length();
+				}
+				busqueda.agregarIdLegado(dependencias.substring(desde, separador));
+			}
+		}
+		if (activado) {
+			return;
+		}
 		detalle = extraerDetalle(linea, minusc, marcador);
 		enlace = consola.agregarErrorALectador(numeroDeLinea, this);
 		activado = true;
@@ -113,7 +132,7 @@ abstract class ErrorBaseMeddle implements Verificaciones {
 
 	@Override
 	public final QuickFix solucion() {
-		return QuickFix.NINGUN;
+		return busqueda.construir(nombre());
 	}
 
 	@Override

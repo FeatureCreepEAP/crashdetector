@@ -28,6 +28,7 @@ public class HoconConfigurateHocon implements com.asbestosstar.crashdetector.con
 			HoconConfigurationLoader loader = HoconConfigurationLoader.builder().source(() -> reader).build();
 
 			CommentedConfigurationNode root = loader.load();
+			if (root.raw() == null) root.raw(new java.util.LinkedHashMap<>());
 			return new com.asbestosstar.crashdetector.config.hocon.Hocon.Nodo(root, this);
 		} catch (Exception e) {
 			throw new RuntimeException("No se pudo leer HOCON con configurate-hocon", e);
@@ -79,12 +80,32 @@ public class HoconConfigurateHocon implements com.asbestosstar.crashdetector.con
 
 		CommentedConfigurationNode node = (CommentedConfigurationNode) nodo.interno;
 		try {
-			node.set(valor);
+			if (valor instanceof java.util.Map || valor instanceof List) {
+				node.raw(valor);
+			} else {
+				node.set(valor);
+			}
 		} catch (SerializationException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new IllegalArgumentException(e);
 		}
 		return nodo;
+	}
+
+	@Override
+	public int cantidadDeElementos(Hocon.Nodo nodo) {
+		CommentedConfigurationNode interno = (CommentedConfigurationNode) nodo.interno;
+		return interno.isList() ? interno.childrenList().size() : -1;
+	}
+
+	@Override
+	public Hocon.Nodo en(Hocon.Nodo nodo, int indice) {
+		CommentedConfigurationNode interno = (CommentedConfigurationNode) nodo.interno;
+		return new Hocon.Nodo(interno.childrenList().get(indice), this);
+	}
+
+	@Override
+	public Object valorOriginal(Hocon.Nodo nodo) {
+		return ((CommentedConfigurationNode) nodo.interno).raw();
 	}
 
 	@Override
@@ -92,5 +113,18 @@ public class HoconConfigurateHocon implements com.asbestosstar.crashdetector.con
 		CommentedConfigurationNode node = (CommentedConfigurationNode) nodo.interno;
 		Object val = node.raw();
 		return val == null ? null : String.valueOf(val);
+	}
+	@Override
+	public void quitarElemento(Hocon.Nodo nodo, int indice) {
+		((CommentedConfigurationNode) nodo.interno).removeChild(indice);
+	}
+
+	@Override
+	public void agregarElemento(Hocon.Nodo nodo, Object valor) {
+		try {
+			((CommentedConfigurationNode) nodo.interno).appendListNode().set(valor);
+		} catch (SerializationException excepcion) {
+			throw new IllegalArgumentException(excepcion);
+		}
 	}
 }

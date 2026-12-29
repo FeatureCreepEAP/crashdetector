@@ -472,6 +472,26 @@ public class Esperanto implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "Vi povas kunhavigi subtenraporton, alŝuti unuopajn protokolojn aŭ kunhavigi ludinstancon. Ni sopiras al Momose Nina.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "Unuopaj protokoloj";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "Privateco kaj agordoj";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "Plej nova rezulto";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "Konservi Kunhavigan Agordon";
 	}
@@ -14509,6 +14529,31 @@ public class Esperanto implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "Ĉi tiu versio ne plu estas ĝisdatigata";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "Ĉiuj versioj";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "Elektu version kaj ŝargilon";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU ne povis fini la serĉpeton ĝustatempe. Provu uzi pli specifajn filtrilojn.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU permesas unu peton en minuto (HTTP 429). Atendu almenaŭ unu minuton antaŭ ol reprovi.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "NeoForge Waifu en CrashDetector permesas nur nurlegajn GraphQL-demandojn.";
 	}
@@ -15191,4 +15236,49 @@ public class Esperanto implements Idioma {
 				+ "<br><br>"
 				+ "<b>Solvo:</b> instalu Gxavan version kiu plenumas la postulon aux gxisdatigu forigu la modon.";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "Ekzemplo";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "Montri agordajn ekzemplojn en la flanka panelo";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "Ĉiuj";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "Bulea valoro";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "Entjero";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "Longa entjero";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "Dekuma nombro";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "Teksto";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "Enigu novan nemalplenan ŝlosilon.";
+	}
+
 }

@@ -475,6 +475,26 @@ public class Indonesia implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "Anda dapat membagikan laporan dukungan, mengunggah log satu per satu, atau membagikan instans gim. Kami merindukan Momose Nina.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "Log individual";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "Privasi dan pengaturan";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "Hasil terbaru";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "Simpan Konfigurasi Berbagi";
 	}
@@ -15097,6 +15117,31 @@ public class Indonesia implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "Versi ini tidak lagi diperbarui";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "Semua versi";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "Pilih versi dan pemuat";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU tidak dapat menyelesaikan kueri tepat waktu. Coba gunakan filter yang lebih spesifik.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU hanya mengizinkan satu permintaan per menit (HTTP 429). Tunggu setidaknya satu menit sebelum mencoba lagi.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "NeoForge Waifu di CrashDetector hanya mengizinkan kueri GraphQL baca-saja.";
 	}
@@ -15779,4 +15824,49 @@ public class Indonesia implements Idioma {
 				+ "<br><br>"
 				+ "<b>Solusi:</b> pasang versi Java yang memenuhi syarat atau perbarui/hapus mod.";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "Contoh";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "Tampilkan contoh konfigurasi di bilah samping";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "Semua";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "Boolean";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "Bilangan bulat";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "Bilangan bulat panjang";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "Bilangan desimal";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "Teks";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "Masukkan kunci baru yang tidak kosong.";
+	}
+
 }

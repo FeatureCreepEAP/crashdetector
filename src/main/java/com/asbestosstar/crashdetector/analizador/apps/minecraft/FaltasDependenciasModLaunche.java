@@ -38,6 +38,7 @@ import com.asbestosstar.crashdetector.gui.tipos.docs.Documento;
  */
 
 public class FaltasDependenciasModLaunche implements Verificaciones {
+	private final BusquedaDependenciasWaifu faltantesWaifu = new BusquedaDependenciasWaifu();
 
 	/**
 	 * 
@@ -131,6 +132,7 @@ public class FaltasDependenciasModLaunche implements Verificaciones {
 				String dependencia = limpia.substring(inicioDep, finDep).trim();
 
 				String mensaje = MonitorDePID.idioma.errorDependenciaNoInstalada(modId, dependencia, "any");
+				faltantesWaifu.agregar(dependencia);
 
 				if (errores.add(mensaje)) {
 
@@ -431,6 +433,10 @@ public class FaltasDependenciasModLaunche implements Verificaciones {
 
 					String mensaje;
 
+					if (versionActual.contains("not installed")) {
+						faltantesWaifu.agregar(dependencia);
+					}
+
 					if (versionRequerida.isEmpty() || versionRequerida.equals("any")) {
 
 						// Caso simple: solo requiere el mod, sin versión específica.
@@ -501,6 +507,10 @@ public class FaltasDependenciasModLaunche implements Verificaciones {
 				// Crear el mensaje de error.
 
 				String mensaje;
+
+				if (versionActual.contains("not installed")) {
+					faltantesWaifu.agregar(dependencia);
+				}
 
 				if (versionRequerida.isEmpty() || versionRequerida.equals("any")) {
 
@@ -1134,7 +1144,8 @@ public class FaltasDependenciasModLaunche implements Verificaciones {
 
 	@Override
 	public QuickFix solucion() {
-		return QuickFix.NINGUN;// TODO
+		QuickFix.Builder constructor = new QuickFix.Builder(nombre());
+		return faltantesWaifu.agregarBoton(constructor) ? constructor.construir() : QuickFix.NINGUN;
 	}
 
 	/**

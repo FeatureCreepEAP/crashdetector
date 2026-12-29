@@ -454,6 +454,26 @@ public class Coreano implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "지원 보고서를 공유하거나 개별 로그를 업로드하거나 게임 인스턴스를 공유할 수 있습니다. Momose Nina가 그립습니다.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "개별 로그";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "개인정보 및 설정";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "최근 결과";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "공유 설정 저장";
 	}
@@ -14115,6 +14135,31 @@ public class Coreano implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "이 버전은 더 이상 업데이트되지 않습니다";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "모든 버전";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "버전과 로더 선택";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU가 제한 시간 내에 쿼리를 완료하지 못했습니다. 더 구체적인 필터를 사용해 보세요.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU는 분당 요청을 한 번만 허용합니다(HTTP 429). 다시 시도하기 전에 최소 1분 기다리세요.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "CrashDetector의 NeoForge Waifu에서는 읽기 전용 GraphQL 쿼리만 허용됩니다.";
 	}
@@ -14797,4 +14842,49 @@ public class Coreano implements Idioma {
 				+ "<br><br>"
 				+ "<b>해결 방법:</b> 요구 사항을 충족하는 Java 버전을 설치하거나 모드를 업데이트/제거하세요.";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "예제";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "사이드바에 설정 예제 표시";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "모두";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "불리언";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "정수";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "긴 정수";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "소수";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "텍스트";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "비어 있지 않은 새 키를 입력하세요.";
+	}
+
 }

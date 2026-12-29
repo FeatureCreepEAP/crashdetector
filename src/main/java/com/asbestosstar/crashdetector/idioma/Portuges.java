@@ -473,6 +473,26 @@ public class Portuges implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "Pode partilhar um relatório de suporte, enviar registos individuais ou partilhar uma instância. Temos saudades da Momose Nina.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "Registos individuais";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "Privacidade e definições";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "Último resultado";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "Salvar Configuração de Compartilhamento";
 	}
@@ -14290,6 +14310,31 @@ public class Portuges implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "Esta versão já não é atualizada";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "Todas as versões";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "Selecione uma versão e um carregador";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "O WAIFU não conseguiu concluir a consulta a tempo. Use filtros mais específicos.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "O NeoForge WAIFU permite uma solicitação por minuto (HTTP 429). Aguarde pelo menos um minuto antes de tentar novamente.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "O NeoForge Waifu no CrashDetector permite apenas consultas GraphQL somente de leitura.";
 	}
@@ -14972,4 +15017,49 @@ public class Portuges implements Idioma {
 				+ "<br><br>"
 				+ "<b>Solucao:</b> instale uma versao do Java que cumpra o requisito ou atualize/remova o mod.";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "Exemplo";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "Mostrar exemplos de configuração na barra lateral";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "Todos";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "Booleano";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "Inteiro";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "Inteiro longo";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "Decimal";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "Texto";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "Introduza uma chave nova que não esteja vazia.";
+	}
+
 }

@@ -80,8 +80,7 @@ public class DifDeMods implements Verificaciones {
 			}
 
 			// Si el archivo más reciente es un éxito, no comparar con falla
-			if (archivoUltimo != null && archivoUltimo.toString().endsWith(".exito")
-					|| archivoUltimo.toString().endsWith(".instantanea")) {
+			if (exitoFile != null && exitoFile.equals(archivoUltimo)) {
 				fallaFile = null;
 			}
 

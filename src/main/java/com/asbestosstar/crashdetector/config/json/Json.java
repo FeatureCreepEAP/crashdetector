@@ -112,6 +112,14 @@ public class Json {
 		 * Devuelve las claves de un objeto JSON sin exponer clases internas (Gson/DMR).
 		 * Si el nodo no es objeto, devuelve una lista vacia.
 		 */
+		public void quitarElemento(int indice) {
+			motorRef.quitarElemento(this, indice);
+		}
+
+		public void agregarElemento(Object valor) {
+			motorRef.agregarElemento(this, valor);
+		}
+
 		public java.util.List<String> claves() {
 			return motorRef.claves(this);
 		}
@@ -125,6 +133,10 @@ public class Json {
 		 * Elimina una propiedad del objeto. Si el nodo no es objeto, lanza
 		 * IllegalStateException.
 		 */
+		public void crearSubnodo(String clave, boolean lista) {
+			obtener(clave).poner(motorRef.leer(lista ? "[]" : "{}"));
+		}
+
 		public boolean eliminar(String nombre) {
 			return motorRef.eliminar(this, nombre);
 		}
@@ -188,6 +200,10 @@ public class Json {
 		}
 
 		// conversiones
+		public Object valorOriginal() {
+			return motorRef.valorOriginal(this);
+		}
+
 		public String comoCadena() {
 			return motorRef.comoCadena(this);
 		}
@@ -237,6 +253,15 @@ public class Json {
 	 * Contrato de motores.
 	 */
 	public interface Motor {
+
+		default void quitarElemento(Nodo nodo, int indice) {
+			((java.util.List<?>) nodo.interno).remove(indice);
+		}
+
+		default void agregarElemento(Nodo nodo, Object valor) {
+			agregar(nodo, valor);
+		}
+
 		String nombre();
 
 		Nodo leer(String json);
@@ -274,6 +299,10 @@ public class Json {
 		int tamano(Nodo arreglo);
 
 		Nodo en(Nodo arreglo, int indice);
+
+		default Object valorOriginal(Nodo nodo) {
+			return nodo.interno;
+		}
 
 		String comoCadena(Nodo nodo);
 

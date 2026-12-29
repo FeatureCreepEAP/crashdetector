@@ -6,14 +6,12 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.Image;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
 import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
@@ -33,6 +31,7 @@ import com.asbestosstar.crashdetector.analizador.Verificaciones;
 import com.asbestosstar.crashdetector.config.ConfigColor;
 import com.asbestosstar.crashdetector.config.ElementoConfig;
 import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
+import com.asbestosstar.crashdetector.gui.tipos.FondoSelectorDeLanzadores;
 
 public class DeshabilitarVerificacionesAmaneKanata extends DeshablicarVerificaciones {
 	private static final long serialVersionUID = 1L;
@@ -59,7 +58,7 @@ public class DeshabilitarVerificacionesAmaneKanata extends DeshablicarVerificaci
 	private JButton botonMoverIzquierda;
 	private JButton botonDeshabilitarNoCorporativas;
 	private JPanel panelPrincipal;
-	private JLabel imagenLabel;
+	private JScrollPane desplazamientoHabilitadas;
 	private JLabel etiquetaHabilitadas;
 	private JLabel etiquetaDeshabilitadas;
 	private JLabel etiquetaMensajeAmaneKanata;
@@ -109,29 +108,6 @@ public class DeshabilitarVerificacionesAmaneKanata extends DeshablicarVerificaci
 		gbc.fill = GridBagConstraints.BOTH;
 		gbc.insets = new java.awt.Insets(4, 4, 4, 4);
 
-		// ====== PANEL IZQUIERDO (IMAGEN) ======
-		JPanel panelIzquierdo = new JPanel(new BorderLayout());
-		panelIzquierdo.setPreferredSize(new Dimension(170, 0));
-		panelIzquierdo.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		panelIzquierdo.setBackground(colorFondoVentana.obtener());
-
-		imagenLabel = new JLabel();
-		imagenLabel.setHorizontalAlignment(SwingConstants.CENTER);
-		cargarImagen();
-
-		etiquetaMensajeAmaneKanata = new JLabel(MonitorDePID.idioma.mensajeAmaneKanata(), SwingConstants.CENTER);
-		etiquetaMensajeAmaneKanata.setFont(new Font("Segoe UI", Font.ITALIC, 12));
-
-		panelIzquierdo.add(imagenLabel, BorderLayout.CENTER);
-		panelIzquierdo.add(etiquetaMensajeAmaneKanata, BorderLayout.SOUTH);
-
-		gbc.gridx = 0;
-		gbc.gridy = 0;
-		gbc.gridheight = 6;
-		gbc.weightx = 0.2;
-		gbc.weighty = 1.0;
-		panelPrincipal.add(panelIzquierdo, gbc);
-
 		// ====== ETIQUETAS ======
 		etiquetaHabilitadas = new JLabel(MonitorDePID.idioma.verificacionesHabilitadas());
 		etiquetaHabilitadas.setFont(new Font("Segoe UI", Font.BOLD, 14));
@@ -140,8 +116,9 @@ public class DeshabilitarVerificacionesAmaneKanata extends DeshablicarVerificaci
 		etiquetaDeshabilitadas.setFont(new Font("Segoe UI", Font.BOLD, 14));
 
 		// ====== SCROLLS (ALTURA CONTROLADA) ======
-		JScrollPane scrollHabilitadas = new JScrollPane(tablaHabilitadas);
-		scrollHabilitadas.setPreferredSize(new Dimension(520, 230));
+		desplazamientoHabilitadas = FondoSelectorDeLanzadores.crear(tablaHabilitadas, imagen,
+				"/imagenes/amane_kanata.png");
+		desplazamientoHabilitadas.setPreferredSize(new Dimension(520, 230));
 
 		JScrollPane scrollDeshabilitadas = new JScrollPane(tablaDeshabilitadas);
 		scrollDeshabilitadas.setPreferredSize(new Dimension(520, 170));
@@ -158,11 +135,9 @@ public class DeshabilitarVerificacionesAmaneKanata extends DeshablicarVerificaci
 
 		botonDeshabilitarNoCorporativas = new JButton(MonitorDePID.idioma.deshabilitarNoCorporativas());
 
-		// ====== LAYOUT DERECHO ======
-		gbc.gridx = 1;
-		gbc.gridwidth = 2;
-		gbc.gridheight = 1;
-		gbc.weightx = 0.8;
+		// Las tablas y los controles ocupan todo el ancho del diálogo.
+		gbc.gridx = 0;
+		gbc.weightx = 1.0;
 
 		gbc.gridy = 0;
 		gbc.weighty = 0;
@@ -170,7 +145,7 @@ public class DeshabilitarVerificacionesAmaneKanata extends DeshablicarVerificaci
 
 		gbc.gridy = 1;
 		gbc.weighty = 0.45;
-		panelPrincipal.add(scrollHabilitadas, gbc);
+		panelPrincipal.add(desplazamientoHabilitadas, gbc);
 
 		gbc.gridy = 2;
 		gbc.weighty = 0;
@@ -188,6 +163,12 @@ public class DeshabilitarVerificacionesAmaneKanata extends DeshablicarVerificaci
 		gbc.weighty = 0;
 		panelPrincipal.add(botonDeshabilitarNoCorporativas, gbc);
 
+		// Nota discreta debajo de los controles.
+		etiquetaMensajeAmaneKanata = new JLabel(MonitorDePID.idioma.mensajeAmaneKanata(), SwingConstants.TRAILING);
+		etiquetaMensajeAmaneKanata.setFont(etiquetaMensajeAmaneKanata.getFont().deriveFont(Font.ITALIC, 12f));
+		gbc.gridy = 6;
+		panelPrincipal.add(etiquetaMensajeAmaneKanata, gbc);
+
 		getContentPane().add(panelPrincipal, BorderLayout.CENTER);
 
 		cargarDatos();
@@ -196,29 +177,6 @@ public class DeshabilitarVerificacionesAmaneKanata extends DeshablicarVerificaci
 
 		setLocationRelativeTo(getOwner());
 		setVisible(true);
-	}
-
-	/**
-	 * Carga la imagen de Amane Kanata
-	 */
-	private void cargarImagen() {
-		try {
-			if (imagen.exists()) {
-				ImageIcon icon = new ImageIcon(imagen.getAbsolutePath());
-				Image img = icon.getImage();
-
-				// Calcular nueva dimensión manteniendo proporción
-				int newWidth = 160;
-				int newHeight = (int) ((double) img.getHeight(null) / img.getWidth(null) * newWidth);
-
-				img = img.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
-				imagenLabel.setIcon(new ImageIcon(img));
-			} else {
-				imagenLabel.setText(MonitorDePID.idioma.imagenNoEncontrada());
-			}
-		} catch (Exception e) {
-			imagenLabel.setText(MonitorDePID.idioma.errorCargandoImagen());
-		}
 	}
 
 	/**
@@ -245,16 +203,18 @@ public class DeshabilitarVerificacionesAmaneKanata extends DeshablicarVerificaci
 					boolean hasFocus, int row, int column) {
 
 				JLabel lbl = new JLabel(value != null ? value.toString() : "");
-				lbl.setOpaque(true);
 				lbl.setHorizontalAlignment(SwingConstants.CENTER);
 
 				String id = table.getValueAt(row, 0).toString();
 				Verificaciones ver = obtenerVerificacionPorId(id);
 
+				boolean corporativa = ver != null && recomendadoParaCorperata(ver);
+				lbl.setOpaque(isSelected || corporativa || table != tablaHabilitadas);
+
 				if (isSelected) {
 					lbl.setBackground(colorBoton.obtener());
 					lbl.setForeground(Color.WHITE);
-				} else if (ver != null && recomendadoParaCorperata(ver)) {
+				} else if (corporativa) {
 					lbl.setBackground(colorVerificacionCorporativa.obtener());
 					lbl.setForeground(Color.WHITE);
 				} else {
@@ -434,6 +394,7 @@ public class DeshabilitarVerificacionesAmaneKanata extends DeshablicarVerificaci
 		etiquetaMensajeAmaneKanata.setForeground(colorTexto.obtener());
 
 		// Aplicar colores a las tablas
+		desplazamientoHabilitadas.getViewport().setBackground(colorCajaTexto.obtener());
 		tablaHabilitadas.setBackground(colorCajaTexto.obtener());
 		tablaHabilitadas.setForeground(colorTexto.obtener());
 		tablaHabilitadas.setGridColor(colorBordePanel.obtener());

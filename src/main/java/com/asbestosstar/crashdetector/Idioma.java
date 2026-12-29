@@ -524,6 +524,14 @@ public interface Idioma {
 
 	public String enlaceDelReporte();
 
+	String resumenCompartirMomoseNina();
+
+	String registrosIndividualesCompartir();
+
+	String privacidadConfiguracionCompartir();
+
+	String ultimoResultadoCompartir();
+
 	public String guardarConfigDeCompartir();
 
 	public String registroDemasiadoGrande();
@@ -2535,6 +2543,24 @@ public interface Idioma {
 
 	public String lanzadoresRecomendadosAviso();
 
+	default String descripcionSelectorLanzadoresRecomendados() {
+		return "Recomienda a tus usuarios qué lanzadores usar con tu modpack o en tu organización.";
+	}
+
+	default String descripcionSelectorLanzadoresDesaconsejados() {
+		return "Indica qué lanzadores deberían evitar los usuarios de tu modpack u organización y explica por qué.";
+	}
+
+	/** Etiqueta de la guía integrada, si está disponible en este idioma. */
+	default String guiaDeLanzadoresRecomendados() {
+		return "";
+	}
+
+	/** Etiqueta del comparador externo, si se ofrece en este idioma. */
+	default String comparadorDeLanzadores() {
+		return "";
+	}
+
 	public String colorResultadoCorrecto();
 
 	public String modsNoRecomendados();
@@ -4174,6 +4200,14 @@ public interface Idioma {
 
 	public String abrirConfig();
 
+	public default String ejemplosConfig() {
+		return "Ejemplo";
+	}
+
+	public default String mostrarEjemplosConfig() {
+		return "Mostrar ejemplos de configuración en la barra lateral";
+	}
+
 	public String guardarConfig();
 
 	public String recargarConfig();
@@ -4182,7 +4216,35 @@ public interface Idioma {
 
 	public String tipoConfig();
 
+	public default String todosTiposConfig() {
+		return "Todos";
+	}
+
+	public default String tipoBooleanoConfig() {
+		return "Booleano";
+	}
+
+	public default String tipoEnteroConfig() {
+		return "Entero";
+	}
+
+	public default String tipoEnteroLargoConfig() {
+		return "Entero largo";
+	}
+
+	public default String tipoDecimalConfig() {
+		return "Decimal";
+	}
+
+	public default String tipoTextoConfig() {
+		return "Texto";
+	}
+
 	public String claveConfig();
+
+	default String claveSubnodoNoDisponible() {
+		return new Espanol().claveSubnodoNoDisponible();
+	}
 
 	public String valorConfig();
 
@@ -5676,6 +5738,26 @@ public interface Idioma {
 	public String neoforgeWaifuMostrarEditorAvanzado();
 
 	public String neoforgeWaifuSoloLectura();
+
+	public String neoforgeWaifuLimiteDeSolicitudes();
+
+	default String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU no pudo completar la consulta a tiempo. Prueba con filtros más específicos.";
+	}
+
+	public String neoforgeWaifuVersionSinActualizaciones();
+
+	public String neoforgeWaifuTodasLasVersiones();
+
+	public String neoforgeWaifuElegirVersion();
+
+	default String neoforgeWaifuBuscarDependencias() {
+		return "Buscar mods faltantes en NeoForge WAIFU";
+	}
+
+	public default String neoforgeWaifuAyudaIds() {
+		return "Introduce IDs de mod (emi, examplemod) o IDs numéricos (20, 37), separados por comas y sin mezclar ambos tipos.";
+	}
 
 	public String mensajeErrorRenderSystemHiloIncorrectoSodium();
 

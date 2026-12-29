@@ -480,6 +480,26 @@ public class Ingles implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "You can share a support report, upload individual logs or share an instance. We miss Momose Nina.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "Individual logs";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "Privacy and settings";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "Latest result";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "Save Sharing Config";
 	}
@@ -6059,6 +6079,26 @@ public class Ingles implements Idioma {
 	}
 
 	@Override
+	public String descripcionSelectorLanzadoresRecomendados() {
+		return "Recommend which launchers people should use with your modpack or in your organisation.";
+	}
+
+	@Override
+	public String descripcionSelectorLanzadoresDesaconsejados() {
+		return "Tell people which launchers to avoid when using your modpack or working in your organisation, and why.";
+	}
+
+	@Override
+	public String guiaDeLanzadoresRecomendados() {
+		return "View launcher guide";
+	}
+
+	@Override
+	public String comparadorDeLanzadores() {
+		return "Compare launchers on 9Minecraft";
+	}
+
+	@Override
 	public String lanzadoresRecomendadosAviso() {
 		return "These are the launchers that " + Statics.nombre_cd.obtener() + " recommends as good.";
 	}
@@ -6146,7 +6186,8 @@ public class Ingles implements Idioma {
 
 	@Override
 	public String advertenciaHashLento() {
-		return "Warning: adding many large files may cause verification to take several minutes. "
+		return "Choose the modpack files or folders you want to check for changes. "
+				+ "Warning: adding many large files may cause verification to take several minutes. "
 				+ Statics.nombre_cd.obtener()
 				+ " will need to calculate the hash of each file before continuing. It is recommended to protect only strictly necessary files.";
 	}
@@ -14564,6 +14605,31 @@ public class Ingles implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "This version is no longer updated";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "All versions";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "Choose a version and loader";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU could not complete the query in time. Try using more specific filters.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU allows one request per minute (HTTP 429). Please wait at least one minute before trying again.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "NeoForge Waifu in CrashDetector only allows read-only GraphQL queries.";
 	}
@@ -15481,5 +15547,59 @@ public class Ingles implements Idioma {
 				+ minimo + " or above and below " + maximo + ", but the available version is " + actual + ".</b>"
 				+ "<br><br>"
 				+ "<b>Solution:</b> install a Java version that meets the requirement or update/remove the mod.";
+	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "Example";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "Show configuration examples in the sidebar";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "All";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "Boolean";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "Integer";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "Long integer";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "Decimal";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "Text";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "Enter a new, non-empty key.";
+	}
+
+	@Override
+	public String neoforgeWaifuAyudaIds() {
+		return "Enter mod IDs (emi, examplemod) or numeric IDs (20, 37), separated by commas. Do not mix the two types.";
+	}
+
+	@Override
+	public String neoforgeWaifuBuscarDependencias() {
+		return "Find missing mods in NeoForge WAIFU";
 	}
 }

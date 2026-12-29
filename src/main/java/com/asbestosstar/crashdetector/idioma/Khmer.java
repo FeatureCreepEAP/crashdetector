@@ -511,6 +511,26 @@ public class Khmer implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "អ្នកអាចចែករំលែករបាយការណ៍សម្រាប់ជំនួយ បង្ហោះកំណត់ហេតុនីមួយៗ ឬចែករំលែកកម្មវិធីហ្គេមដែលបានកំណត់រួច។ យើងនឹក Momose Nina។";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "កំណត់ហេតុនីមួយៗ";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "ឯកជនភាព និងការកំណត់";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "លទ្ធផលចុងក្រោយ";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "រក្សាទុកការកំណត់ចែករំលែក";
 	}
@@ -14711,6 +14731,31 @@ public class Khmer implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "កំណែនេះលែងត្រូវបានធ្វើបច្ចុប្បន្នភាពទៀតហើយ";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "កំណែទាំងអស់";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "ជ្រើសរើសកំណែ និងកម្មវិធីផ្ទុក";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU មិនអាចបញ្ចប់សំណួរក្នុងពេលកំណត់បានទេ។ សូមសាកល្បងប្រើតម្រងជាក់លាក់ជាងនេះ។";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU អនុញ្ញាតតែសំណើមួយក្នុងមួយនាទី (HTTP 429)។ សូមរង់ចាំយ៉ាងហោចណាស់មួយនាទី មុនពេលព្យាយាមម្ដងទៀត។";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "NeoForge Waifu ក្នុង CrashDetector អនុញ្ញាតតែសំណួរ GraphQL សម្រាប់អានប៉ុណ្ណោះ។";
 	}
@@ -15393,4 +15438,49 @@ public class Khmer implements Idioma {
 				+ "<br><br>"
 				+ "<b>ដំណោះស្រាយ:</b> សូមដំឡើងកំណែ Java ដែលបំពេញតម្រូវការ ឬធ្វើបច្ចុប្បន្នភាព ឬលុបម៉ូដ។";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "ឧទាហរណ៍";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "បង្ហាញឧទាហរណ៍ការកំណត់រចនាសម្ព័ន្ធក្នុងរបារចំហៀង";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "ទាំងអស់";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "តម្លៃប៊ូលីន";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "ចំនួនគត់";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "ចំនួនគត់វែង";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "ចំនួនទសភាគ";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "អត្ថបទ";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "បញ្ចូលកូនសោថ្មីដែលមិនទទេ។";
+	}
+
 }

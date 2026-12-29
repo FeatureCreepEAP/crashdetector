@@ -1,5 +1,7 @@
 package com.asbestosstar.crashdetector.analizador.apps.minecraft;
 
+import java.util.Locale;
+
 import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
@@ -30,6 +32,7 @@ public class ErrorDependenciaModuloModLoader implements Verificaciones {
 
 	private boolean activado = false;
 	private String enlace = "";
+	private final BusquedaDependenciasWaifu busqueda = new BusquedaDependenciasWaifu();
 
 	private static final String MISSING_DEPENDENCY = "is missing dependency";
 
@@ -49,24 +52,28 @@ public class ErrorDependenciaModuloModLoader implements Verificaciones {
 
 	@Override
 	public void verificarPorLinea(Consola consola, String linea, int numeroDeLinea) {
-		if (activado || consola == null || linea == null) {
+		if (consola == null || linea == null) {
 			return;
 		}
 
-		if (lineaContieneErrorDependencia(linea)) {
+		String minusculas = linea.toLowerCase(Locale.ROOT);
+		int dependencia = minusculas.indexOf(MISSING_DEPENDENCY);
+		if (dependencia < 0 || minusculas.lastIndexOf("mod_", dependencia) < 0) {
+			return;
+		}
+		String requerido = minusculas.substring(dependencia + MISSING_DEPENDENCY.length()).trim();
+		if (!requerido.contains("mod_")) {
+			return;
+		}
+		if (requerido.startsWith(":")) {
+			String id = requerido.substring(1).trim();
+			if (id.startsWith("mod_") && id.length() > "mod_".length()) {
+				busqueda.agregar(id);
+			}
+		}
+		if (!activado) {
 			activar(consola, numeroDeLinea);
 		}
-	}
-
-	private boolean lineaContieneErrorDependencia(String linea) {
-		String lower = linea.toLowerCase();
-		int dependencia = lower.indexOf(MISSING_DEPENDENCY);
-		if (dependencia < 0) {
-			return false;
-		}
-		int modRequirente = lower.lastIndexOf("mod_", dependencia);
-		int dependenciaRequerida = lower.indexOf("mod_", dependencia + MISSING_DEPENDENCY.length());
-		return modRequirente >= 0 && dependenciaRequerida >= 0;
 	}
 
 	private void activar(Consola consola, int numeroDeLinea) {
@@ -101,7 +108,7 @@ public class ErrorDependenciaModuloModLoader implements Verificaciones {
 
 	@Override
 	public QuickFix solucion() {
-		return QuickFix.NINGUN;
+		return busqueda.construir(nombre());
 	}
 
 	@Override

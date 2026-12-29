@@ -99,12 +99,24 @@ public class Yaml {
 			return motorRef.esArreglo(this);
 		}
 
+		public void quitarElemento(int indice) {
+			motorRef.quitarElemento(this, indice);
+		}
+
+		public void agregarElemento(Object valor) {
+			motorRef.agregarElemento(this, valor);
+		}
+
 		public List<String> claves() {
 			return motorRef.claves(this);
 		}
 
 		public Nodo obtener(String nombre) {
 			return motorRef.obtener(this, nombre);
+		}
+
+		public void crearSubnodo(String clave, boolean lista) {
+			obtener(clave).poner(lista ? motorRef.crearArreglo() : motorRef.crearObjeto());
 		}
 
 		public boolean eliminar(String nombre) {
@@ -197,6 +209,15 @@ public class Yaml {
 	}
 
 	public interface Motor {
+
+		default void quitarElemento(Nodo nodo, int indice) {
+			((java.util.List<?>) nodo.interno).remove(indice);
+		}
+
+		default void agregarElemento(Nodo nodo, Object valor) {
+			agregar(nodo, valor);
+		}
+
 
 		String nombre();
 

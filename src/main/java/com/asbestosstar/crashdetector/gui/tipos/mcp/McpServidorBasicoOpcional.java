@@ -26,6 +26,9 @@ import com.asbestosstar.crashdetector.parches.proyecto.ConfiguracionProyectoParc
 import com.asbestosstar.crashdetector.parches.proyecto.LocalizadorJdk;
 import com.asbestosstar.crashdetector.parches.proyecto.ResultadoCompilacionParche;
 import com.asbestosstar.crashdetector.parches.proyecto.ServicioProyectosParche;
+import com.asbestosstar.crashdetector.waifu.ConsultasGuiadasWaifu;
+import com.asbestosstar.crashdetector.waifu.ConsultasGuiadasWaifu.Campo;
+import com.asbestosstar.crashdetector.waifu.WaifuAPI;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
@@ -279,6 +282,82 @@ public class McpServidorBasicoOpcional {
 			}
 		});
 
+		registrarHerramientasWaifu();
+	}
+
+	private static void registrarHerramientasWaifu() {
+		for (String consulta : ConsultasGuiadasWaifu.ids()) {
+			List<Campo> campos = ConsultasGuiadasWaifu.campos(consulta);
+			List<ParametroMcp> parametros = new ArrayList<ParametroMcp>();
+			for (Campo campo : campos) {
+				parametros.add(new ParametroMcp(campo.clave, ConsultasGuiadasWaifu.obligatorio(consulta, campo)));
+			}
+			registrarHerramienta(new HerramientaWaifu(nombreHerramientaWaifu(consulta), parametros, consulta) {
+				@Override
+				public String ejecutar(Json.Nodo argumentos) throws IOException {
+					java.util.Map<Campo, String> valores = new java.util.LinkedHashMap<Campo, String>();
+					for (Campo campo : campos) {
+						valores.put(campo, textoWaifu(argumentos, campo.clave));
+					}
+					try {
+						return ConsultasGuiadasWaifu.preparar(consulta, valores).ejecutar();
+					} catch (ConsultasGuiadasWaifu.CampoInvalido e) {
+						throw argumentoWaifuInvalido(e.campo.clave);
+					}
+				}
+			});
+		}
+
+		registrarHerramienta(new HerramientaWaifu("waifu_graphql", parametros(new ParametroMcp("query", true),
+				new ParametroMcp("operationName", false), new ParametroMcp("variables", false, "object")), null) {
+			@Override
+			public String ejecutar(Json.Nodo argumentos) throws IOException {
+				String consulta = textoWaifu(argumentos, "query");
+				if (consulta.trim().isEmpty()) {
+					throw argumentoWaifuInvalido("query");
+				}
+				if (!WaifuAPI.esConsultaGraphQLSoloLectura(consulta)) {
+					throw new IllegalArgumentException(MonitorDePID.idioma.neoforgeWaifuSoloLectura());
+				}
+				String operacion = textoWaifu(argumentos, "operationName");
+				String variables = "{}";
+				if (argumentos.claves().contains("variables")) {
+					Json.Nodo nodo = argumentos.obtener("variables");
+					if (!nodo.esObjeto()) {
+						throw argumentoWaifuInvalido("variables");
+					}
+					variables = nodo.escribir();
+				}
+				return WaifuAPI.ejecutarConsultaGraphQL(consulta, operacion, variables);
+			}
+		});
+	}
+
+	private static String nombreHerramientaWaifu(String consulta) {
+		StringBuilder nombre = new StringBuilder("waifu_");
+		for (int indice = consulta.startsWith("_") ? 1 : 0; indice < consulta.length(); indice++) {
+			char letra = consulta.charAt(indice);
+			if (Character.isUpperCase(letra)) {
+				nombre.append('_');
+			}
+			nombre.append(Character.toLowerCase(letra));
+		}
+		return nombre.toString();
+	}
+
+	private static String textoWaifu(Json.Nodo argumentos, String clave) {
+		if (!argumentos.claves().contains(clave)) {
+			return "";
+		}
+		Json.Nodo nodo = argumentos.obtener(clave);
+		if (!nodo.escribir().startsWith("\"")) {
+			throw argumentoWaifuInvalido(clave);
+		}
+		return nodo.comoCadena();
+	}
+
+	private static IllegalArgumentException argumentoWaifuInvalido(String clave) {
+		return new IllegalArgumentException("Argumento obligatorio o inválido para WAIFU: " + clave);
 	}
 
 	public static String herramientaGeneradorParchesEstado() {
@@ -985,6 +1064,9 @@ public class McpServidorBasicoOpcional {
 		}
 
 		try {
+			if (herramienta instanceof HerramientaWaifu) {
+				return ejecutarHerramientaWaifu(id, (HerramientaWaifu) herramienta, args);
+			}
 			String resultado = herramienta.ejecutar(args);
 			return respuestaTexto(id, resultado);
 		} catch (Throwable t) {
@@ -1094,12 +1176,49 @@ public class McpServidorBasicoOpcional {
 		}
 	}
 
+	private static String ejecutarHerramientaWaifu(String id, HerramientaWaifu herramienta, Json.Nodo argumentos)
+			throws Exception {
+		try {
+			if (argumentos == null || "null".equals(argumentos.escribir())) {
+				argumentos = Json.crearObjeto();
+			}
+			if (!argumentos.esObjeto()) {
+				throw argumentoWaifuInvalido("arguments");
+			}
+			for (String clave : argumentos.claves()) {
+				boolean conocida = false;
+				for (ParametroMcp parametro : herramienta.parametros) {
+					if (parametro.nombre.equals(clave)) {
+						conocida = true;
+						break;
+					}
+				}
+				if (!conocida) {
+					throw argumentoWaifuInvalido(clave);
+				}
+			}
+			return respuestaTexto(id, herramienta.ejecutar(argumentos));
+		} catch (WaifuAPI.LimiteDeSolicitudes e) {
+			return respuestaTexto(id, MonitorDePID.idioma.neoforgeWaifuLimiteDeSolicitudes(), true);
+		} catch (IllegalArgumentException | IOException e) {
+			return respuestaTexto(id, e.getMessage(), true);
+		}
+	}
+
 	public static String respuestaTexto(String id, String texto) {
+		return respuestaTexto(id, texto, false);
+	}
+
+	private static String respuestaTexto(String id, String texto, boolean esError) {
 		Json.Nodo raiz = Json.crearObjeto();
 		raiz.obtener("jsonrpc").poner("2.0");
 		raiz.obtener("id").ponerValorFlexible(idSinComillasSiNumero(id));
 
-		Json.Nodo content = raiz.obtener("result").obtener("content");
+		Json.Nodo resultado = raiz.obtener("result");
+		if (esError) {
+			resultado.obtener("isError").poner(true);
+		}
+		Json.Nodo content = resultado.obtener("content");
 		Json.Nodo item = Json.crearObjeto();
 		item.obtener("type").poner("text");
 		item.obtener("text").poner(texto == null ? "" : texto);
@@ -1191,7 +1310,7 @@ public class McpServidorBasicoOpcional {
 
 			for (ParametroMcp parametro : parametros) {
 				Json.Nodo prop = props.obtener(parametro.nombre);
-				prop.obtener("type").poner("string");
+				prop.obtener("type").poner(parametro.tipo);
 
 				if (parametro.requerido) {
 					required.agregar(parametro.nombre);
@@ -1204,13 +1323,38 @@ public class McpServidorBasicoOpcional {
 		public abstract String ejecutar(Json.Nodo argumentos) throws Exception;
 	}
 
+	private abstract static class HerramientaWaifu extends HerramientaMcp {
+		private final String consulta;
+
+		HerramientaWaifu(String nombre, List<ParametroMcp> parametros, String consulta) {
+			super(nombre, parametros);
+			this.consulta = consulta;
+		}
+
+		@Override
+		public Json.Nodo aJson() {
+			Json.Nodo herramienta = super.aJson();
+			String descripcion = consulta == null ? MonitorDePID.idioma.neoforgeWaifuSoloLectura() : consulta;
+			herramienta.obtener("description").poner(MonitorDePID.idioma.neoforgeWaifuTitulo() + ": " + descripcion);
+			herramienta.obtener("annotations").obtener("readOnlyHint").poner(true);
+			herramienta.obtener("inputSchema").obtener("additionalProperties").poner(false);
+			return herramienta;
+		}
+	}
+
 	public static class ParametroMcp {
 		public final String nombre;
 		public final boolean requerido;
+		private final String tipo;
 
 		public ParametroMcp(String nombre, boolean requerido) {
+			this(nombre, requerido, "string");
+		}
+
+		private ParametroMcp(String nombre, boolean requerido, String tipo) {
 			this.nombre = nombre;
 			this.requerido = requerido;
+			this.tipo = tipo;
 		}
 	}
 

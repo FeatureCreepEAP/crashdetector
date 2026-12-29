@@ -439,6 +439,26 @@ public class Chino implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "你可以分享求助报告、上传单个日志或分享游戏实例。我们想念 Momose Nina。";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "单个日志";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "隐私与设置";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "最新结果";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "保存分享配置";
 	}
@@ -13884,6 +13904,31 @@ public class Chino implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "此版本不再更新";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "所有版本";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "选择版本和加载器";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU 未能在规定时间内完成查询。请尝试使用更具体的筛选条件。";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU 每分钟仅允许一次请求（HTTP 429）。请至少等待一分钟后重试。";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "CrashDetector 中的 NeoForge Waifu 只允许只读 GraphQL 查询。";
 	}
@@ -14566,4 +14611,49 @@ public class Chino implements Idioma {
 				+ "<br><br>"
 				+ "<b>解决方案：</b> 请安装符合要求的 Java 版本，或更新/删除该模组。";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "示例";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "在侧栏中显示配置示例";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "全部";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "布尔值";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "整数";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "长整数";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "小数";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "文本";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "请输入一个非空的新键。";
+	}
+
 }

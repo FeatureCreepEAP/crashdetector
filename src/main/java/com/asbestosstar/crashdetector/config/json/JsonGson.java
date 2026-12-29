@@ -189,6 +189,16 @@ public class JsonGson implements Json.Motor {
 	}
 
 	@Override
+	public Object valorOriginal(Json.Nodo nodo) {
+		Object dato = nodo.interno;
+		if (!(dato instanceof JsonPrimitive)) return null;
+		JsonPrimitive valor = (JsonPrimitive) dato;
+		if (valor.isString()) return valor.getAsString();
+		if (valor.isBoolean()) return valor.getAsBoolean();
+		return valor.getAsNumber();
+	}
+
+	@Override
 	public String comoCadena(Json.Nodo nodo) {
 		JsonElement e = (JsonElement) nodo.interno;
 		if (e.isJsonNull())
@@ -246,5 +256,9 @@ public class JsonGson implements Json.Motor {
 		if (v instanceof Double)
 			return new JsonPrimitive(((Double) v).doubleValue());
 		throw new IllegalArgumentException("Tipo no soportado por Gson");
+	}
+	@Override
+	public void quitarElemento(Json.Nodo nodo, int indice) {
+		((com.google.gson.JsonArray) nodo.interno).remove(indice);
 	}
 }

@@ -472,6 +472,26 @@ public class Ruso implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "Можно поделиться отчётом для поддержки, загрузить отдельные журналы или поделиться экземпляром игры. Мы скучаем по Momose Nina.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "Отдельные журналы";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "Конфиденциальность и настройки";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "Последний результат";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "Сохранить настройки обмена";
 	}
@@ -14285,6 +14305,31 @@ public class Ruso implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "Эта версия больше не обновляется";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "Все версии";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "Выберите версию и загрузчик";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU не успел выполнить запрос. Попробуйте использовать более точные фильтры.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU допускает один запрос в минуту (HTTP 429). Подождите хотя бы минуту перед повторной попыткой.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "NeoForge Waifu в CrashDetector разрешает только GraphQL-запросы для чтения.";
 	}
@@ -14967,4 +15012,49 @@ public class Ruso implements Idioma {
 				+ "<br><br>"
 				+ "<b>Решение:</b> установите подходящую версию Java или обновите/удалите мод.";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "Пример";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "Показывать примеры конфигурации на боковой панели";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "Все";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "Логическое значение";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "Целое число";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "Длинное целое число";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "Десятичное число";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "Текст";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "Введите новый непустой ключ.";
+	}
+
 }

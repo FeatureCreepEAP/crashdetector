@@ -511,6 +511,26 @@ public class Espanol implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "Puedes compartir un informe de asistencia, subir registros individuales o compartir una instancia. Echamos de menos a Momose Nina.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "Registros individuales";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "Privacidad y ajustes";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "Último resultado";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "Guardar Config de Compartir";
 	}
@@ -6715,6 +6735,11 @@ public class Espanol implements Idioma {
 	}
 
 	@Override
+	public String guiaDeLanzadoresRecomendados() {
+		return "Ver guía de lanzadores";
+	}
+
+	@Override
 	public String lanzadoresRecomendadosAviso() {
 		return "Estos lanzadores son los que " + Statics.nombre_cd.obtener() + " sugiere como buenos.";
 	}
@@ -6808,7 +6833,8 @@ public class Espanol implements Idioma {
 
 	@Override
 	public String advertenciaHashLento() {
-		return "Advertencia: añadir muchos archivos grandes puede hacer que la verificación " + "tarde varios minutos. "
+		return "Selecciona los archivos o carpetas del modpack que quieres comprobar para detectar modificaciones. "
+				+ "Advertencia: añadir muchos archivos grandes puede hacer que la verificación tarde varios minutos. "
 				+ Statics.nombre_cd.obtener() + " deberá calcular el hash de cada archivo "
 				+ "antes de continuar. Se recomienda proteger solo los archivos estrictamente necesarios.";
 	}
@@ -15459,6 +15485,31 @@ public class Espanol implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "Esta versión ya no se actualiza";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "Todas las versiones";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "Elige una versión y un cargador";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU no pudo completar la consulta a tiempo. Prueba con filtros más específicos.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU permite una solicitud por minuto (HTTP 429). Espera al menos un minuto antes de volver a intentarlo.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "NeoForge Waifu en CrashDetector sólo permite consultas GraphQL de lectura.";
 	}
@@ -16377,4 +16428,49 @@ public class Espanol implements Idioma {
 				+ "<br><br>"
 				+ "<b>Solucion:</b> instala una version de Java que cumpla el requisito o actualiza/elimina el mod.";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "Ejemplo";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "Mostrar ejemplos de configuración en la barra lateral";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "Todos";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "Booleano";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "Entero";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "Entero largo";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "Decimal";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "Texto";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "Escribe una clave nueva que no esté vacía.";
+	}
+
 }

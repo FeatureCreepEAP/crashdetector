@@ -36,6 +36,8 @@ import com.asbestosstar.crashdetector.Statics;
 import com.asbestosstar.crashdetector.config.ConfigColor;
 import com.asbestosstar.crashdetector.config.ElementoConfig;
 import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
+import com.asbestosstar.crashdetector.gui.tipos.EnlacesSelectorDeLanzadores;
+import com.asbestosstar.crashdetector.gui.tipos.FondoSelectorDeLanzadores;
 import com.asbestosstar.crashdetector.detectorlanzer.DetectorLanzer;
 
 public class LanzerMaloGUISylentBell extends LanzerMaloGUI {
@@ -51,10 +53,11 @@ public class LanzerMaloGUISylentBell extends LanzerMaloGUI {
 	private JButton botonEditarRazones;
 	private JButton botonGuardar;
 	private JButton botonCancelar;
-	private JLabel imagenLabel;
+	private JScrollPane desplazamiento;
+	private JLabel descripcion;
+	private EnlacesSelectorDeLanzadores enlaces;
 	private JPanel panelPrincipal;
 	private JLabel etiquetaTitulo;
-	private JLabel etiquetaDisclaimer;
 	private JComboBox<String> comboLanzadores;
 
 	private ConfigColor colorFondoVentana = ConfigColor.de("tema.sylent_bell.color.fondo.ventana",
@@ -99,32 +102,10 @@ public class LanzerMaloGUISylentBell extends LanzerMaloGUI {
 		gbc.insets = new java.awt.Insets(5, 5, 5, 5);
 		gbc.fill = GridBagConstraints.BOTH;
 
-		JPanel panelIzquierdo = new JPanel(new BorderLayout());
-		panelIzquierdo.setPreferredSize(new Dimension(200, 0));
-		panelIzquierdo.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 10));
-
-		imagenLabel = new JLabel();
-		imagenLabel.setHorizontalAlignment(SwingConstants.CENTER);
-		imagenLabel.setVerticalAlignment(SwingConstants.TOP);
-		cargarImagen();
-
-		JLabel avisoSylentBell = crearEtiquetaDisclaimerSylentBellLadoIzquierdo();
-
-		panelIzquierdo.add(imagenLabel, BorderLayout.NORTH);
-		panelIzquierdo.add(avisoSylentBell, BorderLayout.SOUTH);
-		aplicarFondoPanelIzquierdo(panelIzquierdo);
-
-		gbc.gridx = 0;
-		gbc.gridy = 0;
-		gbc.gridheight = 7;
-		gbc.weightx = 0.25;
-		gbc.weighty = 1.0;
-		panelPrincipal.add(panelIzquierdo, gbc);
-
 		etiquetaTitulo = new JLabel(MonitorDePID.idioma.lanzadoresNoRecomendados());
 		etiquetaTitulo.setFont(new Font("Segoe UI", Font.BOLD, 16));
 
-		etiquetaDisclaimer = crearEtiquetaDisclaimerSylentBell();
+		etiquetaTitulo.setToolTipText(MonitorDePID.idioma.mensajeDeSylentBell());
 
 		comboLanzadores = new JComboBox<String>();
 		comboLanzadores.setPreferredSize(new Dimension(250, 30));
@@ -140,7 +121,7 @@ public class LanzerMaloGUISylentBell extends LanzerMaloGUI {
 
 		cargarComboLanzadores();
 
-		JScrollPane scrollNoRecomendados = new JScrollPane(tablaNoRecomendados);
+		desplazamiento = FondoSelectorDeLanzadores.crear(tablaNoRecomendados, imagen, "/imagenes/sylent_bell.png");
 
 		JPanel panelBotonesGuardado = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 		botonGuardar = new JButton(MonitorDePID.idioma.guardarCambios());
@@ -148,32 +129,26 @@ public class LanzerMaloGUISylentBell extends LanzerMaloGUI {
 		panelBotonesGuardado.add(botonGuardar);
 		panelBotonesGuardado.add(botonCancelar);
 
-		gbc.gridx = 1;
+		descripcion = new JLabel("<html>" + MonitorDePID.idioma.descripcionSelectorLanzadoresDesaconsejados() + "</html>");
+		descripcion.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+		gbc.gridx = 0;
 		gbc.gridy = 0;
-		gbc.gridheight = 1;
-		gbc.gridwidth = 2;
-		gbc.weightx = 0.75;
-		gbc.weighty = 0.05;
+		gbc.weightx = 1;
 		panelPrincipal.add(etiquetaTitulo, gbc);
-
-		gbc.gridy = 1;
-		gbc.weighty = 0.06;
-		panelPrincipal.add(etiquetaDisclaimer, gbc);
-
-		gbc.gridy = 2;
-		gbc.weighty = 0.08;
+		gbc.gridy++;
+		panelPrincipal.add(descripcion, gbc);
+		gbc.gridy++;
+		enlaces = new EnlacesSelectorDeLanzadores(this::abrirURL);
+		panelPrincipal.add(enlaces, gbc);
+		gbc.gridy++;
 		panelPrincipal.add(comboLanzadores, gbc);
-
-		gbc.gridy = 3;
-		gbc.weighty = 0.08;
+		gbc.gridy++;
 		panelPrincipal.add(panelBotonesAccion, gbc);
-
-		gbc.gridy = 4;
-		gbc.weighty = 0.64;
-		panelPrincipal.add(scrollNoRecomendados, gbc);
-
-		gbc.gridy = 5;
-		gbc.weighty = 0.1;
+		gbc.gridy++;
+		gbc.weighty = 1;
+		panelPrincipal.add(desplazamiento, gbc);
+		gbc.gridy++;
+		gbc.weighty = 0;
 		panelPrincipal.add(panelBotonesGuardado, gbc);
 
 		getContentPane().add(panelPrincipal, BorderLayout.CENTER);
@@ -184,38 +159,6 @@ public class LanzerMaloGUISylentBell extends LanzerMaloGUI {
 		setLocationRelativeTo(getOwner());
 		recargarApariencia();
 		setVisible(true);
-	}
-
-	/**
-	 * Carga la imagen de Sylent Bell.
-	 */
-	private void cargarImagen() {
-		try {
-			if (imagen.exists()) {
-				ImageIcon icon = new ImageIcon(imagen.getAbsolutePath());
-				Image img = icon.getImage();
-
-				int newWidth = 180;
-				int newHeight = (int) ((double) img.getHeight(null) / img.getWidth(null) * newWidth);
-
-				img = img.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
-				imagenLabel.setIcon(new ImageIcon(img));
-			} else {
-				imagenLabel.setText(MonitorDePID.idioma.imagenNoEncontrada());
-				imagenLabel.setForeground(colorTexto.obtener());
-			}
-		} catch (Exception e) {
-			imagenLabel.setText(MonitorDePID.idioma.errorCargandoImagen());
-			imagenLabel.setForeground(colorTexto.obtener());
-		}
-	}
-
-	private JLabel crearEtiquetaDisclaimerSylentBell() {
-		JLabel lbl = new JLabel();
-		lbl.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-		lbl.setForeground(colorTexto.obtener());
-		lbl.setOpaque(false);
-		return lbl;
 	}
 
 	private void configurarTabla(JTable tabla) {
@@ -233,7 +176,7 @@ public class LanzerMaloGUISylentBell extends LanzerMaloGUI {
 					boolean hasFocus, int row, int column) {
 
 				JLabel label = new JLabel(value != null ? value.toString() : "");
-				label.setOpaque(true);
+				label.setOpaque(isSelected);
 				label.setHorizontalAlignment(SwingConstants.LEFT);
 				label.setBorder(BorderFactory.createEmptyBorder(0, 5, 0, 5));
 
@@ -538,13 +481,8 @@ public class LanzerMaloGUISylentBell extends LanzerMaloGUI {
 		panelPrincipal.setBackground(colorFondoVentana.obtener());
 
 		etiquetaTitulo.setForeground(colorTexto.obtener());
-		if (etiquetaDisclaimer != null) {
-			etiquetaDisclaimer.setForeground(colorTexto.obtener());
-		}
-
-		if (imagenLabel != null) {
-			imagenLabel.setBackground(colorFondoVentana.obtener());
-		}
+		descripcion.setForeground(colorTexto.obtener());
+		desplazamiento.getViewport().setBackground(colorTabla.obtener());
 
 		tablaNoRecomendados.setBackground(colorTabla.obtener());
 		tablaNoRecomendados.setForeground(colorTexto.obtener());
@@ -555,6 +493,11 @@ public class LanzerMaloGUISylentBell extends LanzerMaloGUI {
 		estilizarBoton(botonEditarRazones);
 		estilizarBoton(botonGuardar);
 		estilizarBoton(botonCancelar);
+
+		enlaces.estilizar(boton -> {
+			estilizarBoton(boton);
+			CrashDetectorGUI.estilizarBoton(boton, colorBoton.obtener(), Color.WHITE);
+		});
 
 		estilizarCombo(comboLanzadores);
 
@@ -584,26 +527,6 @@ public class LanzerMaloGUISylentBell extends LanzerMaloGUI {
 	@Override
 	public String id() {
 		return ID;
-	}
-
-	private JLabel crearEtiquetaDisclaimerSylentBellLadoIzquierdo() {
-		JLabel lbl = new JLabel(MonitorDePID.idioma.mensajeDeSylentBell());
-		lbl.setFont(new Font("Segoe UI", Font.PLAIN, 11));
-		lbl.setForeground(colorTexto.obtener());
-		lbl.setHorizontalAlignment(SwingConstants.CENTER);
-		lbl.setOpaque(false);
-		return lbl;
-	}
-
-	private void aplicarFondoPanelIzquierdo(JPanel panelIzquierdo) {
-		if (panelIzquierdo != null) {
-			panelIzquierdo.setOpaque(true);
-			panelIzquierdo.setBackground(colorFondoVentana.obtener());
-		}
-		if (imagenLabel != null) {
-			imagenLabel.setOpaque(true);
-			imagenLabel.setBackground(colorFondoVentana.obtener());
-		}
 	}
 
 	@Override

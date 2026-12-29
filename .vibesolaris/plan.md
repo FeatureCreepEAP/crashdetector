@@ -1,10 +1,8 @@
 # VibeSolaris Plan
-title: Separar y localizar los diagnósticos del analizador
-revision: 13
+title: Colocar las ilustraciones de los ajustes corporativos en el fondo
+revision: 106
 state: accepted
 
 tasks:
-1|0|-|completed|Auditar las verificaciones FeatureCreep y la localización de diagnósticos recientes en paralelo
-2|0|1|completed|Eliminar la clase puente y conservar la detección con diagnósticos HTML específicos
-3|0|1|running|Corregir patrones equivalentes confirmados en diagnósticos recientes
-4|0|2,3|planned|Actualizar AGENT.MD y verificar detección traducciones y regresiones
+1|0|-|completed|Actualizar los diálogos de mods recomendados, mods desaconsejados y antimanipulación con una descripción superior y una ilustración fija
+2|0|1|running|Verificar el pintado, la selección y el desplazamiento con las pruebas de interfaz

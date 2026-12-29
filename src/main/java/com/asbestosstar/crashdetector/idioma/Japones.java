@@ -456,6 +456,26 @@ public class Japones implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "サポート用のレポートを共有したり、個別のログをアップロードしたり、ゲームのインスタンスを共有したりできます。桃瀬になが恋しいです。";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "個別のログ";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "プライバシーと設定";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "最新の結果";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "共有設定を保存";
 	}
@@ -14119,6 +14139,31 @@ public class Japones implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "このバージョンは更新されなくなりました";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "すべてのバージョン";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "バージョンとローダーを選択";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU は制限時間内にクエリを完了できませんでした。絞り込み条件を追加してください。";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU ではリクエストが 1 分に 1 回までに制限されています（HTTP 429）。少なくとも 1 分待ってから再試行してください。";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "CrashDetector の NeoForge Waifu では、読み取り専用の GraphQL クエリのみ実行できます。";
 	}
@@ -14801,4 +14846,49 @@ public class Japones implements Idioma {
 				+ "<br><br>"
 				+ "<b>解決方法:</b> 要件を満たす Java バージョンをインストールするか、MOD を更新/削除してください。";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "サンプル";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "サイドバーに設定サンプルを表示する";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "すべて";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "真偽値";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "整数";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "長整数";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "小数";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "テキスト";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "空ではない新しいキーを入力してください。";
+	}
+
 }

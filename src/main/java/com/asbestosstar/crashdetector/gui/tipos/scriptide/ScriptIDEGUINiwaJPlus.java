@@ -29,6 +29,7 @@ import com.asbestosstar.crashdetector.Statics;
 import com.asbestosstar.crashdetector.config.ConfigColor;
 import com.asbestosstar.crashdetector.config.ElementoConfig;
 import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
+import com.asbestosstar.crashdetector.gui.tipos.FondoSelectorDeLanzadores;
 
 public class ScriptIDEGUINiwaJPlus extends ScriptIDEGUI {
 
@@ -49,6 +50,7 @@ public class ScriptIDEGUINiwaJPlus extends ScriptIDEGUI {
 	public JPanel barraHerramientas;
 	public JPanel panelIzquierdo;
 	public JPanel panelEstado;
+	private FondoSelectorDeLanzadores fondoEditor;
 
 	public ConfigColor colorFondo = ConfigColor.de("tema.scriptide.niwa_jpp6.fondo", new Color(212, 208, 200));
 	public ConfigColor colorPanel = ConfigColor.de("tema.scriptide.niwa_jpp6.panel", new Color(236, 233, 216));
@@ -161,10 +163,6 @@ public class ScriptIDEGUINiwaJPlus extends ScriptIDEGUI {
 		p.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createBevelBorder(BevelBorder.LOWERED),
 				BorderFactory.createEmptyBorder(5, 5, 5, 5)));
 
-		JLabel img = new JLabel();
-		img.setHorizontalAlignment(SwingConstants.CENTER);
-		cargarImagenNiwa(img);
-
 		JLabel titulo = new JLabel(MonitorDePID.idioma.ideScriptExplorador(), SwingConstants.CENTER);
 		titulo.setFont(new Font(CrashDetectorGUI.esMac() ? "SansSerif" : "MS Sans Serif", Font.BOLD, 12));
 
@@ -180,11 +178,7 @@ public class ScriptIDEGUINiwaJPlus extends ScriptIDEGUI {
 			}
 		});
 
-		JPanel superior = new JPanel(new BorderLayout());
-		superior.add(img, BorderLayout.NORTH);
-		superior.add(titulo, BorderLayout.SOUTH);
-
-		p.add(superior, BorderLayout.NORTH);
+		p.add(titulo, BorderLayout.NORTH);
 		p.add(new JScrollPane(listaArchivos), BorderLayout.CENTER);
 		return p;
 	}
@@ -193,7 +187,9 @@ public class ScriptIDEGUINiwaJPlus extends ScriptIDEGUI {
 		JPanel p = new JPanel(new BorderLayout(0, 0));
 		p.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createBevelBorder(BevelBorder.LOWERED),
 				BorderFactory.createEmptyBorder(2, 2, 2, 2)));
-		p.add(new JScrollPane(editor), BorderLayout.CENTER);
+		JScrollPane desplazamiento = FondoSelectorDeLanzadores.crear(editor, imagen, "/imagenes/niwa.png");
+		fondoEditor = (FondoSelectorDeLanzadores) desplazamiento.getViewport();
+		p.add(desplazamiento, BorderLayout.CENTER);
 		return p;
 	}
 
@@ -231,6 +227,9 @@ public class ScriptIDEGUINiwaJPlus extends ScriptIDEGUI {
 		pintar(panelIzquierdo, panel, texto);
 		pintar(panelEstado, panelOscuro, texto);
 
+		if (fondoEditor != null) {
+			fondoEditor.setBackground(editorFondo);
+		}
 		if (editor != null) {
 			editor.setBackground(editorFondo);
 			editor.setForeground(texto);

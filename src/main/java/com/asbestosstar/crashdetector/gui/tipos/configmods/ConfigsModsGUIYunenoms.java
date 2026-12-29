@@ -5,7 +5,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.Image;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,13 +20,14 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
-import javax.swing.SwingConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 
+import com.asbestosstar.crashdetector.Idioma;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.Statics;
+import com.asbestosstar.crashdetector.config.ConfigBoolean;
 import com.asbestosstar.crashdetector.config.ConfigColor;
 import com.asbestosstar.crashdetector.config.ElementoConfig;
 import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
@@ -41,20 +41,23 @@ public class ConfigsModsGUIYunenoms extends ConfigsModsGUI {
 
 	private JTable tablaArchivos;
 	private JTable tablaValores;
+	private EditorPorFormato editorPorFormato;
 
 	private DefaultTableModel modeloArchivos;
+	private boolean actualizandoArchivos;
 	private DefaultTableModel modeloValores;
 
 	private JTextField campoBuscar;
 	private JComboBox<String> comboTipo;
 
 	private JButton botonAbrir;
+	private EjemplosConfigMods ejemploActual;
 	private JButton botonGuardar;
 	private JButton botonRecargar;
 	private JButton botonCerrar;
 
-	private final List<EntradaConfig> entradasFiltradas = new ArrayList<EntradaConfig>();
 
+	private final ConfigBoolean mostrarEjemplos = ConfigBoolean.de("editor_configs_mods.mostrar_ejemplos", false);
 	private ConfigColor colorFondo = ConfigColor.de("tema.yunenoms_config.fondo", new Color(205, 238, 246));
 	private ConfigColor colorPanel = ConfigColor.de("tema.yunenoms_config.panel", new Color(232, 248, 252));
 	private ConfigColor colorTexto = ConfigColor.de("tema.yunenoms_config.texto", new Color(26, 41, 62));
@@ -82,11 +85,22 @@ public class ConfigsModsGUIYunenoms extends ConfigsModsGUI {
 		add(crearPanelDerecho(), BorderLayout.CENTER);
 		add(crearPanelBotones(), BorderLayout.SOUTH);
 
-		recargarTablaArchivos();
+		recargarTablaArchivos(null, null);
 		recargarApariencia();
 
 		setLocationRelativeTo(null);
 		setVisible(true);
+	}
+
+	private java.awt.Image cargarImagen() {
+		if (imagen != null && imagen.isFile()) {
+			ImageIcon icono = new ImageIcon(imagen.getAbsolutePath());
+			if (icono.getIconWidth() > 0) {
+				return icono.getImage();
+			}
+		}
+		java.net.URL recurso = getClass().getResource("/imagenes/yunenoms.png");
+		return recurso == null ? null : new ImageIcon(recurso).getImage();
 	}
 
 	private JPanel crearPanelIzquierdo() {
@@ -94,15 +108,6 @@ public class ConfigsModsGUIYunenoms extends ConfigsModsGUI {
 		panel.setPreferredSize(new Dimension(310, 0));
 		panel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
 
-		JLabel imagenLabel = new JLabel();
-		imagenLabel.setHorizontalAlignment(SwingConstants.CENTER);
-		imagenLabel.setVerticalAlignment(SwingConstants.TOP);
-		cargarImagen(imagenLabel);
-
-		JLabel titulo = new JLabel("<html><div style='width:260px; text-align:center;'>"
-				+ MonitorDePID.idioma.editorConfigsMods() + "</div></html>");
-		titulo.setHorizontalAlignment(SwingConstants.CENTER);
-		titulo.setFont(new Font("Segoe UI", Font.BOLD, 16));
 
 		modeloArchivos = new DefaultTableModel(
 				new Object[] { MonitorDePID.idioma.rutaConfig(), MonitorDePID.idioma.tipoConfig() }, 0) {
@@ -118,16 +123,12 @@ public class ConfigsModsGUIYunenoms extends ConfigsModsGUI {
 		tablaArchivos.setRowHeight(24);
 		tablaArchivos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		tablaArchivos.getSelectionModel().addListSelectionListener(e -> {
-			if (!e.getValueIsAdjusting()) {
+			if (!actualizandoArchivos && !e.getValueIsAdjusting()) {
 				seleccionarArchivoDesdeTabla();
 			}
 		});
 
-		JPanel superior = new JPanel(new BorderLayout(4, 4));
-		superior.add(imagenLabel, BorderLayout.NORTH);
-		superior.add(titulo, BorderLayout.SOUTH);
 
-		panel.add(superior, BorderLayout.NORTH);
 		panel.add(new JScrollPane(tablaArchivos), BorderLayout.CENTER);
 		return panel;
 	}
@@ -153,7 +154,13 @@ public class ConfigsModsGUIYunenoms extends ConfigsModsGUI {
 			}
 		});
 
-		comboTipo = new JComboBox<String>(new String[] { "Todos", "BOOLEANO", "ENTERO", "LARGO", "DECIMAL", "TEXTO" });
+		TipoValor[] tipos = TipoValor.values();
+		String[] etiquetas = new String[tipos.length + 1];
+		etiquetas[0] = MonitorDePID.idioma.todosTiposConfig();
+		for (int i = 0; i < tipos.length; i++) {
+			etiquetas[i + 1] = etiquetaTipo(tipos[i], MonitorDePID.idioma);
+		}
+		comboTipo = new JComboBox<>(etiquetas);
 		comboTipo.addActionListener(e -> recargarTablaValores());
 
 		filtros.add(new JLabel(MonitorDePID.idioma.buscarConfig()));
@@ -167,20 +174,115 @@ public class ConfigsModsGUIYunenoms extends ConfigsModsGUI {
 
 			@Override
 			public boolean isCellEditable(int r, int c) {
-				return c == 2;
+				return c == 2 && getValueAt(r, c) instanceof EntradaConfig
+						&& !((EntradaConfig) getValueAt(r, c)).soloLectura;
 			}
 		};
 
 		tablaValores = new JTable(modeloValores);
 		tablaValores.setRowHeight(32);
 		tablaValores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-		tablaValores.getColumnModel().getColumn(2).setCellRenderer(new RenderValorConfig());
 		tablaValores.getColumnModel().getColumn(2).setCellEditor(new EditorValorConfig());
 
 		panel.add(filtros, BorderLayout.NORTH);
-		panel.add(new JScrollPane(tablaValores), BorderLayout.CENTER);
+		editorPorFormato = new EditorPorFormato(tablaValores, this::recargarTablaValores,
+				cargarImagen());
+		editorPorFormato.alEditarLista(this::editarElementoDeLista);
+		editorPorFormato.alCrearSubnodo(this::pedirSubnodo);
+		panel.add(editorPorFormato, BorderLayout.CENTER);
 
 		return panel;
+	}
+
+	private void pedirSubnodo(GrupoConfig padre) {
+		JTextField nombre = new JTextField(24);
+		JComboBox<String> tipo = new JComboBox<>(new String[] { "{ }", MonitorDePID.idioma.lista() + " [ ]" });
+		Object[] campos = { MonitorDePID.idioma.claveConfig(), nombre, MonitorDePID.idioma.tipoConfig(), tipo };
+		while (JOptionPane.showConfirmDialog(this, campos, MonitorDePID.idioma.nuevo(),
+				JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) == JOptionPane.OK_OPTION) {
+			String clave = nombre.getText();
+			if (!claveDisponible(padre.nodoObjeto, clave)) {
+				JOptionPane.showMessageDialog(this, MonitorDePID.idioma.claveSubnodoNoDisponible(),
+						MonitorDePID.idioma.error(), JOptionPane.WARNING_MESSAGE);
+				continue;
+			}
+			try {
+				GrupoConfig hijo = crearSubnodo(padre, clave, tipo.getSelectedIndex() == 1);
+				actualizarVistaDelEditor();
+				editorPorFormato.abrirGrupo(hijo);
+			} catch (RuntimeException fallo) {
+				JOptionPane.showMessageDialog(this, MonitorDePID.idioma.errorGuardandoConfig(),
+						MonitorDePID.idioma.error(), JOptionPane.ERROR_MESSAGE);
+			}
+			return;
+		}
+	}
+
+	private void editarElementoDeLista(GrupoConfig grupo, int indice) {
+		try {
+			Object valor = null;
+			if (indice < 0) {
+				EntradaConfig modelo = grupo.nodoLista instanceof com.asbestosstar.crashdetector.config.nbt.Nbt.Nodo
+						&& !grupo.hijos.isEmpty() ? (EntradaConfig) grupo.hijos.get(0) : null;
+				valor = pedirElementoNuevo(modelo);
+				if (valor == null) return;
+			} else {
+				JLabel mensaje = new JLabel(MonitorDePID.idioma.eliminarSeleccionado() + " — "
+						+ grupo.ruta + " [" + indice + "]");
+				mensaje.putClientProperty("html.disable", Boolean.TRUE);
+				if (JOptionPane.showConfirmDialog(this, mensaje, MonitorDePID.idioma.confirmar(),
+						JOptionPane.OK_CANCEL_OPTION, JOptionPane.WARNING_MESSAGE) != JOptionPane.OK_OPTION) return;
+			}
+			GrupoConfig actualizado = editarLista(grupo, indice, valor);
+			actualizarVistaDelEditor();
+			editorPorFormato.abrirGrupo(actualizado);
+			int fila = indice < 0 ? actualizado.hijos.size() - 1 : Math.min(indice, actualizado.hijos.size() - 1);
+			if (fila >= 0 && fila < tablaValores.getRowCount()) {
+				tablaValores.setRowSelectionInterval(fila, fila);
+				tablaValores.scrollRectToVisible(tablaValores.getCellRect(fila, 0, true));
+			}
+		} catch (RuntimeException fallo) {
+			JOptionPane.showMessageDialog(this, MonitorDePID.idioma.errorGuardandoConfig(),
+					MonitorDePID.idioma.error(), JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	private Object pedirElementoNuevo(EntradaConfig modelo) {
+		TipoValor[] tipos = modelo == null ? TipoValor.values() : new TipoValor[] { modelo.tipo };
+		String[] etiquetas = new String[tipos.length];
+		for (int i = 0; i < tipos.length; i++) etiquetas[i] = etiquetaTipo(tipos[i], MonitorDePID.idioma);
+		JComboBox<String> selector = new JComboBox<>(etiquetas);
+		selector.setEnabled(modelo == null);
+		if (modelo == null) selector.setSelectedIndex(TipoValor.TEXTO.ordinal());
+		CrashDetectorGUI.estilizarComboBoxTematico(selector, colorTabla.obtener(), colorTexto.obtener());
+		JTextField campo = new JTextField(20);
+		javax.swing.JCheckBox booleano = new javax.swing.JCheckBox();
+		java.awt.CardLayout tarjetas = new java.awt.CardLayout();
+		JPanel control = new JPanel(tarjetas);
+		control.add(campo, "texto");
+		control.add(booleano, "booleano");
+		Runnable cambiarControl = () -> tarjetas.show(control,
+				tipos[selector.getSelectedIndex()] == TipoValor.BOOLEANO ? "booleano" : "texto");
+		selector.addActionListener(e -> cambiarControl.run());
+		cambiarControl.run();
+		JLabel tipo = new JLabel(MonitorDePID.idioma.tipoConfig());
+		tipo.setLabelFor(selector);
+		JLabel valor = new JLabel(MonitorDePID.idioma.valorConfig());
+		valor.setLabelFor(campo);
+		booleano.getAccessibleContext().setAccessibleName(valor.getText());
+		Object[] campos = { tipo, selector, valor, control };
+		while (JOptionPane.showConfirmDialog(this, campos, MonitorDePID.idioma.nuevo(),
+				JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+			try {
+				TipoValor elegido = tipos[selector.getSelectedIndex()];
+				return convertirElementoNuevo(elegido, modelo == null ? null : modelo.anchoNumerico,
+						elegido == TipoValor.BOOLEANO ? Boolean.toString(booleano.isSelected()) : campo.getText());
+			} catch (IllegalArgumentException fallo) {
+				JOptionPane.showMessageDialog(this, tipo.getText() + ": " + selector.getSelectedItem(),
+						MonitorDePID.idioma.error(), JOptionPane.ERROR_MESSAGE);
+			}
+		}
+		return null;
 	}
 
 	private JPanel crearPanelBotones() {
@@ -204,16 +306,29 @@ public class ConfigsModsGUIYunenoms extends ConfigsModsGUI {
 		return panel;
 	}
 
+	private void mostrarEjemplo(EjemplosConfigMods ejemplo) {
+		try {
+			if (tablaValores.isEditing()) {
+				tablaValores.getCellEditor().cancelCellEditing();
+			}
+			cargarEjemplo(ejemplo);
+			ejemploActual = ejemplo;
+			campoBuscar.setText("");
+			comboTipo.setSelectedIndex(0);
+			actualizarVistaDelEditor();
+		} catch (Exception ex) {
+			limpiarEditor();
+			actualizarVistaDelEditor();
+			JOptionPane.showMessageDialog(this, MonitorDePID.idioma.errorCargandoConfig() + ": " + ex.getMessage(),
+					MonitorDePID.idioma.error(), JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
 	private void recargarTodo() {
 		try {
 			File seleccionado = archivoActual;
 			buscarConfigsEditables();
-			recargarTablaArchivos();
-
-			if (seleccionado != null && seleccionado.exists()) {
-				cargarArchivo(seleccionado);
-				recargarTablaValores();
-			}
+			recargarTablaArchivos(seleccionado, ejemploActual);
 
 		} catch (Exception ex) {
 			JOptionPane.showMessageDialog(this, MonitorDePID.idioma.errorCargandoConfig() + ": " + ex.getMessage(),
@@ -223,14 +338,18 @@ public class ConfigsModsGUIYunenoms extends ConfigsModsGUI {
 
 	private void seleccionarArchivoDesdeTabla() {
 		int fila = tablaArchivos.getSelectedRow();
-		if (fila < 0 || fila >= archivosConfigs.size()) {
+		if (fila < 0) {
+			return;
+		}
+		fila = tablaArchivos.convertRowIndexToModel(fila);
+		if (fila >= archivosConfigs.size()) {
+			mostrarEjemplo(EjemplosConfigMods.values()[fila - archivosConfigs.size()]);
 			return;
 		}
 
 		try {
 			File archivo = archivosConfigs.get(fila);
-			cargarArchivo(archivo);
-			recargarTablaValores();
+			cargarEnEditor(archivo);
 		} catch (Exception ex) {
 			JOptionPane.showMessageDialog(this, MonitorDePID.idioma.errorCargandoConfig() + ": " + ex.getMessage(),
 					MonitorDePID.idioma.error(), JOptionPane.ERROR_MESSAGE);
@@ -239,8 +358,8 @@ public class ConfigsModsGUIYunenoms extends ConfigsModsGUI {
 
 	private void guardar() {
 		try {
-			if (tablaValores != null && tablaValores.isEditing()) {
-				tablaValores.getCellEditor().stopCellEditing();
+			if (!confirmarCelda()) {
+				return;
 			}
 
 			guardarArchivoActual();
@@ -253,57 +372,124 @@ public class ConfigsModsGUIYunenoms extends ConfigsModsGUI {
 		}
 	}
 
-	private void recargarTablaArchivos() {
-		modeloArchivos.setRowCount(0);
-
-		for (File f : archivosConfigs) {
-			modeloArchivos.addRow(new Object[] { f.getPath(), extension(f) });
+	private void recargarTablaArchivos(File seleccionado, EjemplosConfigMods ejemploSeleccionado) {
+		actualizandoArchivos = true;
+		try {
+			modeloArchivos.setRowCount(0);
+			for (File archivo : archivosConfigs) {
+				modeloArchivos.addRow(new Object[] { archivo.getPath(), extension(archivo) });
+			}
+			boolean incluirEjemplos = mostrarEjemplos.obtener();
+			if (incluirEjemplos) {
+				for (EjemplosConfigMods ejemplo : EjemplosConfigMods.values()) {
+					modeloArchivos.addRow(new Object[] { MonitorDePID.idioma.ejemplosConfig() + ": " + ejemplo,
+							ejemplo.extension });
+				}
+			}
+			if (modeloArchivos.getRowCount() > 0) {
+				int fila = incluirEjemplos && ejemploSeleccionado != null
+						? archivosConfigs.size() + ejemploSeleccionado.ordinal()
+						: Math.max(0, archivosConfigs.indexOf(seleccionado));
+				int filaVisible = tablaArchivos.convertRowIndexToView(fila);
+				tablaArchivos.setRowSelectionInterval(filaVisible, filaVisible);
+				tablaArchivos.scrollRectToVisible(tablaArchivos.getCellRect(filaVisible, 0, true));
+			}
+		} finally {
+			actualizandoArchivos = false;
 		}
+		if (modeloArchivos.getRowCount() == 0) {
+			limpiarEditor();
+			editorPorFormato.mostrar(null, grupos);
+			recargarTablaValores();
+		} else {
+			seleccionarArchivoDesdeTabla();
+		}
+	}
 
-		if (!archivosConfigs.isEmpty() && tablaArchivos.getSelectedRow() < 0) {
-			tablaArchivos.setRowSelectionInterval(0, 0);
+	private void limpiarEditor() {
+		if (tablaValores.isEditing()) {
+			tablaValores.getCellEditor().cancelCellEditing();
+		}
+		ejemploActual = null;
+		archivoActual = null;
+		nodoActual = null;
+		extensionActual = null;
+		entradas.clear();
+		grupos.clear();
+		filasRaiz.clear();
+		botonGuardar.setEnabled(false);
+	}
+
+	private boolean confirmarCelda() {
+		return tablaValores == null || !tablaValores.isEditing() || tablaValores.getCellEditor().stopCellEditing();
+	}
+
+	static String etiquetaTipo(TipoValor tipo, Idioma idioma) {
+		switch (tipo) {
+		case BOOLEANO:
+			return idioma.tipoBooleanoConfig();
+		case ENTERO:
+			return idioma.tipoEnteroConfig();
+		case LARGO:
+			return idioma.tipoEnteroLargoConfig();
+		case DECIMAL:
+			return idioma.tipoDecimalConfig();
+		case TEXTO:
+			return idioma.tipoTextoConfig();
+		default:
+			throw new IllegalArgumentException(tipo.name());
 		}
 	}
 
 	private void recargarTablaValores() {
-		if (modeloValores == null) {
+		if (modeloValores == null || !confirmarCelda()) {
 			return;
 		}
 
 		modeloValores.setRowCount(0);
-		entradasFiltradas.clear();
 
-		String buscar = campoBuscar == null || campoBuscar.getText() == null ? ""
-				: campoBuscar.getText().trim().toLowerCase();
-		String tipo = comboTipo == null || comboTipo.getSelectedItem() == null ? "Todos"
-				: String.valueOf(comboTipo.getSelectedItem());
+		String buscar = campoBuscar == null ? "" : campoBuscar.getText().trim().toLowerCase(java.util.Locale.ROOT);
+		int seleccionTipo = comboTipo == null ? 0 : comboTipo.getSelectedIndex();
+		TipoValor tipo = seleccionTipo <= 0 ? null : TipoValor.values()[seleccionTipo - 1];
+		boolean filtrar = !buscar.isEmpty() || tipo != null;
+		editorPorFormato.establecerFiltroActivo(filtrar);
+		Iterable<? extends FilaConfig> filas = filtrar ? entradas : editorPorFormato.filasVisibles(filasRaiz);
 
-		for (EntradaConfig e : entradas) {
-			if (!buscar.isEmpty() && !e.ruta.toLowerCase().contains(buscar)) {
+		for (FilaConfig fila : filas) {
+			if (fila instanceof GrupoConfig) {
+				GrupoConfig grupo = (GrupoConfig) fila;
+				modeloValores.addRow(new Object[] { editorPorFormato.etiquetaVisible(grupo),
+						grupo.lista ? "[ ]" : "", grupo });
 				continue;
 			}
-
-			if (!"Todos".equals(tipo) && !e.tipo.name().equals(tipo)) {
-				continue;
+			EntradaConfig entrada = (EntradaConfig) fila;
+			if ((tipo == null || entrada.tipo == tipo) && entrada.ruta.toLowerCase(java.util.Locale.ROOT).contains(buscar)) {
+				modeloValores.addRow(new Object[] { filtrar ? entrada.ruta : editorPorFormato.rutaVisible(entrada),
+						etiquetaTipo(entrada.tipo, MonitorDePID.idioma), entrada });
 			}
-
-			entradasFiltradas.add(e);
-			modeloValores.addRow(new Object[] { e.ruta, e.tipo.name(), e });
 		}
 	}
 
-	private void cargarImagen(JLabel label) {
-		try {
-			if (imagen != null && imagen.exists()) {
-				ImageIcon icon = new ImageIcon(imagen.getAbsolutePath());
-				Image img = icon.getImage().getScaledInstance(210, 210, Image.SCALE_SMOOTH);
-				label.setIcon(new ImageIcon(img));
-			} else {
-				label.setText(MonitorDePID.idioma.imagenNoEncontrada());
-			}
-		} catch (Exception e) {
-			label.setText(MonitorDePID.idioma.errorCargandoImagen());
+	private void cargarEnEditor(File archivo) throws Exception {
+		if (tablaValores.isEditing()) {
+			tablaValores.getCellEditor().cancelCellEditing();
 		}
+		try {
+			cargarArchivo(archivo);
+			ejemploActual = null;
+		} catch (Exception fallo) {
+			limpiarEditor();
+			throw fallo;
+		} finally {
+			actualizarVistaDelEditor();
+		}
+	}
+
+	private void actualizarVistaDelEditor() {
+		botonGuardar.setEnabled(archivoActual != null);
+		editorPorFormato.mostrar(extensionActual, grupos);
+		recargarTablaValores();
+		recargarApariencia();
 	}
 
 	@Override
@@ -321,6 +507,10 @@ public class ConfigsModsGUIYunenoms extends ConfigsModsGUI {
 
 		estilizarTabla(tablaArchivos, tabla, texto, borde, acento);
 		estilizarTabla(tablaValores, tabla, texto, borde, acento);
+		if (tablaValores != null && tablaValores.getParent() instanceof javax.swing.JViewport) {
+			tablaValores.getParent().setBackground(tablaValores.getBackground());
+			tablaValores.setOpaque(false);
+		}
 
 		estilizarBoton(botonAbrir, boton, Color.WHITE, borde);
 		estilizarBoton(botonGuardar, boton, Color.WHITE, borde);
@@ -335,7 +525,7 @@ public class ConfigsModsGUIYunenoms extends ConfigsModsGUI {
 		}
 
 		if (comboTipo != null) {
-			CrashDetectorGUI.estilizarComboBox(comboTipo, tabla, texto);
+			CrashDetectorGUI.estilizarComboBoxTematico(comboTipo, tabla, texto);
 		}
 
 		revalidate();
@@ -387,6 +577,9 @@ public class ConfigsModsGUIYunenoms extends ConfigsModsGUI {
 		// colorAcento.establecerNombreParaMostrar(() ->
 		// MonitorDePID.idioma.colorAcento());
 
+		mostrarEjemplos.establecerNombreParaMostrar(() -> MonitorDePID.idioma.mostrarEjemplosConfig());
+
+		ret.add(mostrarEjemplos);
 		ret.add(colorFondo);
 		ret.add(colorPanel);
 		ret.add(colorTexto);

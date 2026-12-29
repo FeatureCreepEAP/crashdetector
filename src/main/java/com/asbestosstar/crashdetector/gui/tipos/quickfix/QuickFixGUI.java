@@ -1,7 +1,10 @@
 package com.asbestosstar.crashdetector.gui.tipos.quickfix;
 
+import java.awt.BorderLayout;
 import java.awt.Component;
+import java.awt.GraphicsEnvironment;
 import java.awt.Image;
+import java.awt.Rectangle;
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
@@ -14,6 +17,8 @@ import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JViewport;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
 
@@ -45,12 +50,16 @@ public abstract class QuickFixGUI extends JFrame implements CrashDetectorGUI {
 
 	// Panel interno que contiene el contenido real (BoxLayout)
 	public JPanel panelContenido;
+	private final JScrollPane desplazamiento = new JScrollPane();
 
 	public QuickFixGUI() {
 		super();
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		this.panelContenido = new JPanel();
-		this.add(this.panelContenido);
+		desplazamiento.setViewportView(this.panelContenido);
+		desplazamiento.setBorder(null);
+		desplazamiento.getVerticalScrollBar().setUnitIncrement(16);
+		this.add(desplazamiento, BorderLayout.CENTER);
 	}
 
 	/**
@@ -79,10 +88,24 @@ public abstract class QuickFixGUI extends JFrame implements CrashDetectorGUI {
 		// Aplicar apariencia final
 		aplicarApariencia();
 
-		// Ajustar ventana
-		this.pack();
-		this.setLocationRelativeTo(null); // centrar
+		// Conservar el tamaño elegido si se recarga una ventana que ya está abierta.
+		if (!isShowing()) {
+			Rectangle espacio = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+			pack();
+			setSize(Math.min(espacio.width, Math.min(620, Math.max(320, getWidth()))),
+					Math.min(espacio.height, Math.min(360, Math.max(120, getHeight()))));
+			setLocationRelativeTo(null);
+		}
 		this.setVisible(true);
+	}
+
+	protected final void instalarVisor(JViewport visor) {
+		visor.setView(panelContenido);
+		desplazamiento.setViewport(visor);
+	}
+
+	protected final JViewport obtenerVisor() {
+		return desplazamiento.getViewport();
 	}
 
 	public QuickFix obtenerQuickFixActual() {

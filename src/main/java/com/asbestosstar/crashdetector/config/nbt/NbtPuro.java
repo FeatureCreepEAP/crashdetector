@@ -859,6 +859,11 @@ public class NbtPuro implements Nbt.Motor {
 	}
 
 	@Override
+	public Object valorOriginal(Nbt.Nodo nodo) {
+		return valor(nodo);
+	}
+
+	@Override
 	public String comoCadena(Nbt.Nodo nodo) {
 		Object v = valor(nodo);
 		if (v instanceof String) return (String) v;

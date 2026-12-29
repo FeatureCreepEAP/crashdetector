@@ -14,7 +14,7 @@
   * Rápido y Ligero.
   * Fácil de arreglar problemas en JSONs o en el propio launcher.
   * Fácil de descompilar.
-  * Fácil de hacer mods para el propio launcher.
+  * Los mods para el propio launcher de [TLauncherModding](https://github.com/TLauncherModding) amplían la compatibilidad con numerosos cargadores de mods y formatos de modpacks.
   * El formato jar hace fácil ejecutarlo en una amplia variedad de computadoras y si existe algún problema con algo como JavaFX (como en MacOS Mojave) no es demasiado difícil evitarlo.
   * Escribe el contenido de la consola en un archivo (útil para algunos analizadores de crashes antiguos).
   * Comunidad multilingüe.
@@ -83,6 +83,15 @@ Prism Launcher es ideal para usuarios que prefieren modpacks prefabricados o que
 ---
 
 ## Launchers Intermedios
+
+### 9MinecraftLauncher
+
+**Descripción:** Es un muy buen launcher y ofrece un buen rendimiento. Está en la categoría intermedia porque sigue en fase beta, tiene numerosos errores y no ofrece autenticación de cuentas.
+
+* **Ventajas:** Incluye muchos cargadores de mods, es interoperable con una amplia variedad de formatos y permite instalar mods de CurseForge, Modrinth y 9Minecraft.
+* **Desventajas:** Es de código cerrado, no permite iniciar sesión con una cuenta de Microsoft y solo está disponible para macOS (Apple Silicon e Intel), Linux (ARM e Intel) y Windows (ARM y x86).
+
+---
 
 ### Launcher Oficial de Minecraft
 

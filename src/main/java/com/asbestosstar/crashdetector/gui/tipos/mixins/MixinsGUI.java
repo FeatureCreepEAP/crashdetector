@@ -67,6 +67,8 @@ public abstract class MixinsGUI extends JFrame implements BotonDeBarraLateralDer
 	public JButton botonRecargar;
 	public JButton botonDescompilar;
 
+	/** @deprecated La ilustración del tema se pinta en el visor de detalles. */
+	@Deprecated
 	public JLabel imagenChiarru;
 	public JLabel imagenGoMix;
 
@@ -131,33 +133,11 @@ public abstract class MixinsGUI extends JFrame implements BotonDeBarraLateralDer
 		imagenChiarru = new JLabel();
 		imagenGoMix = new JLabel();
 
-		// 🔹 Panel lateral izquierdo completo para Chiarru.
-		// Se rellena entero y usa el color del tema al aplicar la apariencia.
-		JPanel panelLateralIzquierdo = new JPanel(new BorderLayout());
-		panelLateralIzquierdo.setOpaque(true);
-		panelLateralIzquierdo.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 8));
-
-		// Centrar/arrancar arriba la imagen dentro de un panel que ocupe toda la altura
-		JPanel panelImagenChiarru = new JPanel(new BorderLayout());
-		panelImagenChiarru.setOpaque(true);
-		panelImagenChiarru.add(imagenChiarru, BorderLayout.NORTH);
-
-		panelLateralIzquierdo.add(panelImagenChiarru, BorderLayout.CENTER);
-
 		JScrollPane scrollArbol = new JScrollPane(arbolMixins);
-		JScrollPane scrollDetalles = new JScrollPane(areaContenido);
+		JScrollPane scrollDetalles = crearDesplazamientoDetalles();
 
-		// 🔹 Split movible entre imagen y árbol
-		JSplitPane splitIzquierdo = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, panelLateralIzquierdo, scrollArbol);
-		splitIzquierdo.setDividerLocation(250);
-		splitIzquierdo.setResizeWeight(0.0);
-		splitIzquierdo.setContinuousLayout(true);
-		splitIzquierdo.setOneTouchExpandable(true);
-		splitIzquierdo.setBorder(null);
-
-		// 🔹 Split principal entre lado izquierdo y panel de detalles
-		JSplitPane splitPrincipal = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, splitIzquierdo, scrollDetalles);
-		splitPrincipal.setDividerLocation(650);
+		JSplitPane splitPrincipal = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, scrollArbol, scrollDetalles);
+		splitPrincipal.setDividerLocation(420);
 		splitPrincipal.setResizeWeight(0.45);
 		splitPrincipal.setContinuousLayout(true);
 		splitPrincipal.setOneTouchExpandable(true);
@@ -234,13 +214,14 @@ public abstract class MixinsGUI extends JFrame implements BotonDeBarraLateralDer
 		modeloArbol = new DefaultTreeModel(new DefaultMutableTreeNode(MonitorDePID.idioma.cargando()));
 		arbolMixins.setModel(modeloArbol);
 
-		// 🔹 Igualar visualmente la altura útil inicial del árbol al panel lateral
-		scrollArbol.getViewport().setPreferredSize(new java.awt.Dimension(420, 520));
-
 		recargarApariencia();
 
 		setVisible(true);
 		iniciarCargaPesada();
+	}
+
+	protected JScrollPane crearDesplazamientoDetalles() {
+		return new JScrollPane(areaContenido);
 	}
 
 	/**

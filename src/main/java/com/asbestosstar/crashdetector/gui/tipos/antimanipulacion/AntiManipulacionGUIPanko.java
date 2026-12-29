@@ -2,22 +2,21 @@ package com.asbestosstar.crashdetector.gui.tipos.antimanipulacion;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Image;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.BorderFactory;
 
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.Statics;
 import com.asbestosstar.crashdetector.config.ConfigColor;
 import com.asbestosstar.crashdetector.config.ElementoConfig;
+import com.asbestosstar.crashdetector.gui.tipos.FondoSelectorDeLanzadores;
 
 public class AntiManipulacionGUIPanko extends AntiManipulacionGUI {
 
@@ -31,6 +30,8 @@ public class AntiManipulacionGUIPanko extends AntiManipulacionGUI {
 	private ConfigColor colorTexto;
 	private ConfigColor colorCaja;
 	private ConfigColor colorBorde;
+	private JTextArea descripcion;
+	private JScrollPane desplazamiento;
 
 	public AntiManipulacionGUIPanko() {
 		crearColoresTema();
@@ -50,8 +51,11 @@ public class AntiManipulacionGUIPanko extends AntiManipulacionGUI {
 		inicializarModeloTabla();
 		recargarTabla();
 
-		add(crearPanelIzquierdo(), BorderLayout.WEST);
-		add(new JScrollPane(tabla), BorderLayout.CENTER);
+		descripcion = FondoSelectorDeLanzadores.crearDescripcion(MonitorDePID.idioma.advertenciaHashLento());
+		descripcion.setBorder(BorderFactory.createEmptyBorder(8, 8, 0, 8));
+		add(descripcion, BorderLayout.NORTH);
+		desplazamiento = FondoSelectorDeLanzadores.crear(tabla, IMAGEN, "/imagenes/panko.png");
+		add(desplazamiento, BorderLayout.CENTER);
 		add(crearPanelBotones(), BorderLayout.SOUTH);
 
 		recargarApariencia();
@@ -64,28 +68,6 @@ public class AntiManipulacionGUIPanko extends AntiManipulacionGUI {
 		colorTexto = ConfigColor.de("tema.panko.texto", new Color(80, 60, 40));
 		colorCaja = ConfigColor.de("tema.panko.caja", new Color(255, 250, 240));
 		colorBorde = ConfigColor.de("tema.panko.borde", new Color(210, 170, 120));
-	}
-
-	private JPanel crearPanelIzquierdo() {
-		JPanel p = new JPanel(new BorderLayout(8, 8));
-		p.setPreferredSize(new Dimension(180, 0));
-
-		JLabel img = new JLabel();
-		if (IMAGEN.exists()) {
-			ImageIcon ic = new ImageIcon(IMAGEN.getAbsolutePath());
-			Image im = ic.getImage().getScaledInstance(163, -1, Image.SCALE_SMOOTH);
-			img.setIcon(new ImageIcon(im));
-			img.setHorizontalAlignment(JLabel.CENTER);
-			img.setVerticalAlignment(JLabel.TOP);
-		}
-
-		JLabel aviso = new JLabel("<html><div style='width:140px; text-align:left;'>"
-				+ MonitorDePID.idioma.advertenciaHashLento() + "</div></html>");
-		aviso.setVerticalAlignment(JLabel.TOP);
-
-		p.add(img, BorderLayout.NORTH);
-		p.add(aviso, BorderLayout.SOUTH);
-		return p;
 	}
 
 	private JPanel crearPanelBotones() {
@@ -112,6 +94,8 @@ public class AntiManipulacionGUIPanko extends AntiManipulacionGUI {
 	public void recargarApariencia() {
 		getContentPane().setBackground(colorFondo.obtener());
 
+		descripcion.setForeground(colorTexto.obtener());
+		desplazamiento.getViewport().setBackground(colorCaja.obtener());
 		tabla.setBackground(colorCaja.obtener());
 		tabla.setForeground(colorTexto.obtener());
 		tabla.setGridColor(colorBorde.obtener());

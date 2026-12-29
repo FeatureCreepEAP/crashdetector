@@ -1,15 +1,11 @@
 package com.asbestosstar.crashdetector.gui.tipos.waifu;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.Font;
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
 
 import com.asbestosstar.crashdetector.Config;
 import com.asbestosstar.crashdetector.MonitorDePID;
@@ -17,24 +13,16 @@ import com.asbestosstar.crashdetector.config.ConfigColor;
 import com.asbestosstar.crashdetector.config.ElementoConfig;
 import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
 
-/**
- * Implementación visual inicial de NeoForge Waifu.
- *
- * NeoForge Waifu todavía no tiene una mascota propia disponible para esta GUI.
- * Por eso el espacio destinado a la ilustración muestra un marcador localizado
- * en vez de inventar o reutilizar una mascota que no corresponda.
- */
+/** Variante de ancho completo con una nota de mascota en el pie. */
 public class NeoForgeWaifuGUISinMascota extends NeoForgeWaifuGUI {
 
 	private static final long serialVersionUID = 1L;
 
 	public static final String ID = "sin_mascota";
 
-	public final ConfigColor colorFondo = ConfigColor.de("tema.neoforge_waifu.sin_mascota.fondo",
-			Config.convertirAColor(Config.obtenerInstancia().obtenerColorFondo()));
+	public final ConfigColor colorFondo = colorDeSuperficie("fondo", "282828", "222222");
 
-	public final ConfigColor colorPanel = ConfigColor.de("tema.neoforge_waifu.sin_mascota.panel",
-			Config.convertirAColor(Config.obtenerInstancia().obtenerColorCajaTexto()));
+	public final ConfigColor colorPanel = colorDeSuperficie("panel", "3C3C3C", "303030");
 
 	public final ConfigColor colorTexto = ConfigColor.de("tema.neoforge_waifu.sin_mascota.texto",
 			Config.convertirAColor(Config.obtenerInstancia().obtenerColorTexto()));
@@ -50,6 +38,17 @@ public class NeoForgeWaifuGUISinMascota extends NeoForgeWaifuGUI {
 
 	public final ConfigColor colorBorde = ConfigColor.de("tema.neoforge_waifu.sin_mascota.borde",
 			Config.convertirAColor(Config.obtenerInstancia().obtenerColorEnlace()));
+
+	private static ConfigColor colorDeSuperficie(String superficie, String anterior, String nuevo) {
+		String clave = "tema.neoforge_waifu.sin_mascota." + superficie;
+		Config config = Config.obtenerInstancia();
+		Color color = Config.convertirAColor(nuevo);
+		if (anterior.equalsIgnoreCase(config.propiedadesConfig.getProperty(clave))) {
+			config.propiedadesConfig.setProperty(clave, nuevo);
+			config.guardar();
+		}
+		return ConfigColor.de(clave, color);
+	}
 
 	private JLabel etiquetaSinMascota;
 
@@ -69,19 +68,9 @@ public class NeoForgeWaifuGUISinMascota extends NeoForgeWaifuGUI {
 	}
 
 	@Override
-	protected JPanel crearPanelMascota() {
-		JPanel panel = new JPanel(new BorderLayout());
-		panel.setPreferredSize(new Dimension(250, 0));
-		panel.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
-
-		etiquetaSinMascota = new JLabel("<html><div style='text-align:center;'>"
-				+ escaparHtml(MonitorDePID.idioma.neoforgeWaifuSinMascota()) + "</div></html>", SwingConstants.CENTER);
-		etiquetaSinMascota.setHorizontalAlignment(SwingConstants.CENTER);
-		etiquetaSinMascota.setVerticalAlignment(SwingConstants.CENTER);
-		etiquetaSinMascota.setFont(etiquetaSinMascota.getFont().deriveFont(Font.BOLD, 16f));
-
-		panel.add(etiquetaSinMascota, BorderLayout.CENTER);
-		return panel;
+	protected JLabel crearNotaMascota() {
+		etiquetaSinMascota = new JLabel(MonitorDePID.idioma.neoforgeWaifuSinMascota());
+		return etiquetaSinMascota;
 	}
 
 	@Override
@@ -103,81 +92,29 @@ public class NeoForgeWaifuGUISinMascota extends NeoForgeWaifuGUI {
 			panelTrabajo.setBackground(colorFondo.obtener());
 		}
 
-		if (panelControles != null) {
-			panelControles.setBackground(colorPanel.obtener());
-		}
-
-		if (panelConsultaAvanzada != null) {
-			panelConsultaAvanzada.setBackground(colorPanel.obtener());
-		}
-
 		if (panelBotones != null) {
 			panelBotones.setBackground(colorFondo.obtener());
 		}
 
-		if (panelMascota != null) {
-			panelMascota.setBackground(colorPanel.obtener());
-			panelMascota.setBorder(
-					BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(colorBorde.obtener(), 1),
-							BorderFactory.createEmptyBorder(12, 12, 12, 12)));
-		}
-
+		Color textoCabecera = CrashDetectorGUI.colorConContraste(colorPanel.obtener(), colorTexto.obtener());
 		if (etiquetaTitulo != null) {
-			etiquetaTitulo.setForeground(colorTexto.obtener());
+			etiquetaTitulo.setForeground(textoCabecera);
 		}
-
 		if (areaDescripcion != null) {
-			areaDescripcion.setForeground(colorTexto.obtener());
+			areaDescripcion.setForeground(textoCabecera);
 		}
-
-		if (etiquetaTipoConsulta != null) {
-			etiquetaTipoConsulta.setForeground(colorTexto.obtener());
-		}
-		if (etiquetaVariables != null) {
-			etiquetaVariables.setForeground(colorTexto.obtener());
-		}
-		if (etiquetaOperacion != null) {
-			etiquetaOperacion.setForeground(colorTexto.obtener());
-		}
-		if (etiquetaConsulta != null) {
-			etiquetaConsulta.setForeground(colorTexto.obtener());
-		}
-
 		if (etiquetaSinMascota != null) {
-			etiquetaSinMascota.setForeground(colorTexto.obtener());
-			etiquetaSinMascota.setBackground(colorPanel.obtener());
-			etiquetaSinMascota.setOpaque(true);
+			etiquetaSinMascota.setForeground(
+					CrashDetectorGUI.colorConContraste(colorFondo.obtener(), colorTexto.obtener()));
 		}
 
-		if (comboConsulta != null) {
-			CrashDetectorGUI.estilizarComboBox(comboConsulta, colorCajaTexto.obtener(), colorTexto.obtener());
-		}
-
-		if (checkEditorAvanzado != null) {
-			checkEditorAvanzado.setBackground(colorPanel.obtener());
-			checkEditorAvanzado.setForeground(colorTexto.obtener());
-		}
-
-		aplicarCajaTexto(areaVariables);
-		aplicarCajaTexto(areaConsulta);
+		estilizarFormulario(colorPanel.obtener(), colorFondo.obtener(), colorTexto.obtener());
 		aplicarCajaTexto(areaResultados);
-
-		if (campoOperacion != null) {
-			campoOperacion.setBackground(colorCajaTexto.obtener());
-			campoOperacion.setForeground(colorTexto.obtener());
-			campoOperacion.setBorder(BorderFactory.createLineBorder(colorBorde.obtener(), 1));
-		}
 
 		aplicarBoton(botonEjecutar);
 		aplicarBoton(botonCopiar);
 		aplicarBoton(botonCerrar);
 
-		if (scrollVariables != null) {
-			scrollVariables.getViewport().setBackground(colorCajaTexto.obtener());
-		}
-		if (scrollConsulta != null) {
-			scrollConsulta.getViewport().setBackground(colorCajaTexto.obtener());
-		}
 		if (scrollResultados != null) {
 			scrollResultados.getViewport().setBackground(colorCajaTexto.obtener());
 		}
@@ -201,13 +138,6 @@ public class NeoForgeWaifuGUISinMascota extends NeoForgeWaifuGUI {
 		boton.setFocusPainted(false);
 	}
 
-	private static String escaparHtml(String texto) {
-		if (texto == null) {
-			return "";
-		}
-		return texto.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
-				.replace("'", "&#39;");
-	}
 
 	@Override
 	public List<ElementoConfig> obtenerElementosConfigs() {

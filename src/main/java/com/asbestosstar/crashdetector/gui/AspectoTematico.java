@@ -124,6 +124,14 @@ final class AspectoTematico {
 	}
 
 	static final class Selector extends BasicComboBoxUI {
+		private boolean transparente() {
+			return Boolean.TRUE.equals(comboBox.getClientProperty("selector_fondo_transparente"));
+		}
+
+		private Color fondoDelValor() {
+			return fondoOpaco(comboBox, transparente() ? null : comboBox.getBackground());
+		}
+
 		@Override
 		protected void installDefaults() {
 			super.installDefaults();
@@ -156,7 +164,7 @@ final class AspectoTematico {
 				protected void paintComponent(Graphics lienzo) {
 					int x = getWidth() / 2;
 					int y = getHeight() / 2;
-					lienzo.setColor(colorTexto(fondoOpaco(comboBox, comboBox.getBackground())));
+					lienzo.setColor(colorTexto(fondoDelValor()));
 					lienzo.fillPolygon(new int[] { x - 4, x + 4, x }, new int[] { y - 2, y - 2, y + 3 }, 3);
 				}
 			};
@@ -168,9 +176,11 @@ final class AspectoTematico {
 
 		@Override
 		public void update(Graphics lienzo, JComponent componente) {
-			Color fondo = fondoOpaco(comboBox, comboBox.getBackground());
-			lienzo.setColor(fondo);
-			lienzo.fillRect(0, 0, componente.getWidth(), componente.getHeight());
+			Color fondo = fondoDelValor();
+			if (!transparente()) {
+				lienzo.setColor(fondo);
+				lienzo.fillRect(0, 0, componente.getWidth(), componente.getHeight());
+			}
 			paint(lienzo, componente);
 			lienzo.setColor(mezclar(fondo, colorTexto(fondo), 55));
 			lienzo.drawRect(0, 0, componente.getWidth() - 1, componente.getHeight() - 1);
@@ -188,12 +198,23 @@ final class AspectoTematico {
 		public void paintCurrentValue(Graphics lienzo, Rectangle area, boolean foco) {
 			java.awt.Component valor = comboBox.getRenderer().getListCellRendererComponent(listBox,
 					comboBox.getSelectedItem(), -1, false, false);
-			Color fondo = fondoOpaco(comboBox, comboBox.getBackground());
+			Color fondo = fondoDelValor();
 			valor.setFont(comboBox.getFont());
 			valor.setBackground(fondo);
 			valor.setForeground(colorTexto(fondo));
-			currentValuePane.paintComponent(lienzo, valor, comboBox, area.x, area.y, area.width, area.height,
-					valor instanceof javax.swing.JPanel);
+			JComponent componente = valor instanceof JComponent ? (JComponent) valor : null;
+			boolean quitarFondo = transparente() && componente != null && componente.isOpaque();
+			if (quitarFondo) {
+				componente.setOpaque(false);
+			}
+			try {
+				currentValuePane.paintComponent(lienzo, valor, comboBox, area.x, area.y, area.width, area.height,
+						valor instanceof javax.swing.JPanel);
+			} finally {
+				if (quitarFondo) {
+					componente.setOpaque(true);
+				}
+			}
 		}
 	}
 

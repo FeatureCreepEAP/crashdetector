@@ -1129,7 +1129,13 @@ public class FaltasClases implements Verificaciones {
 
 					if (clase != null) {
 
-						modsEncontrados.addAll(WaifuAPI.obtanerModDesdeClase(clase));
+						try {
+							modsEncontrados.addAll(WaifuAPI.obtanerModDesdeClase(clase));
+						} catch (WaifuAPI.LimiteDeSolicitudes e) {
+							JOptionPane.showMessageDialog(null, e.getMessage(),
+									MonitorDePID.idioma.resultadosDeBusqueda(), JOptionPane.WARNING_MESSAGE);
+							return;
+						}
 
 						JTextArea textoResultados = new JTextArea(15, 40);
 						textoResultados.setEditable(false);

@@ -7,13 +7,11 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.Image;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
@@ -23,7 +21,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
-import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableCellRenderer;
 
@@ -32,6 +29,8 @@ import com.asbestosstar.crashdetector.Statics;
 import com.asbestosstar.crashdetector.config.ConfigColor;
 import com.asbestosstar.crashdetector.config.ElementoConfig;
 import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
+import com.asbestosstar.crashdetector.gui.tipos.EnlacesSelectorDeLanzadores;
+import com.asbestosstar.crashdetector.gui.tipos.FondoSelectorDeLanzadores;
 
 /**
  * GUI para "lanzadores buenos" (alentados). - JSON: arreglo de strings (IDs). -
@@ -51,8 +50,9 @@ public class LanzerBuenoGUIMaidMint extends LanzerBuenoGUI {
 	private JButton botonQuitar;
 	private JButton botonGuardar;
 	private JButton botonCancelar;
-	private JLabel imagenLabel;
-	private JLabel etiquetaAviso;
+	private JScrollPane desplazamiento;
+	private JLabel descripcion;
+	private EnlacesSelectorDeLanzadores enlaces;
 	private JPanel panelPrincipal;
 	private JLabel etiquetaTitulo;
 	private JComboBox<String> comboLanzadores;
@@ -103,31 +103,6 @@ public class LanzerBuenoGUIMaidMint extends LanzerBuenoGUI {
 		gbc.insets = new java.awt.Insets(5, 5, 5, 5);
 		gbc.fill = GridBagConstraints.BOTH;
 
-		// Panel izquierdo: imagen + mensaje debajo
-		JPanel panelIzquierdo = new JPanel(new BorderLayout());
-		panelIzquierdo.setPreferredSize(new Dimension(220, 0));
-		panelIzquierdo.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 10));
-		panelIzquierdo.setOpaque(true);
-
-		imagenLabel = new JLabel();
-		imagenLabel.setHorizontalAlignment(SwingConstants.CENTER);
-		imagenLabel.setVerticalAlignment(SwingConstants.TOP);
-		cargarImagen();
-
-		etiquetaAviso = crearEtiquetaAvisoBajoImagen();
-
-		panelIzquierdo.add(imagenLabel, BorderLayout.NORTH);
-		panelIzquierdo.add(etiquetaAviso, BorderLayout.SOUTH);
-
-		aplicarFondoPanelIzquierdo(panelIzquierdo);
-
-		gbc.gridx = 0;
-		gbc.gridy = 0;
-		gbc.gridheight = 6;
-		gbc.weightx = 0.25;
-		gbc.weighty = 1.0;
-		panelPrincipal.add(panelIzquierdo, gbc);
-
 		// Título
 		etiquetaTitulo = new JLabel(MonitorDePID.idioma.lanzadoresRecomendados());
 		etiquetaTitulo.setFont(new Font("Segoe UI", Font.BOLD, 16));
@@ -146,7 +121,7 @@ public class LanzerBuenoGUIMaidMint extends LanzerBuenoGUI {
 		panelAcciones.add(botonAgregar);
 		panelAcciones.add(botonQuitar);
 
-		JScrollPane scroll = new JScrollPane(tablaRecomendados);
+		desplazamiento = FondoSelectorDeLanzadores.crear(tablaRecomendados, imagen, "/imagenes/maid_mint.png");
 
 		JPanel panelGuardado = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 		panelGuardado.setOpaque(true);
@@ -156,29 +131,26 @@ public class LanzerBuenoGUIMaidMint extends LanzerBuenoGUI {
 		panelGuardado.add(botonGuardar);
 		panelGuardado.add(botonCancelar);
 
-		// Layout derecha
-		gbc.gridx = 1;
+		descripcion = new JLabel("<html>" + MonitorDePID.idioma.descripcionSelectorLanzadoresRecomendados() + "</html>");
+		descripcion.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+		gbc.gridx = 0;
 		gbc.gridy = 0;
-		gbc.gridheight = 1;
-		gbc.gridwidth = 2;
-		gbc.weightx = 0.75;
-		gbc.weighty = 0.06;
+		gbc.weightx = 1;
 		panelPrincipal.add(etiquetaTitulo, gbc);
-
-		gbc.gridy = 1;
-		gbc.weighty = 0.08;
+		gbc.gridy++;
+		panelPrincipal.add(descripcion, gbc);
+		gbc.gridy++;
+		enlaces = new EnlacesSelectorDeLanzadores(this::abrirURL);
+		panelPrincipal.add(enlaces, gbc);
+		gbc.gridy++;
 		panelPrincipal.add(comboLanzadores, gbc);
-
-		gbc.gridy = 2;
-		gbc.weighty = 0.08;
+		gbc.gridy++;
 		panelPrincipal.add(panelAcciones, gbc);
-
-		gbc.gridy = 3;
-		gbc.weighty = 0.68;
-		panelPrincipal.add(scroll, gbc);
-
-		gbc.gridy = 4;
-		gbc.weighty = 0.10;
+		gbc.gridy++;
+		gbc.weighty = 1;
+		panelPrincipal.add(desplazamiento, gbc);
+		gbc.gridy++;
+		gbc.weighty = 0;
 		panelPrincipal.add(panelGuardado, gbc);
 
 		getContentPane().add(panelPrincipal, BorderLayout.CENTER);
@@ -193,56 +165,6 @@ public class LanzerBuenoGUIMaidMint extends LanzerBuenoGUI {
 		setLocationRelativeTo(getOwner());
 		recargarApariencia();
 		setVisible(true);
-	}
-
-	/**
-	 * Mensaje breve bajo la imagen.
-	 */
-	private JLabel crearEtiquetaAvisoBajoImagen() {
-		JLabel lbl = new JLabel("<html><div style='width:200px; text-align:center;'>"
-				+ MonitorDePID.idioma.lanzadoresRecomendadosAviso() + "</div></html>");
-		lbl.setFont(new Font("Segoe UI", Font.PLAIN, 11));
-		lbl.setHorizontalAlignment(SwingConstants.CENTER);
-		lbl.setForeground(colorTexto.obtener());
-		lbl.setOpaque(false);
-		return lbl;
-	}
-
-	/**
-	 * Evita paneles “blancos” imponiendo el fondo del tema.
-	 */
-	private void aplicarFondoPanelIzquierdo(JPanel panelIzquierdo) {
-		if (panelIzquierdo != null) {
-			panelIzquierdo.setBackground(colorFondoVentana.obtener());
-		}
-		if (imagenLabel != null) {
-			imagenLabel.setOpaque(true);
-			imagenLabel.setBackground(colorFondoVentana.obtener());
-		}
-	}
-
-	/**
-	 * Carga imagen del personaje.
-	 */
-	private void cargarImagen() {
-		try {
-			if (imagen.exists()) {
-				ImageIcon icon = new ImageIcon(imagen.getAbsolutePath());
-				Image img = icon.getImage();
-
-				int newWidth = 200;
-				int newHeight = (int) ((double) img.getHeight(null) / img.getWidth(null) * newWidth);
-
-				img = img.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
-				imagenLabel.setIcon(new ImageIcon(img));
-			} else {
-				imagenLabel.setText(MonitorDePID.idioma.imagenNoEncontrada());
-				imagenLabel.setForeground(colorTexto.obtener());
-			}
-		} catch (Exception e) {
-			imagenLabel.setText(MonitorDePID.idioma.errorCargandoImagen());
-			imagenLabel.setForeground(colorTexto.obtener());
-		}
 	}
 
 	/**
@@ -263,7 +185,7 @@ public class LanzerBuenoGUIMaidMint extends LanzerBuenoGUI {
 
 				String id = value == null ? "" : value.toString();
 				JLabel label = new JLabel(id);
-				label.setOpaque(true);
+				label.setOpaque(isSelected);
 				label.setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
 				label.setFont(new Font("Segoe UI", Font.PLAIN, 13));
 
@@ -361,6 +283,7 @@ public class LanzerBuenoGUIMaidMint extends LanzerBuenoGUI {
 		botonQuitar.setEnabled(modeloRecomendados.getRowCount() > 0);
 	}
 
+
 	private void agregarListeners() {
 		botonAgregar.addActionListener(e -> {
 			String id = (String) comboLanzadores.getSelectedItem();
@@ -400,12 +323,8 @@ public class LanzerBuenoGUIMaidMint extends LanzerBuenoGUI {
 
 		etiquetaTitulo.setForeground(colorTexto.obtener());
 
-		if (etiquetaAviso != null) {
-			etiquetaAviso.setForeground(colorTexto.obtener());
-		}
-		if (imagenLabel != null) {
-			imagenLabel.setBackground(colorFondoVentana.obtener());
-		}
+		descripcion.setForeground(colorTexto.obtener());
+		desplazamiento.getViewport().setBackground(colorTabla.obtener());
 
 		tablaRecomendados.setBackground(colorTabla.obtener());
 		tablaRecomendados.setForeground(colorTexto.obtener());
@@ -415,6 +334,7 @@ public class LanzerBuenoGUIMaidMint extends LanzerBuenoGUI {
 		estilizarBoton(botonQuitar);
 		estilizarBoton(botonGuardar);
 		estilizarBoton(botonCancelar);
+		enlaces.estilizar(this::estilizarBoton);
 
 		estilizarCombo(comboLanzadores);
 

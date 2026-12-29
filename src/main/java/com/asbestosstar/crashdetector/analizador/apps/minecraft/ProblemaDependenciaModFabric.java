@@ -20,6 +20,7 @@ import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 public class ProblemaDependenciaModFabric implements Verificaciones {
 
 	private boolean activado = false;
+	private final BusquedaDependenciasWaifu faltantesWaifu = new BusquedaDependenciasWaifu();
 
 	private final Set<String> problemasDetectados = new LinkedHashSet<String>();
 	private final Set<String> problemasSalida = new LinkedHashSet<String>();
@@ -209,6 +210,7 @@ public class ProblemaDependenciaModFabric implements Verificaciones {
 
 		registrarProblema(consola, numeroDeLinea,
 				MonitorDePID.idioma.dependenciaFaltanteMinima(mod, dependencia, version));
+		faltantesWaifu.agregar(dependencia);
 		return true;
 	}
 
@@ -255,6 +257,7 @@ public class ProblemaDependenciaModFabric implements Verificaciones {
 
 		registrarProblema(consola, numeroDeLinea,
 				MonitorDePID.idioma.dependenciaFaltanteWildcard(mod, dependencia, version));
+		faltantesWaifu.agregar(dependencia);
 		return true;
 	}
 
@@ -563,6 +566,7 @@ public class ProblemaDependenciaModFabric implements Verificaciones {
 			builder.agregarEtiqueta(problema);
 		}
 
+		faltantesWaifu.agregarBoton(builder);
 		return builder.construir();
 	}
 

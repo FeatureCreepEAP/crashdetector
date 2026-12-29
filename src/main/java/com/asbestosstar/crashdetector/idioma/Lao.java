@@ -484,6 +484,26 @@ public class Lao implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "ທ່ານສາມາດແບ່ງປັນລາຍງານເພື່ອຂໍຄວາມຊ່ວຍເຫຼືອ, ອັບໂຫຼດບັນທຶກແຕ່ລະອັນ ຫຼືແບ່ງປັນຊຸດເກມ. ພວກເຮົາຄິດຮອດ Momose Nina.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "ບັນທຶກແຕ່ລະອັນ";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "ຄວາມເປັນສ່ວນຕົວ ແລະການຕັ້ງຄ່າ";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "ຜົນລ່າສຸດ";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "ບັນທຶກການຕັ້ງຄ່າການແບ່ງປັນ";
 	}
@@ -14691,6 +14711,31 @@ public class Lao implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "ເວີຊັນນີ້ບໍ່ມີການອັບເດດອີກແລ້ວ";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "ທຸກເວີຊັນ";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "ເລືອກເວີຊັນ ແລະ ຕົວໂຫຼດ";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU ບໍ່ສາມາດປະມວນຜົນຄຳຄົ້ນຫາໃຫ້ສຳເລັດທັນເວລາ. ລອງໃຊ້ຕົວກອງທີ່ເຈາະຈົງກວ່ານີ້.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU ອະນຸຍາດພຽງໜຶ່ງຄຳຂໍຕໍ່ນາທີ (HTTP 429). ກະລຸນາລໍຖ້າຢ່າງໜ້ອຍໜຶ່ງນາທີກ່ອນລອງໃໝ່.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "NeoForge Waifu ໃນ CrashDetector ອະນຸຍາດສະເພາະຄຳສັ່ງ GraphQL ແບບອ່ານຢ່າງດຽວ.";
 	}
@@ -15373,4 +15418,49 @@ public class Lao implements Idioma {
 				+ "<br><br>"
 				+ "<b>ວິທີແກ້ໄຂ:</b> ຕິດຕັ້ງເວີຊັນ Java ທີ່ຕອບສະໜອງ ຫຼືອັບເດດ ຫຼືລຶບໂມດ";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "ຕົວຢ່າງ";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "ສະແດງຕົວຢ່າງການຕັ້ງຄ່າໃນແຖບດ້ານຂ້າງ";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "ທັງໝົດ";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "ຄ່າບູລີນ";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "ຈຳນວນເຕັມ";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "ຈຳນວນເຕັມແບບຍາວ";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "ຈຳນວນທົດສະນິຍົມ";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "ຂໍ້ຄວາມ";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "ປ້ອນລະຫັດໃໝ່ທີ່ບໍ່ຫວ່າງ";
+	}
+
 }

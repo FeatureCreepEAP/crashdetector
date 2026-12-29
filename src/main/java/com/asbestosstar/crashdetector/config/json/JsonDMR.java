@@ -170,9 +170,22 @@ public class JsonDMR implements Json.Motor {
 	@Override
 	public Json.Nodo en(Json.Nodo arreglo, int indice) {
 		ModelNode n = (ModelNode) arreglo.interno;
-		if (n.asType() != ModelType.LIST)
+		if (n.getType() != ModelType.LIST)
 			throw new IllegalStateException("No es arreglo");
 		return new Json.Nodo(n.get(indice), this, n, null, indice);
+	}
+
+	@Override
+	public Object valorOriginal(Json.Nodo nodo) {
+		ModelNode valor = (ModelNode) nodo.interno;
+		switch (valor.getType()) {
+		case STRING: return valor.asString();
+		case BOOLEAN: return valor.asBoolean();
+		case INT: return valor.asInt();
+		case LONG: return valor.asLong();
+		case DOUBLE: return valor.asDouble();
+		default: return null;
+		}
 	}
 
 	@Override
@@ -198,5 +211,9 @@ public class JsonDMR implements Json.Motor {
 	@Override
 	public double comoDouble(Json.Nodo nodo) {
 		return ((ModelNode) nodo.interno).asDouble();
+	}
+	@Override
+	public void quitarElemento(Json.Nodo nodo, int indice) {
+		((ModelNode) nodo.interno).remove(indice);
 	}
 }

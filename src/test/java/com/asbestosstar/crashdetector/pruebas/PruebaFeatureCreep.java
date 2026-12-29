@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.Consola;
+import com.asbestosstar.crashdetector.analizador.QuickFix;
 import com.asbestosstar.crashdetector.analizador.Criticalidad;
 import com.asbestosstar.crashdetector.analizador.general.AdvertenciaHotSpotAttachFeatureCreep;
 import com.asbestosstar.crashdetector.analizador.general.ErrorDependenciaModuloFeatureCreep;
@@ -27,6 +28,24 @@ import com.asbestosstar.crashdetector.idioma.Espanol;
 		"com.asbestosstar.crashdetector.analizador.general.ErrorMixinBootstrapFeatureCreep" },
 		nota = "Cubre deteccion de errores de FeatureCreep y falsos positivos")
 class PruebaFeatureCreep {
+	@Test
+	void soloBuscaDependenciasExplicitasDeFeatureCreep() throws Exception {
+		String[] mensajes = {
+				"Unmet dependency: module ExampleAddon requires module 'Library-Addon'",
+				"Unmet dependency: module ExampleAddon requires module Library Addon",
+				"Unmet dependency: module ExampleAddon requires module minecraft",
+				"Unmet dependency: module ExampleAddon requires module FeatureCreep",
+				"Cyclic dependency between modules ExampleAddon and LibraryAddon",
+				"IncompatibleEventListenerMethodReference in module ExampleAddon" };
+		for (int indice = 0; indice < mensajes.length; indice++) {
+			String linea = "[FeatureCreep] " + mensajes[indice];
+			ErrorDependenciaModuloFeatureCreep verificacion = new ErrorDependenciaModuloFeatureCreep();
+			verificacion.verificarPorLinea(ConsolaPrueba.crearConLineas(new String[] { linea }), linea, 1);
+			assertTrue(verificacion.activado(), linea);
+			assertTrue((verificacion.solucion() != QuickFix.NINGUN) == (indice == 0), linea);
+		}
+	}
+
 
 	@BeforeEach
 	void preparar() {

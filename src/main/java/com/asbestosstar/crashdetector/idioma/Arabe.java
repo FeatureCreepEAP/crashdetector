@@ -478,6 +478,26 @@ public class Arabe implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "يمكنك مشاركة تقرير للدعم أو رفع السجلات منفردة أو مشاركة نسخة من اللعبة. نفتقد Momose Nina.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "السجلات الفردية";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "الخصوصية والإعدادات";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "أحدث نتيجة";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "حفظ إعدادات المشاركة";
 	}
@@ -14412,6 +14432,31 @@ public class Arabe implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "لم يعد هذا الإصدار يتلقى تحديثات";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "جميع الإصدارات";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "اختر إصدارًا ومحمّلًا";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "لم يتمكن WAIFU من إكمال الاستعلام في الوقت المحدد. جرّب استخدام عوامل تصفية أكثر تحديدًا.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "تسمح خدمة NeoForge WAIFU بطلب واحد في الدقيقة (HTTP 429). انتظر دقيقة واحدة على الأقل قبل إعادة المحاولة.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "يسمح NeoForge Waifu في CrashDetector باستعلامات GraphQL للقراءة فقط.";
 	}
@@ -15096,4 +15141,49 @@ public class Arabe implements Idioma {
 				+ "<br><br>"
 				+ "<b>الحل:</b> قم بتثبيت إصدار جافا يلبي المتطلبات أو قم بتحديث أو إزالة المود.";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "مثال";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "إظهار أمثلة الإعدادات في الشريط الجانبي";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "الكل";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "منطقي";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "عدد صحيح";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "عدد صحيح طويل";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "عدد عشري";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "نص";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "أدخل مفتاحًا جديدًا غير فارغ.";
+	}
+
 }

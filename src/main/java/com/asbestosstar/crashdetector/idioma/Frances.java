@@ -484,6 +484,26 @@ public class Frances implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "Vous pouvez partager un rapport d’assistance, envoyer des journaux séparément ou partager une instance. Momose Nina nous manque.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "Journaux individuels";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "Confidentialité et paramètres";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "Dernier résultat";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "Enregistrer la configuration de partage";
 	}
@@ -15085,6 +15105,31 @@ public class Frances implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "Cette version n’est plus mise à jour";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "Toutes les versions";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "Choisissez une version et un chargeur";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU n’a pas pu terminer la requête dans le délai imparti. Essayez des filtres plus précis.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU autorise une requête par minute (HTTP 429). Attendez au moins une minute avant de réessayer.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "NeoForge Waifu dans CrashDetector n’autorise que les requêtes GraphQL en lecture seule.";
 	}
@@ -15767,4 +15812,49 @@ public class Frances implements Idioma {
 				+ "<br><br>"
 				+ "<b>Solution :</b> installez une version de Java conforme a l'exigence ou mettez a jour/supprimez le mod.";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "Exemple";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "Afficher les exemples de configuration dans la barre latérale";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "Tous";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "Booléen";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "Entier";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "Entier long";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "Décimal";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "Texte";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "Saisissez une nouvelle clé non vide.";
+	}
+
 }

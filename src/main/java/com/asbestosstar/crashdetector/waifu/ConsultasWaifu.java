@@ -64,20 +64,20 @@ public final class ConsultasWaifu {
 		registrar(new ConsultaPredefinida(ID_MODS, "Mods",
 				"query Mods($version: String!, $loader: Loader!, $predicate: ModPredicate, $cursor: ID) {\n"
 						+ "  gameVersion(version: $version, loader: $loader) {\n"
-						+ "    mods(where: $predicate, after: $cursor) {\n" + "      count\n"
+						+ "    version loader\n" + "    mods(where: $predicate, after: $cursor) {\n" + "      count\n"
 						+ "      pageInfo { hasNextPage endCursor }\n" + "      edges {\n" + "        node {\n"
 						+ "          id name version authors license modIds\n"
-						+ "          curseforgeProjectId modrinthProjectId mavenCoordinates indexedOn\n" + "        }\n"
+						+ "          curseforgeProjectId modrinthProjectId mavenCoordinates\n" + "        }\n"
 						+ "      }\n" + "    }\n" + "  }\n" + "}",
 				"{\"version\":\"\",\"loader\":\"NeoForge\",\"predicate\":null,\"cursor\":null}"));
 
 		registrar(new ConsultaPredefinida(ID_MODS_BY_ID, "ModsById",
 				"query ModsById($version: String!, $loader: Loader!, $ids: [Int!]!, $cursor: ID) {\n"
 						+ "  gameVersion(version: $version, loader: $loader) {\n"
-						+ "    modsById(ids: $ids, after: $cursor) {\n" + "      count\n"
+						+ "    version loader\n" + "    modsById(ids: $ids, after: $cursor) {\n" + "      count\n"
 						+ "      pageInfo { hasNextPage endCursor }\n" + "      edges {\n" + "        node {\n"
 						+ "          id name version authors license modIds\n"
-						+ "          curseforgeProjectId modrinthProjectId mavenCoordinates indexedOn\n" + "        }\n"
+						+ "          curseforgeProjectId modrinthProjectId mavenCoordinates\n" + "        }\n"
 						+ "      }\n" + "    }\n" + "  }\n" + "}",
 				"{\"version\":\"\",\"loader\":\"NeoForge\",\"ids\":[],\"cursor\":null}"));
 
@@ -94,27 +94,27 @@ public final class ConsultasWaifu {
 
 		registrar(new ConsultaPredefinida(ID_CLASSES, "Classes",
 				"query Classes($version: String!, $loader: Loader!, $predicate: ClassPredicate, $cursor: ID) {\n"
-						+ "  gameVersion(version: $version, loader: $loader) {\n"
+						+ "  gameVersion(version: $version, loader: $loader) {\n" + "    version loader\n"
 						+ "    classes(where: $predicate, after: $cursor) {\n" + "      count\n"
 						+ "      pageInfo { hasNextPage endCursor }\n" + "      edges {\n" + "        node {\n"
-						+ "          id name\n" + "          definitions { name mod { id name } }\n" + "        }\n"
+						+ "          id name\n" + "          definitions { name mod { id name modIds curseforgeProjectId modrinthProjectId } }\n" + "        }\n"
 						+ "      }\n" + "    }\n" + "  }\n" + "}",
 				"{\"version\":\"\",\"loader\":\"NeoForge\",\"predicate\":null,\"cursor\":null}"));
 
 		registrar(new ConsultaPredefinida(ID_CLASS, "ClassByName",
 				"query ClassByName($version: String!, $loader: Loader!, $name: String!) {\n"
-						+ "  gameVersion(version: $version, loader: $loader) {\n" + "    class(name: $name) {\n"
-						+ "      id name\n" + "      definitions { name parents mod { id name } }\n"
+						+ "  gameVersion(version: $version, loader: $loader) {\n" + "    version loader\n" + "    class(name: $name) {\n"
+						+ "      id name\n" + "      definitions { name parents mod { id name modIds curseforgeProjectId modrinthProjectId } }\n"
 						+ "      methods { id name descriptor }\n" + "      fields { id name type }\n"
 						+ "      inheritors { id name depth }\n" + "    }\n" + "  }\n" + "}",
 				"{\"version\":\"\",\"loader\":\"NeoForge\",\"name\":\"\"}"));
 
 		registrar(new ConsultaPredefinida(ID_CLASS_DEFINITIONS, "ClassDefinitions",
 				"query ClassDefinitions($version: String!, $loader: Loader!, $predicate: ClassDefinitionPredicate, $cursor: ID) {\n"
-						+ "  gameVersion(version: $version, loader: $loader) {\n"
+						+ "  gameVersion(version: $version, loader: $loader) {\n" + "    version loader\n"
 						+ "    classDefinitions(where: $predicate, after: $cursor) {\n" + "      count\n"
 						+ "      pageInfo { hasNextPage endCursor }\n" + "      edges {\n" + "        node {\n"
-						+ "          name parents\n" + "          mod { id name }\n"
+						+ "          name parents\n" + "          mod { id name modIds curseforgeProjectId modrinthProjectId }\n"
 						+ "          annotations { type value }\n" + "        }\n" + "      }\n" + "    }\n" + "  }\n"
 						+ "}",
 				"{\"version\":\"\",\"loader\":\"NeoForge\",\"predicate\":null,\"cursor\":null}"));

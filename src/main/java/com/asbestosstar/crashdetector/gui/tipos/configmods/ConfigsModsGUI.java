@@ -66,12 +66,69 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 	public Object nodoActual;
 	public String extensionActual;
 
-	public static class EntradaConfig {
+	final List<GrupoConfig> grupos = new ArrayList<>();
+	private GrupoConfig grupoActual;
+	final List<FilaConfig> filasRaiz = new ArrayList<>();
+
+	interface FilaConfig { }
+
+	private void agregarFila(FilaConfig fila) {
+		(grupoActual == null ? filasRaiz : grupoActual.hijos).add(fila);
+	}
+
+	static final class GrupoConfig implements FilaConfig {
+		final List<FilaConfig> hijos = new ArrayList<>();
+		final GrupoConfig padre;
+		final String ruta;
+		final String rutaOriginal;
+		final String nombre;
+		final boolean lista;
+		Object nodoLista;
+		Object nodoObjeto;
+
+		GrupoConfig(GrupoConfig padre, String ruta, String etiquetaRaiz, boolean lista) {
+			this.padre = padre;
+			this.rutaOriginal = ruta;
+			this.ruta = ruta.isEmpty() ? etiquetaRaiz : ruta;
+			this.nombre = padre == null ? this.ruta : padre.nombreDeHijo(ruta);
+			this.lista = lista;
+		}
+
+		String nombreDeHijo(String rutaHijo) {
+			if (rutaOriginal.isEmpty()) return rutaHijo;
+			if (rutaHijo.startsWith(rutaOriginal + ".")) return rutaHijo.substring(rutaOriginal.length() + 1);
+			if (lista && rutaHijo.startsWith(rutaOriginal + "[")) return rutaHijo.substring(rutaOriginal.length());
+			return rutaHijo;
+		}
+
+		@Override
+		public String toString() {
+			return ruta;
+		}
+	}
+
+	private void enGrupo(String ruta, boolean lista, Runnable accion) {
+		GrupoConfig anterior = grupoActual;
+		GrupoConfig grupo = new GrupoConfig(anterior, ruta, lista ? "[ ]" : extensionActual, lista);
+		agregarFila(grupo);
+		grupoActual = grupo;
+		grupos.add(grupo);
+		try {
+			accion.run();
+		} finally {
+			grupoActual = anterior;
+		}
+	}
+
+	public static class EntradaConfig implements FilaConfig {
 		public String ruta;
 		public String valor;
 		public TipoValor tipo;
 		public Object nodo;
 		public JComponent editor;
+		GrupoConfig grupo;
+		boolean soloLectura;
+		Class<?> anchoNumerico;
 	}
 
 	public enum TipoValor {
@@ -181,61 +238,80 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 		return n.substring(p + 1);
 	}
 
+	void cargarEjemplo(EjemplosConfigMods ejemplo) throws Exception {
+		cargarDatos(null, ejemplo.extension, ejemplo.datos());
+	}
+
 	public void cargarArchivo(File archivo) throws Exception {
-		if (archivo == null) {
-			return;
+		if (archivo != null) {
+			cargarDatos(archivo, extension(archivo), Files.readAllBytes(archivo.toPath()));
 		}
+	}
 
-		archivoActual = archivo;
-		extensionActual = extension(archivo);
-		entradas.clear();
-
-		if ("nbt".equals(extensionActual) || "dat".equals(extensionActual)) {
-			nodoActual = Nbt.leerArchivo(archivo);
-			extraerNbt((Nbt.Nodo) nodoActual, "");
-		} else {
-			String texto = new String(Files.readAllBytes(archivo.toPath()), StandardCharsets.UTF_8);
-
-			if ("json".equals(extensionActual)) {
-				nodoActual = Json.leer(texto);
-				extraerJson((Json.Nodo) nodoActual, "");
-			} else if ("jsonc".equals(extensionActual)) {
-				nodoActual = Jsonc.leer(texto);
-				extraerJson((Json.Nodo) nodoActual, "");
-			} else if ("json5".equals(extensionActual)) {
-				nodoActual = Json5.leer(texto);
-				extraerJson((Json.Nodo) nodoActual, "");
-			} else if ("yaml".equals(extensionActual) || "yml".equals(extensionActual)) {
-				nodoActual = Yaml.leer(texto);
-				extraerYaml((Yaml.Nodo) nodoActual, "");
-			} else if ("toml".equals(extensionActual)) {
-				nodoActual = Toml.leer(texto);
-				extraerToml((Toml.Nodo) nodoActual, "");
-			} else if ("ini".equals(extensionActual) || "cfg".equals(extensionActual)) {
-				nodoActual = Ini.leer(texto);
-				extraerIni((Ini.Nodo) nodoActual);
-			} else if ("conf".equals(extensionActual) || "hocon".equals(extensionActual)) {
-				nodoActual = Hocon.leer(texto);
-				extraerHocon((Hocon.Nodo) nodoActual, "");
-			} else if ("dmr".equals(extensionActual)) {
-				nodoActual = Dmr.leer(texto);
-				extraerJson((Json.Nodo) nodoActual, "");
-			} else if ("snbt".equals(extensionActual)) {
-				nodoActual = Snbt.leer(texto);
-				extraerNbt((Nbt.Nodo) nodoActual, "");
-			} else if ("properties".equals(extensionActual)) {
-				nodoActual = leerProperties(archivo);
-				extraerProperties((Properties) nodoActual);
-			} else if ("xml".equals(extensionActual)) {
-				nodoActual = leerXml(archivo);
-				extraerXml(((Document) nodoActual).getDocumentElement(), "");
+	static Object leerDatos(String extension, byte[] datos, boolean ejemplo) throws Exception {
+		if ("nbt".equals(extension) || "dat".equals(extension)) {
+			return Nbt.leerAuto(datos);
+		}
+		if ("xml".equals(extension)) {
+			return DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(new java.io.ByteArrayInputStream(datos));
+		}
+		String texto = new String(datos, StandardCharsets.UTF_8);
+		switch (extension) {
+		case "json": return Json.leer(texto);
+		case "jsonc": return Jsonc.leer(texto);
+		case "json5": return Json5.leer(texto);
+		case "yaml": case "yml": return Yaml.leer(texto);
+		case "toml": return Toml.leer(texto);
+		case "ini": case "cfg": return Ini.leer(texto);
+		case "conf": case "hocon": return Hocon.leer(texto);
+		case "dmr": return Dmr.leer(texto);
+		case "snbt": return Snbt.leer(texto);
+		case "properties":
+			Properties propiedades = new Properties();
+			if (ejemplo) {
+				propiedades.load(new java.io.StringReader(texto));
 			} else {
-				throw new IllegalStateException(MonitorDePID.idioma.archivoNoSoportado());
+				propiedades.load(new java.io.ByteArrayInputStream(datos));
 			}
+			return propiedades;
+		default: throw new IllegalStateException(MonitorDePID.idioma.archivoNoSoportado());
 		}
+	}
 
-		for (EntradaConfig e : entradas) {
-			e.editor = crearEditor(e);
+	private void cargarDatos(File archivo, String extension, byte[] datos) throws Exception {
+		// Analizar antes de sustituir el documento que está abierto.
+		Object nodo = "xml".equals(extension) && archivo != null ? leerXml(archivo)
+				: leerDatos(extension, datos, archivo == null);
+		archivoActual = archivo;
+		extensionActual = extension;
+		nodoActual = nodo;
+		reconstruirFilas();
+	}
+
+	void reconstruirFilas() {
+		Object nodo = nodoActual;
+		entradas.clear();
+		grupos.clear();
+		filasRaiz.clear();
+		if (nodo instanceof Json.Nodo) {
+			extraerJson((Json.Nodo) nodo, "");
+		} else if (nodo instanceof Yaml.Nodo) {
+			extraerYaml((Yaml.Nodo) nodo, "");
+		} else if (nodo instanceof Toml.Nodo) {
+			extraerToml((Toml.Nodo) nodo, "");
+		} else if (nodo instanceof Ini.Nodo) {
+			extraerIni((Ini.Nodo) nodo);
+		} else if (nodo instanceof Hocon.Nodo) {
+			extraerHocon((Hocon.Nodo) nodo, "");
+		} else if (nodo instanceof Nbt.Nodo) {
+			extraerNbt((Nbt.Nodo) nodo, "");
+		} else if (nodo instanceof Properties) {
+			extraerProperties((Properties) nodo);
+		} else if (nodo instanceof Document) {
+			extraerXml(((Document) nodo).getDocumentElement(), "");
+		}
+		for (EntradaConfig entrada : entradas) {
+			entrada.editor = crearEditor(entrada);
 		}
 	}
 
@@ -277,22 +353,140 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 		Files.write(archivoActual.toPath(), texto.getBytes(StandardCharsets.UTF_8));
 	}
 
+	GrupoConfig crearSubnodo(GrupoConfig padre, String clave, boolean lista) {
+		int posicion = grupos.indexOf(padre);
+		if (posicion < 0 || !claveDisponible(padre.nodoObjeto, clave)) {
+			throw new IllegalArgumentException(MonitorDePID.idioma.claveConfig());
+		}
+		actualizarValoresDesdeEditores();
+		insertarSubnodo(padre.nodoObjeto, clave, lista);
+		reconstruirFilas();
+		for (FilaConfig fila : grupos.get(posicion).hijos) {
+			if (fila instanceof GrupoConfig && clave.equals(((GrupoConfig) fila).nombre)) {
+				return (GrupoConfig) fila;
+			}
+		}
+		throw new IllegalStateException(MonitorDePID.idioma.errorGuardandoConfig());
+	}
+
+	static boolean claveDisponible(Object nodo, String clave) {
+		if (clave == null || clave.trim().isEmpty() || clave.chars().anyMatch(Character::isISOControl)) return false;
+		if (nodo instanceof Json.Nodo) return ((Json.Nodo) nodo).esObjeto() && !((Json.Nodo) nodo).claves().contains(clave);
+		if (nodo instanceof Yaml.Nodo) return ((Yaml.Nodo) nodo).esObjeto() && !((Yaml.Nodo) nodo).claves().contains(clave);
+		if (nodo instanceof Toml.Nodo) return ((Toml.Nodo) nodo).esObjeto() && !((Toml.Nodo) nodo).claves().contains(clave);
+		if (nodo instanceof Hocon.Nodo) {
+			Hocon.Nodo hocon = (Hocon.Nodo) nodo;
+			return hocon.valorOriginal() instanceof java.util.Map && !hocon.claves().contains(clave);
+		}
+		return nodo instanceof Nbt.Nodo && ((Nbt.Nodo) nodo).esObjeto() && !((Nbt.Nodo) nodo).contiene(clave);
+	}
+
+	static void insertarSubnodo(Object nodo, String clave, boolean lista) {
+		if (!claveDisponible(nodo, clave)) throw new IllegalArgumentException();
+		if (nodo instanceof Json.Nodo) ((Json.Nodo) nodo).crearSubnodo(clave, lista);
+		else if (nodo instanceof Yaml.Nodo) ((Yaml.Nodo) nodo).crearSubnodo(clave, lista);
+		else if (nodo instanceof Toml.Nodo) ((Toml.Nodo) nodo).crearSubnodo(clave, lista);
+		else if (nodo instanceof Hocon.Nodo) ((Hocon.Nodo) nodo).crearSubnodo(clave, lista);
+		else ((Nbt.Nodo) nodo).crearSubnodo(clave, lista);
+	}
+
+	GrupoConfig editarLista(GrupoConfig grupo, int indice, Object valor) {
+		int posicion = grupos.indexOf(grupo);
+		if (posicion < 0 || grupo.nodoLista == null || indice < -1 || indice >= grupo.hijos.size()) {
+			throw new IllegalArgumentException(MonitorDePID.idioma.lista());
+		}
+		actualizarValoresDesdeEditores();
+		cambiarElementoDeLista(grupo.nodoLista, indice, valor);
+		reconstruirFilas();
+		return grupos.get(posicion);
+	}
+
+	static void cambiarElementoDeLista(Object nodo, int indice, Object valor) {
+		if (nodo instanceof Json.Nodo) {
+			Json.Nodo lista = (Json.Nodo) nodo;
+			if (indice < 0) lista.agregarElemento(valor);
+			else lista.quitarElemento(indice);
+		} else if (nodo instanceof Yaml.Nodo) {
+			Yaml.Nodo lista = (Yaml.Nodo) nodo;
+			if (indice < 0) lista.agregarElemento(valor);
+			else lista.quitarElemento(indice);
+		} else if (nodo instanceof Toml.Nodo) {
+			Toml.Nodo lista = (Toml.Nodo) nodo;
+			if (indice < 0) lista.agregarElemento(valor);
+			else lista.quitarElemento(indice);
+		} else if (nodo instanceof Hocon.Nodo) {
+			Hocon.Nodo lista = (Hocon.Nodo) nodo;
+			if (indice < 0) lista.agregarElemento(valor);
+			else lista.quitarElemento(indice);
+		} else if (nodo instanceof Nbt.Nodo) {
+			Nbt.Nodo lista = (Nbt.Nodo) nodo;
+			if (indice < 0) lista.agregarElemento(valor);
+			else lista.quitarElemento(indice);
+		} else {
+			throw new IllegalArgumentException();
+		}
+	}
+
+	static Object convertirElementoNuevo(TipoValor tipo, Class<?> ancho, String texto) {
+		String valor = texto.trim();
+		switch (tipo) {
+		case TEXTO: return texto;
+		case BOOLEANO:
+			if ("true".equalsIgnoreCase(valor)) return Boolean.TRUE;
+			if ("false".equalsIgnoreCase(valor)) return Boolean.FALSE;
+			break;
+		case ENTERO:
+			if (ancho == Byte.class) return Byte.valueOf(valor);
+			if (ancho == Short.class) return Short.valueOf(valor);
+			return Integer.valueOf(valor);
+		case LARGO: return Long.valueOf(valor);
+		case DECIMAL:
+			if (ancho == Float.class) {
+				Float flotante = Float.valueOf(valor);
+				if (Float.isFinite(flotante)) return flotante;
+			} else {
+				Double doble = Double.valueOf(valor);
+				if (Double.isFinite(doble)) return doble;
+			}
+			break;
+		}
+		throw new IllegalArgumentException();
+	}
+
 	public void actualizarValoresDesdeEditores() {
 		for (EntradaConfig e : entradas) {
-			if (e.editor instanceof JCheckBox) {
-				e.valor = Boolean.toString(((JCheckBox) e.editor).isSelected());
-			} else if (e.editor instanceof JSpinner) {
-				e.valor = String.valueOf(((JSpinner) e.editor).getValue());
-			} else if (e.editor instanceof JTextField) {
-				e.valor = ((JTextField) e.editor).getText();
+			if (e.soloLectura) {
+				continue;
 			}
-
-			aplicarValor(e);
+			String valor = e.valor;
+			if (e.editor instanceof JCheckBox) {
+				valor = Boolean.toString(((JCheckBox) e.editor).isSelected());
+			} else if (e.editor instanceof JSpinner) {
+				JSpinner selector = (JSpinner) e.editor;
+				try {
+					selector.commitEdit();
+				} catch (java.text.ParseException excepcion) {
+					throw new IllegalArgumentException(e.ruta, excepcion);
+				}
+				valor = String.valueOf(selector.getValue());
+			} else if (e.editor instanceof javax.swing.text.JTextComponent) {
+				valor = ((javax.swing.text.JTextComponent) e.editor).getText();
+			}
+			if (!valor.equals(e.valor)) {
+				e.valor = valor;
+				aplicarValor(e);
+			}
 		}
 	}
 
 	public void aplicarValor(EntradaConfig e) {
 		Object valor = convertirValor(e);
+		if (e.nodo instanceof Nbt.Nodo && valor instanceof Number) {
+			Number numero = (Number) valor;
+			if (e.anchoNumerico == Byte.class) valor = numero.byteValue();
+			if (e.anchoNumerico == Short.class) valor = numero.shortValue();
+			if (e.anchoNumerico == Float.class) valor = numero.floatValue();
+		}
 
 		if (e.nodo instanceof Json.Nodo) {
 			((Json.Nodo) e.nodo).ponerValorFlexible(valor);
@@ -308,13 +502,21 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 			ponerNbt((Nbt.Nodo) e.nodo, valor);
 		} else if (e.nodo instanceof Properties) {
 			((Properties) e.nodo).setProperty(e.ruta, String.valueOf(valor));
+		} else if (e.nodo instanceof org.w3c.dom.Attr) {
+			((org.w3c.dom.Attr) e.nodo).setValue(e.valor);
 		} else if (e.nodo instanceof Element) {
 			((Element) e.nodo).setTextContent(String.valueOf(valor));
 		}
 	}
 
 	public void ponerNbt(Nbt.Nodo n, Object valor) {
-		if (valor instanceof Boolean) {
+		if (valor instanceof Byte) {
+			n.poner(((Byte) valor).byteValue());
+		} else if (valor instanceof Short) {
+			n.poner(((Short) valor).shortValue());
+		} else if (valor instanceof Float) {
+			n.poner(((Float) valor).floatValue());
+		} else if (valor instanceof Boolean) {
 			n.poner(((Boolean) valor).booleanValue());
 		} else if (valor instanceof Integer) {
 			n.poner(((Integer) valor).intValue());
@@ -335,16 +537,22 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 		}
 
 		if (nodo.esObjeto()) {
-			for (String k : nodo.claves()) {
-				extraerNbt(nodo.obtener(k), unirRuta(ruta, k));
-			}
+			enGrupo(ruta, false, () -> {
+				grupoActual.nodoObjeto = nodo;
+				for (String k : nodo.claves()) {
+					extraerNbt(nodo.obtener(k), unirRuta(ruta, k));
+				}
+			});
 			return;
 		}
 
 		if (nodo.esLista()) {
-			for (int i = 0; i < nodo.tamano(); i++) {
-				extraerNbt(nodo.en(i), ruta + "[" + i + "]");
-			}
+			enGrupo(ruta, true, () -> {
+				grupoActual.nodoLista = nodo;
+				for (int i = 0; i < nodo.tamano(); i++) {
+					extraerNbt(nodo.en(i), ruta + "[" + i + "]");
+				}
+			});
 			return;
 		}
 
@@ -352,6 +560,7 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 			// Arrays NBT tipados no son seguros de editar como un solo campo simple.
 			// Se muestran como SNBT para referencia.
 			agregarEntrada(ruta, nodo.escribirSnbt(), nodo);
+			entradas.get(entradas.size() - 1).soloLectura = true;
 			return;
 		}
 
@@ -395,6 +604,15 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 	}
 
 	public JComponent crearEditor(EntradaConfig e) {
+		if (e.soloLectura) {
+			return new JTextField(e.valor);
+		}
+		if (e.nodo instanceof Yaml.Nodo && e.tipo == TipoValor.TEXTO) {
+			javax.swing.JTextArea area = new javax.swing.JTextArea(e.valor, 3, 20);
+			area.setLineWrap(true);
+			area.setWrapStyleWord(true);
+			return area;
+		}
 		if (e.tipo == TipoValor.BOOLEANO) {
 			JCheckBox c = new JCheckBox();
 			c.setSelected(Boolean.parseBoolean(e.valor));
@@ -402,7 +620,11 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 		}
 
 		if (e.tipo == TipoValor.ENTERO) {
-			return new JSpinner(new SpinnerNumberModel(parseInt(e.valor), Integer.MIN_VALUE, Integer.MAX_VALUE, 1));
+			int minimo = e.anchoNumerico == Byte.class ? Byte.MIN_VALUE
+					: e.anchoNumerico == Short.class ? Short.MIN_VALUE : Integer.MIN_VALUE;
+			int maximo = e.anchoNumerico == Byte.class ? Byte.MAX_VALUE
+					: e.anchoNumerico == Short.class ? Short.MAX_VALUE : Integer.MAX_VALUE;
+			return new JSpinner(new SpinnerNumberModel(parseInt(e.valor), minimo, maximo, 1));
 		}
 
 		if (e.tipo == TipoValor.LARGO) {
@@ -410,7 +632,7 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 		}
 
 		if (e.tipo == TipoValor.DECIMAL) {
-			return new JSpinner(new SpinnerNumberModel(parseDouble(e.valor), -999999999D, 999999999D, 0.1D));
+			return new JSpinner(new SpinnerNumberModel(parseDouble(e.valor), null, null, 0.1D));
 		}
 
 		return new JTextField(e.valor == null ? "" : e.valor);
@@ -476,9 +698,32 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 		EntradaConfig e = new EntradaConfig();
 		e.ruta = ruta;
 		e.valor = valor == null ? "" : valor;
-		e.tipo = detectarTipo(e.valor);
+		Object original = e.valor;
+		if (nodo instanceof Json.Nodo) original = ((Json.Nodo) nodo).valorOriginal();
+		if (nodo instanceof Yaml.Nodo) original = ((Yaml.Nodo) nodo).interno;
+		if (nodo instanceof Toml.Nodo) original = ((Toml.Nodo) nodo).interno;
+		if (nodo instanceof Hocon.Nodo) original = ((Hocon.Nodo) nodo).valorOriginal();
+		if (nodo instanceof Nbt.Nodo) original = ((Nbt.Nodo) nodo).valorOriginal();
+		e.tipo = TipoValor.TEXTO;
+		if (original instanceof Boolean) {
+			e.tipo = TipoValor.BOOLEANO;
+			e.valor = original.toString();
+		} else if (original instanceof Number) {
+			e.valor = original.toString();
+			e.tipo = original instanceof Float || original instanceof Double ? TipoValor.DECIMAL
+					: original instanceof Long ? TipoValor.LARGO : detectarTipo(e.valor);
+			e.soloLectura = e.tipo == TipoValor.TEXTO || (e.tipo == TipoValor.DECIMAL
+					&& !Double.isFinite(parseDouble(e.valor)));
+			if (original instanceof Byte || original instanceof Short || original instanceof Float) {
+				e.anchoNumerico = original.getClass();
+			}
+		} else {
+			e.soloLectura = !(original instanceof String);
+		}
 		e.nodo = nodo;
+		e.grupo = grupoActual;
 		entradas.add(e);
+		agregarFila(e);
 	}
 
 	public void extraerJson(Json.Nodo nodo, String ruta) {
@@ -487,16 +732,22 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 		}
 
 		if (nodo.esObjeto()) {
-			for (String k : nodo.claves()) {
-				extraerJson(nodo.obtener(k), unirRuta(ruta, k));
-			}
+			enGrupo(ruta, false, () -> {
+				grupoActual.nodoObjeto = nodo;
+				for (String k : nodo.claves()) {
+					extraerJson(nodo.obtener(k), unirRuta(ruta, k));
+				}
+			});
 			return;
 		}
 
 		if (nodo.esArreglo()) {
-			for (int i = 0; i < nodo.tamano(); i++) {
-				extraerJson(nodo.en(i), ruta + "[" + i + "]");
-			}
+			enGrupo(ruta, true, () -> {
+				grupoActual.nodoLista = nodo;
+				for (int i = 0; i < nodo.tamano(); i++) {
+					extraerJson(nodo.en(i), ruta + "[" + i + "]");
+				}
+			});
 			return;
 		}
 
@@ -509,16 +760,22 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 		}
 
 		if (nodo.esObjeto()) {
-			for (String k : nodo.claves()) {
-				extraerYaml(nodo.obtener(k), unirRuta(ruta, k));
-			}
+			enGrupo(ruta, false, () -> {
+				grupoActual.nodoObjeto = nodo;
+				for (String k : nodo.claves()) {
+					extraerYaml(nodo.obtener(k), unirRuta(ruta, k));
+				}
+			});
 			return;
 		}
 
 		if (nodo.esArreglo()) {
-			for (int i = 0; i < nodo.tamano(); i++) {
-				extraerYaml(nodo.en(i), ruta + "[" + i + "]");
-			}
+			enGrupo(ruta, true, () -> {
+				grupoActual.nodoLista = nodo;
+				for (int i = 0; i < nodo.tamano(); i++) {
+					extraerYaml(nodo.en(i), ruta + "[" + i + "]");
+				}
+			});
 			return;
 		}
 
@@ -531,16 +788,22 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 		}
 
 		if (nodo.esObjeto()) {
-			for (String k : nodo.claves()) {
-				extraerToml(nodo.obtener(k), unirRuta(ruta, k));
-			}
+			enGrupo(ruta, false, () -> {
+				grupoActual.nodoObjeto = nodo;
+				for (String k : nodo.claves()) {
+					extraerToml(nodo.obtener(k), unirRuta(ruta, k));
+				}
+			});
 			return;
 		}
 
 		if (nodo.esArreglo()) {
-			for (int i = 0; i < nodo.tamano(); i++) {
-				extraerToml(nodo.en(i), ruta + "[" + i + "]");
-			}
+			enGrupo(ruta, true, () -> {
+				grupoActual.nodoLista = nodo;
+				for (int i = 0; i < nodo.tamano(); i++) {
+					extraerToml(nodo.en(i), ruta + "[" + i + "]");
+				}
+			});
 			return;
 		}
 
@@ -550,20 +813,35 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 	public void extraerIni(Ini.Nodo raiz) {
 		for (String seccion : raiz.secciones()) {
 			Ini.Nodo sec = raiz.obtenerSeccion(seccion);
-			for (String clave : sec.claves()) {
-				Ini.Nodo valor = sec.obtener(clave);
-				agregarEntrada(seccion + "." + clave, valor.comoCadena(), valor);
-			}
+			enGrupo(seccion, false, () -> {
+				for (String clave : sec.claves()) {
+					Ini.Nodo valor = sec.obtener(clave);
+					agregarEntrada(unirRuta(seccion, clave), valor.comoCadena(), valor);
+				}
+			});
 		}
 	}
 
 	public void extraerHocon(Hocon.Nodo nodo, String ruta) {
+		int cantidad = nodo.cantidadDeElementos();
+		if (cantidad >= 0) {
+			enGrupo(ruta, true, () -> {
+				grupoActual.nodoLista = nodo;
+				for (int i = 0; i < cantidad; i++) {
+					extraerHocon(nodo.en(i), ruta + "[" + i + "]");
+				}
+			});
+			return;
+		}
 		List<String> claves = nodo.claves();
 
-		if (claves != null && !claves.isEmpty()) {
-			for (String k : claves) {
-				extraerHocon(nodo.obtener(k), unirRuta(ruta, k));
-			}
+		if ((claves != null && !claves.isEmpty()) || nodo.valorOriginal() instanceof java.util.Map) {
+			enGrupo(ruta, false, () -> {
+				grupoActual.nodoObjeto = nodo;
+				for (String k : claves) {
+					extraerHocon(nodo.obtener(k), unirRuta(ruta, k));
+				}
+			});
 			return;
 		}
 
@@ -599,18 +877,22 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 
 	public void extraerXml(Element el, String ruta) {
 		String nombre = unirRuta(ruta, el.getNodeName());
-		boolean tieneHijos = false;
-
-		for (int i = 0; i < el.getChildNodes().getLength(); i++) {
-			if (el.getChildNodes().item(i) instanceof Element) {
-				tieneHijos = true;
-				extraerXml((Element) el.getChildNodes().item(i), nombre);
+		enGrupo(nombre, false, () -> {
+			for (int i = 0; i < el.getAttributes().getLength(); i++) {
+				org.w3c.dom.Node atributo = el.getAttributes().item(i);
+				agregarEntrada(nombre + ".@" + atributo.getNodeName(), atributo.getNodeValue(), atributo);
 			}
-		}
-
-		if (!tieneHijos) {
-			agregarEntrada(nombre, el.getTextContent(), el);
-		}
+			boolean tieneHijos = false;
+			for (int i = 0; i < el.getChildNodes().getLength(); i++) {
+				if (el.getChildNodes().item(i) instanceof Element) {
+					tieneHijos = true;
+					extraerXml((Element) el.getChildNodes().item(i), nombre);
+				}
+			}
+			if (!tieneHijos) {
+				agregarEntrada(nombre, el.getTextContent(), el);
+			}
+		});
 	}
 
 	public void escribirXml(Document doc) throws Exception {
@@ -653,12 +935,26 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 		}
 	}
 
+	static boolean confirmarEditor(JComponent editor) {
+		if (editor instanceof JSpinner) {
+			try {
+				((JSpinner) editor).commitEdit();
+			} catch (java.text.ParseException ex) {
+				editor.getToolkit().beep();
+				return false;
+			}
+		}
+		return true;
+	}
+
 	public class EditorValorConfig extends AbstractCellEditor implements TableCellEditor {
 		private static final long serialVersionUID = 1L;
 		private JComponent editorActual;
+		private Object entradaActual;
 
 		@Override
 		public Component getTableCellEditorComponent(JTable table, Object value, boolean selected, int row, int col) {
+			entradaActual = value;
 			if (value instanceof EntradaConfig) {
 				editorActual = ((EntradaConfig) value).editor;
 				return editorActual;
@@ -668,8 +964,13 @@ public abstract class ConfigsModsGUI extends JDialog implements CrashDetectorGUI
 		}
 
 		@Override
+		public boolean stopCellEditing() {
+			return confirmarEditor(editorActual) && super.stopCellEditing();
+		}
+
+		@Override
 		public Object getCellEditorValue() {
-			return editorActual;
+			return entradaActual;
 		}
 	}
 

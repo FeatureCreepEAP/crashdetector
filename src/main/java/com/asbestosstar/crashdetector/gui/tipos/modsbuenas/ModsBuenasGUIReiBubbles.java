@@ -2,16 +2,13 @@ package com.asbestosstar.crashdetector.gui.tipos.modsbuenas;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.Image;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JLabel;
@@ -19,9 +16,9 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
-import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
 import com.asbestosstar.crashdetector.MonitorDePID;
@@ -29,6 +26,7 @@ import com.asbestosstar.crashdetector.Statics;
 import com.asbestosstar.crashdetector.config.ConfigColor;
 import com.asbestosstar.crashdetector.config.ElementoConfig;
 import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
+import com.asbestosstar.crashdetector.gui.tipos.FondoSelectorDeLanzadores;
 
 public class ModsBuenasGUIReiBubbles extends ModsBuenasGUI {
 
@@ -39,6 +37,8 @@ public class ModsBuenasGUIReiBubbles extends ModsBuenasGUI {
 
 	// UI
 	private JTable tabla;
+	private JTextArea descripcion;
+	private JScrollPane desplazamiento;
 	private DefaultTableModel modelo;
 	private JButton botonAgregar;
 	private JButton botonQuitar;
@@ -66,31 +66,6 @@ public class ModsBuenasGUIReiBubbles extends ModsBuenasGUI {
 
 		cargarDatos();
 
-		// PANEL IZQUIERDO (IMAGEN + TEXTO)
-		JPanel panelIzquierdo = new JPanel(new BorderLayout());
-		panelIzquierdo.setPreferredSize(new Dimension(240, 0));
-		panelIzquierdo.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
-		forzarFondoEnPanel(panelIzquierdo, colorFondo.obtener());
-
-		JLabel imagenLabel = new JLabel();
-		imagenLabel.setHorizontalAlignment(SwingConstants.CENTER);
-		imagenLabel.setVerticalAlignment(SwingConstants.TOP);
-		imagenLabel.setOpaque(true);
-		imagenLabel.setBackground(colorFondo.obtener());
-
-		cargarImagenEnLabel(imagenLabel);
-
-		JLabel aviso = new JLabel("<html><div style='width:200px; text-align:center;'>"
-				+ MonitorDePID.idioma.modsRecomendadosAviso() + "</div></html>");
-		aviso.setForeground(colorTexto.obtener());
-		aviso.setFont(new Font("Segoe UI", Font.ITALIC, 11));
-		aviso.setHorizontalAlignment(SwingConstants.CENTER);
-
-		panelIzquierdo.add(imagenLabel, BorderLayout.NORTH);
-		panelIzquierdo.add(aviso, BorderLayout.SOUTH);
-		add(panelIzquierdo, BorderLayout.WEST);
-
-		// PANEL DERECHO (TÍTULO + TABLA + BOTONES)
 		JPanel panelDerecho = new JPanel(new BorderLayout(6, 6));
 		panelDerecho.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
 		forzarFondoEnPanel(panelDerecho, colorFondo.obtener());
@@ -103,7 +78,12 @@ public class ModsBuenasGUIReiBubbles extends ModsBuenasGUI {
 		forzarFondoEnPanel(panelTitulo, colorFondo.obtener());
 		panelTitulo.add(titulo);
 
-		panelDerecho.add(panelTitulo, BorderLayout.NORTH);
+		JPanel encabezado = new JPanel(new BorderLayout(0, 4));
+		encabezado.setOpaque(false);
+		encabezado.add(panelTitulo, BorderLayout.NORTH);
+		descripcion = FondoSelectorDeLanzadores.crearDescripcion(MonitorDePID.idioma.modsRecomendadosAviso());
+		encabezado.add(descripcion, BorderLayout.CENTER);
+		panelDerecho.add(encabezado, BorderLayout.NORTH);
 
 		// Tabla (con columna "Override normal")
 		modelo = new DefaultTableModel(new Object[] { MonitorDePID.idioma.modId(), MonitorDePID.idioma.rutaMod(),
@@ -120,8 +100,8 @@ public class ModsBuenasGUIReiBubbles extends ModsBuenasGUI {
 		tabla.setRowHeight(24);
 		tabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-		JScrollPane scroll = new JScrollPane(tabla);
-		panelDerecho.add(scroll, BorderLayout.CENTER);
+		desplazamiento = FondoSelectorDeLanzadores.crear(tabla, imagen, "/imagenes/rei_bubbles.png");
+		panelDerecho.add(desplazamiento, BorderLayout.CENTER);
 
 		JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
 		forzarFondoEnPanel(panelBotones, colorFondo.obtener());
@@ -157,27 +137,6 @@ public class ModsBuenasGUIReiBubbles extends ModsBuenasGUI {
 
 		setLocationRelativeTo(getOwner());
 		setVisible(true);
-	}
-
-	private void cargarImagenEnLabel(JLabel imagenLabel) {
-		try {
-			if (imagen != null && imagen.exists()) {
-				ImageIcon icon = new ImageIcon(imagen.getAbsolutePath());
-				Image img = icon.getImage();
-
-				int newWidth = 210;
-				int newHeight = (int) ((double) img.getHeight(null) / img.getWidth(null) * newWidth);
-				img = img.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
-
-				imagenLabel.setIcon(new ImageIcon(img));
-			} else {
-				imagenLabel.setText(MonitorDePID.idioma.imagenNoEncontrada());
-				imagenLabel.setForeground(colorTexto.obtener());
-			}
-		} catch (Exception e) {
-			imagenLabel.setText(MonitorDePID.idioma.errorCargandoImagen());
-			imagenLabel.setForeground(colorTexto.obtener());
-		}
 	}
 
 	private void agregarMod() {
@@ -317,6 +276,8 @@ public class ModsBuenasGUIReiBubbles extends ModsBuenasGUI {
 		getContentPane().setBackground(colorFondo.obtener());
 
 		if (tabla != null) {
+			descripcion.setForeground(colorTexto.obtener());
+			desplazamiento.getViewport().setBackground(colorTabla.obtener());
 			tabla.setBackground(colorTabla.obtener());
 			tabla.setForeground(colorTexto.obtener());
 			tabla.setGridColor(colorBorde.obtener());

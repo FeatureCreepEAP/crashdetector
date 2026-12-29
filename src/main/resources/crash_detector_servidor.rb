@@ -9,6 +9,7 @@ require 'uri'  # Necesario para analizar y validar URLs
 # Configuraci?n
 DIRECTORIO_INFORMES = File.expand_path('informes')
 DOMINIOS_PERMITIDOS = ['securelogger.net', 'curseforge.com', 'discord.gg', 'qq.com', 'mclo.gs','mikumikudance.jp','egoism.jp','nvidia.com','amd.com','intel.com',"pastes.dev"]
+ENLACE_SALA_MATRIX = 'https://matrix.to/#/#moddingmc:matrix.org'
 
 begin
   FileUtils.mkdir_p(DIRECTORIO_INFORMES) unless File.directory?(DIRECTORIO_INFORMES)
@@ -38,9 +39,13 @@ begin
       tag = $1.downcase
       attr = $3.downcase
       url = $4
+      # El fragmento de esta sala contiene un segundo '#', que URI.parse no admite.
+      next match if tag == 'a' && attr == 'href' && url == ENLACE_SALA_MATRIX
+
       begin
         uri = URI.parse(url)
-        if DOMINIOS_PERMITIDOS.any? { |d| uri.host.to_s.end_with?(d) }
+        dominio = uri.host.to_s.downcase
+        if DOMINIOS_PERMITIDOS.any? { |permitido| dominio == permitido || dominio.end_with?(".#{permitido}") }
           match
         else
           tag == 'img' ? %(<#{tag} #{attr}="" alt="Imagen bloqueada">) : %(<#{tag} href="#">Enlace bloqueado</#{tag}>)

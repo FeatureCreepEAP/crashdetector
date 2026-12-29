@@ -4,25 +4,19 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Desktop;
-import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Graphics;
-import java.awt.Image;
 import java.io.File;
-import java.io.IOException;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JEditorPane;
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -37,6 +31,7 @@ import com.asbestosstar.crashdetector.config.ConfigColor;
 import com.asbestosstar.crashdetector.config.ConfigString;
 import com.asbestosstar.crashdetector.config.ElementoConfig;
 import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
+import com.asbestosstar.crashdetector.gui.tipos.FondoSelectorDeLanzadores;
 import com.asbestosstar.crashdetector.gui.tipos.TipoGUI;
 import com.asbestosstar.crashdetector.gui.tipos.jgit.avanzado.ClienteGitAvanzadoGUI;
 import com.asbestosstar.crashdetector.gui.tipos.jgit.avanzado.ClienteGitAvanzadoWendyMizumi;
@@ -64,8 +59,7 @@ public class JGitHubIzzy extends JGitHubBase {
 	public ConfigString forgePredeterminado = ConfigString.de("jgit.forge.predeterminado", "pagure");
 
 	private JPanel panelPrincipal;
-	private JPanel panelRetrato;
-	private JLabel etiquetaRetrato;
+	private JScrollPane scrollPrincipal;
 	private JEditorPane estado;
 
 	private JButton botonAbrirCarpetaJGit;
@@ -128,7 +122,6 @@ public class JGitHubIzzy extends JGitHubBase {
 
 		JPanel panelContenido = new JPanel();
 		panelContenido.setLayout(new BoxLayout(panelContenido, BoxLayout.Y_AXIS));
-		panelContenido.setBackground(colorFondo.obtener());
 
 		panelContenido.add(crearSeccionInstalacion());
 		panelContenido.add(crearSeccionRepositorio());
@@ -138,31 +131,29 @@ public class JGitHubIzzy extends JGitHubBase {
 
 		estado = new JEditorPane("text/html", "");
 		estado.setEditable(false);
-		estado.setOpaque(true);
-		estado.setBackground(colorPanel.obtener());
+		estado.setOpaque(false);
 		estado.setForeground(colorTexto.obtener());
 
 		JScrollPane scrollEstado = new JScrollPane(estado);
 		scrollEstado.setBorder(crearBorde(MonitorDePID.idioma.jgitEstado()));
-		scrollEstado.setBackground(colorPanel.obtener());
-		scrollEstado.getViewport().setBackground(colorPanel.obtener());
+		scrollEstado.setOpaque(false);
+		scrollEstado.getViewport().setOpaque(false);
 		scrollEstado.getHorizontalScrollBar().setBackground(colorPanel.obtener());
 		scrollEstado.getVerticalScrollBar().setBackground(colorPanel.obtener());
 
 		panelContenido.add(scrollEstado);
 
-		JScrollPane scrollPrincipal = new JScrollPane(panelContenido);
+		File imagen = Statics.carpeta == null ? null : Statics.carpeta.resolve("imagenes/illythedizzy.png").toFile();
+		scrollPrincipal = FondoSelectorDeLanzadores.crear(panelContenido, imagen, "/imagenes/illythedizzy.png");
 		scrollPrincipal.setBorder(null);
 		scrollPrincipal.setBackground(colorFondo.obtener());
-		scrollPrincipal.getViewport().setBackground(colorFondo.obtener());
+		scrollPrincipal.getViewport().setBackground(colorPanel.obtener());
 		scrollPrincipal.getVerticalScrollBar().setUnitIncrement(14);
 
 		panelPrincipal.add(scrollPrincipal, BorderLayout.CENTER);
-		panelPrincipal.add(crearPanelRetrato(), BorderLayout.EAST);
 
 		add(panelPrincipal, BorderLayout.CENTER);
 
-		cargarRetrato();
 		conectarEventos();
 		actualizarEstadoBotones();
 
@@ -254,33 +245,9 @@ public class JGitHubIzzy extends JGitHubBase {
 		return p;
 	}
 
-	private JPanel crearPanelRetrato() {
-		panelRetrato = new JPanel() {
-			private static final long serialVersionUID = 1L;
-
-			@Override
-			protected void paintComponent(Graphics g) {
-				super.paintComponent(g);
-				g.setColor(colorRetrato.obtener());
-				g.fillRect(0, 0, getWidth(), getHeight());
-			}
-		};
-
-		panelRetrato.setLayout(new BorderLayout());
-		panelRetrato.setPreferredSize(new Dimension(240, 0));
-		panelRetrato.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(colorBorde.obtener()),
-				MonitorDePID.idioma.jgitRetratoIzzy(), TitledBorder.CENTER, TitledBorder.TOP, null,
-				colorTexto.obtener()));
-
-		etiquetaRetrato = new JLabel("", JLabel.CENTER);
-		panelRetrato.add(etiquetaRetrato, BorderLayout.CENTER);
-
-		return panelRetrato;
-	}
-
 	private JPanel crearPanelSeccion(String titulo) {
 		JPanel p = new JPanel(new FlowLayout(FlowLayout.LEFT));
-		p.setBackground(colorPanel.obtener());
+		p.setOpaque(false);
 		p.setBorder(crearBorde(titulo));
 		p.setAlignmentX(Component.LEFT_ALIGNMENT);
 		return p;
@@ -292,19 +259,9 @@ public class JGitHubIzzy extends JGitHubBase {
 	}
 
 	private JButton crearBoton(String texto) {
-		JButton b = new JButton(texto);
-
-		/*
-		 * En macOS/Aqua, Swing no respeta bien los colores personalizados de JButton.
-		 * Si forzamos background/foreground, los botones pueden verse apagados o como
-		 * deshabilitados. Por eso dejamos que macOS pinte el botón nativo.
-		 */
-					b.setBackground(colorBoton.obtener());
-			b.setForeground(colorTexto.obtener());
-			b.setOpaque(true);
-
-
-		return b;
+		JButton boton = new JButton(texto);
+		CrashDetectorGUI.estilizarBoton(boton, colorBoton.obtener(), colorTexto.obtener());
+		return boton;
 	}
 
 	private void prepararCheck(JCheckBox check) {
@@ -589,7 +546,7 @@ public class JGitHubIzzy extends JGitHubBase {
 
 		StringBuilder html = new StringBuilder();
 		html.append("<html><body style='color:").append(Config.colorAHexHtml(colorTexto.obtener()))
-				.append("; background-color:").append(Config.colorAHexHtml(colorPanel.obtener())).append(";'>");
+				.append(";'>");
 
 		/*
 		 * Primero: información práctica del repositorio actual.
@@ -649,38 +606,6 @@ public class JGitHubIzzy extends JGitHubBase {
 
 		estado.setText(html.toString());
 		estado.setCaretPosition(0);
-	}
-
-	private void cargarRetrato() {
-		new Thread(new Runnable() {
-			@Override
-			public void run() {
-				try {
-					File archivo = Statics.carpeta.resolve("imagenes/illythedizzy.png").toFile();
-
-					if (archivo.exists()) {
-						final Image img = ImageIO.read(archivo);
-
-						SwingUtilities.invokeLater(new Runnable() {
-							@Override
-							public void run() {
-								etiquetaRetrato.setIcon(new javax.swing.ImageIcon(img));
-							}
-						});
-					} else {
-						SwingUtilities.invokeLater(new Runnable() {
-							@Override
-							public void run() {
-								etiquetaRetrato.setText(MonitorDePID.idioma.jgitNoHayRetratoIzzy());
-								etiquetaRetrato.setForeground(Color.GRAY);
-							}
-						});
-					}
-				} catch (IOException ex) {
-					CrashDetectorLogger.logException(ex);
-				}
-			}
-		}).start();
 	}
 
 	public void accionDescargarDependenciasFaltantes() {
@@ -747,8 +672,16 @@ public class JGitHubIzzy extends JGitHubBase {
 		if (panelPrincipal != null) {
 			panelPrincipal.setBackground(colorFondo.obtener());
 		}
-		if (panelRetrato != null) {
-			panelRetrato.repaint();
+		if (scrollPrincipal != null) {
+			scrollPrincipal.setBackground(colorFondo.obtener());
+			scrollPrincipal.getViewport().setBackground(colorPanel.obtener());
+		}
+		for (JButton boton : new JButton[] { botonAbrirCarpetaJGit, botonAbrirMaven, botonDescargarFaltantes,
+				botonCrearRepo, botonRemoteManual, botonCrearRemoteAPI, botonCommitManual, botonPushManual,
+				botonAbrirGuiSwing, botonClienteAvanzado }) {
+			if (boton != null) {
+				CrashDetectorGUI.estilizarBoton(boton, colorBoton.obtener(), colorTexto.obtener());
+			}
 		}
 	}
 
@@ -761,7 +694,6 @@ public class JGitHubIzzy extends JGitHubBase {
 		colorTexto.establecerNombreParaMostrar(() -> MonitorDePID.idioma.colorTexto());
 		colorBorde.establecerNombreParaMostrar(() -> MonitorDePID.idioma.colorBorde());
 		colorBoton.establecerNombreParaMostrar(() -> MonitorDePID.idioma.colorBoton());
-		colorRetrato.establecerNombreParaMostrar(() -> MonitorDePID.idioma.colorFondoRetrato());
 
 		JGitAutoCommit.AUTO_COMMIT.establecerNombreParaMostrar(() -> MonitorDePID.idioma.jgitAutoCommitDespuesBackup());
 		JGitAutoCommit.AUTO_PUSH.establecerNombreParaMostrar(() -> MonitorDePID.idioma.jgitAutoPushDespuesCommit());
@@ -771,7 +703,6 @@ public class JGitHubIzzy extends JGitHubBase {
 		ret.add(colorTexto);
 		ret.add(colorBorde);
 		ret.add(colorBoton);
-		ret.add(colorRetrato);
 		ret.add(JGitAutoCommit.AUTO_COMMIT);
 		ret.add(JGitAutoCommit.AUTO_PUSH);
 		ret.add(remoteGuardado);

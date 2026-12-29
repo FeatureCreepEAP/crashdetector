@@ -4,6 +4,7 @@ import com.asbestosstar.crashdetector.Consola;
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.analizador.QuickFix;
 import com.asbestosstar.crashdetector.analizador.Verificaciones;
+import com.asbestosstar.crashdetector.analizador.apps.minecraft.BusquedaDependenciasWaifu;
 import com.asbestosstar.crashdetector.analizador.rapido.EventoDeCoincidencia;
 import com.asbestosstar.crashdetector.gui.tipos.docs.Documento;
 import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
@@ -31,6 +32,7 @@ public class ErrorDependenciaModuloFeatureCreep implements Verificaciones {
 	private boolean activado = false;
 	private String enlace = "";
 	private String detalleModulos = "";
+	private String requisitoAusente;
 
 	private static final String INCOMPATIBLE_EVENT = "IncompatibleEventListenerMethodReference";
 
@@ -62,6 +64,7 @@ public class ErrorDependenciaModuloFeatureCreep implements Verificaciones {
 
 		if (lineaContieneErrorDependencia(linea) && lineaContieneFeatureCreep(linea)) {
 			detalleModulos = DetalleModuloFeatureCreep.extraerYFormatear(linea);
+			requisitoAusente = DetalleModuloFeatureCreep.extraerRequisitoAusente(linea);
 			activar(consola, numeroDeLinea);
 		}
 	}
@@ -108,7 +111,7 @@ public class ErrorDependenciaModuloFeatureCreep implements Verificaciones {
 
 	@Override
 	public QuickFix solucion() {
-		return QuickFix.NINGUN;
+		return BusquedaDependenciasWaifu.paraIdLegado(nombre(), requisitoAusente);
 	}
 
 	@Override

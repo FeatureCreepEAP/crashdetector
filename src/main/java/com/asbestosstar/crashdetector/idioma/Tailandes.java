@@ -493,6 +493,26 @@ public class Tailandes implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "คุณสามารถแชร์รายงานเพื่อขอความช่วยเหลือ อัปโหลดบันทึกทีละรายการ หรือแชร์อินสแตนซ์เกมได้ พวกเราคิดถึง Momose Nina";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "บันทึกแต่ละรายการ";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "ความเป็นส่วนตัวและการตั้งค่า";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "ผลลัพธ์ล่าสุด";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "บันทึกการตั้งค่าการแชร์";
 	}
@@ -14463,6 +14483,31 @@ public class Tailandes implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "เวอร์ชันนี้ไม่ได้รับการอัปเดตแล้ว";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "ทุกเวอร์ชัน";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "เลือกเวอร์ชันและตัวโหลด";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU ไม่สามารถตอบคำค้นได้ทันเวลา ลองใช้ตัวกรองที่เจาะจงมากขึ้น";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU อนุญาตให้ส่งคำขอได้หนึ่งครั้งต่อนาที (HTTP 429) โปรดรออย่างน้อยหนึ่งนาทีก่อนลองอีกครั้ง";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "NeoForge Waifu ใน CrashDetector อนุญาตเฉพาะคิวรี GraphQL แบบอ่านอย่างเดียวเท่านั้น";
 	}
@@ -15145,4 +15190,49 @@ public class Tailandes implements Idioma {
 				+ "<br><br>"
 				+ "<b>วิธีแก้ไข:</b> ติดตั้งเวอร์ชัน Java ที่ตรงตามข้อกำหนด หรืออัปเดต/ลบมอด";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "ตัวอย่าง";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "แสดงตัวอย่างการกำหนดค่าในแถบด้านข้าง";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "ทั้งหมด";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "บูลีน";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "จำนวนเต็ม";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "จำนวนเต็มแบบยาว";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "ทศนิยม";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "ข้อความ";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "ป้อนคีย์ใหม่ที่ไม่ว่าง";
+	}
+
 }

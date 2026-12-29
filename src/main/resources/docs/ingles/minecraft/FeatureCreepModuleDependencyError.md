@@ -10,4 +10,6 @@ FeatureCreep could not resolve the module dependencies: a requirement may be mis
 2. Update or remove the module that declares the missing requirement; for cycles, ask the authors about required ordering or compatibility.
 3. Do not add arbitrary dependencies; use the versions and sources specified by the modpack or authors.
 
+If the log identifies the missing dependency by ID, open **Find missing mods with WAIFU** in Quick Fixes and choose an indexed Minecraft version and loader. The search does not install anything. A match for another loader does not guarantee compatibility with FeatureCreep.
+
 [Back to the FeatureCreep detection guide](docs://en/minecraft/FeatureCreepDetection.md)

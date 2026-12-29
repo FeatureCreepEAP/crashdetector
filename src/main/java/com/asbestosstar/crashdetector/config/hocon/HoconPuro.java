@@ -112,11 +112,24 @@ public class HoconPuro implements Hocon.Motor {
 	}
 
 	@Override
+	public int cantidadDeElementos(Hocon.Nodo nodo) {
+		return nodo.interno instanceof List ? ((List<?>) nodo.interno).size() : -1;
+	}
+
+	@Override
+	public Hocon.Nodo en(Hocon.Nodo nodo, int indice) {
+		return new Hocon.Nodo(((List<?>) nodo.interno).get(indice), this, nodo.interno, Integer.toString(indice));
+	}
+
+	@Override
+	@SuppressWarnings("unchecked")
 	public Hocon.Nodo poner(Hocon.Nodo nodo, Object valor) {
 		Object v = convertir(valor);
 		nodo.interno = v;
 		if (nodo.padre instanceof Hocon.Nodo) {
 			asegurarMapa((Hocon.Nodo) nodo.padre).put(nodo.clave, v);
+		} else if (nodo.padre instanceof List) {
+			((List<Object>) nodo.padre).set(Integer.parseInt(nodo.clave), v);
 		}
 		return nodo;
 	}

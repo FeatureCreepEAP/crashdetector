@@ -68,6 +68,12 @@ public class QuickFix {
 			return agregarBoton(texto, accion, false);
 		}
 
+		/** Añade un botón que abre otra vista sin mostrar el aviso de tarea completada. */
+		public Builder agregarBotonDeNavegacion(String texto, Runnable accion) {
+			componentes.add(new BotonGUI(texto, retener -> accion.run(), false, false));
+			return this;
+		}
+
 		/** Añade una etiqueta adicional */
 		public Builder agregarEtiqueta(String texto) {
 			componentes.add(new EtiquetaGUI(texto));
@@ -98,11 +104,17 @@ public class QuickFix {
 		private final String texto;
 		private final AccionBoton accion;
 		private final boolean desactivarOtros;
+		private final boolean confirmar;
 
 		public BotonGUI(String texto, AccionBoton accion, boolean desactivarOtros) {
+			this(texto, accion, desactivarOtros, true);
+		}
+
+		private BotonGUI(String texto, AccionBoton accion, boolean desactivarOtros, boolean confirmar) {
 			this.texto = texto;
 			this.accion = accion;
 			this.desactivarOtros = desactivarOtros;
+			this.confirmar = confirmar;
 		}
 
 		@Override
@@ -112,9 +124,10 @@ public class QuickFix {
 			boton.addActionListener(e -> {
 				// Ejecutar la acción del botón
 				accion.ejecutar(estadoRetener.get());
-				// Mostrar siempre un diálogo que diga "listo"
-				JOptionPane.showMessageDialog(null, MonitorDePID.idioma.listo(), MonitorDePID.idioma.informacion(),
-						JOptionPane.INFORMATION_MESSAGE);
+				if (confirmar) {
+					JOptionPane.showMessageDialog(null, MonitorDePID.idioma.listo(), MonitorDePID.idioma.informacion(),
+							JOptionPane.INFORMATION_MESSAGE);
+				}
 			});
 			return boton;
 		}

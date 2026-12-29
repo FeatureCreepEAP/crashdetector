@@ -1,11 +1,12 @@
 package com.asbestosstar.crashdetector.gui.tipos.mixins;
 
 import java.awt.Color;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
+import javax.swing.JScrollPane;
 
 import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.Statics;
@@ -13,6 +14,7 @@ import com.asbestosstar.crashdetector.config.ConfigBoolean;
 import com.asbestosstar.crashdetector.config.ConfigColor;
 import com.asbestosstar.crashdetector.config.ElementoConfig;
 import com.asbestosstar.crashdetector.gui.CrashDetectorGUI;
+import com.asbestosstar.crashdetector.gui.tipos.FondoSelectorDeLanzadores;
 
 public class MixinsGUIChiarru extends MixinsGUI {
 
@@ -74,6 +76,8 @@ public class MixinsGUIChiarru extends MixinsGUI {
 			new Color(155, 88, 175));
 	private ConfigBoolean usarChiarruV2 = ConfigBoolean.de("tema.mixins.chiarru.usar.v2", false);
 
+	private FondoSelectorDeLanzadores fondoDetalles;
+
 	@Override
 	public String id() {
 		return ID;
@@ -128,31 +132,18 @@ public class MixinsGUIChiarru extends MixinsGUI {
 			overlayCarga.recargarContenido();
 		}
 
-		if (imagenChiarru != null) {
-			ImageIcon chiarru;
-
-			if (usarChiarruV2.obtener()) {
-				chiarru = cargarImagenConFallback(Statics.carpeta.resolve("imagenes/chiiaru_v2.png").toString(),
-						"/mnt/data/chiiaru_v2.png");
-			} else {
-				chiarru = cargarImagenConFallback(Statics.carpeta.resolve("imagenes/chiarru.png").toString(),
-						Statics.carpeta.resolve("imagenes/chiiaru.png").toString(), "/mnt/data/chiiaru.png");
-			}
-
-			imagenChiarru.setIcon(chiarru);
-			imagenChiarru.setText(chiarru.getIconWidth() > 0 ? "" : "Chiarru");
-			imagenChiarru.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-			imagenChiarru.setVerticalAlignment(javax.swing.SwingConstants.TOP);
-			imagenChiarru.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 6));
-
-			java.awt.Container padre = imagenChiarru.getParent();
-			while (padre != null) {
-				if (padre instanceof javax.swing.JComponent) {
-					((javax.swing.JComponent) padre).setOpaque(true);
-					padre.setBackground(fondo);
+		if (fondoDetalles != null) {
+			boolean versionDos = usarChiarruV2.obtener();
+			String nombre = versionDos ? "chiiaru_v2.png" : "chiiaru.png";
+			File archivo = Statics.carpeta.resolve("imagenes/" + nombre).toFile();
+			if (!versionDos) {
+				File alternativa = Statics.carpeta.resolve("imagenes/chiarru.png").toFile();
+				if (alternativa.isFile() && new ImageIcon(alternativa.getAbsolutePath()).getIconWidth() > 0) {
+					archivo = alternativa;
 				}
-				padre = padre.getParent();
 			}
+			fondoDetalles.establecerIlustracion(archivo, "/imagenes/" + nombre);
+			fondoDetalles.setBackground(areaContenidoFondo);
 		}
 
 		if (imagenGoMix != null) {
@@ -177,6 +168,13 @@ public class MixinsGUIChiarru extends MixinsGUI {
 
 		revalidate();
 		repaint();
+	}
+
+	@Override
+	protected JScrollPane crearDesplazamientoDetalles() {
+		JScrollPane desplazamiento = FondoSelectorDeLanzadores.crear(areaContenido, null, "/imagenes/chiiaru.png");
+		fondoDetalles = (FondoSelectorDeLanzadores) desplazamiento.getViewport();
+		return desplazamiento;
 	}
 
 	/**

@@ -4,7 +4,6 @@ import java.awt.AlphaComposite;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GraphicsEnvironment;
@@ -75,10 +74,9 @@ public class CorpoSAO extends CorpoBase {
 	private JButton botonModsDesaconsejados;
 	private JButton botonAntiTamper;
 	private JButton botonFirmas;
-	private JButton botonDerechosMaranda;
+	private JButton botonDerechosMiranda;
 	private JButton botonVerificaciones;
 	private JButton botonPoliticaHardware;
-	private JPanel panelDerechos;
 	private JCheckBox checkSuprimirConsolaCD;
 	private JCheckBox checkSuprimirVDST;
 	private JCheckBox checkMostrarSelectorAplicacionPrincipal;
@@ -111,22 +109,19 @@ public class CorpoSAO extends CorpoBase {
 		campoNombreHerramienta = new JTextField(16);
 		agregarCampo(2, MonitorDePID.idioma.nombreHerramienta(), campoNombreHerramienta);
 		checkCondenarPirata = agregarOpcion(3, MonitorDePID.idioma.condenarPirateria());
-		checkSuprimirConsolaCD = agregarOpcion(4, MonitorDePID.idioma.suprimirConsolaCD());
-		checkSuprimirVDST = agregarOpcion(5, MonitorDePID.idioma.suprimirVerificacionDeStacktrazos());
-		checkMostrarSelectorAplicacionPrincipal = agregarOpcion(6,
-				MonitorDePID.idioma.mostrarSelectorAplicacionPrincipal());
-		checkMostrarBotonCDLauncherPrincipal = agregarOpcion(7, MonitorDePID.idioma.mostrarBotonCDLauncherPrincipal());
-		checkMostrarBotonCDModsPrincipal = agregarOpcion(8, MonitorDePID.idioma.mostrarBotonCDModsPrincipal());
-		checkMostrarBotonIAPrincipal = agregarOpcion(9, MonitorDePID.idioma.mostrarBotonIAPrincipal());
 
-		panelDerechos = new JPanel(new FlowLayout(FlowLayout.LEADING, 0, 0));
-		panelDerechos.setOpaque(false);
-		botonDerechosMaranda = new JButton(MonitorDePID.idioma.derechosMiranda());
-		botonDerechosMaranda.setVisible(false);
-		panelDerechos.add(botonDerechosMaranda);
-		GridBagConstraints restriccionesDerechos = restriccionesFila(10);
+		botonDerechosMiranda = new JButton(MonitorDePID.idioma.derechosMiranda());
+		GridBagConstraints restriccionesDerechos = restriccionesFila(4);
 		restriccionesDerechos.gridwidth = 2;
-		panelConfiguracion.add(panelDerechos, restriccionesDerechos);
+		panelConfiguracion.add(botonDerechosMiranda, restriccionesDerechos);
+
+		checkSuprimirConsolaCD = agregarOpcion(5, MonitorDePID.idioma.suprimirConsolaCD());
+		checkSuprimirVDST = agregarOpcion(6, MonitorDePID.idioma.suprimirVerificacionDeStacktrazos());
+		checkMostrarSelectorAplicacionPrincipal = agregarOpcion(7,
+				MonitorDePID.idioma.mostrarSelectorAplicacionPrincipal());
+		checkMostrarBotonCDLauncherPrincipal = agregarOpcion(8, MonitorDePID.idioma.mostrarBotonCDLauncherPrincipal());
+		checkMostrarBotonCDModsPrincipal = agregarOpcion(9, MonitorDePID.idioma.mostrarBotonCDModsPrincipal());
+		checkMostrarBotonIAPrincipal = agregarOpcion(10, MonitorDePID.idioma.mostrarBotonIAPrincipal());
 
 		panelBotones = new JPanel(new GridBagLayout());
 		panelBotones.setBorder(BorderFactory.createTitledBorder(
@@ -259,7 +254,6 @@ public class CorpoSAO extends CorpoBase {
 		desplazamiento.getViewport().setBackground(colorFondoVentana.obtener());
 		panelConfiguracion.setOpaque(false);
 		panelBotones.setOpaque(false);
-		panelDerechos.setBackground(colorFondoVentana.obtener());
 
 		checkMostrarSelectorAplicacionPrincipal.setForeground(colorTexto.obtener());
 		checkMostrarBotonCDLauncherPrincipal.setForeground(colorTexto.obtener());
@@ -283,7 +277,7 @@ public class CorpoSAO extends CorpoBase {
 		estilizarBoton(botonModsDesaconsejados);
 		estilizarBoton(botonAntiTamper);
 		estilizarBoton(botonFirmas);
-		estilizarBoton(botonDerechosMaranda);
+		estilizarBoton(botonDerechosMiranda);
 		estilizarBoton(botonVerificaciones);
 		estilizarBoton(botonPoliticaHardware);
 
@@ -349,8 +343,13 @@ public class CorpoSAO extends CorpoBase {
 		checkMostrarBotonCDModsPrincipal.setSelected(obtenerMostrarBotonCDModsPrincipal());
 		checkMostrarBotonIAPrincipal.setSelected(obtenerMostrarBotonIAPrincipal());
 
-		// Actualizar visibilidad del botón de derechos Maranda
-		botonDerechosMaranda.setVisible(obtenerCondenarPirata());
+		actualizarVisibilidadDeDerechos();
+	}
+
+	private void actualizarVisibilidadDeDerechos() {
+		botonDerechosMiranda.setVisible(checkCondenarPirata.isSelected());
+		panelConfiguracion.revalidate();
+		panelConfiguracion.repaint();
 	}
 
 	private void agregarListeners() {
@@ -376,8 +375,8 @@ public class CorpoSAO extends CorpoBase {
 
 		// Guardar configuración de condenar piratería
 		checkCondenarPirata.addActionListener(e -> {
+			actualizarVisibilidadDeDerechos();
 			escribirCondenarPirata(checkCondenarPirata.isSelected());
-			botonDerechosMaranda.setVisible(checkCondenarPirata.isSelected());
 		});
 
 		// Guardar configuración para suprimir consola CD
@@ -422,7 +421,7 @@ public class CorpoSAO extends CorpoBase {
 			abrirPoliticaHardware(this);
 		});
 
-		botonDerechosMaranda.addActionListener(e -> {
+		botonDerechosMiranda.addActionListener(e -> {
 			abrirMiranda(this);
 		});
 

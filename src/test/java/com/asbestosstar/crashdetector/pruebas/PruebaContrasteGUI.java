@@ -205,6 +205,37 @@ class PruebaContrasteGUI {
 		});
 	}
 
+	@Test
+	void selectorTransparenteConservaLaTintaYElFondoDelMenu() throws Exception {
+		javax.swing.SwingUtilities.invokeAndWait(() -> {
+			Color fondoPanel = new Color(245, 194, 215);
+			Color fondoMenu = new Color(45, 31, 42);
+			javax.swing.JPanel panel = new javax.swing.JPanel();
+			panel.setBackground(fondoPanel);
+			JComboBox<String> selector = new JComboBox<>(new String[] { "Lanzador", "Automático" });
+			javax.swing.DefaultListCellRenderer renderizador = new javax.swing.DefaultListCellRenderer();
+			selector.setRenderer(renderizador);
+			panel.add(selector);
+			selector.setSize(200, 36);
+
+			CrashDetectorGUI.estilizarComboBoxTematico(selector, fondoMenu, Color.WHITE, true);
+			java.awt.image.BufferedImage imagen = pintar(selector);
+			assertTrue(!selector.isOpaque() && (imagen.getRGB(130, 16) >>> 24) == 0,
+					"El valor cerrado debe dejar visible la ilustración");
+			assertTrue(contieneTintaLegible(imagen, new java.awt.Rectangle(5, 5, 75, 26), fondoPanel),
+					"El valor debe contrastar con el panel que queda visible");
+			assertTrue(renderizador.isOpaque(), "El renderizador debe recuperar su opacidad");
+			javax.swing.plaf.basic.ComboPopup menu = (javax.swing.plaf.basic.ComboPopup) selector.getUI()
+					.getAccessibleChild(selector, 0);
+			assertTrue(menu.getList().isOpaque() && fondoMenu.equals(menu.getList().getBackground()),
+					"El menú abierto debe conservar su fondo opaco");
+
+			CrashDetectorGUI.estilizarComboBoxTematico(selector, fondoMenu, Color.WHITE);
+			assertTrue(pintar(selector).getRGB(130, 16) == fondoMenu.getRGB(),
+					"El estilo normal debe recuperar el fondo opaco");
+		});
+	}
+
 	private boolean contieneColor(java.awt.image.BufferedImage imagen, Color color) {
 		for (int y = 0; y < imagen.getHeight(); y++) {
 			for (int x = 0; x < imagen.getWidth(); x++) {

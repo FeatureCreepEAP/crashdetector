@@ -178,12 +178,24 @@ public class Nbt {
 			return motorRef.esLongArray(this);
 		}
 
+		public void quitarElemento(int indice) {
+			motorRef.quitarElemento(this, indice);
+		}
+
+		public void agregarElemento(Object valor) {
+			motorRef.agregarElemento(this, valor);
+		}
+
 		public List<String> claves() {
 			return motorRef.claves(this);
 		}
 
 		public Nodo obtener(String clave) {
 			return motorRef.obtener(this, clave);
+		}
+
+		public void crearSubnodo(String clave, boolean lista) {
+			obtener(clave).poner(lista ? motorRef.crearLista() : motorRef.crearObjeto());
 		}
 
 		public boolean contiene(String clave) {
@@ -330,6 +342,10 @@ public class Nbt {
 			return motorRef.en(this, indice);
 		}
 
+		public Object valorOriginal() {
+			return motorRef.valorOriginal(this);
+		}
+
 		public String comoCadena() {
 			return motorRef.comoCadena(this);
 		}
@@ -380,6 +396,15 @@ public class Nbt {
 	}
 
 	public interface Motor {
+
+		default void quitarElemento(Nodo nodo, int indice) {
+			((java.util.List<?>) nodo.interno).remove(indice);
+		}
+
+		default void agregarElemento(Nodo nodo, Object valor) {
+			agregar(nodo, valor);
+		}
+
 
 		String nombre();
 
@@ -442,6 +467,10 @@ public class Nbt {
 		int tamano(Nodo nodo);
 
 		Nodo en(Nodo nodo, int indice);
+
+		default Object valorOriginal(Nodo nodo) {
+			return nodo.interno;
+		}
 
 		String comoCadena(Nodo nodo);
 

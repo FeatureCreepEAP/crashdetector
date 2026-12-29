@@ -479,6 +479,26 @@ public class Suajili implements Idioma {
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "Unaweza kushiriki ripoti ya usaidizi, kupakia kumbukumbu moja baada ya nyingine au kushiriki nakala ya mchezo. Tunamkosa Momose Nina.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "Kumbukumbu za kila faili";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "Faragha na mipangilio";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "Matokeo ya karibuni";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "Hifadhi mipangilio ya kushiriki";
 	}
@@ -14727,6 +14747,31 @@ public class Suajili implements Idioma {
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "Toleo hili halisasishwi tena";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "Matoleo yote";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "Chagua toleo na kipakiaji";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU haikuweza kukamilisha hoja kwa wakati. Jaribu kutumia vichujio mahususi zaidi.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU inaruhusu ombi moja kwa dakika (HTTP 429). Subiri angalau dakika moja kabla ya kujaribu tena.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "NeoForge Waifu katika CrashDetector inaruhusu hoja za GraphQL za kusoma pekee.";
 	}
@@ -15409,4 +15454,49 @@ public class Suajili implements Idioma {
 				+ "<br><br>"
 				+ "<b>Suluhisho:</b> sakinisha toleo la Java linalokidhi hitaji au sasisha/ondoa mod.";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "Mfano";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "Onyesha mifano ya usanidi kwenye upau wa kando";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "Zote";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "Thamani ya mantiki";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "Nambari kamili";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "Nambari kamili ndefu";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "Nambari ya desimali";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "Maandishi";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "Ingiza ufunguo mpya usio tupu.";
+	}
+
 }

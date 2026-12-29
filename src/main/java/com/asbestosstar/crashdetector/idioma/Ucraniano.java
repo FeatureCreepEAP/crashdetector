@@ -491,6 +491,26 @@ public class Ucraniano implements Idioma // ucraniano de Majnovschina. ¡NO SOMO
 	}
 
 	@Override
+	public String resumenCompartirMomoseNina() {
+		return "Можна поділитися звітом для служби підтримки, завантажити окремі журнали або поділитися екземпляром гри. Ми сумуємо за Momose Nina.";
+	}
+
+	@Override
+	public String registrosIndividualesCompartir() {
+		return "Окремі журнали";
+	}
+
+	@Override
+	public String privacidadConfiguracionCompartir() {
+		return "Конфіденційність і налаштування";
+	}
+
+	@Override
+	public String ultimoResultadoCompartir() {
+		return "Останній результат";
+	}
+
+	@Override
 	public String guardarConfigDeCompartir() {
 		return "Зберегти налаштування обміну";
 	}
@@ -13608,6 +13628,31 @@ public class Ucraniano implements Idioma // ucraniano de Majnovschina. ¡NO SOMO
 	}
 
 	@Override
+	public String neoforgeWaifuVersionSinActualizaciones() {
+		return "Ця версія більше не оновлюється";
+	}
+
+	@Override
+	public String neoforgeWaifuTodasLasVersiones() {
+		return "Усі версії";
+	}
+
+	@Override
+	public String neoforgeWaifuElegirVersion() {
+		return "Виберіть версію та завантажувач";
+	}
+
+	@Override
+	public String neoforgeWaifuTiempoAgotado() {
+		return "WAIFU не встиг виконати запит. Спробуйте застосувати точніші фільтри.";
+	}
+
+	@Override
+	public String neoforgeWaifuLimiteDeSolicitudes() {
+		return "NeoForge WAIFU дозволяє один запит на хвилину (HTTP 429). Зачекайте принаймні хвилину, перш ніж повторити спробу.";
+	}
+
+	@Override
 	public String neoforgeWaifuSoloLectura() {
 		return "NeoForge Waifu у CrashDetector дозволяє лише GraphQL-запити тільки для читання.";
 	}
@@ -14290,4 +14335,49 @@ public class Ucraniano implements Idioma // ucraniano de Majnovschina. ¡NO SOMO
 				+ "<br><br>"
 				+ "<b>Рішення:</b> встановіть відповідну версію Java або оновіть/видаліть мод.";
 	}
+
+	@Override
+	public String ejemplosConfig() {
+		return "Приклад";
+	}
+
+	@Override
+	public String mostrarEjemplosConfig() {
+		return "Показувати приклади конфігурації на бічній панелі";
+	}
+
+	@Override
+	public String todosTiposConfig() {
+		return "Усі";
+	}
+
+	@Override
+	public String tipoBooleanoConfig() {
+		return "Логічне значення";
+	}
+
+	@Override
+	public String tipoEnteroConfig() {
+		return "Ціле число";
+	}
+
+	@Override
+	public String tipoEnteroLargoConfig() {
+		return "Довге ціле число";
+	}
+
+	@Override
+	public String tipoDecimalConfig() {
+		return "Десяткове число";
+	}
+
+	@Override
+	public String tipoTextoConfig() {
+		return "Текст";
+	}
+	@Override
+	public String claveSubnodoNoDisponible() {
+		return "Введіть новий непорожній ключ.";
+	}
+
 }

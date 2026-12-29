@@ -2,6 +2,7 @@ package com.asbestosstar.crashdetector.waifu;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -11,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.asbestosstar.crashdetector.CrashDetectorLogger;
+import com.asbestosstar.crashdetector.MonitorDePID;
 import com.asbestosstar.crashdetector.Statics;
 import com.asbestosstar.crashdetector.config.json.Json;
 import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
@@ -27,14 +29,93 @@ import com.asbestosstar.crashdetector.pruebas.ProbadoPor;
 		nota = "Cubre esConsultaGraphQLSoloLectura, validaciones de entrada, y ejecucion de consultas")
 public class WaifuAPI {
 
+	/** Reconoce el error de ejecución de GraphQL sin modificar la respuesta original. */
+	public static boolean respuestaConTiempoAgotado(String respuesta) {
+		if (respuesta == null) {
+			return false;
+		}
+		try {
+			Json.Nodo raiz = Json.leer(respuesta);
+			if (raiz == null || !raiz.esObjeto()) {
+				return false;
+			}
+			Json.Nodo errores = raiz.obtener("errors");
+			if (errores == null || !errores.esArreglo()) {
+				return false;
+			}
+			for (int i = 0; i < errores.tamano(); i++) {
+				Json.Nodo error = errores.en(i);
+				Json.Nodo mensaje = error != null && error.esObjeto() ? error.obtener("message") : null;
+				if (mensaje != null && mensaje.valorOriginal() instanceof String && "Execution timed out".equals(mensaje.comoCadena())) {
+					return true;
+				}
+			}
+		} catch (RuntimeException ex) {
+			return false;
+		}
+		return false;
+	}
+
 	private static final String GRAPHQL_URL = "https://waifu.neoforged.net/api/graphql";
 
-	public static List<RespuestaWaifu.Mod> obtanerModDesdeClase(String clase) {
+	/** Obtiene el catálogo de pares que publica WAIFU, incluidos los históricos. */
+	public static List<VersionIndexadaWaifu> obtenerVersionesIndexadas() throws IOException {
+		return obtenerVersionesIndexadas(new URL("https://waifu.neoforged.net/api/internal/indexed-versions"));
+	}
+
+	static List<VersionIndexadaWaifu> obtenerVersionesIndexadas(URL direccion) throws IOException {
+		HttpURLConnection conexion = (HttpURLConnection) direccion.openConnection();
+		conexion.setConnectTimeout(10000);
+		conexion.setReadTimeout(10000);
+		conexion.setRequestProperty("Accept", "application/json");
+		conexion.setRequestProperty("User-Agent", Statics.nombre_cd.obtener() + "/WaifuAPI");
+		try {
+			int codigo = conexion.getResponseCode();
+			if (codigo == 429) {
+				throw new LimiteDeSolicitudes();
+			}
+			if (codigo != HttpURLConnection.HTTP_OK) {
+				throw new IOException("WAIFU: HTTP " + codigo);
+			}
+			try (BufferedReader lector = new BufferedReader(
+					new InputStreamReader(conexion.getInputStream(), StandardCharsets.UTF_8))) {
+				StringBuilder cuerpo = new StringBuilder();
+				char[] bloque = new char[4096];
+				int leidos;
+				while ((leidos = lector.read(bloque)) != -1) {
+					cuerpo.append(bloque, 0, leidos);
+					if (cuerpo.length() > 262144) {
+						throw new IOException("Catálogo de WAIFU demasiado grande.");
+					}
+				}
+				return VersionIndexadaWaifu.leer(cuerpo.toString());
+			}
+		} finally {
+			conexion.disconnect();
+		}
+	}
+
+	/** Indica que Waifu rechazó la petición por exceso de solicitudes. */
+	public static final class LimiteDeSolicitudes extends IOException {
+		private static final long serialVersionUID = 1L;
+
+		private LimiteDeSolicitudes() {
+			super(MonitorDePID.idioma.neoforgeWaifuLimiteDeSolicitudes());
+		}
+	}
+
+	public static List<RespuestaWaifu.Mod> obtanerModDesdeClase(String clase) throws LimiteDeSolicitudes {
 
 		return obtanerModDesdeClase(clase, false);
 	}
 
-	public static List<RespuestaWaifu.Mod> obtanerModDesdeClase(String clase, boolean usarRegex) {
+	public static List<RespuestaWaifu.Mod> obtanerModDesdeClase(String clase, boolean usarRegex)
+			throws LimiteDeSolicitudes {
+		return obtanerModDesdeClase(clase, usarRegex, null);
+	}
+
+	static List<RespuestaWaifu.Mod> obtanerModDesdeClase(String clase, boolean usarRegex, URL direccion)
+			throws LimiteDeSolicitudes {
 
 		CrashDetectorLogger.log("WaifuAPI: inicio obtanerModDesdeClase()");
 		CrashDetectorLogger.log("WaifuAPI: clase recibida = " + clase);
@@ -59,7 +140,9 @@ public class WaifuAPI {
 			String consulta = generarConsultaGraphQL();
 			CrashDetectorLogger.log("WaifuAPI: consulta GraphQL =\n" + consulta);
 
-			String respuestaJson = enviarSolicitudGraphQL(consulta, clase, usarRegex);
+			String tipoPredicado = usarRegex ? "matches" : "equals";
+			String variables = "{\"predicate\":{\"" + tipoPredicado + "\":\"" + escaparJson(clase) + "\"}}";
+			String respuestaJson = ejecutarConsultaGraphQL(consulta, "JIJ", variables, direccion);
 
 			CrashDetectorLogger.log("WaifuAPI: respuesta JSON cruda longitud = " + respuestaJson.length());
 			CrashDetectorLogger.log("WaifuAPI: respuesta JSON cruda = " + limitar(respuestaJson, 12000));
@@ -169,6 +252,8 @@ public class WaifuAPI {
 
 			CrashDetectorLogger.log("WaifuAPI: total mods encontrados = " + modsEncontrados.size());
 
+		} catch (LimiteDeSolicitudes e) {
+			throw e;
 		} catch (Exception e) {
 			CrashDetectorLogger.log("WaifuAPI: excepcion durante busqueda");
 			CrashDetectorLogger.logException(e);
@@ -184,66 +269,6 @@ public class WaifuAPI {
 				+ "        node {\n" + "          curseforgeProjectId\n" + "          modrinthProjectId\n"
 				+ "          modIds\n" + "          classes(where: {name: $predicate}) {\n" + "            name\n"
 				+ "          }\n" + "        }\n" + "      }\n" + "    }\n" + "  }\n" + "}";
-	}
-
-	private static String enviarSolicitudGraphQL(String consulta, String patron, boolean usarRegex) throws IOException {
-
-		CrashDetectorLogger.log("WaifuAPI: enviando solicitud GraphQL a " + GRAPHQL_URL);
-
-		URL url = new URL(GRAPHQL_URL);
-		HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-
-		conn.setRequestMethod("POST");
-		conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-		conn.setRequestProperty("Accept", "application/json");
-		conn.setRequestProperty("User-Agent", Statics.nombre_cd.obtener() + "/WaifuAPI");
-		conn.setDoOutput(true);
-
-		String tipoPredicado = usarRegex ? "matches" : "equals";
-
-		String cuerpo = "{" + "\"query\":\"" + escaparJson(consulta) + "\"," + "\"operationName\":\"JIJ\","
-				+ "\"variables\":{" + "\"predicate\":{\"" + tipoPredicado + "\":\"" + escaparJson(patron) + "\"}" + "}"
-				+ "}";
-
-		CrashDetectorLogger.log("WaifuAPI: cuerpo JSON enviado = " + cuerpo);
-
-		try (OutputStream os = conn.getOutputStream()) {
-			byte[] bytes = cuerpo.getBytes(StandardCharsets.UTF_8);
-			CrashDetectorLogger.log("WaifuAPI: bytes enviados = " + bytes.length);
-			os.write(bytes, 0, bytes.length);
-		}
-
-		int codigo = conn.getResponseCode();
-		CrashDetectorLogger.log("WaifuAPI: codigo HTTP = " + codigo);
-
-		BufferedReader br;
-		if (codigo >= 200 && codigo < 300) {
-			CrashDetectorLogger.log("WaifuAPI: leyendo inputStream normal");
-			br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
-		} else {
-			CrashDetectorLogger.log("WaifuAPI: leyendo errorStream");
-			br = new BufferedReader(new InputStreamReader(conn.getErrorStream(), StandardCharsets.UTF_8));
-		}
-
-		StringBuilder respuesta = new StringBuilder();
-		String linea;
-
-		try {
-			while ((linea = br.readLine()) != null) {
-				respuesta.append(linea);
-			}
-		} finally {
-			br.close();
-		}
-
-		CrashDetectorLogger.log("WaifuAPI: respuesta HTTP longitud = " + respuesta.length());
-		CrashDetectorLogger.log("WaifuAPI: respuesta HTTP = " + limitar(respuesta.toString(), 12000));
-
-		if (codigo < 200 || codigo >= 300) {
-			throw new IOException("Error HTTP " + codigo + ": " + respuesta.toString());
-		}
-
-		return respuesta.toString();
 	}
 
 	/**
@@ -267,6 +292,11 @@ public class WaifuAPI {
 	 */
 	public static String ejecutarConsultaGraphQL(String consulta, String nombreOperacion, String variablesJson)
 			throws IOException {
+		return ejecutarConsultaGraphQL(consulta, nombreOperacion, variablesJson, null);
+	}
+
+	static String ejecutarConsultaGraphQL(String consulta, String nombreOperacion, String variablesJson, URL direccion)
+			throws IOException {
 
 		if (consulta == null || consulta.trim().isEmpty()) {
 			throw new IOException("La consulta GraphQL está vacía.");
@@ -287,7 +317,7 @@ public class WaifuAPI {
 			throw new IOException("Las variables GraphQL no contienen un objeto JSON válido.", e);
 		}
 
-		URL url = new URL(GRAPHQL_URL);
+		URL url = direccion == null ? new URL(GRAPHQL_URL) : direccion;
 		HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 
 		conn.setRequestMethod("POST");
@@ -317,14 +347,18 @@ public class WaifuAPI {
 			}
 
 			int codigo = conn.getResponseCode();
-			java.io.InputStream stream = codigo >= 200 && codigo < 300 ? conn.getInputStream() : conn.getErrorStream();
+			if (codigo == 429) {
+				throw new LimiteDeSolicitudes();
+			}
 
-			if (stream == null) {
+			InputStream flujo = codigo >= 200 && codigo < 300 ? conn.getInputStream() : conn.getErrorStream();
+
+			if (flujo == null) {
 				throw new IOException("NeoForge Waifu devolvió HTTP " + codigo + " sin cuerpo.");
 			}
 
 			StringBuilder respuesta = new StringBuilder();
-			try (BufferedReader br = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
+			try (BufferedReader br = new BufferedReader(new InputStreamReader(flujo, StandardCharsets.UTF_8))) {
 				String linea;
 				while ((linea = br.readLine()) != null) {
 					respuesta.append(linea).append('\n');
